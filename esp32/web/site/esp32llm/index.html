@@ -143,7 +143,7 @@
     <p>A
       <a href="https://jurnal.unpad.ac.id/ijmt/article/view/72405">2026 systematic review</a> of language models on
       ESP32-class chips covers ten studies, and none of them does it either. I searched GitHub, Reddit, Google, Bing and
-      arXiv in December 2026, so this is what I found, not proof that nothing else exists.</p>
+      arXiv in December 2026, so this is what I found, and something else may exist.</p>
     <p>Per character, esp32-ai's validation loss is about 0.58 nats and this model's 0.40. It holds out part of its
       own training slice instead of the official split, so the gap is approximate.</p>
 
@@ -268,7 +268,7 @@
       measured board speed, 15.75 tokens per second in the same firmware. Both get the same start and the same
       random numbers for sampling. Wherever the two stories split, the models disagree.</p>
     <h2>Why a server, and what it is not</h2>
-    <p>This is an experiment, not a product. The question was how much a very small chip can do if most of the model
+    <p>This is an experiment. The question was how much a very small chip can do if most of the model
       sits somewhere else and the chip still does every multiplication itself.</p>
     <p>If a home server is already there, it could run the whole model and send text back. That would be faster, and
       the chip would only display words. Here the server does no math at all. It copies 68-byte rows out of a file,

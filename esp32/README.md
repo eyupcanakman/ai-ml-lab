@@ -45,7 +45,7 @@ FW_ROW_TOKENS=1 FW_ROWS4=1 FW_BANK4_DIR=banks FW_KEYS8=1 FW_KV_BF16=1 \
   FW_OUT=g1.bin python fw_export.py runs/g1/last.pt 256                  # firmware file + 4-bit banks
 ```
 
-Firmware (ESP-IDF 5.5): set `SERVER_IP` in `firmware/main/main.c`, then `ESP_NET=1 ESP_NET_UDP=1 idf.py build flash`, write the model file at 0x110000, store WiFi credentials once with `wifitest`, and run `ROWBITS=4 BANKDIR=banks python rowsrv_lan.py` on the server.
+For the firmware (ESP-IDF 5.5), set `SERVER_IP` in `firmware/main/main.c`, then `ESP_NET=1 ESP_NET_UDP=1 idf.py build flash`, write the model file at 0x110000, store WiFi credentials once with `wifitest`, and run `ROWBITS=4 BANKDIR=banks python rowsrv_lan.py` on the server.
 The board prints its tokens, a per-token profile and whether they match the reference.
 
 Weights, firmware files and the 4-bit expert banks: https://huggingface.co/eyupcanakman/esp32-experts-33m
