@@ -1,0 +1,3 @@
+21:11:12 DATA_READY
+21:11:12 SCREEN d64 10K val 1.0108 -> full run g1_4x64_d64_full (resumed from 80K after the first VM died)
+23:21:05 ALL_DONE

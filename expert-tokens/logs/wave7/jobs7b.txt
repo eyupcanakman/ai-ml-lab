@@ -1,0 +1,3 @@
+chain_noptr|--chain-pmin 4 --chain-pmax 32 --chain-no-pointers --pk-C 512,512 --pk-heads 4 --pk-k 1 --pk-h 2 --pk-dk 16 --pk-topn 8 --sparse-bank --models "0.015,0,4,1,0.02;0.015,1,4,1,0.02" --chain-window 0
+chain_norepeat|--chain-pmin 4 --chain-pmax 32 --pk-C 512,512 --pk-heads 4 --pk-k 1 --pk-h 2 --pk-dk 16 --pk-topn 8 --sparse-bank --models "0.015,0,4,1,0.02;0.015,1,4,1,0.02" --chain-rep-pen inf --chain-window 0
+chain_repeat1|--chain-pmin 4 --chain-pmax 32 --pk-C 512,512 --pk-heads 4 --pk-k 1 --pk-h 2 --pk-dk 16 --pk-topn 8 --sparse-bank --models "0.015,0,4,1,0.02;0.015,1,4,1,0.02" --chain-rep-pen 1 --chain-window 0

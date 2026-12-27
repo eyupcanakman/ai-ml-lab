@@ -1,0 +1,204 @@
+{
+ "bank": 4194304,
+ "experts_ever_updated": 4194304,
+ "update_counts": {
+  "lt10": 0,
+  "lt100": 0,
+  "lt1000": 0
+ },
+ "update_quantiles": [
+  4637,
+  5316,
+  6218,
+  7308,
+  8480,
+  10873
+ ],
+ "fineweb_edu_val": {
+  "distinct_experts": 101185,
+  "picks": 33554432,
+  "share_picks_on_untrained": 0.0,
+  "distinct_untrained": 0,
+  "share_picks_on_experts_updated_lt": {
+   "10": 0.0,
+   "100": 0.0,
+   "1000": 0.0
+  }
+ },
+ "blimp": {
+  "distinct_experts": 42568,
+  "picks": 26835616,
+  "share_picks_on_untrained": 0.0,
+  "distinct_untrained": 0,
+  "share_picks_on_experts_updated_lt": {
+   "10": 0.0,
+   "100": 0.0,
+   "1000": 0.0
+  }
+ },
+ "paloma/4chan_meta_sep": {
+  "distinct_experts": 28010,
+  "picks": 3561824,
+  "share_picks_on_untrained": 0.0,
+  "distinct_untrained": 0,
+  "share_picks_on_experts_updated_lt": {
+   "10": 0.0,
+   "100": 0.0,
+   "1000": 0.0
+  }
+ },
+ "paloma/c4_100_domains": {
+  "distinct_experts": 30728,
+  "picks": 1318304,
+  "share_picks_on_untrained": 0.0,
+  "distinct_untrained": 0,
+  "share_picks_on_experts_updated_lt": {
+   "10": 0.0,
+   "100": 0.0,
+   "1000": 0.0
+  }
+ },
+ "paloma/c4_en": {
+  "distinct_experts": 28820,
+  "picks": 781104,
+  "share_picks_on_untrained": 0.0,
+  "distinct_untrained": 0,
+  "share_picks_on_experts_updated_lt": {
+   "10": 0.0,
+   "100": 0.0,
+   "1000": 0.0
+  }
+ },
+ "paloma/dolma_100_programing_languages": {
+  "distinct_experts": 38985,
+  "picks": 4699088,
+  "share_picks_on_untrained": 0.0,
+  "distinct_untrained": 0,
+  "share_picks_on_experts_updated_lt": {
+   "10": 0.0,
+   "100": 0.0,
+   "1000": 0.0
+  }
+ },
+ "paloma/dolma_100_subreddits": {
+  "distinct_experts": 17228,
+  "picks": 318864,
+  "share_picks_on_untrained": 0.0,
+  "distinct_untrained": 0,
+  "share_picks_on_experts_updated_lt": {
+   "10": 0.0,
+   "100": 0.0,
+   "1000": 0.0
+  }
+ },
+ "paloma/falcon-refinedweb": {
+  "distinct_experts": 35630,
+  "picks": 1368144,
+  "share_picks_on_untrained": 0.0,
+  "distinct_untrained": 0,
+  "share_picks_on_experts_updated_lt": {
+   "10": 0.0,
+   "100": 0.0,
+   "1000": 0.0
+  }
+ },
+ "paloma/gab": {
+  "distinct_experts": 9622,
+  "picks": 79280,
+  "share_picks_on_untrained": 0.0,
+  "distinct_untrained": 0,
+  "share_picks_on_experts_updated_lt": {
+   "10": 0.0,
+   "100": 0.0,
+   "1000": 0.0
+  }
+ },
+ "paloma/m2d2_s2orc_unsplit": {
+  "distinct_experts": 133143,
+  "picks": 178843488,
+  "share_picks_on_untrained": 0.0,
+  "distinct_untrained": 0,
+  "share_picks_on_experts_updated_lt": {
+   "10": 0.0,
+   "100": 0.0,
+   "1000": 0.0
+  }
+ },
+ "paloma/m2d2_wikipedia_unsplit": {
+  "distinct_experts": 114161,
+  "picks": 86976128,
+  "share_picks_on_untrained": 0.0,
+  "distinct_untrained": 0,
+  "share_picks_on_experts_updated_lt": {
+   "10": 0.0,
+   "100": 0.0,
+   "1000": 0.0
+  }
+ },
+ "paloma/manosphere_meta_sep": {
+  "distinct_experts": 30093,
+  "picks": 2098576,
+  "share_picks_on_untrained": 0.0,
+  "distinct_untrained": 0,
+  "share_picks_on_experts_updated_lt": {
+   "10": 0.0,
+   "100": 0.0,
+   "1000": 0.0
+  }
+ },
+ "paloma/mc4": {
+  "distinct_experts": 38945,
+  "picks": 1411312,
+  "share_picks_on_untrained": 0.0,
+  "distinct_untrained": 0,
+  "share_picks_on_experts_updated_lt": {
+   "10": 0.0,
+   "100": 0.0,
+   "1000": 0.0
+  }
+ },
+ "paloma/ptb": {
+  "distinct_experts": 24004,
+  "picks": 1576176,
+  "share_picks_on_untrained": 0.0,
+  "distinct_untrained": 0,
+  "share_picks_on_experts_updated_lt": {
+   "10": 0.0,
+   "100": 0.0,
+   "1000": 0.0
+  }
+ },
+ "paloma/redpajama": {
+  "distinct_experts": 54427,
+  "picks": 4681744,
+  "share_picks_on_untrained": 0.0,
+  "distinct_untrained": 0,
+  "share_picks_on_experts_updated_lt": {
+   "10": 0.0,
+   "100": 0.0,
+   "1000": 0.0
+  }
+ },
+ "paloma/twitterAAE_HELM_fixed": {
+  "distinct_experts": 4194,
+  "picks": 23552,
+  "share_picks_on_untrained": 0.0,
+  "distinct_untrained": 0,
+  "share_picks_on_experts_updated_lt": {
+   "10": 0.0,
+   "100": 0.0,
+   "1000": 0.0
+  }
+ },
+ "paloma/wikitext_103": {
+  "distinct_experts": 43177,
+  "picks": 4402896,
+  "share_picks_on_untrained": 0.0,
+  "distinct_untrained": 0,
+  "share_picks_on_experts_updated_lt": {
+   "10": 0.0,
+   "100": 0.0,
+   "1000": 0.0
+  }
+ }
+}

@@ -1,0 +1,102 @@
+{
+ "ckpt": "/content/drive/MyDrive/te6/dense224.pt",
+ "ema": "",
+ "train_final": [
+  {
+   "model": 0,
+   "name": "dense 4 layers, MLP 160, layers 3 with MLP 224, lr 0.06, k 4, passes 1, margin 0.02, seed 0",
+   "step": 38147,
+   "val_nats_per_byte": 4.41989,
+   "mean_passes": 0.0,
+   "experts_used": 0,
+   "experts_over_0.1pct": 0,
+   "frozen_nonfinite": false,
+   "val_bits_per_byte": 1.47139,
+   "val_ema0.999": 4.46055,
+   "select": 4.41622,
+   "select_ema0.999": 4.45694,
+   "mean_gate_on_noise": 1.0
+  }
+ ],
+ "paloma": {
+  "4chan_meta_sep": {
+   "bits_per_byte": 2.4277,
+   "docs": 100,
+   "bytes": 593371
+  },
+  "c4_100_domains": {
+   "bits_per_byte": 1.7316,
+   "docs": 100,
+   "bytes": 329695
+  },
+  "c4_en": {
+   "bits_per_byte": 1.6427,
+   "docs": 100,
+   "bytes": 206484
+  },
+  "dolma_100_programing_languages": {
+   "bits_per_byte": 3.2376,
+   "docs": 100,
+   "bytes": 527827
+  },
+  "dolma_100_subreddits": {
+   "bits_per_byte": 1.802,
+   "docs": 100,
+   "bytes": 78671
+  },
+  "dolma-v1_5": {
+   "error": "An error occurred while generating the dataset"
+  },
+  "falcon-refinedweb": {
+   "bits_per_byte": 1.7075,
+   "docs": 100,
+   "bytes": 346261
+  },
+  "gab": {
+   "bits_per_byte": 2.6275,
+   "docs": 100,
+   "bytes": 14504
+  },
+  "m2d2_s2orc_unsplit": {
+   "bits_per_byte": 1.7589,
+   "docs": 100,
+   "bytes": 42994228
+  },
+  "m2d2_wikipedia_unsplit": {
+   "bits_per_byte": 1.6804,
+   "docs": 49,
+   "bytes": 21593640
+  },
+  "manosphere_meta_sep": {
+   "bits_per_byte": 2.5633,
+   "docs": 100,
+   "bytes": 438323
+  },
+  "mc4": {
+   "bits_per_byte": 2.0052,
+   "docs": 100,
+   "bytes": 308422
+  },
+  "ptb": {
+   "bits_per_byte": 2.0534,
+   "docs": 1,
+   "bytes": 399782
+  },
+  "redpajama": {
+   "bits_per_byte": 2.2006,
+   "docs": 100,
+   "bytes": 1006392
+  },
+  "twitterAAE_HELM_fixed": {
+   "bits_per_byte": 3.8718,
+   "docs": 100,
+   "bytes": 3471
+  },
+  "wikitext_103": {
+   "bits_per_byte": 1.8675,
+   "docs": 59,
+   "bytes": 1132849
+  }
+ },
+ "seconds": 394
+}

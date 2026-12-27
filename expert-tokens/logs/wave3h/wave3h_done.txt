@@ -1,0 +1,14 @@
+te_large16_top2 exit 1
+te_p1_dense1080 exit 1
+te_p1_dense1080 exit 0
+te_large16_top2 exit 0
+RERUNDONE
+te_loop_h8 exit 0
+te_soft_nostop_full exit 0
+te_loop_h8_full exit 0
+te_loop_h16 exit 0
+te_soft_banks3_full exit 0
+te_loop_h32 exit 0
+te_loop_h32_full exit 0
+te_loop_h16_full exit 0
+ALLJOBSDONE

@@ -1,0 +1,22 @@
+config PkCfg(V=16384 d=64 layers=4 mlp=160 pk_layers=[3] experts C=2048x2048 heads=4 k=4 h_exp=2 dk=16 topn=8 bal=0.01 W=1024 shared bank | device 1,243,712 fetched/byte 6,144 inference size 1,249,856 bank 1,610,612,736)  params per model 1,611,856,448  models 1
+model 0: tiny remote experts 4 layers, MLP 160, layers 3: bank 2048x2048=4,194,304, 4 heads x 4 picks, hidden 2, product keys (dk 16, top 8), decay only used experts, sparse bank updates (picked rows only), one bank shared by all pk layers, lr 0.03, k 4, passes 1, margin 0.02, seed 0
+/content/te6/te_train.py:356: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  train = torch.from_numpy(np.load(f"{a.data}/{unit}_train.npy",
+data: train 20,000,000,000 bytes, val 4,615,962 bytes
+[W1207 19:14:52.655398793 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 7798784, total: 42405855232).
+[W1207 19:14:52.808262605 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 9895936, total: 42405855232).
+Traceback (most recent call last):
+  File "/content/te6/te_train.py", line 858, in <module>
+    main()
+    ~~~~^^
+  File "/content/te6/te_train.py", line 600, in main
+    o = T.forward(c, pc, hc, tok, valid, y[sl], gen=cgen)
+  File "/content/te6/te_pk.py", line 330, in forward
+    bl = ce(run(c, p, tok[..., 0], aux=aux), y)
+  File "/content/te6/te_model.py", line 622, in ce
+    return F.cross_entropy(up(logits).reshape(-1, logits.shape[-1]),
+                           ~~^^^^^^^^
+  File "/content/te6/te_model.py", line 264, in up
+    return x.float() if x.dtype in (torch.float16, torch.bfloat16) else x
+           ~~~~~~~^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 8.00 GiB. GPU 0 has a total capacity of 39.49 GiB of which 4.99 GiB is free. Including non-PyTorch memory, this process has 34.49 GiB memory in use. Of the allocated memory 33.90 GiB is allocated by PyTorch, and 100.83 MiB is reserved by PyTorch but unallocated.

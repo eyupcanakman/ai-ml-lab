@@ -1,0 +1,2 @@
+pk4m|--pk-shared --pk-C 2048,2048 --pk-heads 4 --pk-k 4 --pk-h 2 --pk-dk 16 --pk-topn 8 --expert-wd used --sparse-bank --models "0.03,0,4,1,0.02"
+dense224|--pk-dense-h 224 --models "0.06,0,4,1,0.02"

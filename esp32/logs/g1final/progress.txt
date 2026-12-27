@@ -1,0 +1,18 @@
+updated 2026-12-27 02:27:18
+21:11:12 DATA_READY
+21:11:12 SCREEN d64 10K val 1.0108 -> full run g1_4x64_d64_full (resumed from 80K after the first VM died)
+23:21:05 ALL_DONE
+g1_4x64_d64_full
+setup: 21:11:12 DATA_READY | 21:11:12 SCREEN d64 10K val 1.0108 -> full run g1_4x64_d64_full (resumed from 80K after the first VM died) | 23:21:05 ALL_DONE
+step 100,000/100,000 (100.0%)  loss(last 5 logs) 0.9779  185,744 tok/s  scale 1.05e+06  remaining 0.00 h  last log 376s ago
+evals:
+  85000: 0.8421  used 97.0% eff 33,821  temp 4.89 qrms 1.07 gate_max 0.049 key_norm_max/med 1.15 fetch_norm_rms 4.09 experts used 96.4% effective 35,558 | health temp 3.22 qrms 1.02 gate_max 0.033 key_norm_max/med 1.18 fetch_norm_rms 8.29 experts used 99.7% effective 42,347 | health temp 3.60 qrms 1.16 gate_max 0.032 key_norm_max/med 1.14 fetch_norm_rms 12.38 experts used 92.6% effective 29,599 | health temp 2.95 qrms 1.05 gate_max 0.030 key_norm_max/med 1.18 fetch_norm_rms 12.27
+  90000: 0.8406  used 97.1% eff 33,907  temp 4.90 qrms 1.07 gate_max 0.049 key_norm_max/med 1.15 fetch_norm_rms 4.10 experts used 96.4% effective 35,606 | health temp 3.22 qrms 1.02 gate_max 0.033 key_norm_max/med 1.18 fetch_norm_rms 8.31 experts used 99.7% effective 42,420 | health temp 3.61 qrms 1.15 gate_max 0.032 key_norm_max/med 1.14 fetch_norm_rms 12.40 experts used 92.6% effective 29,646 | health temp 2.95 qrms 1.05 gate_max 0.030 key_norm_max/med 1.18 fetch_norm_rms 12.28
+  95000: 0.8401  used 97.0% eff 33,887  temp 4.90 qrms 1.07 gate_max 0.049 key_norm_max/med 1.15 fetch_norm_rms 4.10 experts used 96.4% effective 35,604 | health temp 3.22 qrms 1.02 gate_max 0.033 key_norm_max/med 1.18 fetch_norm_rms 8.32 experts used 99.7% effective 42,424 | health temp 3.61 qrms 1.15 gate_max 0.032 key_norm_max/med 1.14 fetch_norm_rms 12.41 experts used 92.6% effective 29,641 | health temp 2.95 qrms 1.05 gate_max 0.030 key_norm_max/med 1.18 fetch_norm_rms 12.28
+  final val(w128) 0.8352 over all 72839 val windows, params 189,124 experts used 98.7% effective 33,924 | health temp 4.90 qrms 1.07 gate_max 0.049 key_norm_max/med 1.15 fetch_norm_rms 4.11 experts used 98.3% effective 35,646 | health temp 3.22 qrms 1.02 gate_max 0.033 key_norm_max/med 1.18 fetch_norm_rms 8.32 experts used 99.9% effective 42,518 | health temp 3.61 qrms 1.15 gate_max 0.032 key_norm_max/med 1.14 fetch_norm_rms 12.41 experts used 95.9% effective 29,674 | health temp 2.95 qrms 1.04 gate_max 0.030 key_norm_max/med 1.18 fetch_norm_rms 12.28
+  final val(w0) 2.8885 over all 72839 val windows, params 189,124 experts used 99.6% effective 35,354 | health temp 4.90 qrms 1.07 gate_max 0.046 key_norm_max/med 1.15 fetch_norm_rms 4.11 experts used 99.3% effective 35,838 | health temp 3.22 qrms 1.02 gate_max 0.032 key_norm_max/med 1.18 fetch_norm_rms 8.32 experts used 100.0% effective 43,307 | health temp 3.61 qrms 1.15 gate_max 0.031 key_norm_max/med 1.14 fetch_norm_rms 12.41 experts used 98.2% effective 30,334 | health temp 2.95 qrms 1.04 gate_max 0.030 key_norm_max/med 1.18 fetch_norm_rms 12.28
+CKPT ckpt_085000.pt 404993653 1798321354
+CKPT ckpt_090000.pt 404993653 1798323157
+CKPT ckpt_095000.pt 404993653 1798324959
+CKPT best.pt 404991495 1798324956
+train processes: 1 | ALL_DONE

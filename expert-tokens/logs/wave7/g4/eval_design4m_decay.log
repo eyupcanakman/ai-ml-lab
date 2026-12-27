@@ -1,0 +1,15 @@
+weights: fp32 from /content/drive/MyDrive/te7/design4m_decay.pt.final.part
+config ChainCfg(V=16384 d=64 layers=4 mlp=160 experts C=2048x2048 heads=4 k=1 h_exp=2 dk=16 topn=8 pointers=False keys_server=True repeat_penalty=1.0 decay=0.5 passes 12..32 window=0 ragged_every=4 bal=0.01/8 W=1024 | device 1,210,952 fetched/pass 1,536 size at 12 passes 1,229,384, at 32 1,260,104, bank 1,610,612,736)
+per pass done 48s
+model 0 bpb after pass 1:1.5346 2:1.5243 3:1.5167 4:1.5110 5:1.5067 6:1.5035 7:1.5010 8:1.4990 9:1.4975 10:1.4963 11:1.4953 12:1.4945 13:1.4939 14:1.4934 15:1.4930 16:1.4926 17:1.4924 18:1.4922 19:1.4921 20:1.4920 21:1.4920 22:1.4920 23:1.4921 24:1.4921 25:1.4923 26:1.4924 27:1.4926 28:1.4929 29:1.4931 30:1.4934 31:1.4937 32:1.4940
+threshold 0.0: bpb 1.4945 | passes 12.00
+threshold 0.2: bpb 1.4942 | passes 22.73
+threshold 0.3: bpb 1.4939 | passes 26.06
+threshold 0.4: bpb 1.4939 | passes 28.02
+threshold 0.5: bpb 1.4939 | passes 29.18
+threshold 0.6: bpb 1.4939 | passes 29.92
+threshold 0.7: bpb 1.4940 | passes 30.45
+threshold 0.8: bpb 1.4940 | passes 30.88
+threshold 0.9: bpb 1.4940 | passes 31.30
+threshold 1.01: bpb 1.4940 | passes 32.00
+saved /content/drive/MyDrive/te7/evals_design4m_decay.json (463s)

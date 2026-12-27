@@ -1,0 +1,63 @@
+  R1 K0 router E=308 params=269,568
+  R1 K1 router E=308 params=269,632
+  R1 K2 router E=299 params=269,696
+  R1 K3 router E=299 params=269,696
+  R2 K0 router E=272 params=269,952
+  R2 K1 router E=271 params=269,568
+  R2 K2 router E=262 params=269,632
+  R2 K3 router E=262 params=269,632
+  R2S K0 router E=308 params=269,568
+  R2S K2 router E=299 params=269,696
+  R2N K0 router E=308 params=269,632
+  R2N K2 router E=299 params=269,760
+  RB K1 router E=266 params=269,888
+  RB K2 router E=257 params=269,952
+  RB K3 router E=257 params=269,952
+  R1 K0 random E=308 params=269,568
+  R1 K0 off    E=  0 params=131,584
+ok test_param_counts
+ok test_forward_equals_sequential_eval
+ok test_stacked_equals_single
+ok test_no_future_leak
+ok test_invalid_slots_are_inert
+ok test_label_rule
+ok test_labels_are_best_candidate
+ok test_rollout_respects_caps
+ok test_gradient_finite_difference
+ok test_rollout_never_reads_answer
+ok test_rollout_equals_router_eval
+ok test_shared_reader_runs_after_experts
+ok test_bank_attention_labels_and_effect
+ok test_bank_label_is_best_attention
+ok test_bank_gradient_and_rollout
+ok test_gather_equals_whole_bank
+ok test_expert_output_init_scale
+ok test_dense_baseline
+ok test_single_candidate
+ok test_hide_chains_hides_only_earlier_chains
+ok test_dense_init_tensors_distinct
+ok test_core_post_invariants
+ok test_offsets_zero_is_identity
+ok test_offsets_pick_expert_not_stop
+ok test_balance_moves_toward_equal_use
+ok test_moe_baseline
+ok test_offsets_more_cases
+ok test_balance_ignores_invalid_slots_and_centers
+ok test_attention_spots_invariants
+ok test_model_init_tensors_distinct_and_counts
+ok test_soft_and_fixes_invariants
+ok test_frac_pos_places_slots
+ok test_cand_detach_trains_only_experts_and_router
+ok test_soft_router_learns_from_byte_loss
+ok test_moe_label_routing
+ok test_forced_passes
+ok test_winner_only_candidate_loss
+ok test_soft_balance_ignores_stop
+ok test_c_counterfactual
+ok test_equal_compute_variants_invariants
+ok test_no_stop_banks_zero_top
+ok test_labels_through_c_differ
+ok test_full_weight_and_wide_experts
+ok test_wide_and_full_weight_invariants
+ok test_expert_out_wide_path_matches
+ALL TESTS PASSED

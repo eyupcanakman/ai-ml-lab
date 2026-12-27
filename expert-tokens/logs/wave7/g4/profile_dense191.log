@@ -1,0 +1,39 @@
+config ChainCfg(V=16384 d=64 layers=4 mlp=160 dense loop MLP 191 passes 1..1 window=8 ragged_every=4 bal=0.01/8 W=1024 | device 1,243,520 fetched/pass 0 size at 1 passes 1,243,520, at 1 1,243,520, bank 0)  params per model 1,243,520  models 2
+model 0: dense 4 layers, MLP 160, last layer MLP 191, 1 pass, lr 0.06, seed 0
+model 1: dense 4 layers, MLP 160, last layer MLP 191, 1 pass, lr 0.06, seed 1
+/content/te7/te_train.py:501: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  train = torch.from_numpy(np.load(f"{a.data}/{unit}_train.npy",
+data: train 3,000,000,000 bytes, val 4,615,962 bytes
+step 1 1395 ms | train byte (router chains) 10.218 10.166 | cand 0.000 0.000 | router 0.000 0.000 | passes 0.00 0.00 | T 1.0
+USDT:2026-12-11 08:49:51 16101:16101 SyncActivityProfilerHandler.cpp:39] profiler_start
+Traceback (most recent call last):
+  File "/content/te7/te_train.py", line 1132, in <module>
+    main()
+    ~~~~^^
+  File "/content/te7/te_train.py", line 762, in main
+    save_part()
+    ~~~~~~~~~^^
+  File "/content/te7/te_train.py", line 581, in save_part
+    torch.save({"p": {n: t.detach() for n, t in p.items()},
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                "m": {n: o[0] for n, o in opt.items()},
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<8 lines>...
+                         if k_ in hp}},
+                         ^^^^^^^^^^^^^^
+               tmp)
+               ^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/serialization.py", line 1002, in save
+    with _open_zipfile_writer(f) as opened_zipfile:
+         ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/serialization.py", line 864, in _open_zipfile_writer
+    return container(name_or_buffer)  # type: ignore[arg-type]
+  File "/usr/local/lib/python3.13/dist-packages/torch/serialization.py", line 828, in __init__
+    torch._C.PyTorchFileWriter(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self.name, get_crc32_options(), _get_storage_alignment()
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+RuntimeError: Parent directory /content/probe does not exist.
+Segmentation fault (core dumped)

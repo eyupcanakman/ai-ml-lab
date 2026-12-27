@@ -1,0 +1,64 @@
+/* Shared style for the lab index and the project write-ups (the live demos keep their own). */
+:root {
+  --mask: #0f3b2c; --mask-deep: #0b2e22; --silk: #ecede3; --silk-dim: #a9c2b4;
+  --gold: #d6ae52; --copper: #b07a45; --line: #1d4a39;
+  --sans: "Space Grotesk", system-ui, -apple-system, sans-serif; --mono: "Space Mono", ui-monospace, monospace;
+}
+html { background: var(--mask); color: var(--silk); }
+body { margin: 0 auto; max-width: 760px; padding: 56px 24px 40px; font-family: var(--sans); line-height: 1.65; font-size: 1.05rem; }
+a { color: var(--gold); }
+a:hover, a:focus-visible { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.me { color: var(--silk); font-weight: 700; text-decoration: none; display: inline-block; margin-bottom: 18px; }
+h1 { font-size: 2.5rem; line-height: 1.12; font-weight: 500; letter-spacing: -.02em; margin: 0 0 18px; }
+h2 { font-size: 1.45rem; font-weight: 500; margin: 56px 0 12px; }
+h3 { font-size: 1.1rem; font-weight: 600; margin: 32px 0 6px; }
+p, li { color: var(--silk); }
+.lede { color: var(--silk-dim); font-size: 1.15rem; margin: 0 0 12px; }
+.meta { color: var(--silk-dim); font-size: .9rem; margin: 0 0 8px; }
+.dim { color: var(--silk-dim); }
+strong { font-weight: 600; }
+code { font-family: var(--mono); font-size: .88em; color: var(--silk); }
+pre.fig { font-family: var(--mono); font-size: .8rem; line-height: 1.45; color: var(--silk-dim); background: var(--mask-deep);
+  border-left: 2px solid var(--copper); padding: 14px 16px; overflow-x: auto; margin: 18px 0; }
+pre.fig b { color: var(--gold); font-weight: 400; }
+
+/* tables: numbers right-aligned, never wider than the column unless the screen is narrow */
+.tw { overflow-x: auto; margin: 16px 0 8px; }
+table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+th { text-align: left; font-weight: 500; color: var(--silk-dim); padding: 6px 12px 6px 0; border-bottom: 1px solid var(--copper); vertical-align: bottom; }
+td { padding: 7px 12px 7px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th.n, td.n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+th:last-child, td:last-child { padding-right: 0; }
+tr.hi td { color: var(--gold); }
+.note { font-size: .9rem; color: var(--silk-dim); }
+
+/* the dated path of a project: a real sequence, so it is an ordered list */
+ol.path { list-style: none; padding: 0; margin: 18px 0; border-left: 1px solid var(--copper); }
+ol.path > li { position: relative; padding: 0 0 22px 22px; }
+ol.path > li::before { content: ""; position: absolute; left: -5px; top: .62em; width: 9px; height: 9px; border-radius: 50%; background: var(--gold); }
+ol.path .when { display: block; font-family: var(--mono); font-size: .8rem; color: var(--silk-dim); }
+
+ul.plain { padding-left: 1.1em; }
+ul.plain li { margin-bottom: 8px; }
+
+/* index */
+ul.projects { list-style: none; padding: 0; margin: 24px 0; }
+ul.projects li { padding: 16px 0; border-bottom: 1px solid var(--line); }
+ul.projects .when { font-family: var(--mono); font-size: .8rem; color: var(--silk-dim); display: block; }
+ul.projects .title { font-size: 1.2rem; font-weight: 600; }
+ul.projects a.title { text-decoration: none; }
+ul.projects a.title:hover { text-decoration: underline; }
+ul.projects .sub { display: block; color: var(--silk-dim); margin-top: 2px; }
+ul.projects .links { display: block; margin-top: 4px; font-size: .95rem; }
+ul.projects .links a { margin-right: 16px; }
+ul.projects li.soon .title { color: var(--silk-dim); font-weight: 500; }
+
+footer { margin-top: 72px; font-family: var(--mono); font-size: .8rem; color: var(--silk-dim); }
+footer a { color: var(--silk-dim); margin-right: 14px; }
+
+@media (max-width: 600px) {
+  body { padding-top: 32px; font-size: 1rem; }
+  h1 { font-size: 2rem; }
+  table { font-size: .85rem; }
+}

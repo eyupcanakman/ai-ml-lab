@@ -1,0 +1,29 @@
+config Cfg(d=64 heads=4 mlp=128 router=256 exp_h=2 E=262 W=256 P_max=3 k_max=4 R2 K3 router)  params per model 269,632  models 4
+model 0: two readers, SiLU gate skip, lr 0.01, k 4, passes 3, margin 0.02, seed 0
+model 1: two readers, SiLU gate skip, lr 0.01, k 4, passes 3, margin 0.02, seed 1
+model 2: two readers, SiLU gate skip, lr 0.02, k 4, passes 3, margin 0.02, seed 0
+model 3: two readers, SiLU gate skip, lr 0.02, k 4, passes 3, margin 0.02, seed 1
+data: train 295,191,184 bytes, val 19,125,958 bytes
+step 1 0 ms | train byte (router chains) 6.032 6.029 6.033 6.028 | cand 6.064 6.055 6.064 6.056 | router 5.275 5.302 5.278 5.301 | passes 2.98 2.99 2.97 2.99 | label=chain 0.15 0.15 0.15 0.15 | random wins 0.47 0.49 0.48 0.49
+step 100 3678 ms | train byte (router chains) 2.011 1.822 1.891 1.866 | cand 1.944 1.646 1.817 1.755 | router 2.850 2.612 2.743 2.905 | passes 0.03 0.21 0.04 0.04 | label=chain 0.43 0.46 0.43 0.42 | random wins 0.50 0.44 0.47 0.52
+step 200 3041 ms | train byte (router chains) 1.617 1.592 1.619 1.570 | cand 1.481 1.397 1.385 1.412 | router 2.707 2.516 2.554 2.465 | passes 0.33 0.36 0.31 0.43 | label=chain 0.45 0.48 0.47 0.49 | random wins 0.46 0.42 0.42 0.40
+final step 250 model 0 val 1.5523 passes 0.38 used 3/262 (>0.1%: 3)
+final step 250 model 1 val 1.5165 passes 0.45 used 5/262 (>0.1%: 5)
+final step 250 model 2 val 1.5232 passes 0.43 used 2/262 (>0.1%: 2)
+final step 250 model 3 val 1.4974 passes 0.50 used 5/262 (>0.1%: 3)
+final took 22.2s over 2048 windows
+final-ema0.999 step 250 model 0 val 1.5757 passes 0.32 used 3/262 (>0.1%: 3)
+final-ema0.999 step 250 model 1 val 1.5298 passes 0.38 used 5/262 (>0.1%: 5)
+final-ema0.999 step 250 model 2 val 1.5495 passes 0.36 used 2/262 (>0.1%: 2)
+final-ema0.999 step 250 model 3 val 1.5069 passes 0.43 used 6/262 (>0.1%: 4)
+final-ema0.999 took 22.1s over 2048 windows
+final-ema0.9999 step 250 model 0 val 1.5757 passes 0.32 used 3/262 (>0.1%: 3)
+final-ema0.9999 step 250 model 1 val 1.5298 passes 0.38 used 5/262 (>0.1%: 5)
+final-ema0.9999 step 250 model 2 val 1.5495 passes 0.36 used 2/262 (>0.1%: 2)
+final-ema0.9999 step 250 model 3 val 1.5069 passes 0.43 used 6/262 (>0.1%: 4)
+final-ema0.9999 took 22.1s over 2048 windows
+RESULTS [{"model": 0, "name": "two readers, SiLU gate skip, lr 0.01, k 4, passes 3, margin 0.02, seed 0", "step": 250, "val_nats_per_byte": 1.5523, "mean_passes": 0.384, "experts_used": 3, "experts_over_0.1pct": 3, "frozen_nonfinite": false, "val_ema0.999": 1.57574, "val_ema0.9999": 1.57574, "mean_gate_on_noise": 1.0775}, {"model": 1, "name": "two readers, SiLU gate skip, lr 0.01, k 4, passes 3, margin 0.02, seed 1", "step": 250, "val_nats_per_byte": 1.51649, "mean_passes": 0.452, "experts_used": 5, "experts_over_0.1pct": 5, "frozen_nonfinite": false, "val_ema0.999": 1.52983, "val_ema0.9999": 1.52983, "mean_gate_on_noise": 1.0941}, {"model": 2, "name": "two readers, SiLU gate skip, lr 0.02, k 4, passes 3, margin 0.02, seed 0", "step": 250, "val_nats_per_byte": 1.52317, "mean_passes": 0.43, "experts_used": 2, "experts_over_0.1pct": 2, "frozen_nonfinite": false, "val_ema0.999": 1.54952, "val_ema0.9999": 1.54952, "mean_gate_on_noise": 1.1857}, {"model": 3, "name": "two readers, SiLU gate skip, lr 0.02, k 4, passes 3, margin 0.02, seed 1", "step": 250, "val_nats_per_byte": 1.49744, "mean_passes": 0.498, "experts_used": 5, "experts_over_0.1pct": 3, "frozen_nonfinite": false, "val_ema0.999": 1.50689, "val_ema0.9999": 1.50689, "mean_gate_on_noise": 1.2204}]
+steady 3070.0 ms/step over 200 steps
+peak memory 20.97 GB
+
+done: te_r2k3_b512_eq 4 models, best val 1.4974

@@ -1,0 +1,23 @@
+updates per expert quantiles 10/25/50/75/90/99%: [4637, 5316, 6218, 7308, 8480, 10873]
+experts with fewer than 10/100/1000 updates: {'lt10': 0, 'lt100': 0, 'lt1000': 0}
+bank 4194304: trained 4194304, update counts from xd
+val {'distinct_experts': 101185, 'picks': 33554432, 'share_picks_on_untrained': 0.0, 'distinct_untrained': 0, 'share_picks_on_experts_updated_lt': {'10': 0.0, '100': 0.0, '1000': 0.0}}
+blimp {'distinct_experts': 42568, 'picks': 26835616, 'share_picks_on_untrained': 0.0, 'distinct_untrained': 0, 'share_picks_on_experts_updated_lt': {'10': 0.0, '100': 0.0, '1000': 0.0}}
+4chan_meta_sep {'distinct_experts': 28010, 'picks': 3561824, 'share_picks_on_untrained': 0.0, 'distinct_untrained': 0, 'share_picks_on_experts_updated_lt': {'10': 0.0, '100': 0.0, '1000': 0.0}}
+c4_100_domains {'distinct_experts': 30728, 'picks': 1318304, 'share_picks_on_untrained': 0.0, 'distinct_untrained': 0, 'share_picks_on_experts_updated_lt': {'10': 0.0, '100': 0.0, '1000': 0.0}}
+c4_en {'distinct_experts': 28820, 'picks': 781104, 'share_picks_on_untrained': 0.0, 'distinct_untrained': 0, 'share_picks_on_experts_updated_lt': {'10': 0.0, '100': 0.0, '1000': 0.0}}
+dolma_100_programing_languages {'distinct_experts': 38985, 'picks': 4699088, 'share_picks_on_untrained': 0.0, 'distinct_untrained': 0, 'share_picks_on_experts_updated_lt': {'10': 0.0, '100': 0.0, '1000': 0.0}}
+dolma_100_subreddits {'distinct_experts': 17228, 'picks': 318864, 'share_picks_on_untrained': 0.0, 'distinct_untrained': 0, 'share_picks_on_experts_updated_lt': {'10': 0.0, '100': 0.0, '1000': 0.0}}
+Generating val split: 0 examples [00:00, ? examples/s]Generating val split: 4600 examples [00:00, 51073.82 examples/s]
+Generating test split: 0 examples [00:00, ? examples/s]Generating test split: 0 examples [00:00, ? examples/s]
+falcon-refinedweb {'distinct_experts': 35630, 'picks': 1368144, 'share_picks_on_untrained': 0.0, 'distinct_untrained': 0, 'share_picks_on_experts_updated_lt': {'10': 0.0, '100': 0.0, '1000': 0.0}}
+gab {'distinct_experts': 9622, 'picks': 79280, 'share_picks_on_untrained': 0.0, 'distinct_untrained': 0, 'share_picks_on_experts_updated_lt': {'10': 0.0, '100': 0.0, '1000': 0.0}}
+m2d2_s2orc_unsplit {'distinct_experts': 133143, 'picks': 178843488, 'share_picks_on_untrained': 0.0, 'distinct_untrained': 0, 'share_picks_on_experts_updated_lt': {'10': 0.0, '100': 0.0, '1000': 0.0}}
+m2d2_wikipedia_unsplit {'distinct_experts': 114161, 'picks': 86976128, 'share_picks_on_untrained': 0.0, 'distinct_untrained': 0, 'share_picks_on_experts_updated_lt': {'10': 0.0, '100': 0.0, '1000': 0.0}}
+manosphere_meta_sep {'distinct_experts': 30093, 'picks': 2098576, 'share_picks_on_untrained': 0.0, 'distinct_untrained': 0, 'share_picks_on_experts_updated_lt': {'10': 0.0, '100': 0.0, '1000': 0.0}}
+mc4 {'distinct_experts': 38945, 'picks': 1411312, 'share_picks_on_untrained': 0.0, 'distinct_untrained': 0, 'share_picks_on_experts_updated_lt': {'10': 0.0, '100': 0.0, '1000': 0.0}}
+ptb {'distinct_experts': 24004, 'picks': 1576176, 'share_picks_on_untrained': 0.0, 'distinct_untrained': 0, 'share_picks_on_experts_updated_lt': {'10': 0.0, '100': 0.0, '1000': 0.0}}
+redpajama {'distinct_experts': 54427, 'picks': 4681744, 'share_picks_on_untrained': 0.0, 'distinct_untrained': 0, 'share_picks_on_experts_updated_lt': {'10': 0.0, '100': 0.0, '1000': 0.0}}
+twitterAAE_HELM_fixed {'distinct_experts': 4194, 'picks': 23552, 'share_picks_on_untrained': 0.0, 'distinct_untrained': 0, 'share_picks_on_experts_updated_lt': {'10': 0.0, '100': 0.0, '1000': 0.0}}
+wikitext_103 {'distinct_experts': 43177, 'picks': 4402896, 'share_picks_on_untrained': 0.0, 'distinct_untrained': 0, 'share_picks_on_experts_updated_lt': {'10': 0.0, '100': 0.0, '1000': 0.0}}
+DONE

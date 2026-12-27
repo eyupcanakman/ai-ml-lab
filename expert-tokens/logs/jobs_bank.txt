@@ -1,0 +1,6 @@
+--tag te_rb8k3_s0 --reader RB --abank 8 --skip K3 --models "0.005,0,4,3,0.02;0.005,1,4,3,0.02" --steps 4000 --batch 32 --W 256 --bf16 --log-every 100 --eval-every 2000
+--tag te_rb8k2_s0 --reader RB --abank 8 --skip K2 --models "0.005,0,4,3,0.02;0.005,1,4,3,0.02" --steps 4000 --batch 32 --W 256 --bf16 --log-every 100 --eval-every 2000
+--tag te_rb8k1_s0 --reader RB --abank 8 --skip K1 --models "0.005,0,4,3,0.02;0.005,1,4,3,0.02" --steps 4000 --batch 32 --W 256 --bf16 --log-every 100 --eval-every 2000
+--tag te_rb32k3_s0 --reader RB --abank 32 --skip K3 --models "0.005,0,4,3,0.02;0.005,1,4,3,0.02" --steps 4000 --batch 32 --W 256 --bf16 --log-every 100 --eval-every 2000
+--tag te_rb32k2_s0 --reader RB --abank 32 --skip K2 --models "0.005,0,4,3,0.02;0.005,1,4,3,0.02" --steps 4000 --batch 32 --W 256 --bf16 --log-every 100 --eval-every 2000
+--tag te_rb32k1_s0 --reader RB --abank 32 --skip K1 --models "0.005,0,4,3,0.02;0.005,1,4,3,0.02" --steps 4000 --batch 32 --W 256 --bf16 --log-every 100 --eval-every 2000

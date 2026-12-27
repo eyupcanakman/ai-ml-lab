@@ -1,0 +1,28 @@
+{
+ "ckpt": "/tmp/runs/dense97.pt",
+ "names": [
+  "dense 4 layers, MLP 160, last layer MLP 97, 1 pass, lr 0.06, seed 0",
+  "dense 4 layers, MLP 160, last layer MLP 97, 1 pass, lr 0.06, seed 1"
+ ],
+ "windows": 8,
+ "device_weights": 1225472,
+ "fetch_per_pass": 0,
+ "per_pass": {
+  "bpb_after_pass": [
+   [
+    3.2081936109398974
+   ],
+   [
+    3.21222226890397
+   ]
+  ],
+  "update_norm_per_pass": [
+   [
+    5.247455596923828
+   ],
+   [
+    5.394299030303955
+   ]
+  ]
+ }
+}

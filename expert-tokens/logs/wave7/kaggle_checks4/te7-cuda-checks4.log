@@ -1,0 +1,23 @@
+[{"stream_name":"stdout","time":25.832688091,"data":"Tesla T4, 15360 MiB\n"}
+,{"stream_name":"stdout","time":25.832742425,"data":"Tesla T4, 15360 MiB\n"}
+,{"stream_name":"stdout","time":25.832748151,"data":"2.11.0+cu130 13.0\n"}
+,{"stream_name":"stdout","time":25.832756401,"data":"4\n"}
+,{"stream_name":"stdout","time":25.832758998,"data":"\n"}
+,{"stream_name":"stdout","time":183.597206099,"data":"ab_dense191_b16_default {'rc': 0, 's': 157.8, 'ms_per_step': 5095.5, 'peak_gb': 2.5}\n"}
+,{"stream_name":"stdout","time":315.564175757,"data":"ab_dense191_b16_head0 {'rc': 0, 's': 132.0, 'ms_per_step': 4293.5, 'peak_gb': 4.64}\n"}
+,{"stream_name":"stdout","time":514.217121707,"data":"ab_single84_b8_default {'rc': 0, 's': 198.6, 'ms_per_step': 6032.9, 'peak_gb': 10.94}\n"}
+,{"stream_name":"stdout","time":690.041047111,"data":"ab_single84_b8_head0 {'rc': 0, 's': 175.4, 'ms_per_step': 5487.3, 'peak_gb': 10.94}\n"}
+,{"stream_name":"stdout","time":887.993874367,"data":"ab_single84_b8_table {'rc': 0, 's': 189.7, 'ms_per_step': 5907.5, 'peak_gb': 10.94}\n"}
+,{"stream_name":"stdout","time":1066.162269991,"data":"ab_single84_b8_both {'rc': 0, 's': 172.8, 'ms_per_step': 5247.8, 'peak_gb': 10.94}\n"}
+,{"stream_name":"stdout","time":1729.937208021,"data":"ab_chain_ptr_b16_default {'rc': 0, 's': 663.4, 'ms_per_step': 21508.4, 'peak_gb': 11.8}\n"}
+,{"stream_name":"stdout","time":2371.881243376,"data":"ab_chain_ptr_b16_head0 {'rc': 0, 's': 640.3, 'ms_per_step': 20978.7, 'peak_gb': 13.94}\n"}
+,{"stream_name":"stdout","time":3081.897223586,"data":"ab_chain_ptr_b16_table {'rc': 0, 's': 706.3, 'ms_per_step': 23058.2, 'peak_gb': 12.83}\n"}
+,{"stream_name":"stdout","time":3779.141243282,"data":"ab_chain_ptr_b16_both {'rc': 0, 's': 686.1, 'ms_per_step': 22338.1, 'peak_gb': 14.97}\n"}
+,{"stream_name":"stdout","time":3787.518672118,"data":"ALL DONE {\"ab\": {\"dense191_b16_default\": {\"rc\": 0, \"s\": 157.8, \"ms_per_step\": 5095.5, \"peak_gb\": 2.5}, \"dense191_b16_head0\": {\"rc\": 0, \"s\": 132.0, \"ms_per_step\": 4293.5, \"peak_gb\": 4.64}, \"single84_b8_default\": {\"rc\": 0, \"s\": 198.6, \"ms_per_step\": 6032.9, \"peak_gb\": 10.94}, \"single84_b8_head0\": {\"rc\": 0, \"s\": 175.4, \"ms_per_step\": 5487.3, \"peak_gb\": 10.94}, \"single84_b8_table\": {\"rc\": 0, \"s\": 189.7, \"ms_per_step\": 5907.5, \"peak_gb\": 10.94}, \"single84_b8_both\": {\"rc\": 0, \"s\": 172.8, \"ms_per_step\": 5247.8, \"peak_gb\": 10.94}, \"chain_ptr_b16_default\": {\"rc\": 0, \"s\": 663.4, \"ms_per_step\": 21508.4, \"peak_gb\": 11.8}, \"chain_ptr_b16_head0\": {\"rc\": 0, \"s\": 640.3, \"ms_per_step\": 20978.7, \"peak_gb\": 13.94}, \"chain_ptr_b16_table\": {\"rc\": 0, \"s\": 706.3, \"ms_per_step\": 23058.2, \"peak_gb\": 12.83}, \"chain_ptr_b16_both\": {\"rc\": 0, \"s\": 686.1, \"ms_per_step\": 22338.1, \"peak_gb\": 14.97}}, \"hours\": 1.05}\n"}
+,{"stream_name":"stderr","time":3790.989809749,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":3790.989838406,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":3791.529864227,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":3791.529892654,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":3792.849901964,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":3794.56572557,"data":"[NbConvertApp] Writing 301167 bytes to __results__.html\n"}
+]

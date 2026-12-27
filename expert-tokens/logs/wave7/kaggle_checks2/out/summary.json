@@ -1,0 +1,367 @@
+{
+ "started": "2026-12-11 08:09:30",
+ "machine": "Tesla T4, 15360 MiB\nTesla T4, 15360 MiB\n2.11.0+cu130 13.0\n4\n",
+ "tests": {
+  "rc": 0,
+  "s": 52.1,
+  "ms_per_step": null,
+  "peak_gb": null
+ },
+ "crash": {
+  "chain_noptr": {
+   "first8": {
+    "rc": 0,
+    "s": 121.2,
+    "ms_per_step": 0.0,
+    "peak_gb": 9.47
+   },
+   "resume12": {
+    "rc": 0,
+    "s": 151.7,
+    "ms_per_step": 0.0,
+    "peak_gb": 9.24
+   },
+   "resumed": true,
+   "eval": {
+    "rc": 0,
+    "s": 48.4,
+    "ms_per_step": null,
+    "peak_gb": null
+   }
+  },
+  "chain_ptr": {
+   "first8": {
+    "rc": 0,
+    "s": 151.3,
+    "ms_per_step": 0.0,
+    "peak_gb": 10.7
+   },
+   "resume12": {
+    "rc": 0,
+    "s": 148.8,
+    "ms_per_step": 0.0,
+    "peak_gb": 10.38
+   },
+   "resumed": true,
+   "eval": {
+    "rc": 0,
+    "s": 38.4,
+    "ms_per_step": null,
+    "peak_gb": null
+   }
+  },
+  "loopdense191": {
+   "first8": {
+    "rc": 0,
+    "s": 59.4,
+    "ms_per_step": 0.0,
+    "peak_gb": 3.0
+   },
+   "resume12": {
+    "rc": 0,
+    "s": 31.2,
+    "ms_per_step": 0.0,
+    "peak_gb": 3.0
+   },
+   "resumed": true,
+   "eval": {
+    "rc": 0,
+    "s": 13.6,
+    "ms_per_step": null,
+    "peak_gb": null
+   }
+  },
+  "single16": {
+   "first8": {
+    "rc": 0,
+    "s": 63.0,
+    "ms_per_step": 0.0,
+    "peak_gb": 10.03
+   },
+   "resume12": {
+    "rc": 0,
+    "s": 69.3,
+    "ms_per_step": 0.0,
+    "peak_gb": 9.95
+   },
+   "resumed": true,
+   "eval": {
+    "rc": 0,
+    "s": 9.3,
+    "ms_per_step": null,
+    "peak_gb": null
+   }
+  },
+  "dense191": {
+   "first8": {
+    "rc": 0,
+    "s": 35.3,
+    "ms_per_step": 0.0,
+    "peak_gb": 1.82
+   },
+   "resume12": {
+    "rc": 0,
+    "s": 14.5,
+    "ms_per_step": 0.0,
+    "peak_gb": 1.82
+   },
+   "resumed": true,
+   "eval": {
+    "rc": 0,
+    "s": 2.9,
+    "ms_per_step": null,
+    "peak_gb": null
+   }
+  },
+  "dense97": {
+   "first8": {
+    "rc": 0,
+    "s": 23.8,
+    "ms_per_step": 0.0,
+    "peak_gb": 1.82
+   },
+   "resume12": {
+    "rc": 0,
+    "s": 13.3,
+    "ms_per_step": 0.0,
+    "peak_gb": 1.82
+   },
+   "resumed": true,
+   "eval": {
+    "rc": 0,
+    "s": 2.9,
+    "ms_per_step": null,
+    "peak_gb": null
+   }
+  },
+  "dense60": {
+   "first8": {
+    "rc": 0,
+    "s": 24.5,
+    "ms_per_step": 0.0,
+    "peak_gb": 1.81
+   },
+   "resume12": {
+    "rc": 0,
+    "s": 14.2,
+    "ms_per_step": 0.0,
+    "peak_gb": 1.81
+   },
+   "resumed": true,
+   "eval": {
+    "rc": 0,
+    "s": 3.0,
+    "ms_per_step": null,
+    "peak_gb": null
+   }
+  },
+  "dense321": {
+   "first8": {
+    "rc": 0,
+    "s": 24.4,
+    "ms_per_step": 0.0,
+    "peak_gb": 1.83
+   },
+   "resume12": {
+    "rc": 0,
+    "s": 14.2,
+    "ms_per_step": 0.0,
+    "peak_gb": 1.83
+   },
+   "resumed": true,
+   "eval": {
+    "rc": 0,
+    "s": 3.3,
+    "ms_per_step": null,
+    "peak_gb": null
+   }
+  },
+  "single84": {
+   "first8": {
+    "rc": 0,
+    "s": 70.9,
+    "ms_per_step": 0.0,
+    "peak_gb": 10.94
+   },
+   "resume12": {
+    "rc": 0,
+    "s": 80.8,
+    "ms_per_step": 0.0,
+    "peak_gb": 10.93
+   },
+   "resumed": true,
+   "eval": {
+    "rc": 0,
+    "s": 22.5,
+    "ms_per_step": null,
+    "peak_gb": null
+   }
+  },
+  "chain_repeat1": {
+   "first8": {
+    "rc": 0,
+    "s": 150.8,
+    "ms_per_step": 0.0,
+    "peak_gb": 11.04
+   },
+   "resume12": {
+    "rc": 0,
+    "s": 123.7,
+    "ms_per_step": 0.0,
+    "peak_gb": 10.69
+   },
+   "resumed": true,
+   "eval": {
+    "rc": 0,
+    "s": 40.3,
+    "ms_per_step": null,
+    "peak_gb": null
+   }
+  },
+  "chain_norepeat": {
+   "first8": {
+    "rc": 0,
+    "s": 172.5,
+    "ms_per_step": 0.0,
+    "peak_gb": 11.04
+   },
+   "resume12": {
+    "rc": 0,
+    "s": 106.8,
+    "ms_per_step": 0.0,
+    "peak_gb": 10.69
+   },
+   "resumed": true,
+   "eval": {
+    "rc": 0,
+    "s": 35.9,
+    "ms_per_step": null,
+    "peak_gb": null
+   }
+  },
+  "chain_relu4": {
+   "first8": {
+    "rc": 0,
+    "s": 138.3,
+    "ms_per_step": 0.0,
+    "peak_gb": 10.71
+   },
+   "resume12": {
+    "rc": 0,
+    "s": 107.8,
+    "ms_per_step": 0.0,
+    "peak_gb": 10.36
+   },
+   "resumed": true,
+   "eval": {
+    "rc": 0,
+    "s": 62.5,
+    "ms_per_step": null,
+    "peak_gb": null
+   }
+  },
+  "chain_dyn": {
+   "first8": {
+    "rc": 0,
+    "s": 171.7,
+    "ms_per_step": 0.0,
+    "peak_gb": 11.59
+   },
+   "resume12": {
+    "rc": 0,
+    "s": 113.2,
+    "ms_per_step": 0.0,
+    "peak_gb": 11.23
+   },
+   "resumed": true,
+   "eval": {
+    "rc": 0,
+    "s": 38.8,
+    "ms_per_step": null,
+    "peak_gb": null
+   }
+  },
+  "chain_ptr_mc0": {
+   "first8": {
+    "rc": 0,
+    "s": 111.2,
+    "ms_per_step": 0.0,
+    "peak_gb": 12.8
+   },
+   "resume12": {
+    "rc": 0,
+    "s": 98.6,
+    "ms_per_step": 0.0,
+    "peak_gb": 12.75
+   },
+   "resumed": true,
+   "eval": {
+    "rc": 0,
+    "s": 31.2,
+    "ms_per_step": null,
+    "peak_gb": null
+   }
+  }
+ },
+ "ab": {
+  "chain_ptr_b16_old": {
+   "rc": 1,
+   "s": 2.5,
+   "ms_per_step": null,
+   "peak_gb": null,
+   "tail": "config ChainCfg(V=16384 d=64 layers=4 mlp=160 experts C=512x512 heads=4 k=1 h_exp=2 dk=16 topn=8 pointers=True keys_server=True passes 4..32 window=8 ragged_every=4 bal=0.01/8 W=1024 | device 1,211,080 fetched/pass 1,792 size at 4 passes 1,218,248, at 32 1,268,424, bank 117,440,512)  params per model 118,659,784  models 2\nmodel 0: chained tiny remote experts 4 layers, MLP 160, last layer looped (passes 4..32): bank 512x512=262,144, 4 heads x 1 picks per pass, hidden 2, pointer rows, keys on server, exits uniform, gradient through last 8 passes, ragged every 4, sparse bank updates, lr 0.03, seed 0\nmodel 1: chained tiny remote experts 4 layers, MLP 160, last layer looped (passes 4..32): bank 512x512=262,144, 4 heads x 1 picks per pass, hidden 2, pointer rows, keys on server, exits uniform, gradient through last 8 passes, ragged every 4, sparse bank updates, lr 0.03, seed 1\nTraceback (most recent call last):\n  File \"/tmp/old/te_train.py\", line 1109, in <module>\n    main()\n    ~~~~^^\n  File \"/tmp/old/te_train.py\", line 472, in main\n    if a.arch == \"chain\" and c.dyn:\n                             ^^^^^\nAttributeError: 'Cfg' object has no attribute 'dyn'\n"
+  },
+  "chain_ptr_b16_off": {
+   "rc": 0,
+   "s": 663.2,
+   "ms_per_step": 21987.2,
+   "peak_gb": 12.82
+  },
+  "chain_ptr_b16_on": {
+   "rc": 0,
+   "s": 661.5,
+   "ms_per_step": 21607.7,
+   "peak_gb": 11.8
+  },
+  "single84_b8_old": {
+   "rc": 1,
+   "s": 2.7,
+   "ms_per_step": null,
+   "peak_gb": null,
+   "tail": "config ChainCfg(V=16384 d=64 layers=4 mlp=160 experts C=512x512 heads=4 k=21 h_exp=2 dk=16 topn=8 pointers=False keys_server=True passes 1..1 window=8 ragged_every=4 bal=0.01/8 W=1024 | device 1,210,952 fetched/pass 32,256 size at 1 passes 1,243,208, at 1 1,243,208, bank 100,663,296)  params per model 101,882,440  models 2\nmodel 0: chained tiny remote experts 4 layers, MLP 160, last layer looped (1 pass): bank 512x512=262,144, 4 heads x 21 picks per pass, hidden 2, no pointers, keys on server, sparse bank updates, lr 0.03, seed 0\nmodel 1: chained tiny remote experts 4 layers, MLP 160, last layer looped (1 pass): bank 512x512=262,144, 4 heads x 21 picks per pass, hidden 2, no pointers, keys on server, sparse bank updates, lr 0.03, seed 1\nTraceback (most recent call last):\n  File \"/tmp/old/te_train.py\", line 1109, in <module>\n    main()\n    ~~~~^^\n  File \"/tmp/old/te_train.py\", line 472, in main\n    if a.arch == \"chain\" and c.dyn:\n                             ^^^^^\nAttributeError: 'Cfg' object has no attribute 'dyn'\n"
+  },
+  "single84_b8_off": {
+   "rc": 0,
+   "s": 209.4,
+   "ms_per_step": 7009.9,
+   "peak_gb": 12.68
+  },
+  "single84_b8_on": {
+   "rc": 0,
+   "s": 187.9,
+   "ms_per_step": 5908.5,
+   "peak_gb": 10.94
+  },
+  "dense191_b16_old": {
+   "rc": 1,
+   "s": 2.7,
+   "ms_per_step": null,
+   "peak_gb": null,
+   "tail": "config ChainCfg(V=16384 d=64 layers=4 mlp=160 dense loop MLP 191 passes 1..1 window=8 ragged_every=4 bal=0.01/8 W=1024 | device 1,243,520 fetched/pass 0 size at 1 passes 1,243,520, at 1 1,243,520, bank 0)  params per model 1,243,520  models 2\nmodel 0: dense 4 layers, MLP 160, last layer MLP 191, 1 pass, lr 0.06, seed 0\nmodel 1: dense 4 layers, MLP 160, last layer MLP 191, 1 pass, lr 0.06, seed 1\nTraceback (most recent call last):\n  File \"/tmp/old/te_train.py\", line 1109, in <module>\n    main()\n    ~~~~^^\n  File \"/tmp/old/te_train.py\", line 472, in main\n    if a.arch == \"chain\" and c.dyn:\n                             ^^^^^\nAttributeError: 'Cfg' object has no attribute 'dyn'\n"
+  },
+  "dense191_b16_on": {
+   "rc": 0,
+   "s": 157.8,
+   "ms_per_step": 5130.5,
+   "peak_gb": 2.5
+  },
+  "profile_on": {
+   "rc": 0,
+   "s": 444.0,
+   "ms_per_step": 23841.9,
+   "peak_gb": 11.39
+  }
+ },
+ "finished": "2026-12-11 09:16:36",
+ "hours": 1.12
+}

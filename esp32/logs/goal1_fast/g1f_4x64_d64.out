@@ -1,0 +1,30 @@
+config {"dim": 64, "n_layers": 5, "n_heads": 8, "n_kv_heads": 4, "vocab_size": 512, "multiple_of": 4, "max_seq_len": 512, "dropout": 0.05, "hidden_dim": 64, "window": 0, "fetch_layer": -1, "fetch_layers": "1,2,3,4", "route_from": 1, "pk_sub": 256, "pk_dim": 32, "pk_topk": 32, "fetch_k": 64, "pk_cos": 1, "pk_tmax": 30.0} params 189,124 (device) 33,554,432 (server bank) amp torch.float16 args {"mode": "train", "ckpt": "", "device": "cuda", "dim": 64, "layers": 5, "heads": 8, "kv": 4, "hidden": 64, "dropout": 0.05, "lr": 0.001, "wd": 0.01, "warmup": 1000, "iters": 100000, "seq": 128, "batch": 512, "fetch_layer": -1, "fetch_layers": "1,2,3,4", "pk_sub": 256, "pk_dim": 32, "pk_topk": 32, "fetch_k": 64, "pk_cos": 1, "pk_tmax": 30.0, "route_from": 1, "keep_ckpts": 0, "resume_from": "", "micro": 1, "max_steps_run": 10000, "amp": 1, "compile": 1, "seed": 1337, "log_every": 200, "eval_every": 5000, "eval_windows": 2000, "eval_window": 128, "final_windows": 0, "out": "runs/g1f_4x64_d64"}
+W1226 00:08:10.623000 43959 torch/_inductor/utils.py:1806] [0/0] Not enough SMs to use max_autotune_gemm mode
+iter 200 loss 4.9533 lr 1.99e-04 126,063 tok/s scale 6.55e+04
+iter 400 loss 3.4867 lr 3.99e-04 209,832 tok/s scale 6.55e+04
+iter 600 loss 2.3518 lr 5.99e-04 202,525 tok/s scale 6.55e+04
+iter 800 loss 1.9196 lr 7.99e-04 196,676 tok/s scale 6.55e+04
+iter 1000 loss 1.7507 lr 9.99e-04 193,230 tok/s scale 6.55e+04
+iter 1200 loss 1.6477 lr 1.00e-03 192,197 tok/s scale 6.55e+04
+iter 1400 loss 1.5594 lr 1.00e-03 191,101 tok/s scale 6.55e+04
+iter 1600 loss 1.5450 lr 1.00e-03 190,819 tok/s scale 6.55e+04
+iter 1800 loss 1.4863 lr 1.00e-03 190,878 tok/s scale 6.55e+04
+iter 2000 loss 1.4554 lr 1.00e-03 190,829 tok/s scale 1.31e+05
+iter 2200 loss 1.4286 lr 1.00e-03 190,750 tok/s scale 1.31e+05
+iter 2400 loss 1.4080 lr 1.00e-03 190,672 tok/s scale 1.31e+05
+iter 2600 loss 1.3699 lr 9.99e-04 190,561 tok/s scale 1.31e+05
+iter 2800 loss 1.3608 lr 9.99e-04 190,676 tok/s scale 1.31e+05
+iter 3000 loss 1.3688 lr 9.99e-04 190,537 tok/s scale 1.31e+05
+iter 3200 loss 1.3334 lr 9.99e-04 190,206 tok/s scale 1.31e+05
+iter 3400 loss 1.3159 lr 9.99e-04 190,318 tok/s scale 1.31e+05
+iter 3600 loss 1.3078 lr 9.98e-04 190,380 tok/s scale 1.31e+05
+iter 3800 loss 1.3134 lr 9.98e-04 190,312 tok/s scale 1.31e+05
+iter 4000 loss 1.2843 lr 9.98e-04 190,298 tok/s scale 2.62e+05
+iter 4200 loss 1.2695 lr 9.97e-04 190,211 tok/s scale 2.62e+05
+iter 4400 loss 1.2640 lr 9.97e-04 189,984 tok/s scale 2.62e+05
+iter 4600 loss 1.2533 lr 9.97e-04 190,170 tok/s scale 2.62e+05
+iter 4800 loss 1.2532 lr 9.96e-04 190,253 tok/s scale 2.62e+05
+iter 5000 loss 1.2453 lr 9.96e-04 190,267 tok/s scale 2.62e+05
+eval iter 5000 val(w128) 1.1151 (2000 windows) best 1.1151 experts used 95.0% effective 28,911 | health temp 7.43 qrms 0.549 gate_max 0.078 key_norm_max/med 1.35 fetch_norm_rms 2.44 experts used 96.1% effective 31,425 | health temp 6.49 qrms 0.538 gate_max 0.066 key_norm_max/med 1.37 fetch_norm_rms 3.54 experts used 96.3% effective 32,366 | health temp 6.30 qrms 0.569 gate_max 0.059 key_norm_max/med 1.38 fetch_norm_rms 4.02 experts used 93.2% effective 27,774 | health temp 5.55 qrms 0.546 gate_max 0.056 key_norm_max/med 1.33 fetch_norm_rms 4.17
+iter 5200 loss 1.2300 lr 9.96e-04 188,678 tok/s scale 2.62e+05
+iter 5400 loss 1.2452 lr 9.95e-04 190,010 tok/s scale 2.62e+05

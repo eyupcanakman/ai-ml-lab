@@ -1,0 +1,4 @@
+fw copied
+pk4m exit 1
+dense224 exit 0
+ALLDONE6

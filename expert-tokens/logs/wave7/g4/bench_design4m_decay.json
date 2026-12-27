@@ -1,0 +1,54 @@
+{
+ "ckpt": "/content/drive/MyDrive/te7/design4m_decay.pt",
+ "ema": "",
+ "passes": 0,
+ "train_final": [
+  {
+   "model": 0,
+   "name": "chained tiny remote experts 4 layers, MLP 160, last layer looped (passes 12..32): bank 2048x2048=4,194,304, 4 heads x 1 picks per pass, hidden 2, no pointers, keys on server, repeat penalty 1, exits uniform, gradient through all passes, ragged every 4, sparse bank updates, lr 0.015, seed 0",
+   "step": 6732,
+   "val_nats_per_byte": 4.48787,
+   "mean_passes": 0.0,
+   "experts_used": 3024030,
+   "experts_over_0.1pct": 0,
+   "frozen_nonfinite": false,
+   "val_bits_per_byte": 1.49402,
+   "val_at_passes": {
+    "12": 1.4945,
+    "16": 1.49263,
+    "32": 1.49402
+   },
+   "select": 4.48468,
+   "select_val_bits_per_byte": 1.48344,
+   "select_val_at_passes": {
+    "12": 1.48394,
+    "16": 1.48209,
+    "32": 1.48344
+   },
+   "mean_gate_on_noise": 1.0
+  }
+ ],
+ "blimp": {
+  "accuracy": 0.6261492537313433,
+  "pairs": 67000,
+  "by_phenomenon": {
+   "anaphor_agreement": 0.7185,
+   "argument_structure": 0.6277,
+   "binding": 0.674,
+   "control_raising": 0.6424,
+   "determiner_noun_agreement": 0.7371,
+   "ellipsis": 0.5215,
+   "filler_gap_dependency": 0.6411,
+   "irregular_forms": 0.8495,
+   "island_effects": 0.4733,
+   "npi_licensing": 0.4933,
+   "quantifiers": 0.7242,
+   "s-selection": 0.574,
+   "subject_verb_agreement": 0.63
+  }
+ },
+ "paloma": {
+  "error": "Dataset 'allenai/paloma' is a gated dataset on the Hub. You must be authenticated to access it."
+ },
+ "seconds": 292
+}

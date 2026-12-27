@@ -1,0 +1,16 @@
+{
+  "id": "eyupcanakman/esp32-mp4x64-cont",
+  "title": "esp32-mp4x64-cont",
+  "code_file": "run.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "machine_shape": "NvidiaTeslaT4",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": ["eyupcanakman/esp32-multipass"],
+  "model_sources": []
+}

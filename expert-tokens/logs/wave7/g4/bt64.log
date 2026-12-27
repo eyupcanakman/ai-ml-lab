@@ -1,0 +1,26 @@
+config ChainCfg(V=16384 d=64 layers=4 mlp=160 experts C=512x512 heads=4 k=3 h_exp=2 dk=16 topn=8 pointers=True keys_server=True gate=relu dynamic count target 4 of 12 slots, votes=True passes 4..32 window=0 ragged_every=4 bal=0.01/8 W=1024 | device 1,211,077 fetched/pass 1,796 size at 4 passes 1,218,261, at 32 1,268,549, bank 117,702,656)  params per model 118,921,925  models 1
+model 0: chained tiny remote experts 4 layers, MLP 160, last layer looped (passes 4..32): bank 512x512=262,144, 4 heads x 3 picks per pass, hidden 2, pointer rows, keys on server, ReLU gates, dynamic count: average 4 of 12 slots open per pass, count votes, exits uniform, gradient through all passes, ragged every 4, sparse bank updates, lr 0.015, seed 0
+/content/te7/te_train.py:525: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  train = torch.from_numpy(np.load(f"{a.data}/{unit}_train.npy",
+data: train 3,000,000,000 bytes, val 4,615,962 bytes
+step 1 0 ms | train byte (router chains) 10.214 | cand 0.000 | router 0.021 | passes 0.00 | T 17.5 | open/pass 3.69 | count offset -37.303 | gate sd 1.266
+step 10 0 ms | train byte (router chains) 9.906 | cand 0.000 | router 0.022 | passes 0.00 | T 17.9 | open/pass 3.94 | count offset -37.139 | gate sd 1.304
+step 20 0 ms | train byte (router chains) 9.389 | cand 0.000 | router 0.024 | passes 0.00 | T 18.5 | open/pass 3.93 | count offset -36.836 | gate sd 1.140
+step 30 0 ms | train byte (router chains) 8.875 | cand 0.000 | router 0.023 | passes 0.00 | T 18.0 | open/pass 2.36 | count offset -35.929 | gate sd 0.847
+step 40 0 ms | train byte (router chains) 8.218 | cand 0.000 | router 0.024 | passes 0.00 | T 18.0 | open/pass 5.09 | count offset -35.713 | gate sd 0.931
+step 50 0 ms | train byte (router chains) 7.689 | cand 0.000 | router 0.023 | passes 0.00 | T 17.4 | open/pass 6.30 | count offset -36.756 | gate sd 0.924
+saved stable checkpoint /content/probe/bt64.pt.stable51.part
+step 60 11276 ms | train byte (router chains) 7.461 | cand 0.000 | router 0.023 | passes 0.00 | T 18.1 | open/pass 5.43 | count offset -37.897 | gate sd 1.157
+final step 60 model 0 val 7.4161 bpb 2.4688 passes 0.00 used 2566/262144 (>0.1%: 82) | after passes 4:2.4680 8:2.4657 16:2.4666 32:2.4688
+final took 23.6s over 2048 windows
+final-ema0.999 step 60 model 0 val 7.4994 bpb 2.4966 passes 0.00 used 4113/262144 (>0.1%: 110) | after passes 4:2.4978 8:2.4952 16:2.4953 32:2.4966
+final-ema0.999 took 23.7s over 2048 windows
+select step 60 model 0 val 7.4239 bpb 2.4557 passes 0.00 used 2163/262144 (>0.1%: 83) | after passes 4:2.4548 8:2.4526 16:2.4535 32:2.4557
+select took 13.0s over 1129 windows
+select_ema0.999 step 60 model 0 val 7.5067 bpb 2.4831 passes 0.00 used 3407/262144 (>0.1%: 110) | after passes 4:2.4842 8:2.4817 16:2.4818 32:2.4830
+select_ema0.999 took 13.0s over 1129 windows
+RESULTS [{"model": 0, "name": "chained tiny remote experts 4 layers, MLP 160, last layer looped (passes 4..32): bank 512x512=262,144, 4 heads x 3 picks per pass, hidden 2, pointer rows, keys on server, ReLU gates, dynamic count: average 4 of 12 slots open per pass, count votes, exits uniform, gradient through all passes, ragged every 4, sparse bank updates, lr 0.015, seed 0", "step": 60, "val_nats_per_byte": 7.4161, "mean_passes": 0.0, "experts_used": 2566, "experts_over_0.1pct": 82, "frozen_nonfinite": false, "val_bits_per_byte": 2.46883, "val_at_passes": {"4": 2.468, "8": 2.46573, "16": 2.46664, "32": 2.46883}, "val_ema0.999": 7.49937, "val_bits_per_byte_ema0.999": 2.49655, "val_at_passes_ema0.999": {"4": 2.49777, "8": 2.4952, "16": 2.49528, "32": 2.49655}, "select": 7.42389, "select_val_bits_per_byte": 2.45567, "select_val_at_passes": {"4": 2.45484, "8": 2.45259, "16": 2.45348, "32": 2.45567}, "select_ema0.999": 7.50669, "select_ema0.999_val_bits_per_byte": 2.48305, "select_ema0.999_val_at_passes": {"4": 2.48425, "8": 2.48169, "16": 2.48177, "32": 2.48305}, "mean_gate_on_noise": 1.0}]
+steady 11275.8 ms/step over 10 steps
+peak memory 41.85 GB
+
+done: bt64 1 models, best val 7.4161

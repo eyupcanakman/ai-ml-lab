@@ -1,0 +1,2 @@
+design_512k|--chain-pmin 12 --chain-pmax 32 --chain-no-pointers --pk-C 512,512 --pk-heads 4 --pk-k 1 --pk-h 2 --pk-dk 16 --pk-topn 8 --sparse-bank --chain-window 0 --chain-rep-pen 1 --chain-rep-decay 0.5 --models "0.015,0,4,1,0.02" --steps 1907
+design8m|--chain-pmin 12 --chain-pmax 32 --chain-no-pointers --pk-C 2048,4096 --pk-heads 4 --pk-k 1 --pk-h 2 --pk-dk 16 --pk-topn 8 --sparse-bank --chain-window 0 --chain-rep-pen 1 --chain-rep-decay 0.5 --models "0.015,0,4,1,0.02" --ema "" --steps 3815 --total-steps 190700 --save-every 1000

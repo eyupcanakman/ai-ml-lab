@@ -1,0 +1,138 @@
+weights: fp32 from /content/drive/MyDrive/te7/design4m_decay.pt.final.part
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 27761.40 examples/s]
+blimp adjunct_island: 0.709
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 552754.88 examples/s]
+blimp anaphor_gender_agreement: 0.578
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 586124.09 examples/s]
+blimp anaphor_number_agreement: 0.859
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 596290.02 examples/s]
+blimp animate_subject_passive: 0.606
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 610702.39 examples/s]
+blimp animate_subject_trans: 0.542
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 535329.16 examples/s]
+blimp causative: 0.528
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 549424.16 examples/s]
+blimp complex_NP_island: 0.491
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 488561.91 examples/s]
+blimp coordinate_structure_constraint_complex_left_branch: 0.219
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 548418.41 examples/s]
+blimp coordinate_structure_constraint_object_extraction: 0.482
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 600473.01 examples/s]
+blimp determiner_noun_agreement_1: 0.820
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 587684.46 examples/s]
+blimp determiner_noun_agreement_2: 0.842
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 579884.42 examples/s]
+blimp determiner_noun_agreement_irregular_1: 0.718
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 606025.72 examples/s]
+blimp determiner_noun_agreement_irregular_2: 0.769
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 578764.18 examples/s]
+blimp determiner_noun_agreement_with_adj_2: 0.716
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 550578.10 examples/s]
+blimp determiner_noun_agreement_with_adj_irregular_1: 0.643
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 591663.70 examples/s]
+blimp determiner_noun_agreement_with_adj_irregular_2: 0.657
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 584898.06 examples/s]
+blimp determiner_noun_agreement_with_adjective_1: 0.732
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 489817.12 examples/s]
+blimp distractor_agreement_relational_noun: 0.356
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 524944.18 examples/s]
+blimp distractor_agreement_relative_clause: 0.401
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 583514.75 examples/s]
+blimp drop_argument: 0.706
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 540015.96 examples/s]
+blimp ellipsis_n_bar_1: 0.447
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 510069.80 examples/s]
+blimp ellipsis_n_bar_2: 0.596
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 550216.97 examples/s]
+blimp existential_there_object_raising: 0.774
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 541270.36 examples/s]
+blimp existential_there_quantifiers_1: 0.910
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 575271.43 examples/s]
+blimp existential_there_quantifiers_2: 0.354
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 496367.34 examples/s]
+blimp existential_there_subject_raising: 0.711
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 493273.43 examples/s]
+blimp expletive_it_object_raising: 0.664
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 535807.87 examples/s]
+blimp inchoative: 0.401
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 605413.39 examples/s]
+blimp intransitive: 0.485
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 585387.86 examples/s]
+blimp irregular_past_participle_adjectives: 0.968
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 591830.68 examples/s]
+blimp irregular_past_participle_verbs: 0.731
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 572757.61 examples/s]
+blimp irregular_plural_subject_verb_agreement_1: 0.708
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 577966.65 examples/s]
+blimp irregular_plural_subject_verb_agreement_2: 0.745
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 594094.05 examples/s]
+blimp left_branch_island_echo_question: 0.431
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 574168.93 examples/s]
+blimp left_branch_island_simple_question: 0.273
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 521031.55 examples/s]
+blimp matrix_question_npi_licensor_present: 0.099
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 568179.90 examples/s]
+blimp npi_present_1: 0.376
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 586124.09 examples/s]
+blimp npi_present_2: 0.427
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 600301.13 examples/s]
+blimp only_npi_licensor_present: 0.546
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 572679.41 examples/s]
+blimp only_npi_scope: 0.489
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 566644.69 examples/s]
+blimp passive_1: 0.769
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 602024.40 examples/s]
+blimp passive_2: 0.762
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 578764.18 examples/s]
+blimp principle_A_c_command: 0.732
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 626483.05 examples/s]
+blimp principle_A_case_1: 0.999
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 548346.71 examples/s]
+blimp principle_A_case_2: 0.583
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 550939.71 examples/s]
+blimp principle_A_domain_1: 0.970
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 602456.77 examples/s]
+blimp principle_A_domain_2: 0.476
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 611771.30 examples/s]
+blimp principle_A_domain_3: 0.522
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 570110.64 examples/s]
+blimp principle_A_reconstruction: 0.436
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 576774.48 examples/s]
+blimp regular_plural_subject_verb_agreement_1: 0.806
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 589750.28 examples/s]
+blimp regular_plural_subject_verb_agreement_2: 0.764
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 534510.51 examples/s]
+blimp sentential_negation_npi_licensor_present: 0.997
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 539390.95 examples/s]
+blimp sentential_negation_npi_scope: 0.519
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 535876.33 examples/s]
+blimp sentential_subject_island: 0.552
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 498550.34 examples/s]
+blimp superlative_quantifiers_1: 0.988
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 557679.03 examples/s]
+blimp superlative_quantifiers_2: 0.645
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 526525.73 examples/s]
+blimp tough_vs_raising_1: 0.447
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 549496.14 examples/s]
+blimp tough_vs_raising_2: 0.616
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 532474.80 examples/s]
+blimp transitive: 0.743
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 544714.81 examples/s]
+blimp wh_island: 0.629
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 584327.67 examples/s]
+blimp wh_questions_object_gap: 0.547
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 514007.84 examples/s]
+blimp wh_questions_subject_gap: 0.916
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 515968.02 examples/s]
+blimp wh_questions_subject_gap_long_distance: 0.963
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 477656.76 examples/s]
+blimp wh_vs_that_no_gap: 0.962
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 546417.93 examples/s]
+blimp wh_vs_that_no_gap_long_distance: 0.981
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 562918.27 examples/s]
+blimp wh_vs_that_with_gap: 0.088
+Generating train split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1000/1000 [00:00<00:00, 543374.01 examples/s]
+blimp wh_vs_that_with_gap_long_distance: 0.031
+BLIMP 0.6261
+DONE

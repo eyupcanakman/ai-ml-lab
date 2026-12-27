@@ -1,0 +1,7 @@
+updated 2026-12-25 18:33:29
+setup: DATA_READY | ALL_DONE
+step 100,000/100,000 (100.0%)  loss(last 5 logs) 0.9478  115,543 tok/s  scale 2.1e+06  remaining 0.00 h  last log 59s ago
+evals:
+  final val(w128) 0.8149 over all 72839 val windows, params 259,972 experts used 99.9% effective 43,685 | health temp 7.21 qrms 2.13 gate_max 0.060 key_norm_max/med 1.17 fetch_norm_rms 2.21 experts used 100.0% effective 45,423 | health temp 7.23 qrms 3.92 gate_max 0.057 key_norm_max/med 1.16 fetch_norm_rms 3.57 experts used 100.0% effective 48,457 | health temp 6.90 qrms 6.07 gate_max 0.059 key_norm_max/med 1.15 fetch_norm_rms 5.56 experts used 100.0% effective 49,427 | health temp 6.27 qrms 9.51 gate_max 0.039 key_norm_max/med 1.15 fetch_norm_rms 8.12
+  final val(w0) 3.0288 over all 72839 val windows, params 259,972 experts used 100.0% effective 41,528 | health temp 7.21 qrms 2.11 gate_max 0.054 key_norm_max/med 1.17 fetch_norm_rms 2.21 experts used 100.0% effective 40,665 | health temp 7.23 qrms 3.87 gate_max 0.049 key_norm_max/med 1.16 fetch_norm_rms 3.57 experts used 100.0% effective 45,021 | health temp 6.90 qrms 5.91 gate_max 0.050 key_norm_max/med 1.15 fetch_norm_rms 5.56 experts used 100.0% effective 42,931 | health temp 6.27 qrms 9.39 gate_max 0.035 key_norm_max/med 1.15 fetch_norm_rms 8.12
+train processes: 0 | ALL_DONE

@@ -1,0 +1,81 @@
+config ChainCfg(V=16384 d=64 layers=4 mlp=160 experts C=512x512 heads=4 k=1 h_exp=2 dk=16 topn=8 pointers=True keys_server=True passes 4..32 window=8 ragged_every=4 bal=0.01/8 W=1024 | device 1,211,080 fetched/pass 1,792 size at 4 passes 1,218,248, at 32 1,268,424, bank 117,440,512)  params per model 118,659,784  models 2
+model 0: chained tiny remote experts 4 layers, MLP 160, last layer looped (passes 4..32): bank 512x512=262,144, 4 heads x 1 picks per pass, hidden 2, pointer rows, keys on server, exits uniform, gradient through last 8 passes, ragged every 4, sparse bank updates, lr 0.03, seed 0
+model 1: chained tiny remote experts 4 layers, MLP 160, last layer looped (passes 4..32): bank 512x512=262,144, 4 heads x 1 picks per pass, hidden 2, pointer rows, keys on server, exits uniform, gradient through last 8 passes, ragged every 4, sparse bank updates, lr 0.03, seed 1
+/tmp/new/te_train.py:499: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  train = torch.from_numpy(np.load(f"{a.data}/{unit}_train.npy",
+data: train 30,000,000 bytes, val 1,100,000 bytes
+step 1 20853 ms | train byte (router chains) 10.205 10.207 | cand 0.000 0.000 | router 0.020 0.020 | passes 0.00 0.00 | T 17.5
+step 2 20792 ms | train byte (router chains) 10.203 10.201 | cand 0.000 0.000 | router 0.020 0.020 | passes 0.00 0.00 | T 17.9
+step 3 21023 ms | train byte (router chains) 10.202 10.201 | cand 0.000 0.000 | router 0.020 0.020 | passes 0.00 0.00 | T 18.5
+step 4 20595 ms | train byte (router chains) 10.206 10.197 | cand 0.000 0.000 | router 0.020 0.020 | passes 0.00 0.00 | T 18.0
+/usr/local/lib/python3.13/dist-packages/torch/profiler/profiler.py:224: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.
+  _warn_once(
+step 5 21128 ms | train byte (router chains) 10.196 10.198 | cand 0.000 0.000 | router 0.020 0.020 | passes 0.00 0.00 | T 17.8
+step 6 21148 ms | train byte (router chains) 10.201 10.196 | cand 0.000 0.000 | router 0.020 0.020 | passes 0.00 0.00 | T 17.6
+saved stable checkpoint /tmp/runs/prof.pt.stable6.part
+step 7 43984 ms | train byte (router chains) 10.191 10.190 | cand 0.000 0.000 | router 0.020 0.021 | passes 0.00 0.00 | T 18.1
+PROFILE steps 4..6 sorted by self_cuda_time_total
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                    Command Buffer Full        31.01%       19.917s        31.01%       19.917s     879.194us       38.804s        59.49%       38.804s       1.713ms         22654  
+                                              aten::bmm         1.24%     796.437ms         7.51%        4.826s     162.611us       18.130s        27.80%       22.192s     747.707us         29680  
+                                             aten::topk         0.25%     163.490ms         3.41%        2.189s     852.454us       16.662s        25.54%       54.581s      21.254ms          2568  
+                                            aten::copy_         1.08%     693.889ms        44.24%       28.412s     354.873us        8.247s        12.64%        8.366s     104.493us         80063  
+void magma_sgemmEx_kernel<float, __nv_bfloat16, __nv...         0.00%       0.000us         0.00%       0.000us       0.000us        5.655s         8.67%        5.655s       1.549ms          3652  
+void at::native::mbtopk::computeBlockwiseWithinKCoun...         0.00%       0.000us         0.00%       0.000us       0.000us        4.400s         6.74%        4.400s       1.285ms          3424  
+void at::native::mbtopk::computeBlockDigitCounts<c10...         0.00%       0.000us         0.00%       0.000us       0.000us        4.359s         6.68%        4.359s       1.273ms          3424  
+void at::native::elementwise_kernel<128, 2, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us        4.075s         6.25%        4.075s       1.163ms          3504  
+                                              aten::mul         1.61%        1.035s         9.53%        6.124s      78.871us        4.034s         6.19%        4.106s      52.884us         77642  
+                                             aten::add_         0.27%     176.263ms         0.61%     394.401ms      19.324us        3.979s         6.10%        4.070s     199.399us         20410  
+void at::native::mbtopk::gatherTopK<c10::BFloat16, u...         0.00%       0.000us         0.00%       0.000us       0.000us        3.310s         5.07%        3.310s       1.933ms          1712  
+                       Memcpy DtoH (Device -> Pageable)         0.00%       0.000us         0.00%       0.000us       0.000us        3.119s         4.78%        3.119s      16.080ms           194  
+void magma_sgemmEx_kernel<float, __nv_bfloat16, __nv...         0.00%       0.000us         0.00%       0.000us       0.000us        2.912s         4.46%        2.912s     533.271us          5460  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us        2.639s         4.05%        2.639s      88.225us         29911  
+                                         aten::_softmax         0.04%      23.735ms         0.06%      39.250ms      22.714us        2.569s         3.94%        2.648s       1.532ms          1728  
+void (anonymous namespace)::softmax_warp_forward<flo...         0.00%       0.000us         0.00%       0.000us       0.000us        2.462s         3.77%        2.462s       2.462ms          1000  
+at::native::mbtopk::computeDigitCumSum(short*, unsig...         0.00%       0.000us         0.00%       0.000us       0.000us        2.330s         3.57%        2.330s     680.591us          3424  
+                                            aten::where         0.07%      44.457ms         0.60%     382.675ms     104.073us        2.276s         3.49%        2.423s     659.004us          3677  
+void at::native::elementwise_kernel<128, 2, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us        2.276s         3.49%        2.276s     970.473us          2345  
+                                   volta_sgemm_64x64_nn         0.00%       0.000us         0.00%       0.000us       0.000us        2.165s         3.32%        2.165s       2.165ms          1000  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us        2.165s         3.32%        2.165s     132.394us         16349  
+                           aten::_softmax_backward_data         0.03%      20.003ms         0.08%      52.777ms      42.700us        1.885s         2.89%        3.730s       3.018ms          1236  
+void (anonymous namespace)::softmax_warp_backward<fl...         0.00%       0.000us         0.00%       0.000us       0.000us        1.730s         2.65%        1.730s       3.405ms           508  
+void at::native::unrolled_elementwise_kernel<at::nat...         0.00%       0.000us         0.00%       0.000us       0.000us        1.477s         2.26%        1.477s      76.661us         19265  
+void at::native::elementwise_kernel<128, 2, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us        1.378s         2.11%        1.378s      37.094us         37158  
+                                  volta_sgemm_128x64_nn         0.00%       0.000us         0.00%       0.000us       0.000us        1.279s         1.96%        1.279s       1.279ms          1000  
+                                         aten::isneginf         0.02%      11.230ms         0.03%      21.791ms      21.791us        1.249s         1.91%        1.298s       1.298ms          1000  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us        1.249s         1.91%        1.249s       1.249ms          1000  
+void magma_sgemmEx_kernel<float, __nv_bfloat16, __nv...         0.00%       0.000us         0.00%       0.000us       0.000us        1.248s         1.91%        1.248s     204.207us          6112  
+                                   volta_sgemm_64x64_tn         0.00%       0.000us         0.00%       0.000us       0.000us        1.038s         1.59%        1.038s       2.044ms           508  
+void at::native::sbtopk::gatherTopK<c10::BFloat16, u...         0.00%       0.000us         0.00%       0.000us       0.000us        1.028s         1.58%        1.028s       1.201ms           856  
+void gemmk1_kernel<int, float, 256, 5, false, false,...         0.00%       0.000us         0.00%       0.000us       0.000us     944.748ms         1.45%     944.748ms     562.350us          1680  
+                                              aten::sub         0.05%      34.221ms         0.86%     555.349ms     241.037us     916.676ms         1.41%     936.218ms     406.345us          2304  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us     864.440ms         1.33%     864.440ms       4.502ms           192  
+                                   volta_sgemm_64x64_nt         0.00%       0.000us         0.00%       0.000us       0.000us     737.531ms         1.13%     737.531ms       1.452ms           508  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us     668.533ms         1.02%     668.533ms      28.926us         23112  
+void at::native::bitonicSortKVInPlace<2, -1, 16, 16,...         0.00%       0.000us         0.00%       0.000us       0.000us     659.257ms         1.01%     659.257ms     385.080us          1712  
+                                  volta_sgemm_128x64_tn         0.00%       0.000us         0.00%       0.000us       0.000us     637.750ms         0.98%     637.750ms       1.255ms           508  
+                                            aten::index         0.19%     124.364ms        12.42%        7.977s       2.041ms     610.922ms         0.94%     648.704ms     165.994us          3908  
+std::enable_if<!(false), void>::type internal::gemvx...         0.00%       0.000us         0.00%       0.000us       0.000us     595.913ms         0.91%     595.913ms     232.053us          2568  
+                                              aten::sum         0.35%     227.177ms         0.95%     612.979ms      50.967us     578.324ms         0.89%     585.495ms      48.682us         12027  
+                                  volta_sgemm_128x32_nt         0.00%       0.000us         0.00%       0.000us       0.000us     552.901ms         0.85%     552.901ms       1.088ms           508  
+void at::native::vectorized_gather_kernel<16, long>(...         0.00%       0.000us         0.00%       0.000us       0.000us     552.491ms         0.85%     552.491ms     318.255us          1736  
+                                        Memset (Device)         0.00%       0.000us         0.00%       0.000us       0.000us     503.876ms         0.77%     503.876ms      50.052us         10067  
+                                              aten::add         0.52%     336.142ms         4.14%        2.662s     116.800us     484.569ms         0.74%     535.919ms      23.518us         22788  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 64.224s
+Self CUDA time total: 65.228s
+
+step 8 21212 ms | train byte (router chains) 10.189 10.183 | cand 0.000 0.000 | router 0.021 0.021 | passes 0.00 0.00 | T 17.9
+final step 8 model 0 val 10.1673 bpb 3.2083 passes 0.00 used 96144/262144 (>0.1%: 37) | after passes 4:3.2089 8:3.2090 16:3.2083 32:3.2083
+final step 8 model 1 val 10.1840 bpb 3.2136 passes 0.00 used 96486/262144 (>0.1%: 44) | after passes 4:3.2212 8:3.2193 16:3.2132 32:3.2136
+final took 0.7s over 4 windows
+final-ema0.999 step 8 model 0 val 10.1683 bpb 3.2086 passes 0.00 used 98966/262144 (>0.1%: 33) | after passes 4:3.2102 8:3.2120 16:3.2109 32:3.2086
+final-ema0.999 step 8 model 1 val 10.1966 bpb 3.2175 passes 0.00 used 101383/262144 (>0.1%: 33) | after passes 4:3.2231 8:3.2206 16:3.2193 32:3.2175
+final-ema0.999 took 0.7s over 4 windows
+RESULTS [{"model": 0, "name": "chained tiny remote experts 4 layers, MLP 160, last layer looped (passes 4..32): bank 512x512=262,144, 4 heads x 1 picks per pass, hidden 2, pointer rows, keys on server, exits uniform, gradient through last 8 passes, ragged every 4, sparse bank updates, lr 0.03, seed 0", "step": 8, "val_nats_per_byte": 10.1673, "mean_passes": 0.0, "experts_used": 96144, "experts_over_0.1pct": 37, "frozen_nonfinite": false, "val_bits_per_byte": 3.20828, "val_at_passes": {"4": 3.20889, "8": 3.209, "16": 3.20834, "32": 3.20828}, "val_ema0.999": 10.16833, "val_bits_per_byte_ema0.999": 3.2086, "val_at_passes_ema0.999": {"4": 3.21018, "8": 3.21198, "16": 3.21095, "32": 3.2086}, "mean_gate_on_noise": 1.0}, {"model": 1, "name": "chained tiny remote experts 4 layers, MLP 160, last layer looped (passes 4..32): bank 512x512=262,144, 4 heads x 1 picks per pass, hidden 2, pointer rows, keys on server, exits uniform, gradient through last 8 passes, ragged every 4, sparse bank updates, lr 0.03, seed 1", "step": 8, "val_nats_per_byte": 10.18404, "mean_passes": 0.0, "experts_used": 96486, "experts_over_0.1pct": 44, "frozen_nonfinite": false, "val_bits_per_byte": 3.21356, "val_at_passes": {"4": 3.22124, "8": 3.21934, "16": 3.21322, "32": 3.21356}, "val_ema0.999": 10.1966, "val_bits_per_byte_ema0.999": 3.21752, "val_at_passes_ema0.999": {"4": 3.22305, "8": 3.22058, "16": 3.21931, "32": 3.21752}, "mean_gate_on_noise": 1.0}]
+steady 23841.9 ms/step over 8 steps
+peak memory 11.39 GB
+
+done: chain_ptr 2 models, best val 10.1673

@@ -1,0 +1,1 @@
+design4m_eps|--chain-pmin 12 --chain-pmax 32 --chain-no-pointers --pk-C 2048,2048 --pk-heads 4 --pk-k 1 --pk-h 2 --pk-dk 16 --pk-topn 8 --sparse-bank --chain-window 0 --chain-rep-pen 1 --chain-rep-decay 0.5 --models "0.015,0,4,1,0.02" --ema "" --steps 1000 --bank-eps 1e-20 --total-steps 190700 --save-every 500

@@ -1,0 +1,15 @@
+chain_ptr|--chain-pmin 4 --chain-pmax 32 --pk-C 512,512 --pk-heads 4 --pk-k 1 --pk-h 2 --pk-dk 16 --pk-topn 8 --sparse-bank --models "0.015,0,4,1,0.02;0.015,1,4,1,0.02" --chain-window 0
+chain_noptr|--chain-pmin 4 --chain-pmax 32 --chain-no-pointers --pk-C 512,512 --pk-heads 4 --pk-k 1 --pk-h 2 --pk-dk 16 --pk-topn 8 --sparse-bank --models "0.015,0,4,1,0.02;0.015,1,4,1,0.02" --chain-window 0
+loopdense191_lr03|--chain-pmin 4 --chain-pmax 32 --pk-dense-h 191 --models "0.03,0,4,1,0.02;0.03,1,4,1,0.02"
+loopdense191_lr015|--chain-pmin 4 --chain-pmax 32 --pk-dense-h 191 --models "0.015,0,4,1,0.02;0.015,1,4,1,0.02"
+loopdense191_lr015_full|--chain-pmin 4 --chain-pmax 32 --pk-dense-h 191 --models "0.015,0,4,1,0.02;0.015,1,4,1,0.02" --chain-window 0
+single16|--chain-pmin 1 --chain-pmax 1 --pk-C 512,512 --pk-heads 4 --pk-k 4 --pk-h 2 --pk-dk 16 --pk-topn 8 --sparse-bank --models "0.03,0,4,1,0.02;0.03,1,4,1,0.02"
+dense191|--chain-pmin 1 --chain-pmax 1 --pk-dense-h 191 --models "0.06,0,4,1,0.02;0.06,1,4,1,0.02"
+dense97|--chain-pmin 1 --chain-pmax 1 --pk-dense-h 97 --models "0.06,0,4,1,0.02;0.06,1,4,1,0.02"
+dense60|--chain-pmin 1 --chain-pmax 1 --pk-dense-h 60 --models "0.06,0,4,1,0.02;0.06,1,4,1,0.02"
+single84|--chain-pmin 1 --chain-pmax 1 --pk-C 512,512 --pk-heads 4 --pk-k 21 --pk-h 2 --pk-dk 16 --pk-topn 8 --sparse-bank --models "0.03,0,4,1,0.02;0.03,1,4,1,0.02"
+dense321|--chain-pmin 1 --chain-pmax 1 --pk-dense-h 321 --models "0.06,0,4,1,0.02;0.06,1,4,1,0.02"
+chain_norepeat|--chain-pmin 4 --chain-pmax 32 --pk-C 512,512 --pk-heads 4 --pk-k 1 --pk-h 2 --pk-dk 16 --pk-topn 8 --sparse-bank --models "0.015,0,4,1,0.02;0.015,1,4,1,0.02" --chain-rep-pen inf --chain-window 0
+chain_repeat1|--chain-pmin 4 --chain-pmax 32 --pk-C 512,512 --pk-heads 4 --pk-k 1 --pk-h 2 --pk-dk 16 --pk-topn 8 --sparse-bank --models "0.015,0,4,1,0.02;0.015,1,4,1,0.02" --chain-rep-pen 1 --chain-window 0
+chain_dyn|--chain-pmin 4 --chain-pmax 32 --pk-C 512,512 --pk-heads 4 --pk-k 3 --pk-h 2 --pk-dk 16 --pk-topn 8 --sparse-bank --models "0.015,0,4,1,0.02;0.015,1,4,1,0.02" --chain-gate relu --chain-dyn-target 4 --chain-window 0
+chain_relu4|--chain-pmin 4 --chain-pmax 32 --pk-C 512,512 --pk-heads 4 --pk-k 1 --pk-h 2 --pk-dk 16 --pk-topn 8 --sparse-bank --models "0.015,0,4,1,0.02;0.015,1,4,1,0.02" --chain-gate relu --chain-window 0

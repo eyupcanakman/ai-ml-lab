@@ -1,0 +1,32 @@
+updated 2026-12-25 23:13:21
+16:41:17 DATA_READY
+16:41:17 START g1_4x64_onereq
+17:42:05 END g1_4x64_onereq exit 0
+17:42:05 START g1_4x64_early
+18:41:48 END g1_4x64_early exit 0
+18:41:48 START g1_4x32_onereq
+19:25:32 END g1_4x32_onereq exit 0
+19:25:32 START g1_2x64_early
+20:00:26 END g1_2x64_early exit 0
+20:00:26 ALL_DONE
+== runs/g1_2x64_early.out
+eval iter 5000 val(w128) 1.1775 (2000 windows) best 1.1775 experts used 58.3% effective 12,248 | health temp 6.77 qrms 0.494 gate_max 0.091 key_norm_max/med 1.36 fetch_norm_rms 2.54 experts used 99.5% effective 40,655 | health temp 8.45 qrms 0.527 gate_max 0.099 key_norm_max/med 1.38 fetch_norm_rms 4.61
+eval iter 10000 val(w128) 1.0652 (2000 windows) best 1.0652 experts used 63.2% effective 14,276 | health temp 4.95 qrms 0.636 gate_max 0.057 key_norm_max/med 1.32 fetch_norm_rms 3.49 experts used 99.8% effective 43,442 | health temp 7.34 qrms 0.757 gate_max 0.080 key_norm_max/med 1.34 fetch_norm_rms 7.16
+stopping after 10000 steps (speed test), peak memory 3.35 GiB
+stopping after 10000 steps (speed test), peak memory 3.35 GiB
+== runs/g1_4x32_onereq.out
+eval iter 5000 val(w128) 1.1209 (2000 windows) best 1.1209 experts used 82.0% effective 19,950 | health temp 7.17 qrms 0.536 gate_max 0.109 key_norm_max/med 1.43 fetch_norm_rms 2.30 experts used 84.3% effective 21,788 | health temp 5.89 qrms 0.537 gate_max 0.092 key_norm_max/med 1.38 fetch_norm_rms 3.42 experts used 81.9% effective 21,560 | health temp 5.23 qrms 0.534 gate_max 0.075 key_norm_max/med 1.40 fetch_norm_rms 3.90 experts used 79.1% effective 20,053 | health temp 4.89 qrms 0.531 gate_max 0.073 key_norm_max/med 1.31 fetch_norm_rms 4.08
+eval iter 10000 val(w128) 1.0192 (2000 windows) best 1.0192 experts used 83.9% effective 21,401 | health temp 5.83 qrms 0.73 gate_max 0.090 key_norm_max/med 1.38 fetch_norm_rms 2.58 experts used 90.2% effective 26,191 | health temp 4.61 qrms 0.735 gate_max 0.074 key_norm_max/med 1.34 fetch_norm_rms 4.62 experts used 85.1% effective 23,994 | health temp 4.00 qrms 0.729 gate_max 0.062 key_norm_max/med 1.38 fetch_norm_rms 5.55 experts used 81.6% effective 22,021 | health temp 3.77 qrms 0.723 gate_max 0.061 key_norm_max/med 1.27 fetch_norm_rms 5.81
+stopping after 10000 steps (speed test), peak memory 3.43 GiB
+stopping after 10000 steps (speed test), peak memory 3.43 GiB
+== runs/g1_4x64_early.out
+eval iter 5000 val(w128) 1.0887 (2000 windows) best 1.0887 experts used 43.2% effective 9,009 | health temp 7.70 qrms 0.451 gate_max 0.122 key_norm_max/med 1.41 fetch_norm_rms 1.71 experts used 96.6% effective 33,106 | health temp 7.69 qrms 0.502 gate_max 0.081 key_norm_max/med 1.37 fetch_norm_rms 2.80 experts used 99.3% effective 36,904 | health temp 8.17 qrms 0.543 gate_max 0.108 key_norm_max/med 1.36 fetch_norm_rms 3.53 experts used 99.8% effective 37,601 | health temp 7.15 qrms 0.544 gate_max 0.090 key_norm_max/med 1.34 fetch_norm_rms 4.38
+eval iter 10000 val(w128) 0.9938 (2000 windows) best 0.9938 experts used 43.8% effective 8,956 | health temp 5.95 qrms 0.561 gate_max 0.088 key_norm_max/med 1.35 fetch_norm_rms 1.79 experts used 97.2% effective 34,104 | health temp 6.81 qrms 0.639 gate_max 0.071 key_norm_max/med 1.32 fetch_norm_rms 3.20 experts used 99.7% effective 39,240 | health temp 7.23 qrms 0.72 gate_max 0.088 key_norm_max/med 1.32 fetch_norm_rms 4.55 experts used 99.9% effective 41,103 | health temp 6.25 qrms 0.75 gate_max 0.071 key_norm_max/med 1.29 fetch_norm_rms 6.53
+stopping after 10000 steps (speed test), peak memory 5.60 GiB
+stopping after 10000 steps (speed test), peak memory 5.60 GiB
+== runs/g1_4x64_onereq.out
+eval iter 5000 val(w128) 1.0916 (2000 windows) best 1.0916 experts used 95.8% effective 31,404 | health temp 7.94 qrms 0.544 gate_max 0.084 key_norm_max/med 1.44 fetch_norm_rms 2.46 experts used 98.4% effective 35,151 | health temp 7.10 qrms 0.551 gate_max 0.078 key_norm_max/med 1.39 fetch_norm_rms 3.54 experts used 97.4% effective 34,442 | health temp 6.42 qrms 0.55 gate_max 0.063 key_norm_max/med 1.41 fetch_norm_rms 4.04 experts used 95.3% effective 31,034 | health temp 6.02 qrms 0.535 gate_max 0.059 key_norm_max/med 1.32 fetch_norm_rms 4.14
+eval iter 10000 val(w128) 0.9893 (2000 windows) best 0.9893 experts used 95.9% effective 31,681 | health temp 7.03 qrms 0.757 gate_max 0.073 key_norm_max/med 1.38 fetch_norm_rms 2.74 experts used 99.0% effective 37,478 | health temp 5.73 qrms 0.765 gate_max 0.060 key_norm_max/med 1.35 fetch_norm_rms 4.79 experts used 98.3% effective 37,458 | health temp 5.27 qrms 0.767 gate_max 0.050 key_norm_max/med 1.38 fetch_norm_rms 5.88 experts used 95.9% effective 32,444 | health temp 4.87 qrms 0.737 gate_max 0.048 key_norm_max/med 1.28 fetch_norm_rms 6.01
+stopping after 10000 steps (speed test), peak memory 5.58 GiB
+stopping after 10000 steps (speed test), peak memory 5.58 GiB
+0 %, 0 MiB

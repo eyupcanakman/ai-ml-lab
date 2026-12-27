@@ -1,0 +1,56 @@
+{
+ "ckpt": "/tmp/runs/single16.pt",
+ "names": [
+  "chained tiny remote experts 4 layers, MLP 160, last layer looped (1 pass): bank 512x512=262,144, 4 heads x 4 picks per pass, hidden 2, no pointers, keys on server, sparse bank updates, lr 0.03, seed 0",
+  "chained tiny remote experts 4 layers, MLP 160, last layer looped (1 pass): bank 512x512=262,144, 4 heads x 4 picks per pass, hidden 2, no pointers, keys on server, sparse bank updates, lr 0.03, seed 1"
+ ],
+ "windows": 8,
+ "device_weights": 1210952,
+ "fetch_per_pass": 6144,
+ "per_pass": {
+  "bpb_after_pass": [
+   [
+    3.224570413066157
+   ],
+   [
+    3.23556584929937
+   ]
+  ],
+  "update_norm_per_pass": [
+   [
+    4.24487042427063
+   ],
+   [
+    4.327795505523682
+   ]
+  ],
+  "distinct_experts_per_pass": [
+   [
+    78464
+   ],
+   [
+    77567
+   ]
+  ],
+  "repeat_share_per_pass": [
+   [
+    0.0
+   ],
+   [
+    0.0
+   ]
+  ],
+  "open_picks_per_pass": [
+   [
+    16.0
+   ],
+   [
+    16.0
+   ]
+  ],
+  "distinct_experts_all_passes": [
+   78464,
+   77567
+  ]
+ }
+}

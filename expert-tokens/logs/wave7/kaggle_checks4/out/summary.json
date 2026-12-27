@@ -1,0 +1,68 @@
+{
+ "started": "2026-12-11 11:30:42",
+ "machine": "Tesla T4, 15360 MiB\nTesla T4, 15360 MiB\n2.11.0+cu130 13.0\n4\n",
+ "ab": {
+  "dense191_b16_default": {
+   "rc": 0,
+   "s": 157.8,
+   "ms_per_step": 5095.5,
+   "peak_gb": 2.5
+  },
+  "dense191_b16_head0": {
+   "rc": 0,
+   "s": 132.0,
+   "ms_per_step": 4293.5,
+   "peak_gb": 4.64
+  },
+  "single84_b8_default": {
+   "rc": 0,
+   "s": 198.6,
+   "ms_per_step": 6032.9,
+   "peak_gb": 10.94
+  },
+  "single84_b8_head0": {
+   "rc": 0,
+   "s": 175.4,
+   "ms_per_step": 5487.3,
+   "peak_gb": 10.94
+  },
+  "single84_b8_table": {
+   "rc": 0,
+   "s": 189.7,
+   "ms_per_step": 5907.5,
+   "peak_gb": 10.94
+  },
+  "single84_b8_both": {
+   "rc": 0,
+   "s": 172.8,
+   "ms_per_step": 5247.8,
+   "peak_gb": 10.94
+  },
+  "chain_ptr_b16_default": {
+   "rc": 0,
+   "s": 663.4,
+   "ms_per_step": 21508.4,
+   "peak_gb": 11.8
+  },
+  "chain_ptr_b16_head0": {
+   "rc": 0,
+   "s": 640.3,
+   "ms_per_step": 20978.7,
+   "peak_gb": 13.94
+  },
+  "chain_ptr_b16_table": {
+   "rc": 0,
+   "s": 706.3,
+   "ms_per_step": 23058.2,
+   "peak_gb": 12.83
+  },
+  "chain_ptr_b16_both": {
+   "rc": 0,
+   "s": 686.1,
+   "ms_per_step": 22338.1,
+   "peak_gb": 14.97
+  }
+ },
+ "finished": "2026-12-11 12:33:44",
+ "hours": 1.05
+}

@@ -1,0 +1,6 @@
+weights: fp32 from /content/drive/MyDrive/te7/dense191.pt.final.part
+config ChainCfg(V=16384 d=64 layers=4 mlp=160 dense loop MLP 191 passes 1..1 window=8 ragged_every=4 bal=0.01/8 W=1024 | device 1,243,520 fetched/pass 0 size at 1 passes 1,243,520, at 1 1,243,520, bank 0)
+per pass done 9s
+model 0 bpb after pass 1:1.4922
+model 1 bpb after pass 1:1.4947
+saved /content/drive/MyDrive/te7/evals_dense191.json (9s)

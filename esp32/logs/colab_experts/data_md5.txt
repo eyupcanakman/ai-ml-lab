@@ -1,0 +1,2 @@
+0640cd1b255f59b8b2beb8a7db7e339e  data/tok512/data00.bin
+3deb41846e7503eb76530ba3dc78835b  data/tok512/data49.bin

@@ -1,0 +1,2 @@
+2026-12-24 20:58:43
+ALERT fetch-layer input norm weight large: rms 8.28 (run 1 had 9.2 at its collapse)

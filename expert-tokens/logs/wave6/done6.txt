@@ -1,0 +1,10 @@
+pk4m_probe exit 1
+dense224_probe exit 0
+pk4m exit 1
+--- relaunch b64
+pk4m_probe64 exit 1
+PROBE64_FAILED
+--- relaunch b32
+pk4m_probe32 exit 0
+pk4m exit 1
+ALLDONE6

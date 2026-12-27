@@ -1,0 +1,8 @@
+__pycache__/
+*.pt
+*.bin
+build*/
+sdkconfig
+/*/data/
+/*/runs/
+.DS_Store

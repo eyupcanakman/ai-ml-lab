@@ -1,0 +1,121 @@
+{
+ "ckpt": "/content/drive/MyDrive/te6/pk4m.pt",
+ "ema": "",
+ "train_final": [
+  {
+   "model": 0,
+   "name": "tiny remote experts 4 layers, MLP 160, layers 3: bank 2048x2048=4,194,304, 4 heads x 4 picks, hidden 2, product keys (dk 16, top 8), decay only used experts, sparse bank updates (picked rows only), one bank shared by all pk layers, lr 0.03, k 4, passes 1, margin 0.02, seed 0",
+   "step": 38147,
+   "val_nats_per_byte": 4.43762,
+   "mean_passes": 0.0,
+   "experts_used": 124187,
+   "experts_over_0.1pct": 65,
+   "frozen_nonfinite": false,
+   "val_bits_per_byte": 1.47729,
+   "val_ema0.999": 4.45115,
+   "select": 4.43634,
+   "select_ema0.999": 4.4497,
+   "mean_gate_on_noise": 1.0
+  }
+ ],
+ "blimp": {
+  "accuracy": 0.6110298507462687,
+  "pairs": 67000,
+  "by_phenomenon": {
+   "anaphor_agreement": 0.459,
+   "argument_structure": 0.6384,
+   "binding": 0.7013,
+   "control_raising": 0.6384,
+   "determiner_noun_agreement": 0.712,
+   "ellipsis": 0.566,
+   "filler_gap_dependency": 0.6401,
+   "irregular_forms": 0.8215,
+   "island_effects": 0.4124,
+   "npi_licensing": 0.5064,
+   "quantifiers": 0.6378,
+   "s-selection": 0.598,
+   "subject_verb_agreement": 0.6513
+  }
+ },
+ "paloma": {
+  "4chan_meta_sep": {
+   "bits_per_byte": 2.4396,
+   "docs": 100,
+   "bytes": 593371
+  },
+  "c4_100_domains": {
+   "bits_per_byte": 1.7393,
+   "docs": 100,
+   "bytes": 329695
+  },
+  "c4_en": {
+   "bits_per_byte": 1.651,
+   "docs": 100,
+   "bytes": 206484
+  },
+  "dolma_100_programing_languages": {
+   "bits_per_byte": 3.578,
+   "docs": 100,
+   "bytes": 527827
+  },
+  "dolma_100_subreddits": {
+   "bits_per_byte": 1.8106,
+   "docs": 100,
+   "bytes": 78671
+  },
+  "dolma-v1_5": {
+   "error": "An error occurred while generating the dataset"
+  },
+  "falcon-refinedweb": {
+   "bits_per_byte": 1.7145,
+   "docs": 100,
+   "bytes": 346261
+  },
+  "gab": {
+   "bits_per_byte": 2.6452,
+   "docs": 100,
+   "bytes": 14504
+  },
+  "m2d2_s2orc_unsplit": {
+   "bits_per_byte": 1.8513,
+   "docs": 100,
+   "bytes": 42994228
+  },
+  "m2d2_wikipedia_unsplit": {
+   "bits_per_byte": 1.6911,
+   "docs": 49,
+   "bytes": 21593640
+  },
+  "manosphere_meta_sep": {
+   "bits_per_byte": 2.5823,
+   "docs": 100,
+   "bytes": 438323
+  },
+  "mc4": {
+   "bits_per_byte": 2.1409,
+   "docs": 100,
+   "bytes": 308422
+  },
+  "ptb": {
+   "bits_per_byte": 2.0431,
+   "docs": 1,
+   "bytes": 399782
+  },
+  "redpajama": {
+   "bits_per_byte": 2.4614,
+   "docs": 100,
+   "bytes": 1006392
+  },
+  "twitterAAE_HELM_fixed": {
+   "bits_per_byte": 3.8846,
+   "docs": 100,
+   "bytes": 3471
+  },
+  "wikitext_103": {
+   "bits_per_byte": 1.876,
+   "docs": 59,
+   "bytes": 1132849
+  }
+ },
+ "seconds": 135
+}

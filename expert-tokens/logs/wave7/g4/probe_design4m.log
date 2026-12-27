@@ -1,0 +1,18 @@
+config ChainCfg(V=16384 d=64 layers=4 mlp=160 experts C=2048x2048 heads=4 k=1 h_exp=2 dk=16 topn=8 pointers=False keys_server=True repeat_penalty=1.0 decay=0.5 passes 12..32 window=0 ragged_every=4 bal=0.01/8 W=1024 | device 1,210,952 fetched/pass 1,536 size at 12 passes 1,229,384, at 32 1,260,104, bank 1,610,612,736)  params per model 1,611,856,456  models 1
+model 0: chained tiny remote experts 4 layers, MLP 160, last layer looped (passes 12..32): bank 2048x2048=4,194,304, 4 heads x 1 picks per pass, hidden 2, no pointers, keys on server, repeat penalty 1, exits uniform, gradient through all passes, ragged every 4, sparse bank updates, lr 0.015, seed 0
+/content/te7/te_train.py:527: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  train = torch.from_numpy(np.load(f"{a.data}/{unit}_train.npy",
+data: train 3,000,000,000 bytes, val 4,615,962 bytes
+step 1 0 ms | train byte (router chains) 10.209 | cand 0.000 | router 0.021 | passes 0.00 | T 21.8
+step 10 0 ms | train byte (router chains) 9.727 | cand 0.000 | router 0.023 | passes 0.00 | T 21.8
+step 20 7463 ms | train byte (router chains) 9.201 | cand 0.000 | router 0.023 | passes 0.00 | T 22.1
+step 30 7849 ms | train byte (router chains) 8.631 | cand 0.000 | router 0.022 | passes 0.00 | T 22.4
+final step 30 model 0 val 8.5323 bpb 3.0564 passes 0.00 used 3671/4194304 (>0.1%: 151) | after passes 12:3.0466 16:3.0482 32:3.0564
+final took 0.3s over 16 windows
+select step 30 model 0 val 8.5475 bpb 2.6845 passes 0.00 used 3647/4194304 (>0.1%: 154) | after passes 12:2.6771 16:2.6782 32:2.6845
+select took 0.3s over 16 windows
+RESULTS [{"model": 0, "name": "chained tiny remote experts 4 layers, MLP 160, last layer looped (passes 12..32): bank 2048x2048=4,194,304, 4 heads x 1 picks per pass, hidden 2, no pointers, keys on server, repeat penalty 1, exits uniform, gradient through all passes, ragged every 4, sparse bank updates, lr 0.015, seed 0", "step": 30, "val_nats_per_byte": 8.53234, "mean_passes": 0.0, "experts_used": 3671, "experts_over_0.1pct": 151, "frozen_nonfinite": false, "val_bits_per_byte": 3.05636, "val_at_passes": {"12": 3.0466, "16": 3.04825, "32": 3.05636}, "select": 8.54749, "select_val_bits_per_byte": 2.6845, "select_val_at_passes": {"12": 2.67714, "16": 2.67821, "32": 2.6845}, "mean_gate_on_noise": 1.0}]
+steady 7656.2 ms/step over 20 steps
+peak memory 77.76 GB
+
+done: design4m 1 models, best val 8.5323

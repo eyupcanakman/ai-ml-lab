@@ -1,0 +1,4 @@
+te_tok: train 475,980,208 tokens for 1,888,347,899 bytes (array 1,888,347,899)
+te_tok: val 4,801,166 tokens for 19,125,958 bytes (array 19,125,958)
+te_tok: select 1,244,544 tokens for 4,892,465 bytes (array 4,892,465)
+te_tok: done {"vocab": 4096, "train": {"tokens": 475980208, "bytes": 1888347899, "bytes_per_token": 3.9673}, "val": {"tokens": 4801166, "bytes": 19125958, "bytes_per_token": 3.9836}, "select": {"tokens": 1244544, "bytes": 4892465, "bytes_per_token": 3.9311}}

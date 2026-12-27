@@ -1,0 +1,87 @@
+{
+ "ckpt": "/content/drive/MyDrive/te7/dense191.pt",
+ "ema": "",
+ "passes": 0,
+ "train_final": [
+  {
+   "model": 0,
+   "name": "dense 4 layers, MLP 160, last layer MLP 191, 1 pass, lr 0.06, seed 0",
+   "step": 3815,
+   "val_nats_per_byte": 4.48234,
+   "mean_passes": 0.0,
+   "experts_used": 0,
+   "experts_over_0.1pct": 0,
+   "frozen_nonfinite": false,
+   "val_bits_per_byte": 1.49218,
+   "val_at_passes": {
+    "1": 1.49218
+   },
+   "val_ema0.999": 4.54013,
+   "val_bits_per_byte_ema0.999": 1.51142,
+   "val_at_passes_ema0.999": {
+    "1": 1.51142
+   },
+   "select": 4.48054,
+   "select_val_bits_per_byte": 1.48207,
+   "select_val_at_passes": {
+    "1": 1.48207
+   },
+   "select_ema0.999": 4.53813,
+   "select_ema0.999_val_bits_per_byte": 1.50112,
+   "select_ema0.999_val_at_passes": {
+    "1": 1.50112
+   },
+   "mean_gate_on_noise": 1.0
+  },
+  {
+   "model": 1,
+   "name": "dense 4 layers, MLP 160, last layer MLP 191, 1 pass, lr 0.06, seed 1",
+   "step": 3815,
+   "val_nats_per_byte": 4.48984,
+   "mean_passes": 0.0,
+   "experts_used": 0,
+   "experts_over_0.1pct": 0,
+   "frozen_nonfinite": false,
+   "val_bits_per_byte": 1.49468,
+   "val_at_passes": {
+    "1": 1.49468
+   },
+   "val_ema0.999": 4.54899,
+   "val_bits_per_byte_ema0.999": 1.51437,
+   "val_at_passes_ema0.999": {
+    "1": 1.51437
+   },
+   "select": 4.48718,
+   "select_val_bits_per_byte": 1.48426,
+   "select_val_at_passes": {
+    "1": 1.48426
+   },
+   "select_ema0.999": 4.54679,
+   "select_ema0.999_val_bits_per_byte": 1.50398,
+   "select_ema0.999_val_at_passes": {
+    "1": 1.50398
+   },
+   "mean_gate_on_noise": 1.0
+  }
+ ],
+ "blimp": {
+  "accuracy": 0.6238507462686567,
+  "pairs": 67000,
+  "by_phenomenon": {
+   "anaphor_agreement": 0.472,
+   "argument_structure": 0.6281,
+   "binding": 0.6763,
+   "control_raising": 0.6436,
+   "determiner_noun_agreement": 0.7755,
+   "ellipsis": 0.487,
+   "filler_gap_dependency": 0.6374,
+   "irregular_forms": 0.807,
+   "island_effects": 0.4241,
+   "npi_licensing": 0.5561,
+   "quantifiers": 0.7315,
+   "s-selection": 0.589,
+   "subject_verb_agreement": 0.6435
+  }
+ },
+ "seconds": 26
+}

@@ -1,0 +1,15 @@
+weights: fp32 from /content/drive/MyDrive/te7/design4m_rfix.pt.final.part
+config ChainCfg(V=16384 d=64 layers=4 mlp=160 experts C=2048x2048 heads=4 k=1 h_exp=2 dk=16 topn=8 pointers=False keys_server=True repeat_penalty=1.0 decay=0.5 passes 12..32 window=0 ragged_every=4 bal=0.01/8 W=1024 | device 1,227,464 fetched/pass 1,536 size at 12 passes 1,245,896, at 32 1,276,616, bank 1,610,612,736)
+per pass done 64s
+model 0 bpb after pass 1:1.6409 2:1.5644 3:1.5158 4:1.4837 5:1.4619 6:1.4461 7:1.4341 8:1.4252 9:1.4188 10:1.4141 11:1.4106 12:1.4079 13:1.4060 14:1.4046 15:1.4036 16:1.4028 17:1.4023 18:1.4020 19:1.4018 20:1.4017 21:1.4016 22:1.4016 23:1.4016 24:1.4017 25:1.4018 26:1.4019 27:1.4021 28:1.4023 29:1.4025 30:1.4028 31:1.4031 32:1.4034
+threshold 0.0: bpb 1.4079 | passes 12.00
+threshold 0.2: bpb 1.4055 | passes 21.33
+threshold 0.3: bpb 1.4045 | passes 24.74
+threshold 0.4: bpb 1.4041 | passes 26.87
+threshold 0.5: bpb 1.4038 | passes 28.22
+threshold 0.6: bpb 1.4037 | passes 29.14
+threshold 0.7: bpb 1.4036 | passes 29.82
+threshold 0.8: bpb 1.4036 | passes 30.38
+threshold 0.9: bpb 1.4035 | passes 30.94
+threshold 1.01: bpb 1.4034 | passes 32.00
+saved /content/drive/MyDrive/te7/evals_design4m_rfix.json (487s)

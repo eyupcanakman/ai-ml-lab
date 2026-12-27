@@ -1,0 +1,6 @@
+config Cfg(d=64 heads=4 mlp=128 router=256 exp_h=2 E=715 W=256 P_max=3 k_max=4 RB160 K3 router)  params per model 796,160  models 2
+model 0: attention-expert bank of 160, SiLU gate skip, 715 MLP experts, balancing offsets 0.01, lr 0.005, k 4, passes 3, margin 0.02, seed 0
+model 1: attention-expert bank of 160, SiLU gate skip, 715 MLP experts, balancing offsets 0.01, lr 0.005, k 4, passes 3, margin 0.02, seed 1
+data: train 295,191,184 bytes, val 19,125,958 bytes
+step 1 0 ms | train byte (router chains) 6.076 6.216 | cand 6.038 6.115 | router 10.977 10.989 | passes 3.00 3.00 | label=chain 0.17 0.16 | random wins 0.51 0.50
+Terminated

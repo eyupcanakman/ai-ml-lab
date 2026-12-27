@@ -1,0 +1,44 @@
+config ChainCfg(V=16384 d=64 layers=4 mlp=160 experts C=2048x3072 heads=4 k=1 h_exp=2 dk=16 topn=8 pointers=False keys_server=True repeat_penalty=1.0 decay=0.5 passes 12..32 window=0 ragged_every=4 bal=0.01/8 W=1024 | device 1,210,952 fetched/pass 1,536 size at 12 passes 1,229,384, at 32 1,260,104, bank 2,415,919,104)  params per model 2,417,171,016  models 1
+model 0: chained tiny remote experts 4 layers, MLP 160, last layer looped (passes 12..32): bank 2048x3072=6,291,456, 4 heads x 1 picks per pass, hidden 2, no pointers, keys on server, repeat penalty 1, exits uniform, gradient through all passes, ragged every 4, sparse bank updates, lr 0.015, seed 0
+/content/te7/te_train.py:527: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  train = torch.from_numpy(np.load(f"{a.data}/{unit}_train.npy",
+data: train 3,000,000,000 bytes, val 4,615,962 bytes
+step 1 0 ms | train byte (router chains) 10.210 | cand 0.000 | router 0.021 | passes 0.00 | T 21.8
+[W1213 18:46:50.225109140 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 6160384, total: 101974081536).
+[W1213 18:46:50.312950818 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 4063232, total: 101974081536).
+[W1213 18:46:50.328223499 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 6160384, total: 101974081536).
+Traceback (most recent call last):
+  File "/content/te7/te_train.py", line 1165, in <module>
+    main()
+    ~~~~^^
+  File "/content/te7/te_train.py", line 836, in main
+    o = T.forward(c, pc, hc, tok, valid, y[sl], gen=cgen)
+  File "/content/te7/te_chain.py", line 831, in forward
+    s = loop(c, p, x, T_, exits=exits, window=c.window, aux=aux, dyn=dyn)
+  File "/content/te7/te_chain.py", line 786, in loop
+    sn, ptr, ids = one_pass(c, p, s, t, ptr, cs, act,
+                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+                            aux if grad else None, counts,
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                            need_ptr=t < T - 1,
+                            ^^^^^^^^^^^^^^^^^^^
+                            ptr_grad=(t == start - 1), pact=pact,
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                            used=used, dyn=dyn)
+                            ^^^^^^^^^^^^^^^^^^^
+  File "/content/te7/te_chain.py", line 733, in one_pass
+    ids, w, bal = route(c, p, hn, ptr, t, act, want_bal=aux is not None,
+                  ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        used=used, dyn=dyn)
+                        ^^^^^^^^^^^^^^^^^^^
+  File "/content/te7/te_chain.py", line 434, in route
+    ci = repeat_pick(c, cand, cid, used, sc, t)
+  File "/content/te7/te_chain.py", line 362, in repeat_pick
+    pen = c.rep_pen * c.rep_decay ** (age.to(cand.dtype) - 1)
+                      ~~~~~~~~~~~~^^~~~~~~~~~~~~~~~~~~~~~~~~~
+  File "/usr/local/lib/python3.13/dist-packages/torch/_tensor.py", line 39, in wrapped
+    return f(self, *args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/torch/_tensor.py", line 1157, in __rpow__
+    return torch.pow(other, self)
+           ~~~~~~~~~^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 64.00 MiB. GPU 0 has a total capacity of 94.97 GiB of which 5.88 MiB is free. Including non-PyTorch memory, this process has 94.96 GiB memory in use. Of the allocated memory 94.22 GiB is allocated by PyTorch, and 87.03 MiB is reserved by PyTorch but unallocated.

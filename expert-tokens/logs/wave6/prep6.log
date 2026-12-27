@@ -1,0 +1,30 @@
+te_fw [      0s] 472 shards, train from sample/350BT/000_00000.parquet, val from sample/350BT/016_00001.parquet
+te_fw [    156s] tokenizer 16384 tokens fitted on 2,000,017,523 bytes
+te_fw [    161s] val: 3,958 docs, 4,615,962 tokens, 20,005,585 bytes
+te_fw [    162s] select: 1,067 docs, 1,157,635 tokens, 5,049,695 bytes
+te_fw [    567s] shard 0 sample/350BT/000_00000.parquet: 809,134,097 / 20,000,000,000 tokens
+te_fw [    984s] shard 1 sample/350BT/000_00001.parquet: 1,618,348,708 / 20,000,000,000 tokens
+te_fw [   1398s] shard 2 sample/350BT/000_00002.parquet: 2,428,408,169 / 20,000,000,000 tokens
+te_fw [   1812s] shard 3 sample/350BT/000_00003.parquet: 3,237,955,780 / 20,000,000,000 tokens
+te_fw [   2279s] shard 4 sample/350BT/000_00004.parquet: 4,046,855,042 / 20,000,000,000 tokens
+te_fw [   2714s] shard 5 sample/350BT/000_00005.parquet: 4,855,751,416 / 20,000,000,000 tokens
+te_fw [   3134s] shard 6 sample/350BT/000_00006.parquet: 5,665,911,405 / 20,000,000,000 tokens
+te_fw [   3556s] shard 7 sample/350BT/000_00007.parquet: 6,474,198,922 / 20,000,000,000 tokens
+te_fw [   3977s] shard 8 sample/350BT/000_00008.parquet: 7,283,173,024 / 20,000,000,000 tokens
+te_fw [   4394s] shard 9 sample/350BT/000_00009.parquet: 8,091,198,679 / 20,000,000,000 tokens
+te_fw [   4820s] shard 10 sample/350BT/000_00010.parquet: 8,900,373,234 / 20,000,000,000 tokens
+te_fw [   5243s] shard 11 sample/350BT/000_00011.parquet: 9,710,114,895 / 20,000,000,000 tokens
+te_fw [   5663s] shard 12 sample/350BT/000_00012.parquet: 10,518,805,128 / 20,000,000,000 tokens
+te_fw [   6087s] shard 13 sample/350BT/000_00013.parquet: 11,329,214,383 / 20,000,000,000 tokens
+te_fw [   6515s] shard 14 sample/350BT/000_00014.parquet: 12,141,612,479 / 20,000,000,000 tokens
+te_fw [   6943s] shard 15 sample/350BT/000_00015.parquet: 12,952,954,655 / 20,000,000,000 tokens
+te_fw [   7366s] shard 16 sample/350BT/000_00016.parquet: 13,765,211,948 / 20,000,000,000 tokens
+te_fw [   7788s] shard 17 sample/350BT/000_00017.parquet: 14,577,854,484 / 20,000,000,000 tokens
+te_fw [   8213s] shard 18 sample/350BT/000_00018.parquet: 15,389,562,388 / 20,000,000,000 tokens
+te_fw [   8635s] shard 19 sample/350BT/000_00019.parquet: 16,201,470,249 / 20,000,000,000 tokens
+te_fw [   9058s] shard 20 sample/350BT/000_00020.parquet: 17,012,618,324 / 20,000,000,000 tokens
+te_fw [   9484s] shard 21 sample/350BT/000_00021.parquet: 17,824,367,901 / 20,000,000,000 tokens
+te_fw [   9907s] shard 22 sample/350BT/000_00022.parquet: 18,635,140,307 / 20,000,000,000 tokens
+te_fw [  10337s] shard 23 sample/350BT/000_00023.parquet: 19,445,947,293 / 20,000,000,000 tokens
+te_fw [  10643s] shard 24 sample/350BT/000_00024.parquet: 20,000,000,000 / 20,000,000,000 tokens
+te_fw [  10643s] done {"tokens": 20000000000, "bytes": 85694592218, "bytes_per_token": 4.2847, "stop": {"shard_index": 24, "shard": "sample/350BT/000_00024.parquet", "row": 509408, "tokens_into_doc": 1647, "doc_tokens": 3758}}

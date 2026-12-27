@@ -1,0 +1,212 @@
+{
+ "old": {
+  "step": 4000,
+  "ka": {
+   "twins_0.99": 574,
+   "twin_pairs": 477,
+   "groups": 196,
+   "largest_group": 27,
+   "nearest_cos_q50_q90": [
+    0.9837,
+    0.9949
+   ],
+   "mean_dir_norm": 0.674,
+   "adam_sqrt_v_below_1e-8": 0.589
+  },
+  "kb": {
+   "twins_0.99": 412,
+   "twin_pairs": 304,
+   "groups": 153,
+   "largest_group": 11,
+   "nearest_cos_q50_q90": [
+    0.9804,
+    0.9935
+   ],
+   "mean_dir_norm": 0.334,
+   "adam_sqrt_v_below_1e-8": 0.221
+  },
+  "router_input_top_dir_pairwise_abs_cos": {
+   "min": 0.939,
+   "median": 0.966
+  },
+  "router_top_energy_per_slice": [
+   0.706,
+   0.635,
+   0.724,
+   0.6,
+   0.717,
+   0.658,
+   0.654,
+   0.596
+  ],
+  "query_dir_cos_between_heads_A": [
+   0.98,
+   0.968,
+   0.861,
+   0.982,
+   0.902,
+   0.88
+  ],
+  "query_dir_cos_between_heads_B": [
+   -0.098,
+   0.796,
+   -0.073,
+   -0.38,
+   0.714,
+   -0.012
+  ],
+  "router_top_input_dims_head0A": [
+   44,
+   11,
+   51
+  ],
+  "gate_scale": [
+   6.63,
+   6.922,
+   6.793,
+   5.61
+  ],
+  "gate_offset": [
+   -3.21,
+   -3.202,
+   -3.084,
+   -3.699
+  ]
+ },
+ "new": {
+  "step": 4500,
+  "ka": {
+   "twins_0.99": 949,
+   "twin_pairs": 1003,
+   "groups": 224,
+   "largest_group": 101,
+   "nearest_cos_q50_q90": [
+    0.9892,
+    0.9958
+   ],
+   "mean_dir_norm": 0.812,
+   "adam_sqrt_v_below_1e-8": 0.644
+  },
+  "kb": {
+   "twins_0.99": 900,
+   "twin_pairs": 1017,
+   "groups": 198,
+   "largest_group": 49,
+   "nearest_cos_q50_q90": [
+    0.9886,
+    0.9961
+   ],
+   "mean_dir_norm": 0.369,
+   "adam_sqrt_v_below_1e-8": 0.116
+  },
+  "router_input_top_dir_pairwise_abs_cos": {
+   "min": 0.826,
+   "median": 0.893
+  },
+  "router_top_energy_per_slice": [
+   0.604,
+   0.438,
+   0.688,
+   0.357,
+   0.659,
+   0.4,
+   0.499,
+   0.446
+  ],
+  "query_dir_cos_between_heads_A": [
+   -0.974,
+   0.954,
+   0.911,
+   -0.974,
+   -0.938,
+   0.935
+  ],
+  "query_dir_cos_between_heads_B": [
+   -0.315,
+   0.794,
+   -0.355,
+   -0.667,
+   0.602,
+   -0.36
+  ],
+  "router_top_input_dims_head0A": [
+   59,
+   40,
+   11
+  ],
+  "gate_scale": [
+   6.9,
+   7.201,
+   6.899,
+   5.938
+  ],
+  "gate_offset": [
+   -2.648,
+   -2.644,
+   -2.584,
+   -2.933
+  ],
+  "pass_offset_by_pass(1,4,8,16,24,32)": {
+   "1": [
+    2.585,
+    2.886,
+    2.955,
+    1.44
+   ],
+   "4": [
+    2.612,
+    2.709,
+    2.881,
+    2.026
+   ],
+   "8": [
+    3.136,
+    3.141,
+    3.243,
+    2.836
+   ],
+   "16": [
+    0.623,
+    0.741,
+    0.631,
+    0.55
+   ],
+   "24": [
+    -2.559,
+    -2.143,
+    -2.735,
+    -2.833
+   ],
+   "32": [
+    -2.282,
+    -2.234,
+    -2.283,
+    -2.181
+   ]
+  }
+ },
+ "change": {
+  "ka": {
+   "row_cos_old_vs_new_q10_q50_q90": [
+    0.9432,
+    0.9626,
+    0.9766
+   ],
+   "rows_moved_more_than_8deg": 2044,
+   "old_twin_pairs_still_twins": "206 of 477",
+   "new_twin_pairs": 797,
+   "new_pairs_with_a_moved_row": 797
+  },
+  "kb": {
+   "row_cos_old_vs_new_q10_q50_q90": [
+    0.9449,
+    0.9754,
+    0.9904
+   ],
+   "rows_moved_more_than_8deg": 1824,
+   "old_twin_pairs_still_twins": "76 of 304",
+   "new_twin_pairs": 941,
+   "new_pairs_with_a_moved_row": 934
+  }
+ }
+}

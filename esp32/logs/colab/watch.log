@@ -1,0 +1,65 @@
+15:08:25 == setup.log  procs 2 
+15:10:28 == setup.log  procs 10 
+15:12:31 == setup.log  procs 1 
+15:14:34 == setup.log  procs 1 
+15:16:37 == setup.log  procs 1 
+15:18:43 == setup.log  procs 4 
+15:20:46 == setup.log  procs 4 
+15:22:59 == setup.log  procs 4 
+15:25:02 == setup.log  procs 4 
+15:27:06 == setup.log  procs 4 
+15:29:16 == setup.log 50 data ready total 1,850,739,032 tokens == runs/dense260k.out config {"dim": 64, "n_layers": 5, "n_heads": 8, "n_kv_heads": 4, "vocab_size": 512, "multiple_of": 4, "max_seq_len": 512, "dropout": 0.05, "hidden_dim": 0, "window": 0} params 260,032 amp torch.float16 args {"mode": "train", "ckpt": "", "device": "cuda", "dim": 64, "layers": 5, "heads": 8, "kv": 4, "hidden": 0, "dropout": 0.05, "lr": 0.001, "wd": 0.01, "warmup": 1000, "iters": 100000, "seq": 128, "batch": 512, "amp": 1, "compile": 1, "seed": 1337, "log_every": 200, "eval_every": 5000, "eval_windows": 2000, "eval_window": 128, "final_windows": 0, "out": "runs/dense260k"} procs 3 
+15:30:02 == setup.log 50 data ready total 1,850,739,032 tokens == runs/dense260k.out config {"dim": 64, "n_layers": 5, "n_heads": 8, "n_kv_heads": 4, "vocab_size": 512, "multiple_of": 4, "max_seq_len": 512, "dropout": 0.05, "hidden_dim": 0, "window": 0} params 260,032 amp torch.float16 args {"mode": "train", "ckpt": "", "device": "cuda", "dim": 64, "layers": 5, "heads": 8, "kv": 4, "hidden": 0, "dropout": 0.05, "lr": 0.001, "wd": 0.01, "warmup": 1000, "iters": 100000, "seq": 128, "batch": 512, "amp": 1, "compile": 1, "seed": 1337, "log_every": 200, "eval_every": 5000, "eval_windows": 2000, "eval_window": 128, "final_windows": 0, "out": "runs/dense260k"} iter 200 loss 5.0375 lr 1.99e-04 562,706 tok/s procs 3 
+15:32:04 == setup.log 50 data ready total 1,850,739,032 tokens == runs/dense260k.out iter 2200 loss 1.7118 lr 1.00e-03 1,163,013 tok/s iter 2400 loss 1.7146 lr 1.00e-03 1,159,941 tok/s procs 3 
+15:34:06 == setup.log 50 data ready total 1,850,739,032 tokens == runs/dense260k.out iter 4200 loss 1.6308 lr 9.97e-04 1,138,090 tok/s iter 4400 loss 1.6283 lr 9.97e-04 1,137,289 tok/s procs 3 
+15:36:08 == setup.log 50 data ready total 1,850,739,032 tokens == runs/dense260k.out iter 6200 loss 1.5995 lr 9.93e-04 1,132,089 tok/s iter 6400 loss 1.6113 lr 9.93e-04 1,130,947 tok/s procs 3 
+15:38:11 == setup.log 50 data ready total 1,850,739,032 tokens == runs/dense260k.out iter 8400 loss 1.5863 lr 9.86e-04 1,128,904 tok/s iter 8600 loss 1.6088 lr 9.86e-04 1,129,254 tok/s procs 3 
+15:40:21 == setup.log 50 data ready total 1,850,739,032 tokens == runs/dense260k.out iter 10400 loss 1.6023 lr 9.78e-04 1,129,986 tok/s iter 10600 loss 1.5941 lr 9.77e-04 1,129,598 tok/s procs 3 
+15:42:23 == setup.log 50 data ready total 1,850,739,032 tokens == runs/dense260k.out iter 12600 loss 1.5908 lr 9.67e-04 1,130,020 tok/s iter 12800 loss 1.5644 lr 9.65e-04 1,130,906 tok/s procs 3 
+15:44:27 == setup.log 50 data ready total 1,850,739,032 tokens == runs/dense260k.out iter 14600 loss 1.5481 lr 9.54e-04 1,128,746 tok/s iter 14800 loss 1.5546 lr 9.53e-04 1,128,011 tok/s procs 3 
+15:46:30 == setup.log 50 data ready total 1,850,739,032 tokens == runs/dense260k.out iter 16600 loss 1.5646 lr 9.40e-04 1,128,714 tok/s iter 16800 loss 1.5517 lr 9.38e-04 1,129,086 tok/s procs 3 
+15:48:33 == setup.log 50 data ready total 1,850,739,032 tokens == runs/dense260k.out iter 18800 loss 1.5490 lr 9.22e-04 1,129,227 tok/s iter 19000 loss 1.5481 lr 9.21e-04 1,128,236 tok/s procs 3 
+15:50:47 == setup.log 50 data ready total 1,850,739,032 tokens == runs/dense260k.out iter 21000 loss 1.5423 lr 9.03e-04 1,128,027 tok/s iter 21200 loss 1.5502 lr 9.01e-04 1,127,921 tok/s procs 3 
+15:52:51 == setup.log 50 data ready total 1,850,739,032 tokens == runs/dense260k.out iter 23000 loss 1.5536 lr 8.83e-04 1,128,509 tok/s iter 23200 loss 1.5608 lr 8.81e-04 1,128,144 tok/s procs 3 
+15:54:54 == setup.log 50 data ready total 1,850,739,032 tokens == runs/dense260k.out eval iter 25000 val(w128) 1.3820 (2000 windows) best 1.3820 iter 25200 loss 1.5326 lr 8.60e-04 1,119,633 tok/s procs 3 
+15:56:57 == setup.log 50 data ready total 1,850,739,032 tokens == runs/dense260k.out iter 27200 loss 1.5390 lr 8.37e-04 1,101,007 tok/s iter 27400 loss 1.5363 lr 8.35e-04 1,096,583 tok/s procs 3 
+15:59:01 == setup.log 50 data ready total 1,850,739,032 tokens == runs/dense260k.out iter 29200 loss 1.5407 lr 8.13e-04 1,107,277 tok/s iter 29400 loss 1.5354 lr 8.10e-04 1,107,606 tok/s procs 3 
+16:01:17 == setup.log 50 data ready total 1,850,739,032 tokens == runs/dense260k.out iter 31400 loss 1.5397 lr 7.85e-04 1,108,649 tok/s iter 31600 loss 1.5465 lr 7.82e-04 1,108,840 tok/s procs 3 
+16:03:21 == setup.log 50 data ready total 1,850,739,032 tokens == runs/dense260k.out iter 33400 loss 1.5392 lr 7.58e-04 1,108,993 tok/s iter 33600 loss 1.5410 lr 7.55e-04 1,109,554 tok/s procs 3 
+16:05:25 == setup.log 50 data ready total 1,850,739,032 tokens == runs/dense260k.out iter 35400 loss 1.5153 lr 7.31e-04 1,107,293 tok/s iter 35600 loss 1.5128 lr 7.28e-04 1,106,704 tok/s procs 3 
+16:07:28 == setup.log 50 data ready total 1,850,739,032 tokens == runs/dense260k.out iter 37400 loss 1.5288 lr 7.02e-04 1,119,574 tok/s iter 37600 loss 1.5228 lr 6.99e-04 1,121,581 tok/s procs 3 
+16:09:41 == setup.log 50 data ready total 1,850,739,032 tokens == runs/dense260k.out iter 39800 loss 1.5352 lr 6.67e-04 1,126,756 tok/s iter 40000 loss 1.5263 lr 6.64e-04 1,127,157 tok/s procs 3 
+16:12:20 == setup.log 50 data ready total 1,850,739,032 tokens == runs/dense260k.out iter 42200 loss 1.5397 lr 6.30e-04 1,128,419 tok/s iter 42400 loss 1.5256 lr 6.27e-04 1,128,380 tok/s procs 3 
+16:14:29 == setup.log 50 data ready total 1,850,739,032 tokens == runs/dense260k.out iter 44600 loss 1.5433 lr 5.93e-04 1,128,602 tok/s iter 44800 loss 1.5332 lr 5.90e-04 1,127,736 tok/s procs 3 
+16:16:41 == setup.log 50 data ready total 1,850,739,032 tokens == runs/dense260k.out iter 46800 loss 1.5061 lr 5.59e-04 1,127,095 tok/s iter 47000 loss 1.5112 lr 5.55e-04 1,127,602 tok/s procs 3 
+16:18:50 == setup.log 50 data ready total 1,850,739,032 tokens == runs/dense260k.out iter 48800 loss 1.5346 lr 5.27e-04 1,127,220 tok/s iter 49000 loss 1.5146 lr 5.24e-04 1,128,189 tok/s procs 3 
+16:20:53 == setup.log 50 data ready total 1,850,739,032 tokens == runs/dense260k.out iter 51000 loss 1.5119 lr 4.92e-04 1,128,466 tok/s iter 51200 loss 1.5444 lr 4.89e-04 1,128,582 tok/s procs 3 
+16:23:04 == setup.log 50 data ready total 1,850,739,032 tokens == runs/dense260k.out iter 53200 loss 1.5258 lr 4.57e-04 1,127,065 tok/s iter 53400 loss 1.5126 lr 4.54e-04 1,128,165 tok/s procs 3 
+16:25:08 == setup.log 50 data ready total 1,850,739,032 tokens == runs/dense260k.out iter 55200 loss 1.5381 lr 4.26e-04 1,129,475 tok/s iter 55400 loss 1.5152 lr 4.23e-04 1,129,250 tok/s procs 3 
+16:27:24 == setup.log 50 data ready total 1,850,739,032 tokens == runs/dense260k.out iter 57400 loss 1.5079 lr 3.91e-04 1,128,738 tok/s iter 57600 loss 1.5300 lr 3.88e-04 1,128,868 tok/s procs 3 
+16:29:27 == setup.log 50 data ready total 1,850,739,032 tokens == runs/dense260k.out iter 59600 loss 1.5370 lr 3.58e-04 1,128,035 tok/s iter 59800 loss 1.5272 lr 3.55e-04 1,127,758 tok/s procs 3 
+16:31:30 == setup.log 50 data ready total 1,850,739,032 tokens == runs/dense260k.out iter 61600 loss 1.5322 lr 3.28e-04 1,127,720 tok/s iter 61800 loss 1.5209 lr 3.25e-04 1,127,951 tok/s procs 3 
+16:33:40 == setup.log 50 data ready total 1,850,739,032 tokens == runs/dense260k.out iter 63800 loss 1.5273 lr 2.95e-04 1,129,765 tok/s iter 64000 loss 1.5237 lr 2.92e-04 1,129,870 tok/s procs 3 
+16:35:43 == setup.log 50 data ready total 1,850,739,032 tokens == runs/dense260k.out iter 65800 loss 1.5052 lr 2.67e-04 1,128,997 tok/s iter 66000 loss 1.4924 lr 2.64e-04 1,129,509 tok/s procs 3 
+16:37:47 == setup.log 50 data ready total 1,850,739,032 tokens == runs/dense260k.out iter 67800 loss 1.5389 lr 2.39e-04 1,127,774 tok/s iter 68000 loss 1.5123 lr 2.36e-04 1,127,366 tok/s procs 3 
+16:39:51 == setup.log 50 data ready total 1,850,739,032 tokens == runs/dense260k.out eval iter 70000 val(w128) 1.3435 (2000 windows) best 1.3435 iter 70200 loss 1.5026 lr 2.07e-04 1,130,121 tok/s procs 3 
+16:41:56 == setup.log 50 data ready total 1,850,739,032 tokens == runs/dense260k.out iter 72000 loss 1.5066 lr 1.85e-04 1,127,349 tok/s iter 72200 loss 1.4985 lr 1.82e-04 1,127,774 tok/s procs 3 
+16:44:09 == setup.log 50 data ready total 1,850,739,032 tokens == runs/dense260k.out iter 74200 loss 1.4941 lr 1.58e-04 1,128,286 tok/s iter 74400 loss 1.5057 lr 1.56e-04 1,128,572 tok/s procs 3 
+16:46:13 == setup.log 50 data ready total 1,850,739,032 tokens == runs/dense260k.out iter 76400 loss 1.4945 lr 1.34e-04 1,128,500 tok/s iter 76600 loss 1.5110 lr 1.32e-04 1,127,417 tok/s procs 3 
+16:48:19 == setup.log 50 data ready total 1,850,739,032 tokens == runs/dense260k.out iter 78400 loss 1.5047 lr 1.13e-04 1,128,888 tok/s iter 78600 loss 1.5067 lr 1.11e-04 1,129,230 tok/s procs 3 
+16:50:24 == setup.log 50 data ready total 1,850,739,032 tokens == runs/dense260k.out iter 80400 loss 1.5032 lr 9.36e-05 1,129,291 tok/s iter 80600 loss 1.4977 lr 9.18e-05 1,129,236 tok/s procs 3 
+16:52:28 == setup.log 50 data ready total 1,850,739,032 tokens == runs/dense260k.out iter 82600 loss 1.4919 lr 7.43e-05 1,126,658 tok/s iter 82800 loss 1.4923 lr 7.27e-05 1,126,638 tok/s procs 3 
+16:54:41 == setup.log 50 data ready total 1,850,739,032 tokens == runs/dense260k.out iter 85000 loss 1.5301 lr 5.56e-05 1,122,984 tok/s eval iter 85000 val(w128) 1.3391 (2000 windows) best 1.3391 procs 3 
+16:56:45 == setup.log 50 data ready total 1,850,739,032 tokens == runs/dense260k.out iter 86800 loss 1.5191 lr 4.32e-05 1,097,002 tok/s iter 87000 loss 1.5026 lr 4.20e-05 1,099,981 tok/s procs 3 
+16:58:48 == setup.log 50 data ready total 1,850,739,032 tokens == runs/dense260k.out iter 88800 loss 1.5188 lr 3.13e-05 1,106,944 tok/s iter 89000 loss 1.4836 lr 3.02e-05 1,108,160 tok/s procs 3 
+17:00:52 == setup.log 50 data ready total 1,850,739,032 tokens == runs/dense260k.out iter 90800 loss 1.5157 lr 2.12e-05 1,109,304 tok/s iter 91000 loss 1.5229 lr 2.03e-05 1,109,985 tok/s procs 3 
+17:02:54 == setup.log 50 data ready total 1,850,739,032 tokens == runs/dense260k.out iter 93000 loss 1.5080 lr 1.23e-05 1,109,422 tok/s iter 93200 loss 1.4896 lr 1.16e-05 1,109,621 tok/s procs 3 
+17:05:04 == setup.log 50 data ready total 1,850,739,032 tokens == runs/dense260k.out eval iter 95000 val(w128) 1.3378 (2000 windows) best 1.3378 iter 95200 loss 1.5197 lr 5.79e-06 1,106,536 tok/s procs 3 
+17:07:07 == setup.log 50 data ready total 1,850,739,032 tokens == runs/dense260k.out iter 97000 loss 1.4922 lr 2.27e-06 1,122,196 tok/s iter 97200 loss 1.5023 lr 1.97e-06 1,120,897 tok/s procs 3 
+17:09:10 == setup.log 50 data ready total 1,850,739,032 tokens == runs/dense260k.out iter 99200 loss 1.4911 lr 1.62e-07 1,127,726 tok/s iter 99400 loss 1.5115 lr 9.09e-08 1,127,594 tok/s procs 3 
+17:11:12 == setup.log 50 data ready total 1,850,739,032 tokens == runs/dense260k.out iter 99800 loss 1.4948 lr 1.02e-08 1,127,941 tok/s iter 100000 loss 1.5217 lr 2.52e-13 1,127,648 tok/s procs 3 
+17:13:14 == setup.log data ready total 1,850,739,032 tokens ALL_DONE == runs/dense260k.out final val(w0) 3.2108 over all 72839 val windows, params 260,032 DONE procs 1 
+-rw-r--r--@ 1 user  staff  3179463 23 Ara 17:13 runs/colab/dense260k_last.pt
+[colab] Stopping session 'esp_t4'...
+[colab] Session terminated.
+17:13:29 stopped session

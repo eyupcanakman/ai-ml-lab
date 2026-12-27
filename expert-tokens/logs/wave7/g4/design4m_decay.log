@@ -1,0 +1,40 @@
+config ChainCfg(V=16384 d=64 layers=4 mlp=160 experts C=2048x2048 heads=4 k=1 h_exp=2 dk=16 topn=8 pointers=False keys_server=True repeat_penalty=1.0 decay=0.5 passes 12..32 window=0 ragged_every=4 bal=0.01/8 W=1024 | device 1,210,952 fetched/pass 1,536 size at 12 passes 1,229,384, at 32 1,260,104, bank 1,610,612,736)  params per model 1,611,856,456  models 1
+model 0: chained tiny remote experts 4 layers, MLP 160, last layer looped (passes 12..32): bank 2048x2048=4,194,304, 4 heads x 1 picks per pass, hidden 2, no pointers, keys on server, repeat penalty 1, exits uniform, gradient through all passes, ragged every 4, sparse bank updates, lr 0.015, seed 0
+/content/te7/te_train.py:527: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  train = torch.from_numpy(np.load(f"{a.data}/{unit}_train.npy",
+data: train 3,000,000,000 bytes, val 4,615,962 bytes
+resumed from /content/drive/MyDrive/te7/design4m_decay.pt.part at step 5722
+saved stable checkpoint /content/drive/MyDrive/te7/design4m_decay.pt.stable5722.part
+step 5750 11820 ms | train byte (router chains) 4.713 | cand 0.000 | router 0.020 | passes 0.00 | T 22.1
+step 5800 6583 ms | train byte (router chains) 4.704 | cand 0.000 | router 0.020 | passes 0.00 | T 22.4
+step 5850 6462 ms | train byte (router chains) 4.709 | cand 0.000 | router 0.020 | passes 0.00 | T 22.2
+step 5900 6341 ms | train byte (router chains) 4.696 | cand 0.000 | router 0.020 | passes 0.00 | T 22.2
+step 5950 6289 ms | train byte (router chains) 4.664 | cand 0.000 | router 0.020 | passes 0.00 | T 22.0
+step 6000 6271 ms | train byte (router chains) 4.676 | cand 0.000 | router 0.020 | passes 0.00 | T 21.9
+eval step 6000 model 0 val 4.5875 bpb 1.5376 passes 0.00 used 1870742/4194304 (>0.1%: 0) | after passes 12:1.5363 16:1.5350 32:1.5376
+eval took 4.7s over 256 windows
+step 6050 6294 ms | train byte (router chains) 4.650 | cand 0.000 | router 0.020 | passes 0.00 | T 21.9
+step 6100 6588 ms | train byte (router chains) 4.657 | cand 0.000 | router 0.020 | passes 0.00 | T 22.1
+step 6150 6156 ms | train byte (router chains) 4.636 | cand 0.000 | router 0.020 | passes 0.00 | T 22.8
+step 6200 6181 ms | train byte (router chains) 4.633 | cand 0.000 | router 0.020 | passes 0.00 | T 22.0
+step 6250 6181 ms | train byte (router chains) 4.654 | cand 0.000 | router 0.020 | passes 0.00 | T 22.5
+step 6300 6197 ms | train byte (router chains) 4.649 | cand 0.000 | router 0.020 | passes 0.00 | T 21.8
+step 6350 6256 ms | train byte (router chains) 4.638 | cand 0.000 | router 0.020 | passes 0.00 | T 22.0
+step 6400 6192 ms | train byte (router chains) 4.630 | cand 0.000 | router 0.020 | passes 0.00 | T 21.5
+step 6450 6151 ms | train byte (router chains) 4.606 | cand 0.000 | router 0.020 | passes 0.00 | T 22.6
+step 6500 6146 ms | train byte (router chains) 4.590 | cand 0.000 | router 0.020 | passes 0.00 | T 21.6
+eval step 6500 model 0 val 4.5164 bpb 1.5138 passes 0.00 used 2302991/4194304 (>0.1%: 0) | after passes 12:1.5137 16:1.5121 32:1.5138
+eval took 4.7s over 256 windows
+step 6550 6175 ms | train byte (router chains) 4.587 | cand 0.000 | router 0.020 | passes 0.00 | T 22.2
+step 6600 6274 ms | train byte (router chains) 4.588 | cand 0.000 | router 0.020 | passes 0.00 | T 22.1
+step 6650 6194 ms | train byte (router chains) 4.579 | cand 0.000 | router 0.020 | passes 0.00 | T 21.8
+step 6700 6224 ms | train byte (router chains) 4.574 | cand 0.000 | router 0.020 | passes 0.00 | T 22.2
+final step 6732 model 0 val 4.4879 bpb 1.4940 passes 0.00 used 3024030/4194304 (>0.1%: 0) | after passes 12:1.4945 16:1.4926 32:1.4940
+final took 37.3s over 2048 windows
+select step 6732 model 0 val 4.4847 bpb 1.4834 passes 0.00 used 2752667/4194304 (>0.1%: 0) | after passes 12:1.4839 16:1.4821 32:1.4834
+select took 20.6s over 1129 windows
+RESULTS [{"model": 0, "name": "chained tiny remote experts 4 layers, MLP 160, last layer looped (passes 12..32): bank 2048x2048=4,194,304, 4 heads x 1 picks per pass, hidden 2, no pointers, keys on server, repeat penalty 1, exits uniform, gradient through all passes, ragged every 4, sparse bank updates, lr 0.015, seed 0", "step": 6732, "val_nats_per_byte": 4.48787, "mean_passes": 0.0, "experts_used": 3024030, "experts_over_0.1pct": 0, "frozen_nonfinite": false, "val_bits_per_byte": 1.49402, "val_at_passes": {"12": 1.4945, "16": 1.49263, "32": 1.49402}, "select": 4.48468, "select_val_bits_per_byte": 1.48344, "select_val_at_passes": {"12": 1.48394, "16": 1.48209, "32": 1.48344}, "mean_gate_on_noise": 1.0}]
+steady 6424.8 ms/step over 1010 steps
+peak memory 74.72 GB
+
+done: design4m_decay 1 models, best val 4.4879

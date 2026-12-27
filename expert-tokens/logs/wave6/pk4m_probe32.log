@@ -1,0 +1,20 @@
+config PkCfg(V=16384 d=64 layers=4 mlp=160 pk_layers=[3] experts C=2048x2048 heads=4 k=4 h_exp=2 dk=16 topn=8 bal=0.01 W=1024 shared bank | device 1,243,712 fetched/byte 6,144 inference size 1,249,856 bank 1,610,612,736)  params per model 1,611,856,448  models 1
+model 0: tiny remote experts 4 layers, MLP 160, layers 3: bank 2048x2048=4,194,304, 4 heads x 4 picks, hidden 2, product keys (dk 16, top 8), decay only used experts, sparse bank updates (picked rows only), one bank shared by all pk layers, lr 0.03, k 4, passes 1, margin 0.02, seed 0
+/content/te6/te_train.py:356: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  train = torch.from_numpy(np.load(f"{a.data}/{unit}_train.npy",
+data: train 20,000,000,000 bytes, val 4,615,962 bytes
+step 1 0 ms | train byte (router chains) 10.226 | cand 0.000 | router 0.021 | passes 0.00
+saved stable checkpoint /content/te6/probe_pk4m.pt.stable25.part
+final step 30 model 0 val 8.7528 bpb 3.1353 passes 0.00 used 1320/4194304 (>0.1%: 120)
+final took 0.1s over 16 windows
+final-ema0.999 step 30 model 0 val 8.9006 bpb 3.1883 passes 0.00 used 2145/4194304 (>0.1%: 140)
+final-ema0.999 took 0.0s over 16 windows
+select step 30 model 0 val 8.7851 bpb 2.7591 passes 0.00 used 1433/4194304 (>0.1%: 122)
+select took 0.0s over 16 windows
+select_ema0.999 step 30 model 0 val 8.9300 bpb 2.8046 passes 0.00 used 2253/4194304 (>0.1%: 143)
+select_ema0.999 took 0.0s over 16 windows
+RESULTS [{"model": 0, "name": "tiny remote experts 4 layers, MLP 160, layers 3: bank 2048x2048=4,194,304, 4 heads x 4 picks, hidden 2, product keys (dk 16, top 8), decay only used experts, sparse bank updates (picked rows only), one bank shared by all pk layers, lr 0.03, k 4, passes 1, margin 0.02, seed 0", "step": 30, "val_nats_per_byte": 8.75278, "mean_passes": 0.0, "experts_used": 1320, "experts_over_0.1pct": 120, "frozen_nonfinite": false, "val_bits_per_byte": 3.13532, "val_ema0.999": 8.90063, "select": 8.78512, "select_ema0.999": 8.92996, "mean_gate_on_noise": 1.0}]
+steady 0.0 ms/step over 0 steps
+peak memory 37.79 GB
+
+done: pk4m 1 models, best val 8.7528

@@ -1,0 +1,20 @@
+config ChainCfg(V=16384 d=64 layers=4 mlp=160 experts C=2048x2048 heads=4 k=1 h_exp=2 dk=16 topn=8 pointers=False keys_server=True repeat_penalty=1.0 decay=0.5 passes 12..32 window=0 ragged_every=4 bal=0.01/8 W=1024 | device 1,227,336 fetched/pass 1,536 size at 12 passes 1,245,768, at 32 1,276,488, bank 1,610,612,736)  params per model 1,611,872,840  models 1
+model 0: chained tiny remote experts 4 layers, MLP 160, last layer looped (passes 12..32): bank 2048x2048=4,194,304, 4 heads x 1 picks per pass, hidden 2, no pointers, keys on server, repeat penalty 1, exits uniform, gradient through all passes, ragged every 4, sparse bank updates, lr 0.015, seed 0
+/content/te7/te_train.py:551: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  train = torch.from_numpy(np.load(f"{a.data}/{unit}_train.npy",
+data: train 3,000,000,000 bytes, val 4,615,962 bytes
+resume: ob not in checkpoint, kept at init
+resumed from /content/drive/MyDrive/te7/design4m_rfix.pt.part at step 3500
+step 3550 6633 ms | train byte (router chains) 4.559 | cand 0.000 | router 0.022 | passes 0.00 | T 22.0
+step 3600 6650 ms | train byte (router chains) 4.570 | cand 0.000 | router 0.022 | passes 0.00 | T 22.4
+step 3650 6635 ms | train byte (router chains) 4.571 | cand 0.000 | router 0.022 | passes 0.00 | T 22.4
+step 3700 6631 ms | train byte (router chains) 4.583 | cand 0.000 | router 0.022 | passes 0.00 | T 21.9
+step 3750 6629 ms | train byte (router chains) 4.558 | cand 0.000 | router 0.022 | passes 0.00 | T 22.1
+step 3800 6642 ms | train byte (router chains) 4.560 | cand 0.000 | router 0.022 | passes 0.00 | T 22.0
+step 3850 6635 ms | train byte (router chains) 4.542 | cand 0.000 | router 0.022 | passes 0.00 | T 22.1
+step 3900 6634 ms | train byte (router chains) 4.550 | cand 0.000 | router 0.022 | passes 0.00 | T 21.9
+step 3950 6646 ms | train byte (router chains) 4.534 | cand 0.000 | router 0.022 | passes 0.00 | T 21.9
+step 4000 6643 ms | train byte (router chains) 4.543 | cand 0.000 | router 0.022 | passes 0.00 | T 21.8
+eval step 4000 model 0 val 4.4800 bpb 1.5016 passes 0.00 used 805502/4194304 (>0.1%: 85) | after passes 12:1.5052 16:1.4994 32:1.5016
+eval took 4.7s over 256 windows
+health step 4000 {"step": 4000, "gate_scale": [6.63, 6.922, 6.793, 5.61], "gate_offset": [-3.21, -3.202, -3.084, -3.699], "q_top_energy": [[0.662, 0.528], [0.637, 0.484], [0.682, 0.544], [0.654, 0.609]], "keys": {"ka": {"twins_0.99": 574, "mean_pair_cos": 0.454, "row_rms": [1.0, 1.0, 1.0]}, "kb": {"twins_0.99": 412, "mean_pair_cos": 0.111, "row_rms": [1.0, 1.0, 1.0]}}, "gains_min_max_neg": {"nf": [0.241, 0.841, 0], "a0n": [0.69, 2.043, 0], "m0n": [0.896, 2.545, 0], "a1n": [0.943, 3.38, 0], "m1n": [1.049, 1.898, 0], "a2n": [1.684, 3.263, 0], "m2n": [1.154, 2.66, 0], "a3n": [0.151, 1.375, 0], "m3n": [-0.233, 0.646, 4]}, "out_bias": [0.143, -1.3, 0.716], "bank": {"row_rms_med_p1_p99": [0.1624, 0.1225, 0.2277], "sqrt_v_median": 1.43e-08}, "heads": [{"gate_at_pass": {"1": 0.997, "4": 0.985, "8": 0.924, "16": 0.733, "32": 0.557}, "distinct": 37060, "top1_share": 0.0102, "top100_share": 0.2913, "a_rows": 1912, "b_rows": 1670}, {"gate_at_pass": {"1": 0.997, "4": 0.983, "8": 0.93, "16": 0.763, "32": 0.605}, "distinct": 37224, "top1_share": 0.0188, "top100_share": 0.3453, "a_rows": 1859, "b_rows": 1647}, {"gate_at_pass": {"1": 0.997, "4": 0.985, "8": 0.933, "16": 0.755, "32": 0.577}, "distinct": 40110, "top1_share": 0.0108, "top100_share": 0.2636, "a_rows": 1928, "b_rows": 1788}, {"gate_at_pass": {"1": 0.989, "4": 0.958, "8": 0.858, "16": 0.632, "32": 0.453}, "distinct": 29466, "top1_share": 0.0106, "top100_share": 0.2941, "a_rows": 1726, "b_rows": 1289}], "state_rms_and_max_dim_after_pass": {"1": [3.39, 12.58], "8": [3.97, 17.78], "32": [4.91, 23.23]}}

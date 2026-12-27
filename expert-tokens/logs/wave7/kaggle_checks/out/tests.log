@@ -1,0 +1,15 @@
+ok test_chain_accounting
+ok test_chain_balance_counts_running_tokens
+ok test_chain_cuda_autocast_matches_reference
+cuda autocast check ok
+ok test_chain_dense_arms_and_eval_script
+ok test_chain_head_ce_matches_plain
+ok test_chain_masked_remote_matches_full
+ok test_chain_one_pass_gradients_match_pk
+ok test_chain_one_pass_matches_pk
+ok test_chain_pointer_gradient
+ok test_chain_ragged_and_causal
+ok test_chain_resume_matches_straight_run
+ok test_chain_trainer_sparse_bank_matches_sparse_adam
+ok test_chain_window_values_and_gradients
+CHAIN TESTS OK

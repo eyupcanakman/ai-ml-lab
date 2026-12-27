@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A 33.8M-parameter language model on a plain ESP32 at 29 tokens per second, with 222K on the chip and 33.5M of experts over WiFi</title>
+<meta name="description" content="A language model that runs on a plain ESP32 and fetches 256 small experts per word piece from a row server over home WiFi, in one request. Measured on the real board: faster than stories260K, with much lower loss than a dense model twice its size.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='4' width='24' height='24' rx='3' fill='%230f3b2c' stroke='%23d6ae52' stroke-width='2.5'/%3E%3Crect x='10' y='12' width='12' height='10' fill='%23b9bdb5'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <a class="me" href="/">Eyüp Can Akman · Lab</a>
+  <h1>A 33.8M-parameter language model on a plain ESP32 at 29 tokens per second, with 222K on the chip and 33.5M of experts over WiFi</h1>
+  <p class="lede">The chip holds 222 thousand parameters. The other 33.5 million sit on a home server as 262,144 tiny experts. For every word piece it writes, the chip sends one request for 256 of them and keeps working while
+    the reply travels. Each word piece uses about 255 thousand parameters, the chip's own plus the 256 experts it fetched. The server only looks rows up, and all the math happens on the chip. Here your browser plays both, and each reply takes about as long as the WiFi setting you choose.</p>
+  <p class="meta-links">December 23 to 27, 2026 · <a href="https://github.com/eyupcanakman/ai-ml-lab/tree/main/esp32">Code</a> · <a href="https://huggingface.co/eyupcanakman/esp32-experts-33m">Weights</a> · <a href="#path">How it was built</a></p>
+</header>
+
+<main>
+  <p class="swipe">Scroll the drawing sideways to see the row server.</p>
+  <section class="rig" aria-label="Live link between the chip and the row server">
+    <svg id="link" viewBox="0 0 1000 380" role="img" aria-labelledby="linkTitle">
+      <title id="linkTitle">The ESP32 runs its five layers in order. After layer 1 it sends one request over WiFi, through the router and a cable, to the row server, naming 64 experts for each of layers 2 to 5. Ticks mark the experts each layer picked.</title>
+    </svg>
+    <div id="tip" class="tip" role="tooltip" hidden></div>
+    <p class="link-msg" id="linkMsg" aria-live="off"></p>
+    <p class="est-line" id="estLine"></p>
+    <p class="link-note">The row server runs on the same machine. Its expert bank sits in this browser's local
+      database, so a lookup is instant. Each reply is held back for a random time around the WiFi setting below, which is the only simulated part. The tokens are computed for real. Stories stop at 160 word pieces.</p>
+  </section>
+
+  <section class="console">
+    <div class="race">
+      <div class="serial" aria-live="polite">
+        <div class="serial-bar"><span>Experts over WiFi, loss 0.845</span><span id="status">Loading the chip's flash...</span></div>
+        <pre id="out"></pre>
+      </div>
+      <div class="serial rival" aria-live="off">
+        <div class="serial-bar"><span>Dense 557K, loss 1.116</span><span class="rival-note">all on the chip, no WiFi</span></div>
+        <pre id="outD"></pre>
+      </div>
+    </div>
+    <dl class="stats">
+      <div class="tps"><dt>Experts, tokens per second</dt><dd id="sRate">-</dd></div>
+      <div class="tps rival"><dt>Dense 557K, tokens per second</dt><dd id="dRate">-</dd></div>
+      <div><dt>Tokens written</dt><dd id="sTok">0</dd></div>
+      <div><dt>Time waiting for WiFi</dt><dd id="sWait">-</dd></div>
+      <div><dt>Fetched per token</dt><dd id="sBytes">-</dd></div>
+      <div><dt>Last reply</dt><dd id="sRtt">-</dd></div>
+      <div><dt>Fetched in total</dt><dd id="sTotal">0 KB</dd></div>
+    </dl>
+  </section>
+
+  <form class="controls" id="form">
+    <label class="prompt">Start of the story
+      <input id="prompt" value="Once upon a time" maxlength="120" autocomplete="off">
+    </label>
+    <label class="temp">Randomness <output id="tempOut">0.8</output>
+      <input id="temp" type="range" min="0" max="1.5" step="0.1" value="0.8">
+    </label>
+    <label class="lag">WiFi reply time
+      <select id="lag">
+        <option value="11">Quiet, average 11 ms</option>
+        <option value="15" selected>Evening, average 15 ms</option>
+        <option value="20">Daytime, average 20 ms</option>
+        <option value="40">Weak signal, average 40 ms</option>
+        <option value="100">Very poor, average 100 ms</option>
+      </select>
+    </label>
+    <div class="checks">
+      <label class="slow"><input id="slow" type="checkbox"> Slow motion</label>
+    </div>
+    <button id="go" type="submit" disabled>Write a story</button>
+  </form>
+  <p class="real-note">What is real in this demo. Your browser runs the firmware's steps with the board's own
+    weights and writes the same tokens the real ESP32 writes for the same start and random draws. The chip's 30.7 ms
+    per token is the board's measured time. Only the WiFi reply time is simulated, drawn at random around the setting
+    you pick. <a href="#real">More on this below.</a></p>
+
+  <section class="explain">
+    <h2>What happens for every word</h2>
+    <ol class="steps">
+      <li>The chip keeps the last 128 word pieces of the story in RAM and runs the first layer by itself.</li>
+      <li>From the state after layer 1 it picks experts for all four expert layers at once. Each expert layer
+        has 2 × 256 short keys, and a pair of keys names one of 65,536 experts. Finding the best 64 takes 512
+        comparisons per layer. These are product keys (Lample et al., 2019). One-unit experts picked by product keys are the PEER layer (Xu Owen He, 2024, "Mixture of A Million Experts"). This project fetches them over a network.</li>
+      <li>One request goes to the server with all 256 expert numbers. The reply is their rows, 68 bytes each in
+        4-bit numbers, about 17 KB in total. While it travels the chip runs layer 2's attention, which needs no
+        rows.</li>
+      <li>An expert is a single hidden unit, so its rows are one vector to multiply with and one to add back,
+        scaled by how well its keys matched.</li>
+      <li>After the last layer the chip picks the next word piece out of 512, prints it and goes around again.</li>
+    </ol>
+    <h2>The result</h2>
+    <p>A plain ESP32 has about 300 KB of RAM and a few MB of flash. The best-known model that runs on it is
+      stories260K. Moving most of the knowledge to a server on the same WiFi lets the chip keep its small size
+      while the model grows. The goal was a model that beats a dense model twice its size and still writes at
+      least as fast as stories260K on the same chip, with the same firmware and context. Lower loss is better.</p>
+    <div class="table-wrap"><table class="scores">
+      <thead><tr><th>Model</th><th class="num">On the chip</th><th class="num">Fetched per piece</th><th class="num">Loss</th><th class="num">Board, int8</th><th class="num">Board, fp32</th></tr></thead>
+      <tbody>
+        <tr><td>stories260K (published)</td><td class="num">260K</td><td class="num">none</td><td class="num">1.303</td><td class="num">28.0 tok/s</td><td class="num">16.8 tok/s</td></tr>
+        <tr><td>Our dense, same size</td><td class="num">260K</td><td class="num">none</td><td class="num">1.333</td><td class="num">-</td><td class="num">-</td></tr>
+        <tr><td>Our dense, twice the size</td><td class="num">557K</td><td class="num">none</td><td class="num">1.116</td><td class="num">15.75 tok/s</td><td class="num">not measured</td></tr>
+        <tr><td>Experts, 4 round trips</td><td class="num">260K</td><td class="num">33 KB</td><td class="num">0.828</td><td class="num">-</td><td class="num">-</td></tr>
+        <tr class="this"><td>Experts, 1 request (this page)</td><td class="num">222K</td><td class="num">17 KB</td><td class="num">0.835</td><td class="num">29.1 tok/s</td><td class="num">18.1 tok/s</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Loss is the average cross-entropy on the TinyStories validation text, each position seeing
+      the last 128 word pieces. All models were trained the same way for 6.5 billion tokens. "Experts, 4 round trips" sends one request per expert layer instead of one per token.</p>
+    <p class="note">The chip's number formats (4-bit expert rows, int8 weights and keys) add 0.010, so the board
+      writes at 0.845. Speeds are 256 tokens on an ESP32-WROOM-32, the two models run alternately for five rounds.
+      The int8 numbers come from a quiet evening network. In the daytime the same weights ran about 1 token per
+      second slower, level with stories260K. In fp32 the model is 8% faster than stories260K in fp32, day or evening.</p>
+
+    <p>I fixed the goal before building anything. Beat the loss of a dense model twice the chip size, and match
+      the speed of the best-known model for this chip, in 8-bit and in 32-bit numbers. Both versions made it, the
+      32-bit one by 8% and the 8-bit one by 3.6%.</p>
+    <h2>What existed before</h2>
+<div class="table-wrap"><table class="scores text">
+  <thead><tr><th>Project</th><th>Chip</th><th>Model</th><th class="num">Speed</th></tr></thead>
+  <tbody>
+    <tr><td><a href="https://github.com/JosephBiefed1/ESP32_LLM">ESP32_LLM</a> (JosephBiefed1)</td><td>plain ESP32</td><td>stories260K, fp32, two cores</td><td class="num">11.1 tok/s published, 16.56 on our board</td></tr>
+    <tr><td><a href="https://github.com/dellisankar508/esp32-ple">esp32-ple</a> (dellisankar508)</td><td>plain ESP32, no PSRAM</td><td>4.4M, one 216-byte table row per token from flash, TinyStories</td><td class="num">15.9 tok/s</td></tr>
+    <tr><td><a href="https://github.com/bertaye/wifi-llm">wifi-llm</a> (bertaye)</td><td>plain ESP32</td><td>stories15M streamed whole over WiFi</td><td class="num">about 0.15 tok/s</td></tr>
+    <tr><td><a href="https://github.com/slvDev/esp32-ai">esp32-ai</a> (slvDev)</td><td>ESP32-S3 with 8 MB PSRAM, 16 MB flash</td><td>28.9M stored (559K core, 25M table in flash), offline</td><td class="num">9.88 tok/s</td></tr>
+    <tr><td><a href="https://github.com/justinmclean/esp32-ai/tree/main/firmware/esp32_tinymoe">TinyMoE</a> (justinmclean)</td><td>ESP32-S3 with 8 MB PSRAM, SD card</td><td>100M mixture of experts, 80 experts on the SD card, about 34M used per token</td><td class="num">about 2 s per token</td></tr>
+  </tbody>
+</table></div>
+<p>esp32-ai and esp32-ple keep most of their numbers in flash and read only a few rows per token, about 450 and
+      216 bytes, picked by the token's id. That needs no network. TinyMoE is closer to this design. A router picks
+      experts for each token and a second core loads them from the SD card.</p>
+    <p>Here the rows are picked by the model's state, so the same word gets different experts in different
+      sentences. That costs routing work and 17 KB per token, which is why the bank lives on a server.</p>
+    <p>I found no other project that fetches only the experts it needs over a network. wifi-llm and
+      <a href="https://github.com/Zengxiang4135/esp32-s3-qwen-0.5b">esp32-s3-qwen-0.5b</a> also stream weights over WiFi, but they send the
+      whole model for every token (327 s per token for Qwen2.5-0.5B on an ESP32-S3). <a href="https://github.com/ahmedbarakat207/espllm">espllm</a>
+      runs a mixture of experts on a plain ESP32 with all experts in flash.</p>
+    <p>A
+      <a href="https://jurnal.unpad.ac.id/ijmt/article/view/72405">2026 systematic review</a> of language models on
+      ESP32-class chips covers ten studies, and none of them does it either. I searched GitHub, Reddit, Google, Bing and
+      arXiv in December 2026, so this is what I found, not proof that nothing else exists.</p>
+    <p>Per character, esp32-ai's validation loss is about 0.58 nats and this model's 0.40. It holds out part of its
+      own training slice instead of the official split, so the gap is approximate.</p>
+
+<h2 id="path">The path</h2>
+<ol class="path">
+  <li><span class="when">Dec 23</span><strong>Baselines first.</strong> Two dense models trained with the llama2.c
+    recipe for 6.5 billion tokens. The 260K one reached loss 1.333 and the 557K one 1.116. The published stories260K
+    scores 1.303 on the same windows. The 557K model became the loss to beat.</li>
+  <li><span class="when">Dec 24</span><strong>One layer of experts, and a collapse.</strong> The first expert
+    model replaced one feed-forward layer with a 65,536-expert bank, 256 experts per token. At step 33,000 its routing collapsed. A few keys grew huge and won for every token, then the loss went to NaN. Scoring by
+    angle instead of raw dot product (keys and queries normalized, with a learned temperature) fixed it. The
+    rerun reached 0.987, already far below 1.116.</li>
+  <li><span class="when">Dec 24</span><strong>More layers beat more experts.</strong> Short screens (10,000 steps of a
+    100,000-step schedule, so every arm sees the same learning-rate curve) compared 2, 3 and 4 expert layers
+    with 64 or 128 experts each. Every multi-layer arm beat the single layer by more than 0.09. Doubling the experts per layer added only 0.003 to 0.010. Four layers of 64, trained fully, reached 0.828.</li>
+  <li><span class="when">Dec 25</span><strong>The real board.</strong> The firmware, a plain C port with int8 weights,
+    first ran in the Wokwi simulator and then on an ESP32-WROOM-32, where it wrote 17.9 tok/s with the expert rows read from its own flash. On the same board, ESP32_LLM ran 16.56 tok/s and stories260K in our firmware 26.4, which became the speed bar. Later firmware changes made stories260K faster too, and the bar was measured again at 28.04. Over WiFi, with four requests per token, the model ran 10.8 tok/s.</li>
+  <li><span class="when">Dec 25-26</span><strong>One request instead of four.</strong> Each layer needed its own round
+    trip, because its experts depended on the layer before. Routing all four layers from the state after layer
+    1 needs one request and cost nothing in loss (0.989 with one request against 1.001 with four, at 10,000 steps). Over TCP it was slower at first, because lost packets stalled replies for up to two seconds.</li>
+  <li><span class="when">Dec 26</span><strong>Firmware speed work.</strong> Each step below was measured on the board,
+    every run matching the reference token for token.
+    <div class="table-wrap"><table class="scores text">
+      <thead><tr><th>Change</th><th class="num">tok/s</th></tr></thead>
+      <tbody>
+        <tr><td>one request over TCP</td><td class="num">8.7</td></tr>
+        <tr><td>16-bit attention cache (frees 80 KB of RAM for WiFi)</td><td class="num">14.3</td></tr>
+        <tr><td>larger TCP window</td><td class="num">16.6</td></tr>
+        <tr><td>int8 keys, WiFi pinned to the second core</td><td class="num">18.6</td></tr>
+        <tr><td>UDP datagrams with resend of missing chunks</td><td class="num">20.0</td></tr>
+        <tr><td>4-bit expert rows (68 bytes instead of 132)</td><td class="num">21.9</td></tr>
+        <tr><td>smaller dense part (64 hidden units), keys copied into RAM</td><td class="num">28.0-28.3</td></tr>
+      </tbody>
+    </table></div></li>
+  <li><span class="when">Dec 26-27</span><strong>The final run.</strong> Four expert layers of 64, dense part of 64,
+    one request per token, 100,000 steps on a Colab T4. The machine was lost near step 83,000, and training resumed exactly from the 80,000-step checkpoint on a new one. Final loss 0.835, 0.845 with the board's formats.</li>
+  <li><span class="when">Dec 27</span><strong>Closing the last lever.</strong> Sending the request even earlier, before
+    layer 1, would hide the whole reply. It cost 0.12 in loss at 10,000 steps (1.130 against 1.011), far more than
+    the speed is worth, so I dropped it.</li>
+</ol>
+
+<h2>Problems on the road</h2>
+<ul class="plain">
+  <li>The routing collapse from Dec 24. Since then the trainer stops when the loss diverges and keeps the best
+    checkpoint.</li>
+  <li>Wokwi got the tokens right but ran 7 to 8 times slower than the real board, so none of its timings are
+    used.</li>
+  <li>I flashed the firmware once with the flash mode forced to QIO and the board went into a boot loop. The
+    bootloader has to stay in DIO and switch on its own. One of the two boards then stopped answering on USB
+    until I unplugged it.</li>
+  <li>With WiFi running there is about 40 KB of RAM left, and most of the firmware bugs came from that. A 16 KB
+    reserve instead of 32 slowed WiFi to 2-3 tok/s. Copying the keys into instruction RAM looked free, but that RAM
+    comes out of the same pool. Before the 16-bit attention cache, one boot in three failed.</li>
+  <li>Over TCP a single lost packet held up the whole reply while it was retransmitted. I moved to UDP and
+    resend only the missing chunks after 15 ms of silence. About 2% of datagrams get lost on this network.</li>
+  <li>Kaggle's T4 trained the first model at 164K tokens per second, Colab's at about 210K. Colab's bigger GPUs
+    often had no capacity for hours, and only one GPU session can run at a time. Colab's command-line tool also
+    fails without an error on large uploads, so checkpoints go up in 40 MB pieces and each piece is checked by size
+    and checksum.</li>
+  <li>When the final run's machine stopped answering, Claude Code read two misleading signs as proof it was
+    dead and deleted it. The command-line tool had dropped the session and an unauthenticated request had timed
+    out. The machine may have been fine. The run lost about 3,000 steps and resumed from its last checkpoint. Now
+    a session counts as gone only after repeated checks through the official API, and nothing gets deleted without
+    asking me.</li>
+  <li>In the daytime the 2.4 GHz channel is busier and the same weights run about 1 tok/s slower. That whole
+    gap is time spent waiting for the first layer's rows.</li>
+</ul>
+
+<h2>What it ran on</h2>
+<div class="table-wrap"><table class="scores text ran">
+  <thead><tr><th>What</th><th>Used for</th></tr></thead>
+  <tbody>
+    <tr><td>Colab, T4</td><td>most of the training, including the 260K dense baseline, the single-layer expert run, the 4 × 128 run, the
+      one-request and fast-design screens, and the final run (209K tokens per second, on two machines after the first was lost)</td></tr>
+    <tr><td>Colab, A100 40 GB</td><td>the Goal 2 screening run, in progress</td></tr>
+    <tr><td>Kaggle, T4 (free)</td><td>the first expert run (the one that collapsed), the 557K dense baseline, the multi-layer
+      screens on two T4s at once, and the 4 × 64 run (11.2 hours, under Kaggle's 12-hour limit)</td></tr>
+    <tr><td>Mac, Apple M5 Pro</td><td>data checks, scoring the board's number formats, firmware builds, and the row server, wired to the router. No training.</td></tr>
+    <tr><td>2 × ESP32-WROOM-32</td><td>every speed number on this page, all from one board</td></tr>
+    <tr><td>Home router</td><td>the link between board and server, 2.4 GHz, channel 1, 20 MHz</td></tr>
+    <tr><td>Wokwi simulator</td><td>the first check that the firmware writes the right tokens, before the real board</td></tr>
+    <tr><td>Hetzner server</td><td>this site and the browser demo</td></tr>
+    <tr><td>Claude Code, Gemini</td><td>code, experiments and these pages with Claude Code, plans and results reviewed by Gemini</td></tr>
+  </tbody>
+</table></div>
+
+    <h2>What I learned</h2>
+<ul class="plain">
+  <li>I started by timing each part of a token on the board. Routing took 42% at first and the expert math only
+    3 ms. Halving the experts would have saved almost nothing, while a smaller dense part and faster key scoring
+    paid off.</li>
+  <li>Four requests per token cost more than one request carrying four times the rows. The number of round trips
+    mattered far more than bytes, and a reply can travel while the chip does work it needs anyway.</li>
+  <li>For short tests I scheduled every arm as if it would run the full 100,000 steps and compared them at
+    10,000, so no arm got a friendlier learning rate. Such a test is good for dropping a design. A winner still
+    needs the full run.</li>
+  <li>Speed numbers from different setups do not compare. stories260K is published at 11.1 tok/s. The same
+    project ran 16.56 on my board, and stories260K ran 28.04 in our firmware with int8 math on one core. So the bar
+    and the new model run on the same chip, with the same context and the same cores.</li>
+  <li>Bluetooth on this chip moves about a tenth of what WiFi does, and its stack does not fit in the RAM that is
+    left. An SD card has room for the bank, but it reads 512-byte sectors, and 256 scattered rows per token would
+    take longer than the network.</li>
+  <li>The smaller number formats cost little once measured. 4-bit expert rows add 0.010 to the loss and halve
+    the bytes on the wire, and the int8 attention cache adds 0.0001.</li>
+</ul>
+
+    <h2 id="real">What is real here</h2>
+    <p>The model and its numbers are real. Every expert row the chip uses comes from the row server's bank, the same
+      17.8 MB a home server holds.</p>
+    <p>Your browser plays the chip. It runs the firmware's steps in JavaScript with the same int8 weights, int8 keys
+      and 4-bit rows. The real board, the firmware's Python reference and this page all write the same 251 tokens
+      for the same start.</p>
+    <p>The timing comes from the board. Each token waits 30.7 ms of chip work, measured at 240 MHz with the model
+      on one core and WiFi on the other. About 12 ms of each reply hides behind the chip's routing and layer 2's
+      attention.</p>
+    <p>Real replies vary, so each one here is drawn at random around the average you pick, with a few much slower
+      ones. I set the spread so that a 15 ms average gives the 29.05 tokens per second the board measured on an
+      evening network.</p>
+    <p>On the board, the request and its reply travel as UDP datagrams. A missing datagram is asked for again after
+      15 ms of silence.</p>
+    <p>The dense model on the right is our 557K model, the one this design had to beat. It is twice the chip size and runs entirely on the chip, with no network. It runs the same JavaScript port with its own int8 weights and writes at its
+      measured board speed, 15.75 tokens per second in the same firmware. Both get the same start and the same
+      random numbers for sampling. Wherever the two stories split, the models disagree.</p>
+    <h2>Why a server, and what it is not</h2>
+    <p>This is an experiment, not a product. The question was how much a very small chip can do if most of the model
+      sits somewhere else and the chip still does every multiplication itself.</p>
+    <p>If a home server is already there, it could run the whole model and send text back. That would be faster, and
+      the chip would only display words. Here the server does no math at all. It copies 68-byte rows out of a file,
+      so it could be anything that stores 17.8 MB and answers UDP, and one server could feed many chips. Whether that
+      is useful outside an experiment is open.</p>
+    <p>When a reply has gaps, the board asks again for the missing chunks after 15 ms without data. If a token's rows
+      have not all arrived after 3 seconds, the firmware prints a network error and from then on uses zeros for every expert row, so only the 222K on the chip keep working. I did not measure how good the text is in that state.
+      I did not measure power draw either.</p>
+
+    <h2>What is next</h2>
+<p>The second goal is the largest, smartest model that still writes 2 to 3 tokens per second on the same chip, with a
+  much bigger bank. The firmware now streams rows straight into the math as they arrive, so the bank no longer needs a
+  reply buffer. The first candidate (width 192, 10 layers, 9 expert layers of 256 experts) runs 2.89 tok/s on the board
+  with untrained weights and is in its screening run now. After TinyStories comes enwik8, scored in bits per character.</p>
+
+  </section>
+</main>
+
+<footer class="foot">
+  <p>© 2026 Eyüp Can Akman<a href="https://eyupcanakman.com/">eyupcanakman.com</a><a href="/">Lab</a><a href="https://github.com/eyupcanakman">GitHub</a></p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

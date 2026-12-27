@@ -1,0 +1,87 @@
+{
+ "ckpt": "/content/drive/MyDrive/te7/dense60.pt",
+ "ema": "",
+ "passes": 0,
+ "train_final": [
+  {
+   "model": 0,
+   "name": "dense 4 layers, MLP 160, last layer MLP 60, 1 pass, lr 0.06, seed 0",
+   "step": 3815,
+   "val_nats_per_byte": 4.5163,
+   "mean_passes": 0.0,
+   "experts_used": 0,
+   "experts_over_0.1pct": 0,
+   "frozen_nonfinite": false,
+   "val_bits_per_byte": 1.50348,
+   "val_at_passes": {
+    "1": 1.50348
+   },
+   "val_ema0.999": 4.58091,
+   "val_bits_per_byte_ema0.999": 1.52499,
+   "val_at_passes_ema0.999": {
+    "1": 1.52499
+   },
+   "select": 4.51387,
+   "select_val_bits_per_byte": 1.49309,
+   "select_val_at_passes": {
+    "1": 1.49309
+   },
+   "select_ema0.999": 4.57954,
+   "select_ema0.999_val_bits_per_byte": 1.51481,
+   "select_ema0.999_val_at_passes": {
+    "1": 1.51481
+   },
+   "mean_gate_on_noise": 1.0
+  },
+  {
+   "model": 1,
+   "name": "dense 4 layers, MLP 160, last layer MLP 60, 1 pass, lr 0.06, seed 1",
+   "step": 3815,
+   "val_nats_per_byte": 4.51483,
+   "mean_passes": 0.0,
+   "experts_used": 0,
+   "experts_over_0.1pct": 0,
+   "frozen_nonfinite": false,
+   "val_bits_per_byte": 1.503,
+   "val_at_passes": {
+    "1": 1.503
+   },
+   "val_ema0.999": 4.57244,
+   "val_bits_per_byte_ema0.999": 1.52217,
+   "val_at_passes_ema0.999": {
+    "1": 1.52217
+   },
+   "select": 4.51291,
+   "select_val_bits_per_byte": 1.49278,
+   "select_val_at_passes": {
+    "1": 1.49278
+   },
+   "select_ema0.999": 4.57097,
+   "select_ema0.999_val_bits_per_byte": 1.51198,
+   "select_ema0.999_val_at_passes": {
+    "1": 1.51198
+   },
+   "mean_gate_on_noise": 1.0
+  }
+ ],
+ "blimp": {
+  "accuracy": 0.6013582089552238,
+  "pairs": 67000,
+  "by_phenomenon": {
+   "anaphor_agreement": 0.4645,
+   "argument_structure": 0.617,
+   "binding": 0.6764,
+   "control_raising": 0.648,
+   "determiner_noun_agreement": 0.7446,
+   "ellipsis": 0.466,
+   "filler_gap_dependency": 0.652,
+   "irregular_forms": 0.842,
+   "island_effects": 0.3846,
+   "npi_licensing": 0.469,
+   "quantifiers": 0.6813,
+   "s-selection": 0.5935,
+   "subject_verb_agreement": 0.6098
+  }
+ },
+ "seconds": 26
+}

@@ -1,0 +1,5 @@
+20:56:08 pausing [(78429, 'loopdense191_lr03'), (78528, 'loopdense191_lr015'), (120775, 'loopdense191_lr015_full'), (197367, 'dense97')]
+21:00:03 chain_ptr step 100 logged
+21:05:13 chain_ptr step 150 logged
+21:05:18 SOLO chain_ptr full gradient: 6200 ms/step (steps 100-150)
+21:05:18 resumed all

@@ -1,0 +1,30 @@
+config Cfg(d=64 heads=4 mlp=128 router=256 exp_h=2 E=262 W=256 P_max=4 k_max=8 R2 K3 router)  params per model 269,632  models 18
+model 0: two readers, SwiGLU gate skip, lr 0.002, k 4, passes 3, margin 0.02, seed 0
+model 1: two readers, SwiGLU gate skip, lr 0.002, k 4, passes 3, margin 0.02, seed 1
+model 2: two readers, SwiGLU gate skip, lr 0.005, k 4, passes 3, margin 0.02, seed 0
+model 3: two readers, SwiGLU gate skip, lr 0.005, k 4, passes 3, margin 0.02, seed 1
+model 4: two readers, SwiGLU gate skip, lr 0.012, k 4, passes 3, margin 0.02, seed 0
+model 5: two readers, SwiGLU gate skip, lr 0.012, k 4, passes 3, margin 0.02, seed 1
+model 6: two readers, SwiGLU gate skip, lr 0.005, k 2, passes 3, margin 0.02, seed 0
+model 7: two readers, SwiGLU gate skip, lr 0.005, k 2, passes 3, margin 0.02, seed 1
+model 8: two readers, SwiGLU gate skip, lr 0.005, k 8, passes 3, margin 0.02, seed 0
+model 9: two readers, SwiGLU gate skip, lr 0.005, k 8, passes 3, margin 0.02, seed 1
+model 10: two readers, SwiGLU gate skip, lr 0.005, k 4, passes 2, margin 0.02, seed 0
+model 11: two readers, SwiGLU gate skip, lr 0.005, k 4, passes 2, margin 0.02, seed 1
+model 12: two readers, SwiGLU gate skip, lr 0.005, k 4, passes 4, margin 0.02, seed 0
+model 13: two readers, SwiGLU gate skip, lr 0.005, k 4, passes 4, margin 0.02, seed 1
+model 14: two readers, SwiGLU gate skip, lr 0.005, k 4, passes 3, margin 0.0, seed 0
+model 15: two readers, SwiGLU gate skip, lr 0.005, k 4, passes 3, margin 0.0, seed 1
+model 16: two readers, SwiGLU gate skip, lr 0.005, k 4, passes 3, margin 0.1, seed 0
+model 17: two readers, SwiGLU gate skip, lr 0.005, k 4, passes 3, margin 0.1, seed 1
+data: train 295,191,184 bytes, val 19,125,958 bytes
+Traceback (most recent call last):
+  File "/root/te/te_train.py", line 323, in <module>
+    main()
+  File "/root/te/te_train.py", line 209, in main
+    o = T.forward(c, p, hp, tok, valid, y, gen=cgen)
+  File "/root/te/te_model.py", line 329, in forward
+    cs = finish(g[..., None, :] + expert_out(c, p, act, cand),
+  File "/root/te/te_model.py", line 318, in finish
+    Kk = K2.view(M, B, *K2.shape[1:]).unsqueeze(2).expand(
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.05 GiB. GPU 0 has a total capacity of 23.54 GiB of which 54.56 MiB is free. Including non-PyTorch memory, this process has 23.48 GiB memory in use. Of the allocated memory 22.58 GiB is allocated by PyTorch, and 454.12 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

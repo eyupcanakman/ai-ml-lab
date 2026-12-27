@@ -1,0 +1,4 @@
+te_r2k3_post_A|--reader R2 --skip K3 --core post --seed-streams seed --core-attn --models "0.005,0,4,3,0.02;0.005,1,4,3,0.02;0.01,0,4,3,0.02;0.01,1,4,3,0.02"
+te_r2k3_post_B|--reader R2 --skip K3 --core post --seed-streams seed --ctx-slots --models "0.005,0,4,3,0.02;0.005,1,4,3,0.02;0.01,0,4,3,0.02;0.01,1,4,3,0.02"
+te_r2k3_post_C|--reader R2 --skip K3 --core post --seed-streams seed --final-attn --models "0.005,0,4,3,0.02;0.005,1,4,3,0.02;0.01,0,4,3,0.02;0.01,1,4,3,0.02"
+te_r2k3_post_ABC|--reader R2 --skip K3 --core post --seed-streams seed --core-attn --ctx-slots --final-attn --models "0.005,0,4,3,0.02;0.005,1,4,3,0.02;0.01,0,4,3,0.02;0.01,1,4,3,0.02"

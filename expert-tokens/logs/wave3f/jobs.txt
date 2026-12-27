@@ -1,0 +1,6 @@
+te_force_labels|--reader R2 --skip K3 --core post --seed-streams seed --frac-pos --cand-detach --min-passes 2 --force-steps 2000 --fade-steps 1000 --models "0.005,0,4,3,0.02;0.005,1,4,3,0.02;0.01,0,4,3,0.02;0.01,1,4,3,0.02"
+te_force_soft|--reader R2 --skip K3 --core post --seed-streams seed --frac-pos --mode soft --min-passes 2 --force-steps 2000 --fade-steps 1000 --models "0.005,0,4,3,0.02;0.005,1,4,3,0.02;0.01,0,4,3,0.02;0.01,1,4,3,0.02"
+te_force_winner|--reader R2 --skip K3 --core post --seed-streams seed --frac-pos --cand-detach --winner-only --min-passes 2 --force-steps 2000 --fade-steps 1000 --models "0.005,0,4,3,0.02;0.005,1,4,3,0.02;0.01,0,4,3,0.02;0.01,1,4,3,0.02"
+te_force_always_labels|--reader R2 --skip K3 --core post --seed-streams seed --frac-pos --cand-detach --min-passes 2 --force-steps 4000 --models "0.005,0,4,3,0.02;0.005,1,4,3,0.02;0.01,0,4,3,0.02;0.01,1,4,3,0.02"
+te_force_always_soft|--reader R2 --skip K3 --core post --seed-streams seed --frac-pos --mode soft --min-passes 2 --force-steps 4000 --models "0.005,0,4,3,0.02;0.005,1,4,3,0.02;0.01,0,4,3,0.02;0.01,1,4,3,0.02"
+te_soft_balfix|--reader R2 --skip K3 --core post --seed-streams seed --frac-pos --mode soft --models "0.005,0,4,3,0.02;0.005,1,4,3,0.02;0.01,0,4,3,0.02;0.01,1,4,3,0.02"

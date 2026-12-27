@@ -1,0 +1,10 @@
+config PkCfg(V=16384 d=64 layers=4 mlp=160 pk_layers=[3] dense pk layers h224 C=128x128 heads=4 k=2 h_exp=2 dk=32 topn=8 bal=0.01 W=1024 | device 1,249,856 fetched/byte 0 inference size 1,249,856 bank 0)  params per model 1,249,856  models 1
+model 0: dense 4 layers, MLP 160, layers 3 with MLP 224, lr 0.06, k 4, passes 1, margin 0.02, seed 0
+/content/te6/te_train.py:356: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  train = torch.from_numpy(np.load(f"{a.data}/{unit}_train.npy",
+data: train 20,000,000,000 bytes, val 4,615,962 bytes
+step 1 0 ms | train byte (router chains) 10.227 | cand 0.000 | router 0.000 | passes 0.00
+step 100 732 ms | train byte (router chains) 6.411 | cand 0.000 | router 0.000 | passes 0.00
+step 200 648 ms | train byte (router chains) 5.574 | cand 0.000 | router 0.000 | passes 0.00
+step 300 635 ms | train byte (router chains) 5.303 | cand 0.000 | router 0.000 | passes 0.00
+step 400 723 ms | train byte (router chains) 5.229 | cand 0.000 | router 0.000 | passes 0.00

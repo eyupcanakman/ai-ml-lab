@@ -1,0 +1,606 @@
+config Cfg(d=64 heads=4 mlp=128 router=256 exp_h=2 E=143 W=256 P_max=10 k_max=4 RB32 K3 router)  params per model 269,568  models 3
+model 0: attention-expert bank of 32, SiLU gate skip, lr 0.005, k 4, passes 10, margin 0.02, seed 0
+model 1: attention-expert bank of 32, SiLU gate skip, lr 0.005, k 4, passes 10, margin 0.02, seed 1
+model 2: attention-expert bank of 32, SiLU gate skip, lr 0.003, k 4, passes 10, margin 0.02, seed 0
+data: train 1,888,347,899 bytes, val 19,125,958 bytes
+step 1 0 ms | train byte (router chains) 6.095 6.065 6.073 | cand 6.059 6.076 6.046 | router 7.976 7.949 7.977 | passes 9.93 9.85 9.92 | label=chain 0.15 0.14 0.15 | random wins 0.52 0.50 0.52
+step 500 776 ms | train byte (router chains) 1.520 1.593 1.558 | cand 1.782 1.783 1.799 | router 6.094 6.140 6.148 | passes 3.63 3.25 4.07 | label=chain 0.23 0.22 0.23 | random wins 0.49 0.49 0.49
+step 1000 735 ms | train byte (router chains) 1.385 1.436 1.452 | cand 1.621 1.627 1.710 | router 5.704 5.848 6.120 | passes 3.14 2.80 3.72 | label=chain 0.29 0.27 0.24 | random wins 0.45 0.49 0.50
+step 1500 723 ms | train byte (router chains) 1.396 1.364 1.340 | cand 1.604 1.618 1.596 | router 5.567 5.837 5.666 | passes 2.87 3.05 3.28 | label=chain 0.31 0.27 0.29 | random wins 0.46 0.49 0.46
+step 2000 719 ms | train byte (router chains) 1.314 1.292 1.394 | cand 1.598 1.519 1.613 | router 5.600 5.727 5.778 | passes 2.93 3.06 3.60 | label=chain 0.29 0.29 0.27 | random wins 0.44 0.47 0.46
+step 2500 694 ms | train byte (router chains) 1.239 1.329 1.308 | cand 1.566 1.635 1.563 | router 5.594 5.786 5.708 | passes 3.40 3.39 3.86 | label=chain 0.29 0.27 0.27 | random wins 0.45 0.49 0.47
+step 3000 716 ms | train byte (router chains) 1.260 1.302 1.262 | cand 1.486 1.498 1.531 | router 5.269 5.650 5.673 | passes 2.52 3.03 3.79 | label=chain 0.34 0.29 0.28 | random wins 0.43 0.47 0.46
+step 3500 713 ms | train byte (router chains) 1.243 1.308 1.278 | cand 1.520 1.508 1.524 | router 5.370 5.573 5.564 | passes 2.82 2.94 3.41 | label=chain 0.32 0.29 0.30 | random wins 0.42 0.46 0.46
+step 4000 709 ms | train byte (router chains) 1.234 1.200 1.252 | cand 1.531 1.492 1.507 | router 5.435 5.641 5.533 | passes 2.89 3.73 3.48 | label=chain 0.30 0.29 0.30 | random wins 0.43 0.48 0.45
+step 4500 690 ms | train byte (router chains) 1.241 1.226 1.230 | cand 1.433 1.537 1.528 | router 5.136 5.679 5.649 | passes 2.25 3.84 4.06 | label=chain 0.35 0.28 0.28 | random wins 0.40 0.47 0.47
+step 5000 695 ms | train byte (router chains) 1.291 1.261 1.249 | cand 1.537 1.569 1.536 | router 5.443 5.715 5.625 | passes 2.95 3.78 3.70 | label=chain 0.31 0.27 0.28 | random wins 0.45 0.49 0.45
+step 5500 699 ms | train byte (router chains) 1.211 1.187 1.215 | cand 1.475 1.514 1.461 | router 5.252 5.659 5.463 | passes 3.00 3.35 3.62 | label=chain 0.33 0.27 0.30 | random wins 0.42 0.47 0.44
+step 6000 698 ms | train byte (router chains) 1.224 1.224 1.194 | cand 1.501 1.430 1.511 | router 5.300 5.571 5.633 | passes 2.91 3.53 4.13 | label=chain 0.32 0.29 0.28 | random wins 0.42 0.47 0.47
+step 6500 673 ms | train byte (router chains) 1.234 1.175 1.239 | cand 1.534 1.453 1.500 | router 5.336 5.631 5.681 | passes 2.95 3.45 3.96 | label=chain 0.33 0.28 0.28 | random wins 0.44 0.46 0.47
+step 7000 693 ms | train byte (router chains) 1.163 1.241 1.232 | cand 1.478 1.515 1.471 | router 5.287 5.567 5.561 | passes 3.21 3.49 3.65 | label=chain 0.31 0.30 0.29 | random wins 0.43 0.46 0.47
+step 7500 692 ms | train byte (router chains) 1.269 1.225 1.209 | cand 1.499 1.537 1.388 | router 5.389 5.568 5.351 | passes 2.95 3.32 3.17 | label=chain 0.31 0.29 0.32 | random wins 0.43 0.46 0.43
+step 8000 692 ms | train byte (router chains) 1.174 1.255 1.214 | cand 1.475 1.488 1.421 | router 5.341 5.664 5.410 | passes 2.85 3.27 3.07 | label=chain 0.31 0.27 0.31 | random wins 0.45 0.44 0.44
+step 8500 693 ms | train byte (router chains) 1.206 1.253 1.174 | cand 1.434 1.539 1.476 | router 5.280 5.659 5.449 | passes 2.88 3.30 3.37 | label=chain 0.32 0.28 0.30 | random wins 0.42 0.47 0.42
+step 9000 671 ms | train byte (router chains) 1.184 1.206 1.166 | cand 1.445 1.495 1.416 | router 5.399 5.623 5.460 | passes 3.08 3.29 3.74 | label=chain 0.31 0.28 0.29 | random wins 0.44 0.47 0.43
+step 9500 693 ms | train byte (router chains) 1.168 1.227 1.180 | cand 1.481 1.513 1.518 | router 5.426 5.781 5.511 | passes 3.10 3.86 3.69 | label=chain 0.31 0.26 0.29 | random wins 0.43 0.48 0.44
+step 10000 691 ms | train byte (router chains) 1.157 1.139 1.250 | cand 1.451 1.349 1.535 | router 5.370 5.328 5.564 | passes 3.01 2.71 3.16 | label=chain 0.31 0.31 0.28 | random wins 0.43 0.43 0.44
+eval step 10000 model 0 val 1.1357 passes 2.76 used 64/143 (>0.1%: 61) attention used 32/32
+eval step 10000 model 1 val 1.1349 passes 2.60 used 56/143 (>0.1%: 52) attention used 32/32
+eval step 10000 model 2 val 1.1275 passes 3.39 used 61/143 (>0.1%: 51) attention used 29/32
+eval took 63.3s over 256 windows
+step 10500 693 ms | train byte (router chains) 1.185 1.202 1.182 | cand 1.403 1.382 1.474 | router 5.424 5.255 5.527 | passes 3.00 2.43 3.53 | label=chain 0.31 0.33 0.28 | random wins 0.44 0.43 0.45
+step 11000 669 ms | train byte (router chains) 1.254 1.218 1.197 | cand 1.560 1.261 1.533 | router 5.440 5.171 5.586 | passes 3.29 2.37 3.48 | label=chain 0.31 0.34 0.28 | random wins 0.44 0.41 0.45
+step 11500 688 ms | train byte (router chains) 1.195 1.179 1.243 | cand 1.467 1.493 1.469 | router 5.551 5.583 5.508 | passes 3.50 3.15 3.26 | label=chain 0.29 0.28 0.29 | random wins 0.46 0.48 0.45
+step 12000 687 ms | train byte (router chains) 1.228 1.237 1.198 | cand 1.540 1.528 1.473 | router 5.559 5.660 5.462 | passes 3.40 3.18 3.12 | label=chain 0.30 0.28 0.30 | random wins 0.48 0.48 0.43
+step 12500 688 ms | train byte (router chains) 1.154 1.155 1.188 | cand 1.431 1.457 1.294 | router 5.476 5.497 5.212 | passes 3.25 3.06 2.76 | label=chain 0.30 0.31 0.32 | random wins 0.46 0.47 0.41
+step 13000 668 ms | train byte (router chains) 1.159 1.175 1.149 | cand 1.463 1.409 1.341 | router 5.328 5.426 5.406 | passes 2.77 2.70 3.28 | label=chain 0.31 0.31 0.30 | random wins 0.43 0.45 0.42
+step 13500 689 ms | train byte (router chains) 1.214 1.218 1.217 | cand 1.510 1.511 1.394 | router 5.624 5.528 5.393 | passes 3.55 3.38 3.05 | label=chain 0.28 0.30 0.30 | random wins 0.47 0.47 0.42
+step 14000 691 ms | train byte (router chains) 1.152 1.137 1.105 | cand 1.436 1.443 1.184 | router 5.516 5.471 5.096 | passes 3.47 3.20 2.49 | label=chain 0.29 0.30 0.34 | random wins 0.47 0.46 0.39
+step 14500 690 ms | train byte (router chains) 1.150 1.183 1.153 | cand 1.452 1.265 1.402 | router 5.352 5.138 5.360 | passes 3.11 2.27 3.29 | label=chain 0.31 0.35 0.31 | random wins 0.45 0.40 0.42
+step 15000 686 ms | train byte (router chains) 1.163 1.185 1.190 | cand 1.424 1.469 1.501 | router 5.293 5.546 5.496 | passes 2.95 3.29 3.24 | label=chain 0.32 0.29 0.30 | random wins 0.44 0.46 0.44
+step 15500 662 ms | train byte (router chains) 1.210 1.202 1.179 | cand 1.470 1.355 1.485 | router 5.424 5.338 5.465 | passes 3.15 2.52 3.48 | label=chain 0.30 0.32 0.31 | random wins 0.44 0.44 0.44
+step 16000 685 ms | train byte (router chains) 1.180 1.179 1.188 | cand 1.442 1.474 1.423 | router 5.414 5.555 5.352 | passes 3.03 3.11 3.10 | label=chain 0.31 0.29 0.32 | random wins 0.46 0.47 0.42
+step 16500 690 ms | train byte (router chains) 1.170 1.233 1.187 | cand 1.430 1.420 1.293 | router 5.371 5.651 5.097 | passes 3.14 3.22 2.63 | label=chain 0.31 0.28 0.35 | random wins 0.44 0.47 0.38
+step 17000 689 ms | train byte (router chains) 1.211 1.163 1.180 | cand 1.520 1.506 1.298 | router 5.472 5.626 5.064 | passes 3.29 3.31 2.57 | label=chain 0.31 0.29 0.35 | random wins 0.46 0.49 0.39
+step 17500 668 ms | train byte (router chains) 1.116 1.149 1.189 | cand 1.340 1.198 1.358 | router 5.157 5.131 5.246 | passes 2.62 2.19 2.93 | label=chain 0.34 0.35 0.32 | random wins 0.42 0.41 0.41
+step 18000 580 ms | train byte (router chains) 1.136 1.200 1.186 | cand 1.455 1.400 1.422 | router 5.373 5.281 5.239 | passes 3.10 2.67 2.83 | label=chain 0.31 0.32 0.33 | random wins 0.44 0.44 0.40
+step 18500 508 ms | train byte (router chains) 1.192 1.180 1.157 | cand 1.457 1.487 1.348 | router 5.414 5.579 5.244 | passes 2.94 3.26 2.90 | label=chain 0.30 0.29 0.32 | random wins 0.43 0.48 0.41
+step 19000 508 ms | train byte (router chains) 1.134 1.159 1.203 | cand 1.445 1.371 1.404 | router 5.500 5.450 5.473 | passes 3.52 3.12 3.37 | label=chain 0.29 0.30 0.30 | random wins 0.45 0.47 0.43
+step 19500 486 ms | train byte (router chains) 1.140 1.144 1.146 | cand 1.433 1.485 1.406 | router 5.325 5.597 5.434 | passes 3.15 3.49 3.26 | label=chain 0.31 0.29 0.30 | random wins 0.43 0.49 0.44
+step 20000 508 ms | train byte (router chains) 1.191 1.142 1.193 | cand 1.504 1.399 1.477 | router 5.443 5.304 5.448 | passes 3.49 2.72 3.39 | label=chain 0.30 0.33 0.30 | random wins 0.45 0.44 0.44
+eval step 20000 model 0 val 1.1031 passes 3.54 used 72/143 (>0.1%: 66) attention used 32/32
+eval step 20000 model 1 val 1.1172 passes 2.54 used 74/143 (>0.1%: 66) attention used 32/32
+eval step 20000 model 2 val 1.0947 passes 3.35 used 69/143 (>0.1%: 60) attention used 32/32
+eval took 32.5s over 256 windows
+step 20500 508 ms | train byte (router chains) 1.140 1.226 1.172 | cand 1.371 1.488 1.450 | router 5.262 5.569 5.424 | passes 2.84 3.18 3.38 | label=chain 0.32 0.29 0.30 | random wins 0.44 0.47 0.42
+step 21000 508 ms | train byte (router chains) 1.174 1.174 1.108 | cand 1.241 1.483 1.452 | router 5.012 5.505 5.467 | passes 2.15 3.45 3.61 | label=chain 0.36 0.30 0.30 | random wins 0.38 0.46 0.46
+step 21500 486 ms | train byte (router chains) 1.165 1.199 1.178 | cand 1.375 1.485 1.433 | router 5.194 5.522 5.414 | passes 2.76 2.95 3.52 | label=chain 0.33 0.30 0.31 | random wins 0.41 0.45 0.45
+step 22000 508 ms | train byte (router chains) 1.158 1.185 1.157 | cand 1.420 1.518 1.393 | router 5.181 5.595 5.299 | passes 2.99 3.75 3.33 | label=chain 0.34 0.30 0.31 | random wins 0.42 0.50 0.43
+step 22500 508 ms | train byte (router chains) 1.165 1.223 1.144 | cand 1.335 1.529 1.449 | router 4.984 5.648 5.431 | passes 2.13 3.82 3.63 | label=chain 0.35 0.28 0.31 | random wins 0.39 0.49 0.46
+step 23000 508 ms | train byte (router chains) 1.218 1.171 1.120 | cand 1.522 1.462 1.459 | router 5.496 5.554 5.438 | passes 3.26 3.56 3.50 | label=chain 0.30 0.29 0.29 | random wins 0.45 0.48 0.45
+step 23500 483 ms | train byte (router chains) 1.116 1.150 1.137 | cand 1.377 1.446 1.378 | router 5.270 5.585 5.379 | passes 2.84 3.63 3.20 | label=chain 0.32 0.29 0.31 | random wins 0.42 0.49 0.43
+step 24000 506 ms | train byte (router chains) 1.214 1.145 1.182 | cand 1.520 1.371 1.482 | router 5.273 5.463 5.435 | passes 2.72 3.20 3.52 | label=chain 0.33 0.31 0.31 | random wins 0.44 0.46 0.45
+step 24500 508 ms | train byte (router chains) 1.129 1.216 1.162 | cand 1.429 1.404 1.457 | router 5.303 5.317 5.404 | passes 3.00 2.45 3.44 | label=chain 0.30 0.32 0.32 | random wins 0.45 0.44 0.44
+step 25000 505 ms | train byte (router chains) 1.172 1.163 1.102 | cand 1.398 1.489 1.409 | router 5.170 5.505 5.427 | passes 2.71 3.28 3.49 | label=chain 0.33 0.30 0.30 | random wins 0.41 0.47 0.44
+step 25500 508 ms | train byte (router chains) 1.167 1.156 1.190 | cand 1.512 1.449 1.411 | router 5.477 5.347 5.431 | passes 3.44 2.91 3.15 | label=chain 0.29 0.32 0.30 | random wins 0.47 0.45 0.43
+step 26000 484 ms | train byte (router chains) 1.213 1.218 1.151 | cand 1.508 1.531 1.443 | router 5.350 5.520 5.427 | passes 3.05 3.55 3.11 | label=chain 0.31 0.30 0.31 | random wins 0.44 0.48 0.43
+step 26500 506 ms | train byte (router chains) 1.190 1.174 1.090 | cand 1.410 1.408 1.351 | router 5.307 5.426 5.309 | passes 2.76 3.10 3.24 | label=chain 0.32 0.31 0.31 | random wins 0.43 0.47 0.42
+step 27000 506 ms | train byte (router chains) 1.192 1.107 1.136 | cand 1.462 1.373 1.474 | router 5.383 5.335 5.463 | passes 2.80 2.87 3.56 | label=chain 0.31 0.32 0.29 | random wins 0.44 0.45 0.45
+step 27500 507 ms | train byte (router chains) 1.184 1.158 1.179 | cand 1.494 1.470 1.375 | router 5.390 5.426 5.295 | passes 3.11 3.07 2.82 | label=chain 0.29 0.30 0.32 | random wins 0.41 0.46 0.44
+step 28000 485 ms | train byte (router chains) 1.171 1.168 1.175 | cand 1.400 1.443 1.496 | router 5.267 5.353 5.373 | passes 2.63 2.80 3.18 | label=chain 0.32 0.32 0.32 | random wins 0.41 0.45 0.44
+step 28500 506 ms | train byte (router chains) 1.189 1.167 1.146 | cand 1.516 1.470 1.385 | router 5.431 5.613 5.248 | passes 3.18 3.62 2.82 | label=chain 0.30 0.29 0.33 | random wins 0.44 0.49 0.43
+step 29000 506 ms | train byte (router chains) 1.208 1.135 1.132 | cand 1.417 1.468 1.342 | router 5.229 5.467 5.246 | passes 2.56 3.27 2.94 | label=chain 0.33 0.30 0.33 | random wins 0.41 0.47 0.41
+step 29500 508 ms | train byte (router chains) 1.165 1.137 1.180 | cand 1.361 1.384 1.388 | router 5.129 5.174 5.252 | passes 2.45 2.61 2.93 | label=chain 0.34 0.34 0.33 | random wins 0.40 0.42 0.43
+step 30000 484 ms | train byte (router chains) 1.181 1.180 1.144 | cand 1.373 1.405 1.317 | router 5.210 5.267 5.192 | passes 2.49 2.71 2.76 | label=chain 0.33 0.32 0.34 | random wins 0.41 0.44 0.42
+eval step 30000 model 0 val 1.0848 passes 2.60 used 83/143 (>0.1%: 74) attention used 32/32
+eval step 30000 model 1 val 1.1041 passes 2.46 used 86/143 (>0.1%: 77) attention used 32/32
+eval step 30000 model 2 val 1.0737 passes 2.67 used 77/143 (>0.1%: 67) attention used 32/32
+eval took 32.4s over 256 windows
+step 30500 509 ms | train byte (router chains) 1.134 1.161 1.140 | cand 1.431 1.485 1.398 | router 5.243 5.501 5.270 | passes 2.72 3.33 3.09 | label=chain 0.31 0.30 0.32 | random wins 0.42 0.47 0.43
+step 31000 511 ms | train byte (router chains) 1.168 1.189 1.135 | cand 1.287 1.515 1.440 | router 5.175 5.465 5.437 | passes 2.49 3.32 3.56 | label=chain 0.33 0.30 0.30 | random wins 0.38 0.46 0.45
+step 31500 508 ms | train byte (router chains) 1.154 1.122 1.115 | cand 1.485 1.292 1.344 | router 5.373 5.124 5.285 | passes 3.16 2.48 3.04 | label=chain 0.31 0.34 0.32 | random wins 0.46 0.41 0.42
+step 32000 484 ms | train byte (router chains) 1.152 1.175 1.119 | cand 1.447 1.481 1.324 | router 5.391 5.417 5.216 | passes 3.18 2.95 2.78 | label=chain 0.31 0.31 0.33 | random wins 0.44 0.45 0.43
+step 32500 506 ms | train byte (router chains) 1.138 1.165 1.125 | cand 1.483 1.502 1.395 | router 5.427 5.414 5.347 | passes 3.35 3.08 3.33 | label=chain 0.31 0.31 0.31 | random wins 0.45 0.46 0.44
+step 33000 508 ms | train byte (router chains) 1.217 1.146 1.125 | cand 1.539 1.401 1.330 | router 5.483 5.272 5.297 | passes 3.44 2.79 2.93 | label=chain 0.30 0.33 0.32 | random wins 0.46 0.44 0.43
+step 33500 508 ms | train byte (router chains) 1.154 1.147 1.163 | cand 1.258 1.430 1.496 | router 5.176 5.382 5.445 | passes 2.47 3.15 3.41 | label=chain 0.34 0.31 0.30 | random wins 0.41 0.46 0.44
+step 34000 485 ms | train byte (router chains) 1.168 1.182 1.172 | cand 1.460 1.363 1.448 | router 5.260 5.326 5.353 | passes 2.60 2.75 3.06 | label=chain 0.32 0.32 0.31 | random wins 0.43 0.44 0.44
+step 34500 508 ms | train byte (router chains) 1.159 1.160 1.113 | cand 1.412 1.455 1.362 | router 5.379 5.414 5.295 | passes 3.06 3.22 3.04 | label=chain 0.31 0.31 0.31 | random wins 0.44 0.47 0.43
+step 35000 508 ms | train byte (router chains) 1.163 1.158 1.155 | cand 1.487 1.267 1.399 | router 5.431 5.062 5.409 | passes 3.12 2.29 3.11 | label=chain 0.30 0.36 0.31 | random wins 0.44 0.41 0.45
+step 35500 508 ms | train byte (router chains) 1.119 1.170 1.115 | cand 1.301 1.403 1.375 | router 5.167 5.218 5.324 | passes 2.62 2.81 3.28 | label=chain 0.33 0.34 0.31 | random wins 0.40 0.44 0.44
+step 36000 485 ms | train byte (router chains) 1.176 1.118 1.160 | cand 1.441 1.287 1.452 | router 5.446 5.122 5.388 | passes 3.14 2.53 3.29 | label=chain 0.31 0.34 0.31 | random wins 0.44 0.42 0.44
+step 36500 507 ms | train byte (router chains) 1.176 1.105 1.113 | cand 1.473 1.415 1.341 | router 5.429 5.360 5.281 | passes 3.25 3.02 2.96 | label=chain 0.30 0.31 0.32 | random wins 0.43 0.46 0.43
+step 37000 506 ms | train byte (router chains) 1.169 1.160 1.149 | cand 1.361 1.446 1.359 | router 5.085 5.427 5.311 | passes 2.41 3.13 2.92 | label=chain 0.35 0.31 0.31 | random wins 0.41 0.47 0.42
+step 37500 508 ms | train byte (router chains) 1.210 1.155 1.120 | cand 1.381 1.387 1.408 | router 5.339 5.302 5.369 | passes 2.60 2.86 3.15 | label=chain 0.32 0.32 0.31 | random wins 0.42 0.44 0.44
+step 38000 507 ms | train byte (router chains) 1.142 1.119 1.162 | cand 1.261 1.416 1.389 | router 5.069 5.445 5.367 | passes 2.21 3.33 3.06 | label=chain 0.35 0.31 0.32 | random wins 0.39 0.47 0.43
+step 38500 486 ms | train byte (router chains) 1.183 1.175 1.151 | cand 1.312 1.372 1.461 | router 5.207 5.210 5.423 | passes 2.57 2.59 3.31 | label=chain 0.33 0.35 0.31 | random wins 0.41 0.44 0.44
+step 39000 508 ms | train byte (router chains) 1.132 1.118 1.105 | cand 1.344 1.449 1.318 | router 5.106 5.365 5.181 | passes 2.41 3.17 2.86 | label=chain 0.34 0.31 0.34 | random wins 0.39 0.46 0.42
+step 39500 509 ms | train byte (router chains) 1.163 1.153 1.135 | cand 1.442 1.353 1.462 | router 5.260 5.117 5.388 | passes 2.90 2.58 3.42 | label=chain 0.32 0.34 0.31 | random wins 0.42 0.42 0.43
+step 40000 508 ms | train byte (router chains) 1.107 1.144 1.119 | cand 1.423 1.490 1.333 | router 5.388 5.469 5.223 | passes 3.24 3.32 2.92 | label=chain 0.31 0.31 0.32 | random wins 0.45 0.48 0.41
+eval step 40000 model 0 val 1.0914 passes 3.10 used 89/143 (>0.1%: 77) attention used 32/32
+eval step 40000 model 1 val 1.0904 passes 3.11 used 89/143 (>0.1%: 73) attention used 32/32
+eval step 40000 model 2 val 1.0768 passes 2.95 used 79/143 (>0.1%: 71) attention used 32/32
+eval took 32.4s over 256 windows
+step 40500 483 ms | train byte (router chains) 1.177 1.151 1.146 | cand 1.331 1.489 1.469 | router 5.094 5.450 5.473 | passes 2.50 3.45 3.72 | label=chain 0.34 0.31 0.30 | random wins 0.40 0.46 0.46
+step 41000 506 ms | train byte (router chains) 1.130 1.145 1.193 | cand 1.382 1.460 1.428 | router 5.163 5.317 5.344 | passes 2.73 3.01 3.15 | label=chain 0.33 0.33 0.31 | random wins 0.43 0.46 0.44
+step 41500 507 ms | train byte (router chains) 1.145 1.152 1.148 | cand 1.359 1.423 1.336 | router 5.229 5.281 5.166 | passes 2.83 3.03 2.75 | label=chain 0.33 0.32 0.33 | random wins 0.42 0.44 0.41
+step 42000 509 ms | train byte (router chains) 1.171 1.134 1.170 | cand 1.403 1.405 1.406 | router 5.117 5.223 5.339 | passes 2.48 2.94 3.13 | label=chain 0.34 0.34 0.32 | random wins 0.41 0.44 0.44
+step 42500 484 ms | train byte (router chains) 1.150 1.114 1.090 | cand 1.360 1.465 1.344 | router 5.093 5.292 5.169 | passes 2.72 3.32 2.89 | label=chain 0.34 0.33 0.33 | random wins 0.41 0.46 0.42
+step 43000 509 ms | train byte (router chains) 1.173 1.151 1.086 | cand 1.346 1.308 1.379 | router 5.093 5.058 5.278 | passes 2.51 2.26 3.39 | label=chain 0.35 0.36 0.33 | random wins 0.39 0.41 0.44
+step 43500 508 ms | train byte (router chains) 1.153 1.186 1.180 | cand 1.416 1.482 1.510 | router 5.310 5.434 5.525 | passes 3.22 3.45 3.65 | label=chain 0.32 0.32 0.29 | random wins 0.44 0.46 0.46
+step 44000 510 ms | train byte (router chains) 1.167 1.140 1.191 | cand 1.316 1.427 1.342 | router 5.166 5.296 5.214 | passes 2.60 3.10 2.71 | label=chain 0.35 0.32 0.33 | random wins 0.41 0.44 0.42
+step 44500 485 ms | train byte (router chains) 1.172 1.151 1.128 | cand 1.368 1.471 1.309 | router 5.143 5.339 5.151 | passes 2.37 3.20 2.72 | label=chain 0.33 0.33 0.33 | random wins 0.41 0.46 0.41
+step 45000 510 ms | train byte (router chains) 1.125 1.183 1.142 | cand 1.315 1.348 1.408 | router 4.925 5.121 5.194 | passes 2.09 2.66 2.88 | label=chain 0.36 0.36 0.34 | random wins 0.38 0.43 0.42
+step 45500 508 ms | train byte (router chains) 1.188 1.142 1.156 | cand 1.482 1.455 1.408 | router 5.260 5.293 5.330 | passes 2.94 3.19 3.32 | label=chain 0.33 0.32 0.32 | random wins 0.43 0.44 0.44
+step 46000 510 ms | train byte (router chains) 1.146 1.119 1.123 | cand 1.356 1.341 1.331 | router 5.169 5.050 5.136 | passes 2.58 2.56 2.79 | label=chain 0.33 0.36 0.34 | random wins 0.41 0.40 0.41
+step 46500 489 ms | train byte (router chains) 1.127 1.144 1.151 | cand 1.297 1.421 1.498 | router 5.102 5.292 5.360 | passes 2.61 2.96 3.54 | label=chain 0.34 0.32 0.31 | random wins 0.41 0.44 0.43
+step 47000 510 ms | train byte (router chains) 1.170 1.184 1.161 | cand 1.447 1.384 1.349 | router 5.295 5.250 5.149 | passes 2.93 2.64 2.93 | label=chain 0.32 0.33 0.34 | random wins 0.43 0.44 0.41
+step 47500 510 ms | train byte (router chains) 1.158 1.174 1.150 | cand 1.523 1.336 1.338 | router 5.371 5.167 5.188 | passes 3.33 2.83 2.87 | label=chain 0.30 0.35 0.33 | random wins 0.44 0.42 0.42
+step 48000 507 ms | train byte (router chains) 1.183 1.167 1.140 | cand 1.473 1.414 1.432 | router 5.344 5.365 5.425 | passes 3.13 3.37 3.68 | label=chain 0.31 0.33 0.29 | random wins 0.44 0.46 0.44
+step 48500 489 ms | train byte (router chains) 1.115 1.098 1.151 | cand 1.414 1.359 1.425 | router 5.152 5.137 5.286 | passes 2.62 2.76 3.11 | label=chain 0.34 0.35 0.32 | random wins 0.42 0.43 0.42
+step 49000 332 ms | train byte (router chains) 1.118 1.129 1.159 | cand 1.491 1.372 1.202 | router 5.295 5.154 4.906 | passes 3.33 2.64 2.05 | label=chain 0.33 0.34 0.37 | random wins 0.46 0.43 0.37
+step 49500 286 ms | train byte (router chains) 1.127 1.157 1.132 | cand 1.451 1.436 1.279 | router 5.230 5.340 5.039 | passes 3.11 3.02 2.67 | label=chain 0.32 0.32 0.35 | random wins 0.43 0.45 0.38
+step 50000 285 ms | train byte (router chains) 1.087 1.140 1.130 | cand 1.418 1.230 1.412 | router 5.164 5.050 5.292 | passes 2.88 2.33 3.51 | label=chain 0.34 0.35 0.31 | random wins 0.44 0.40 0.43
+eval step 50000 model 0 val 1.0778 passes 3.06 used 93/143 (>0.1%: 84) attention used 32/32
+eval step 50000 model 1 val 1.0782 passes 2.33 used 92/143 (>0.1%: 80) attention used 32/32
+eval step 50000 model 2 val 1.0673 passes 3.33 used 82/143 (>0.1%: 69) attention used 32/32
+eval took 11.5s over 256 windows
+step 50500 285 ms | train byte (router chains) 1.204 1.136 1.108 | cand 1.382 1.441 1.418 | router 5.163 5.314 5.188 | passes 2.58 3.09 3.18 | label=chain 0.34 0.32 0.33 | random wins 0.42 0.45 0.43
+step 51000 276 ms | train byte (router chains) 1.087 1.129 1.105 | cand 1.252 1.391 1.439 | router 4.958 5.220 5.269 | passes 2.47 2.89 3.32 | label=chain 0.36 0.33 0.33 | random wins 0.39 0.44 0.44
+step 51500 237 ms | train byte (router chains) 1.155 1.151 1.175 | cand 1.437 1.258 1.357 | router 5.253 5.009 5.171 | passes 2.85 2.24 3.04 | label=chain 0.32 0.35 0.34 | random wins 0.43 0.40 0.42
+step 52000 237 ms | train byte (router chains) 1.113 1.134 1.136 | cand 1.473 1.420 1.376 | router 5.369 5.331 5.275 | passes 3.40 3.05 3.34 | label=chain 0.31 0.31 0.32 | random wins 0.45 0.44 0.43
+step 52500 237 ms | train byte (router chains) 1.108 1.159 1.151 | cand 1.445 1.406 1.317 | router 5.266 5.251 5.023 | passes 3.39 2.96 2.73 | label=chain 0.33 0.33 0.35 | random wins 0.44 0.44 0.40
+step 53000 237 ms | train byte (router chains) 1.173 1.154 1.135 | cand 1.487 1.152 1.333 | router 5.421 4.811 5.150 | passes 3.39 2.00 2.87 | label=chain 0.31 0.38 0.34 | random wins 0.45 0.38 0.41
+step 53500 237 ms | train byte (router chains) 1.162 1.102 1.170 | cand 1.482 1.273 1.318 | router 5.318 5.141 5.212 | passes 3.43 2.66 3.15 | label=chain 0.32 0.34 0.33 | random wins 0.46 0.43 0.40
+step 54000 237 ms | train byte (router chains) 1.111 1.148 1.168 | cand 1.390 1.471 1.391 | router 5.194 5.344 5.303 | passes 3.06 3.25 3.24 | label=chain 0.34 0.32 0.32 | random wins 0.44 0.45 0.43
+step 54500 237 ms | train byte (router chains) 1.174 1.208 1.155 | cand 1.425 1.510 1.382 | router 5.305 5.475 5.203 | passes 3.27 3.79 3.16 | label=chain 0.32 0.30 0.34 | random wins 0.44 0.47 0.42
+step 55000 237 ms | train byte (router chains) 1.143 1.133 1.143 | cand 1.432 1.399 1.291 | router 5.215 5.287 5.060 | passes 3.04 3.11 2.71 | label=chain 0.33 0.32 0.35 | random wins 0.44 0.45 0.40
+step 55500 237 ms | train byte (router chains) 1.152 1.123 1.113 | cand 1.385 1.342 1.308 | router 5.266 5.240 5.128 | passes 3.01 3.00 2.68 | label=chain 0.33 0.32 0.34 | random wins 0.44 0.43 0.40
+step 56000 237 ms | train byte (router chains) 1.136 1.174 1.076 | cand 1.333 1.372 1.377 | router 5.137 5.174 5.212 | passes 2.89 2.52 3.01 | label=chain 0.34 0.34 0.33 | random wins 0.43 0.43 0.41
+step 56500 237 ms | train byte (router chains) 1.099 1.138 1.103 | cand 1.417 1.256 1.387 | router 5.278 4.956 5.268 | passes 3.33 2.15 3.57 | label=chain 0.33 0.36 0.33 | random wins 0.45 0.39 0.44
+step 57000 238 ms | train byte (router chains) 1.098 1.129 1.132 | cand 1.373 1.360 1.292 | router 5.281 5.097 5.040 | passes 3.18 2.74 2.44 | label=chain 0.32 0.35 0.35 | random wins 0.44 0.42 0.39
+step 57500 238 ms | train byte (router chains) 1.128 1.194 1.113 | cand 1.434 1.422 1.338 | router 5.309 5.183 5.207 | passes 3.28 2.82 3.05 | label=chain 0.33 0.34 0.33 | random wins 0.45 0.43 0.42
+step 58000 238 ms | train byte (router chains) 1.120 1.198 1.136 | cand 1.352 1.391 1.385 | router 5.100 5.079 5.298 | passes 2.72 2.52 3.45 | label=chain 0.34 0.35 0.32 | random wins 0.41 0.41 0.44
+step 58500 238 ms | train byte (router chains) 1.102 1.102 1.089 | cand 1.391 1.344 1.357 | router 5.079 5.100 5.250 | passes 2.99 2.86 3.22 | label=chain 0.35 0.35 0.32 | random wins 0.43 0.43 0.43
+step 59000 238 ms | train byte (router chains) 1.112 1.172 1.098 | cand 1.422 1.448 1.310 | router 5.326 5.220 5.145 | passes 3.49 3.05 3.04 | label=chain 0.32 0.33 0.33 | random wins 0.44 0.44 0.40
+step 59500 238 ms | train byte (router chains) 1.192 1.156 1.153 | cand 1.435 1.235 1.268 | router 5.195 4.950 5.123 | passes 3.04 2.22 2.67 | label=chain 0.34 0.36 0.34 | random wins 0.43 0.40 0.40
+step 60000 238 ms | train byte (router chains) 1.162 1.155 1.078 | cand 1.457 1.392 1.219 | router 5.222 5.324 5.144 | passes 3.18 3.04 3.05 | label=chain 0.33 0.32 0.35 | random wins 0.43 0.44 0.41
+eval step 60000 model 0 val 1.0715 passes 3.25 used 97/143 (>0.1%: 79) attention used 32/32
+eval step 60000 model 1 val 1.0712 passes 2.82 used 100/143 (>0.1%: 80) attention used 32/32
+eval step 60000 model 2 val 1.0680 passes 3.02 used 83/143 (>0.1%: 73) attention used 32/32
+eval took 9.2s over 256 windows
+step 60500 237 ms | train byte (router chains) 1.143 1.103 1.168 | cand 1.376 1.388 1.346 | router 5.257 5.192 5.195 | passes 3.27 3.04 3.06 | label=chain 0.34 0.33 0.33 | random wins 0.44 0.44 0.42
+step 61000 238 ms | train byte (router chains) 1.140 1.145 1.131 | cand 1.415 1.366 1.359 | router 5.213 5.070 5.246 | passes 3.20 2.58 3.09 | label=chain 0.34 0.35 0.33 | random wins 0.45 0.41 0.42
+step 61500 238 ms | train byte (router chains) 1.082 1.156 1.153 | cand 1.387 1.298 1.310 | router 5.161 5.107 5.163 | passes 3.14 2.55 2.74 | label=chain 0.34 0.35 0.34 | random wins 0.43 0.43 0.41
+step 62000 238 ms | train byte (router chains) 1.121 1.185 1.109 | cand 1.365 1.385 1.218 | router 5.176 5.225 5.011 | passes 3.10 2.78 2.81 | label=chain 0.33 0.34 0.35 | random wins 0.42 0.43 0.39
+step 62500 238 ms | train byte (router chains) 1.072 1.100 1.122 | cand 1.342 1.306 1.247 | router 5.135 5.123 5.099 | passes 3.02 2.82 2.56 | label=chain 0.34 0.34 0.35 | random wins 0.44 0.43 0.41
+step 63000 238 ms | train byte (router chains) 1.129 1.161 1.149 | cand 1.348 1.393 1.339 | router 5.189 5.096 5.211 | passes 3.23 2.52 2.75 | label=chain 0.34 0.35 0.33 | random wins 0.43 0.42 0.41
+step 63500 238 ms | train byte (router chains) 1.156 1.122 1.108 | cand 1.425 1.405 1.213 | router 5.261 5.169 4.990 | passes 2.96 2.92 2.35 | label=chain 0.33 0.33 0.35 | random wins 0.44 0.42 0.38
+step 64000 238 ms | train byte (router chains) 1.155 1.158 1.110 | cand 1.449 1.363 1.236 | router 5.323 5.157 5.110 | passes 3.34 2.91 2.72 | label=chain 0.32 0.34 0.34 | random wins 0.45 0.44 0.40
+step 64500 238 ms | train byte (router chains) 1.167 1.124 1.156 | cand 1.356 1.363 1.358 | router 5.145 5.162 5.157 | passes 2.77 2.63 3.00 | label=chain 0.34 0.34 0.33 | random wins 0.43 0.43 0.40
+step 65000 238 ms | train byte (router chains) 1.141 1.165 1.130 | cand 1.466 1.375 1.333 | router 5.310 5.155 5.199 | passes 3.44 2.76 2.91 | label=chain 0.33 0.34 0.33 | random wins 0.45 0.42 0.41
+step 65500 237 ms | train byte (router chains) 1.119 1.126 1.078 | cand 1.416 1.380 1.317 | router 5.162 5.162 5.111 | passes 3.01 2.92 2.83 | label=chain 0.33 0.35 0.34 | random wins 0.42 0.43 0.39
+step 66000 238 ms | train byte (router chains) 1.103 1.146 1.135 | cand 1.421 1.376 1.335 | router 5.312 5.193 5.195 | passes 3.24 2.89 2.92 | label=chain 0.32 0.34 0.34 | random wins 0.43 0.43 0.41
+step 66500 238 ms | train byte (router chains) 1.162 1.121 1.149 | cand 1.485 1.361 1.247 | router 5.324 5.007 5.117 | passes 3.45 2.56 2.58 | label=chain 0.32 0.35 0.33 | random wins 0.46 0.40 0.39
+step 67000 237 ms | train byte (router chains) 1.168 1.142 1.124 | cand 1.409 1.412 1.277 | router 5.234 5.172 5.037 | passes 3.03 3.03 2.56 | label=chain 0.33 0.33 0.34 | random wins 0.43 0.42 0.38
+step 67500 237 ms | train byte (router chains) 1.127 1.065 1.141 | cand 1.468 1.358 1.354 | router 5.252 5.067 5.142 | passes 3.33 2.91 2.88 | label=chain 0.33 0.35 0.33 | random wins 0.45 0.42 0.41
+step 68000 237 ms | train byte (router chains) 1.112 1.112 1.105 | cand 1.367 1.255 1.248 | router 5.080 4.998 5.022 | passes 2.91 2.53 2.61 | label=chain 0.35 0.36 0.35 | random wins 0.42 0.40 0.39
+step 68500 237 ms | train byte (router chains) 1.200 1.155 1.092 | cand 1.398 1.244 1.389 | router 5.231 5.026 5.309 | passes 2.74 2.62 3.32 | label=chain 0.33 0.36 0.32 | random wins 0.42 0.41 0.43
+step 69000 237 ms | train byte (router chains) 1.158 1.141 1.045 | cand 1.487 1.287 1.325 | router 5.301 5.037 5.187 | passes 3.32 2.57 3.37 | label=chain 0.32 0.36 0.33 | random wins 0.45 0.41 0.42
+step 69500 237 ms | train byte (router chains) 1.178 1.178 1.160 | cand 1.419 1.386 1.326 | router 5.322 5.213 5.152 | passes 3.20 2.78 2.52 | label=chain 0.32 0.34 0.33 | random wins 0.44 0.43 0.39
+step 70000 237 ms | train byte (router chains) 1.127 1.146 1.168 | cand 1.415 1.266 1.432 | router 5.203 5.037 5.172 | passes 3.04 2.47 2.98 | label=chain 0.34 0.36 0.33 | random wins 0.44 0.41 0.40
+eval step 70000 model 0 val 1.0636 passes 3.28 used 95/143 (>0.1%: 76) attention used 32/32
+eval step 70000 model 1 val 1.0784 passes 2.30 used 108/143 (>0.1%: 96) attention used 32/32
+eval step 70000 model 2 val 1.0788 passes 3.19 used 86/143 (>0.1%: 70) attention used 32/32
+eval took 9.0s over 256 windows
+step 70500 237 ms | train byte (router chains) 1.129 1.135 1.077 | cand 1.442 1.298 1.254 | router 5.237 4.946 5.172 | passes 2.99 2.54 2.81 | label=chain 0.33 0.37 0.33 | random wins 0.44 0.41 0.40
+step 71000 237 ms | train byte (router chains) 1.132 1.134 1.112 | cand 1.467 1.342 1.303 | router 5.322 5.067 5.185 | passes 3.36 2.53 2.61 | label=chain 0.33 0.35 0.33 | random wins 0.46 0.42 0.39
+step 71500 238 ms | train byte (router chains) 1.122 1.155 1.155 | cand 1.402 1.279 1.285 | router 5.222 5.070 5.148 | passes 3.15 2.67 2.59 | label=chain 0.33 0.35 0.34 | random wins 0.44 0.41 0.38
+step 72000 237 ms | train byte (router chains) 1.098 1.141 1.073 | cand 1.350 1.230 1.306 | router 5.077 4.939 5.055 | passes 2.91 2.14 2.55 | label=chain 0.35 0.36 0.34 | random wins 0.42 0.38 0.38
+step 72500 238 ms | train byte (router chains) 1.101 1.096 1.111 | cand 1.384 1.372 1.208 | router 5.170 5.223 5.031 | passes 3.00 2.93 2.51 | label=chain 0.33 0.34 0.35 | random wins 0.43 0.44 0.38
+step 73000 238 ms | train byte (router chains) 1.104 1.171 1.110 | cand 1.327 1.223 1.320 | router 5.199 5.009 5.164 | passes 2.86 2.38 2.58 | label=chain 0.33 0.36 0.33 | random wins 0.43 0.41 0.39
+step 73500 238 ms | train byte (router chains) 1.151 1.115 1.156 | cand 1.413 1.389 1.338 | router 5.258 5.227 5.078 | passes 3.22 3.08 2.49 | label=chain 0.33 0.34 0.34 | random wins 0.44 0.44 0.39
+step 74000 238 ms | train byte (router chains) 1.126 1.109 1.127 | cand 1.476 1.191 1.406 | router 5.346 4.953 5.326 | passes 3.25 2.54 3.01 | label=chain 0.32 0.36 0.32 | random wins 0.46 0.40 0.42
+step 74500 238 ms | train byte (router chains) 1.208 1.127 1.091 | cand 1.508 1.262 1.202 | router 5.382 4.884 5.117 | passes 3.25 2.13 2.42 | label=chain 0.31 0.37 0.34 | random wins 0.46 0.39 0.38
+step 75000 238 ms | train byte (router chains) 1.103 1.114 1.105 | cand 1.305 1.292 1.268 | router 5.137 5.024 5.187 | passes 2.76 2.59 2.61 | label=chain 0.34 0.36 0.33 | random wins 0.43 0.42 0.39
+step 75500 238 ms | train byte (router chains) 1.120 1.123 1.134 | cand 1.451 1.197 1.215 | router 5.281 4.793 4.992 | passes 3.21 2.10 2.20 | label=chain 0.33 0.38 0.35 | random wins 0.43 0.38 0.36
+step 76000 238 ms | train byte (router chains) 1.128 1.075 1.111 | cand 1.457 1.138 1.330 | router 5.228 4.791 5.238 | passes 2.97 2.27 2.93 | label=chain 0.33 0.39 0.33 | random wins 0.43 0.39 0.40
+step 76500 237 ms | train byte (router chains) 1.139 1.182 1.132 | cand 1.408 1.464 1.303 | router 5.181 5.260 5.166 | passes 2.86 3.13 2.72 | label=chain 0.34 0.33 0.33 | random wins 0.43 0.45 0.39
+step 77000 238 ms | train byte (router chains) 1.111 1.146 1.129 | cand 1.394 1.377 1.263 | router 5.056 5.057 5.169 | passes 2.74 2.43 2.55 | label=chain 0.35 0.35 0.33 | random wins 0.41 0.42 0.40
+step 77500 237 ms | train byte (router chains) 1.163 1.200 1.088 | cand 1.412 1.397 1.219 | router 5.264 5.052 5.049 | passes 3.13 2.62 2.49 | label=chain 0.33 0.35 0.35 | random wins 0.44 0.42 0.38
+step 78000 237 ms | train byte (router chains) 1.103 1.153 1.118 | cand 1.402 1.260 1.308 | router 5.300 4.899 5.186 | passes 3.30 2.52 2.84 | label=chain 0.32 0.37 0.33 | random wins 0.46 0.40 0.40
+step 78500 237 ms | train byte (router chains) 1.107 1.103 1.073 | cand 1.393 1.192 1.263 | router 5.124 4.935 5.107 | passes 2.81 2.57 2.68 | label=chain 0.35 0.37 0.33 | random wins 0.43 0.39 0.39
+step 79000 318 ms | train byte (router chains) 1.101 1.118 1.155 | cand 1.438 1.362 1.223 | router 5.316 5.067 5.002 | passes 3.64 2.73 2.37 | label=chain 0.32 0.34 0.35 | random wins 0.47 0.40 0.37
+step 79500 237 ms | train byte (router chains) 1.116 1.119 1.077 | cand 1.329 1.279 1.180 | router 5.120 4.965 4.954 | passes 3.02 2.38 2.28 | label=chain 0.35 0.36 0.35 | random wins 0.43 0.39 0.38
+step 80000 237 ms | train byte (router chains) 1.123 1.144 1.107 | cand 1.318 1.268 1.285 | router 5.195 4.888 4.990 | passes 2.93 2.30 2.47 | label=chain 0.34 0.37 0.35 | random wins 0.44 0.39 0.37
+eval step 80000 model 0 val 1.0586 passes 2.90 used 95/143 (>0.1%: 82) attention used 32/32
+eval step 80000 model 1 val 1.0632 passes 2.24 used 111/143 (>0.1%: 97) attention used 32/32
+eval step 80000 model 2 val 1.0582 passes 2.61 used 90/143 (>0.1%: 69) attention used 32/32
+eval took 9.2s over 256 windows
+step 80500 237 ms | train byte (router chains) 1.126 1.123 1.062 | cand 1.452 1.306 1.336 | router 5.270 4.991 5.112 | passes 3.21 2.53 2.88 | label=chain 0.33 0.35 0.33 | random wins 0.46 0.40 0.39
+step 81000 915 ms | train byte (router chains) 1.107 1.163 1.096 | cand 1.435 1.298 1.306 | router 5.254 4.950 5.034 | passes 3.22 2.41 2.50 | label=chain 0.33 0.36 0.34 | random wins 0.45 0.39 0.37
+step 81500 1107 ms | train byte (router chains) 1.098 1.120 1.139 | cand 1.423 1.287 1.282 | router 5.197 4.924 5.137 | passes 3.22 2.31 2.57 | label=chain 0.34 0.37 0.34 | random wins 0.46 0.39 0.39
+step 82000 630 ms | train byte (router chains) 1.127 1.179 1.133 | cand 1.398 1.465 1.290 | router 5.181 5.149 4.984 | passes 2.88 2.60 2.52 | label=chain 0.33 0.34 0.35 | random wins 0.43 0.42 0.37
+step 82500 901 ms | train byte (router chains) 1.103 1.136 1.070 | cand 1.380 1.340 1.289 | router 5.131 4.980 5.064 | passes 2.76 2.57 2.51 | label=chain 0.34 0.36 0.34 | random wins 0.43 0.40 0.38
+step 83000 1010 ms | train byte (router chains) 1.151 1.148 1.106 | cand 1.410 1.402 1.392 | router 5.211 5.159 5.107 | passes 2.92 2.87 2.80 | label=chain 0.33 0.34 0.34 | random wins 0.45 0.43 0.39
+step 83500 625 ms | train byte (router chains) 1.150 1.152 1.096 | cand 1.302 1.390 1.338 | router 5.015 5.098 5.022 | passes 2.30 2.95 2.52 | label=chain 0.35 0.35 0.34 | random wins 0.39 0.42 0.38
+step 84000 346 ms | train byte (router chains) 1.133 1.120 1.086 | cand 1.429 1.342 1.322 | router 5.260 5.098 5.052 | passes 3.21 3.12 2.63 | label=chain 0.33 0.35 0.34 | random wins 0.44 0.43 0.38
+step 84500 416 ms | train byte (router chains) 1.080 1.145 1.126 | cand 1.402 1.362 1.330 | router 5.130 5.006 5.111 | passes 3.07 2.82 2.60 | label=chain 0.34 0.36 0.33 | random wins 0.43 0.41 0.39
+step 85000 976 ms | train byte (router chains) 1.186 1.104 1.149 | cand 1.394 1.378 1.226 | router 5.103 5.063 4.794 | passes 2.64 2.96 2.11 | label=chain 0.35 0.35 0.37 | random wins 0.42 0.42 0.36
+step 85500 1323 ms | train byte (router chains) 1.133 1.098 1.143 | cand 1.410 1.431 1.321 | router 5.139 5.147 5.032 | passes 3.11 3.32 2.45 | label=chain 0.34 0.34 0.35 | random wins 0.44 0.44 0.38
+step 86000 855 ms | train byte (router chains) 1.127 1.092 1.115 | cand 1.469 1.320 1.356 | router 5.225 5.008 5.224 | passes 3.25 2.79 2.94 | label=chain 0.33 0.37 0.32 | random wins 0.44 0.42 0.40
+step 86500 923 ms | train byte (router chains) 1.098 1.124 1.104 | cand 1.357 1.322 1.302 | router 5.117 5.073 5.066 | passes 3.01 2.75 2.43 | label=chain 0.34 0.35 0.34 | random wins 0.44 0.42 0.38
+step 87000 823 ms | train byte (router chains) 1.118 1.147 1.138 | cand 1.429 1.346 1.270 | router 5.259 5.085 5.061 | passes 3.34 2.82 2.60 | label=chain 0.33 0.35 0.35 | random wins 0.45 0.42 0.39
+step 87500 805 ms | train byte (router chains) 1.142 1.149 1.083 | cand 1.333 1.402 1.256 | router 5.037 5.096 5.074 | passes 2.84 3.15 2.62 | label=chain 0.36 0.35 0.35 | random wins 0.42 0.43 0.39
+step 88000 899 ms | train byte (router chains) 1.146 1.161 1.094 | cand 1.480 1.346 1.188 | router 5.313 5.003 4.982 | passes 3.25 2.67 2.50 | label=chain 0.32 0.36 0.35 | random wins 0.45 0.42 0.38
+step 88500 829 ms | train byte (router chains) 1.153 1.170 1.082 | cand 1.406 1.348 1.309 | router 5.113 5.060 5.160 | passes 2.87 2.64 3.01 | label=chain 0.34 0.35 0.33 | random wins 0.43 0.42 0.40
+step 89000 829 ms | train byte (router chains) 1.147 1.084 1.172 | cand 1.415 1.283 1.231 | router 5.152 4.891 5.031 | passes 2.89 2.59 2.42 | label=chain 0.34 0.38 0.35 | random wins 0.43 0.40 0.38
+step 89500 462 ms | train byte (router chains) 1.131 1.175 1.143 | cand 1.420 1.348 1.315 | router 5.157 5.025 5.161 | passes 3.17 2.57 2.80 | label=chain 0.35 0.36 0.33 | random wins 0.44 0.42 0.40
+step 90000 322 ms | train byte (router chains) 1.124 1.157 1.154 | cand 1.389 1.330 1.251 | router 5.151 5.173 5.044 | passes 3.14 2.88 2.36 | label=chain 0.34 0.35 0.35 | random wins 0.43 0.43 0.38
+eval step 90000 model 0 val 1.0526 passes 3.26 used 96/143 (>0.1%: 85) attention used 32/32
+eval step 90000 model 1 val 1.0679 passes 2.76 used 114/143 (>0.1%: 92) attention used 32/32
+eval step 90000 model 2 val 1.0592 passes 2.40 used 96/143 (>0.1%: 84) attention used 32/32
+eval took 14.3s over 256 windows
+step 90500 306 ms | train byte (router chains) 1.103 1.103 1.074 | cand 1.405 1.233 1.301 | router 5.202 4.929 5.119 | passes 3.22 2.47 2.85 | label=chain 0.33 0.38 0.33 | random wins 0.44 0.40 0.39
+step 91000 239 ms | train byte (router chains) 1.164 1.141 1.110 | cand 1.343 1.318 1.241 | router 5.121 5.045 4.988 | passes 2.78 2.69 2.23 | label=chain 0.34 0.36 0.35 | random wins 0.42 0.43 0.37
+step 91500 237 ms | train byte (router chains) 1.133 1.113 1.104 | cand 1.400 1.236 1.307 | router 5.198 5.010 5.143 | passes 2.90 2.64 2.87 | label=chain 0.33 0.36 0.33 | random wins 0.43 0.40 0.40
+step 92000 237 ms | train byte (router chains) 1.132 1.120 1.130 | cand 1.321 1.257 1.240 | router 5.152 5.009 4.933 | passes 2.94 2.65 2.22 | label=chain 0.34 0.37 0.36 | random wins 0.43 0.41 0.38
+step 92500 237 ms | train byte (router chains) 1.102 1.128 1.119 | cand 1.328 1.215 1.317 | router 5.054 4.912 5.159 | passes 2.86 2.31 2.98 | label=chain 0.35 0.37 0.34 | random wins 0.42 0.40 0.41
+step 93000 237 ms | train byte (router chains) 1.124 1.171 1.147 | cand 1.417 1.375 1.308 | router 5.283 5.127 4.981 | passes 3.15 2.86 2.42 | label=chain 0.32 0.36 0.36 | random wins 0.44 0.43 0.38
+step 93500 237 ms | train byte (router chains) 1.058 1.069 1.153 | cand 1.359 1.397 1.381 | router 5.194 5.081 5.154 | passes 2.98 2.95 2.75 | label=chain 0.33 0.35 0.34 | random wins 0.44 0.42 0.39
+step 94000 237 ms | train byte (router chains) 1.090 1.175 1.134 | cand 1.360 1.346 1.359 | router 5.119 5.047 5.141 | passes 2.99 2.55 2.98 | label=chain 0.34 0.36 0.34 | random wins 0.42 0.41 0.39
+step 94500 237 ms | train byte (router chains) 1.123 1.130 1.128 | cand 1.390 1.253 1.304 | router 5.148 4.951 5.025 | passes 2.84 2.45 2.72 | label=chain 0.34 0.36 0.35 | random wins 0.43 0.40 0.38
+step 95000 237 ms | train byte (router chains) 1.154 1.200 1.190 | cand 1.483 1.494 1.455 | router 5.329 5.131 5.372 | passes 3.26 2.98 3.23 | label=chain 0.31 0.35 0.31 | random wins 0.45 0.43 0.42
+step 95500 237 ms | train byte (router chains) 1.122 1.143 1.127 | cand 1.442 1.296 1.299 | router 5.079 4.975 5.157 | passes 2.78 2.41 2.81 | label=chain 0.34 0.36 0.34 | random wins 0.41 0.40 0.39
+step 96000 237 ms | train byte (router chains) 1.040 1.150 1.115 | cand 1.242 1.407 1.410 | router 4.944 5.137 5.185 | passes 2.47 3.14 3.07 | label=chain 0.35 0.34 0.33 | random wins 0.39 0.43 0.41
+step 96500 237 ms | train byte (router chains) 1.133 1.228 1.128 | cand 1.354 1.382 1.319 | router 5.186 5.105 5.127 | passes 2.70 2.71 2.85 | label=chain 0.33 0.35 0.35 | random wins 0.42 0.43 0.40
+step 97000 237 ms | train byte (router chains) 1.139 1.094 1.141 | cand 1.359 1.274 1.225 | router 5.160 4.947 5.028 | passes 2.83 2.43 2.45 | label=chain 0.34 0.37 0.36 | random wins 0.43 0.40 0.39
+step 97500 237 ms | train byte (router chains) 1.123 1.110 1.120 | cand 1.390 1.280 1.303 | router 5.238 4.906 5.145 | passes 3.09 2.52 2.73 | label=chain 0.32 0.38 0.33 | random wins 0.43 0.40 0.40
+step 98000 237 ms | train byte (router chains) 1.081 1.121 1.100 | cand 1.374 1.336 1.326 | router 5.076 4.969 5.189 | passes 2.81 2.67 2.96 | label=chain 0.34 0.36 0.33 | random wins 0.40 0.41 0.41
+step 98500 237 ms | train byte (router chains) 1.129 1.145 1.085 | cand 1.386 1.374 1.250 | router 5.083 4.995 5.035 | passes 2.62 2.65 2.56 | label=chain 0.35 0.36 0.34 | random wins 0.41 0.39 0.36
+step 99000 237 ms | train byte (router chains) 1.138 1.057 1.112 | cand 1.428 1.308 1.159 | router 5.302 4.930 4.850 | passes 2.94 2.60 2.19 | label=chain 0.32 0.36 0.37 | random wins 0.44 0.40 0.36
+step 99500 238 ms | train byte (router chains) 1.134 1.152 1.208 | cand 1.474 1.380 1.336 | router 5.308 5.063 5.054 | passes 3.03 2.71 2.50 | label=chain 0.32 0.35 0.35 | random wins 0.43 0.41 0.39
+step 100000 237 ms | train byte (router chains) 1.074 1.133 1.091 | cand 1.407 1.302 1.179 | router 5.204 4.996 4.827 | passes 2.85 2.44 2.20 | label=chain 0.32 0.36 0.37 | random wins 0.43 0.42 0.36
+eval step 100000 model 0 val 1.0470 passes 2.92 used 96/143 (>0.1%: 83) attention used 32/32
+eval step 100000 model 1 val 1.0611 passes 2.51 used 112/143 (>0.1%: 92) attention used 32/32
+eval step 100000 model 2 val 1.0609 passes 2.37 used 102/143 (>0.1%: 84) attention used 32/32
+eval took 9.2s over 256 windows
+step 100500 238 ms | train byte (router chains) 1.140 1.159 1.097 | cand 1.461 1.394 1.333 | router 5.355 5.083 5.200 | passes 3.30 2.86 3.16 | label=chain 0.31 0.35 0.33 | random wins 0.45 0.41 0.41
+step 101000 238 ms | train byte (router chains) 1.102 1.099 1.113 | cand 1.342 1.258 1.286 | router 5.033 4.954 4.978 | passes 2.64 2.51 2.55 | label=chain 0.35 0.37 0.35 | random wins 0.41 0.41 0.38
+step 101500 237 ms | train byte (router chains) 1.126 1.130 1.148 | cand 1.444 1.345 1.374 | router 5.149 5.138 5.149 | passes 2.88 3.01 3.08 | label=chain 0.34 0.34 0.33 | random wins 0.42 0.42 0.40
+step 102000 237 ms | train byte (router chains) 1.145 1.094 1.065 | cand 1.471 1.290 1.232 | router 5.331 5.019 4.959 | passes 3.41 2.63 2.75 | label=chain 0.32 0.36 0.35 | random wins 0.45 0.41 0.38
+step 102500 237 ms | train byte (router chains) 1.107 1.119 1.139 | cand 1.382 1.437 1.303 | router 5.234 5.195 5.028 | passes 3.01 3.46 2.93 | label=chain 0.33 0.34 0.35 | random wins 0.43 0.44 0.39
+step 103000 236 ms | train byte (router chains) 1.137 1.129 1.093 | cand 1.482 1.429 1.250 | router 5.338 5.094 4.977 | passes 3.44 2.94 3.01 | label=chain 0.32 0.34 0.35 | random wins 0.45 0.42 0.39
+step 103500 236 ms | train byte (router chains) 1.109 1.098 1.124 | cand 1.368 1.393 1.415 | router 5.240 5.109 5.196 | passes 3.07 2.98 3.42 | label=chain 0.33 0.34 0.33 | random wins 0.44 0.42 0.41
+step 104000 236 ms | train byte (router chains) 1.100 1.140 1.119 | cand 1.437 1.469 1.409 | router 5.245 5.286 5.246 | passes 3.19 3.72 3.41 | label=chain 0.32 0.33 0.33 | random wins 0.45 0.44 0.41
+step 104500 236 ms | train byte (router chains) 1.119 1.091 1.085 | cand 1.404 1.378 1.361 | router 5.205 5.010 5.142 | passes 2.92 2.89 3.12 | label=chain 0.32 0.36 0.33 | random wins 0.44 0.41 0.39
+step 105000 236 ms | train byte (router chains) 1.068 1.099 1.077 | cand 1.334 1.232 1.235 | router 5.191 4.886 4.938 | passes 2.96 2.34 2.74 | label=chain 0.32 0.38 0.35 | random wins 0.44 0.39 0.38
+step 105500 236 ms | train byte (router chains) 1.053 1.102 1.122 | cand 1.348 1.417 1.302 | router 5.174 5.196 4.936 | passes 3.02 3.27 2.77 | label=chain 0.33 0.34 0.36 | random wins 0.44 0.43 0.38
+step 106000 248 ms | train byte (router chains) 1.116 1.109 1.128 | cand 1.385 1.349 1.348 | router 5.281 5.097 5.075 | passes 3.14 2.76 3.15 | label=chain 0.32 0.35 0.34 | random wins 0.43 0.42 0.39
+step 106500 1022 ms | train byte (router chains) 1.108 1.082 1.111 | cand 1.383 1.359 1.356 | router 5.166 5.028 5.147 | passes 3.06 2.88 3.30 | label=chain 0.33 0.36 0.33 | random wins 0.44 0.41 0.40
+step 107000 952 ms | train byte (router chains) 1.090 1.104 1.106 | cand 1.402 1.355 1.431 | router 5.261 5.112 5.209 | passes 3.32 2.83 3.26 | label=chain 0.31 0.36 0.32 | random wins 0.44 0.43 0.39
+step 107500 842 ms | train byte (router chains) 1.122 1.094 1.125 | cand 1.476 1.359 1.377 | router 5.353 5.120 5.101 | passes 3.42 2.74 3.08 | label=chain 0.31 0.35 0.34 | random wins 0.46 0.42 0.40
+step 108000 355 ms | train byte (router chains) 1.082 1.161 1.126 | cand 1.386 1.431 1.457 | router 5.190 5.054 5.139 | passes 2.91 2.72 3.57 | label=chain 0.33 0.35 0.34 | random wins 0.44 0.40 0.40
+step 108500 355 ms | train byte (router chains) 1.107 1.161 1.073 | cand 1.403 1.418 1.333 | router 5.180 5.173 5.009 | passes 2.86 2.93 2.93 | label=chain 0.33 0.34 0.35 | random wins 0.44 0.42 0.38
+step 109000 859 ms | train byte (router chains) 1.071 1.091 1.091 | cand 1.374 1.386 1.397 | router 5.243 5.092 5.051 | passes 3.30 2.85 3.36 | label=chain 0.32 0.34 0.34 | random wins 0.44 0.40 0.39
+step 109500 880 ms | train byte (router chains) 1.097 1.092 1.110 | cand 1.381 1.310 1.411 | router 5.273 4.977 5.141 | passes 3.22 2.48 3.29 | label=chain 0.32 0.36 0.33 | random wins 0.45 0.41 0.40
+step 110000 583 ms | train byte (router chains) 1.139 1.156 1.117 | cand 1.401 1.409 1.378 | router 5.215 5.036 5.086 | passes 2.92 2.67 3.04 | label=chain 0.33 0.36 0.34 | random wins 0.43 0.42 0.39
+eval step 110000 model 0 val 1.0561 passes 2.85 used 93/143 (>0.1%: 81) attention used 32/32
+eval step 110000 model 1 val 1.0405 passes 2.70 used 112/143 (>0.1%: 93) attention used 32/32
+eval step 110000 model 2 val 1.0555 passes 3.23 used 107/143 (>0.1%: 93) attention used 32/32
+eval took 23.7s over 256 windows
+step 110500 356 ms | train byte (router chains) 1.117 1.093 1.127 | cand 1.409 1.278 1.467 | router 5.289 4.937 5.244 | passes 3.35 2.43 3.77 | label=chain 0.31 0.36 0.32 | random wins 0.44 0.39 0.41
+step 111000 539 ms | train byte (router chains) 1.059 1.103 1.120 | cand 1.305 1.292 1.394 | router 5.129 4.894 5.210 | passes 2.97 2.51 3.27 | label=chain 0.33 0.37 0.33 | random wins 0.42 0.40 0.41
+step 111500 286 ms | train byte (router chains) 1.114 1.134 1.092 | cand 1.377 1.233 1.426 | router 5.309 4.861 5.307 | passes 3.20 2.25 3.79 | label=chain 0.32 0.38 0.32 | random wins 0.46 0.39 0.42
+step 112000 237 ms | train byte (router chains) 1.120 1.166 1.154 | cand 1.421 1.370 1.450 | router 5.220 4.975 5.275 | passes 2.92 2.43 3.44 | label=chain 0.32 0.36 0.33 | random wins 0.44 0.40 0.42
+step 112500 237 ms | train byte (router chains) 1.067 1.149 1.160 | cand 1.344 1.399 1.447 | router 5.094 5.091 5.294 | passes 2.96 2.65 3.62 | label=chain 0.34 0.35 0.33 | random wins 0.43 0.41 0.42
+step 113000 237 ms | train byte (router chains) 1.077 1.099 1.131 | cand 1.379 1.332 1.471 | router 5.259 5.045 5.275 | passes 3.27 2.61 3.61 | label=chain 0.33 0.36 0.32 | random wins 0.46 0.41 0.42
+step 113500 237 ms | train byte (router chains) 1.126 1.126 1.115 | cand 1.359 1.274 1.417 | router 5.269 4.902 5.280 | passes 3.22 2.22 3.54 | label=chain 0.32 0.37 0.32 | random wins 0.44 0.38 0.42
+step 114000 237 ms | train byte (router chains) 1.132 1.128 1.019 | cand 1.309 1.445 1.331 | router 5.158 5.223 5.105 | passes 3.06 3.20 3.55 | label=chain 0.33 0.33 0.35 | random wins 0.43 0.43 0.41
+step 114500 236 ms | train byte (router chains) 1.085 1.105 1.103 | cand 1.395 1.296 1.440 | router 5.228 5.009 5.339 | passes 3.19 2.65 3.55 | label=chain 0.32 0.36 0.32 | random wins 0.45 0.40 0.42
+step 115000 236 ms | train byte (router chains) 1.130 1.096 1.124 | cand 1.426 1.302 1.429 | router 5.267 4.983 5.215 | passes 3.25 2.44 3.46 | label=chain 0.32 0.35 0.32 | random wins 0.45 0.39 0.40
+step 115500 237 ms | train byte (router chains) 1.133 1.123 1.115 | cand 1.414 1.344 1.447 | router 5.360 5.136 5.131 | passes 3.36 2.83 3.30 | label=chain 0.32 0.34 0.34 | random wins 0.47 0.43 0.39
+step 116000 237 ms | train byte (router chains) 1.103 1.132 1.126 | cand 1.312 1.262 1.482 | router 5.205 5.010 5.252 | passes 2.95 2.51 3.72 | label=chain 0.33 0.35 0.34 | random wins 0.43 0.39 0.42
+step 116500 237 ms | train byte (router chains) 1.107 1.088 1.090 | cand 1.326 1.193 1.414 | router 5.253 4.864 5.092 | passes 3.18 2.27 3.20 | label=chain 0.32 0.37 0.34 | random wins 0.45 0.38 0.40
+step 117000 237 ms | train byte (router chains) 1.075 1.104 1.115 | cand 1.338 1.326 1.393 | router 5.179 4.834 5.188 | passes 3.02 2.47 3.15 | label=chain 0.33 0.37 0.34 | random wins 0.44 0.39 0.40
+step 117500 237 ms | train byte (router chains) 1.117 1.155 1.092 | cand 1.321 1.230 1.368 | router 5.143 4.944 5.129 | passes 2.77 2.44 3.22 | label=chain 0.34 0.37 0.34 | random wins 0.43 0.40 0.39
+step 118000 237 ms | train byte (router chains) 1.125 1.144 1.142 | cand 1.337 1.306 1.435 | router 5.201 5.110 5.120 | passes 2.84 2.68 3.05 | label=chain 0.33 0.35 0.34 | random wins 0.42 0.42 0.41
+step 118500 237 ms | train byte (router chains) 1.109 1.118 1.060 | cand 1.322 1.321 1.419 | router 5.218 5.029 5.269 | passes 2.89 2.68 3.56 | label=chain 0.32 0.35 0.33 | random wins 0.42 0.40 0.41
+step 119000 237 ms | train byte (router chains) 1.085 1.122 1.115 | cand 1.371 1.342 1.446 | router 5.293 5.079 5.300 | passes 3.26 2.66 3.56 | label=chain 0.32 0.35 0.32 | random wins 0.44 0.41 0.43
+step 119500 237 ms | train byte (router chains) 1.141 1.080 1.116 | cand 1.381 1.284 1.440 | router 5.243 4.945 5.307 | passes 3.09 2.59 3.59 | label=chain 0.33 0.35 0.32 | random wins 0.43 0.40 0.43
+step 120000 237 ms | train byte (router chains) 1.103 1.080 1.125 | cand 1.325 1.240 1.314 | router 5.104 4.957 5.033 | passes 2.67 2.49 2.82 | label=chain 0.35 0.36 0.36 | random wins 0.42 0.40 0.39
+eval step 120000 model 0 val 1.0418 passes 2.42 used 97/143 (>0.1%: 87) attention used 32/32
+eval step 120000 model 1 val 1.0475 passes 2.54 used 113/143 (>0.1%: 97) attention used 32/32
+eval step 120000 model 2 val 1.0411 passes 2.76 used 110/143 (>0.1%: 96) attention used 32/32
+eval took 9.1s over 256 windows
+step 120500 237 ms | train byte (router chains) 1.120 1.107 1.101 | cand 1.364 1.347 1.418 | router 5.276 5.066 5.212 | passes 3.33 2.81 3.42 | label=chain 0.32 0.35 0.34 | random wins 0.44 0.42 0.41
+step 121000 237 ms | train byte (router chains) 1.083 1.089 1.091 | cand 1.412 1.248 1.417 | router 5.233 5.052 5.249 | passes 3.41 2.64 3.48 | label=chain 0.32 0.35 0.33 | random wins 0.44 0.41 0.41
+step 121500 237 ms | train byte (router chains) 1.193 1.124 1.111 | cand 1.493 1.306 1.399 | router 5.193 4.905 5.109 | passes 2.71 2.41 3.08 | label=chain 0.33 0.37 0.34 | random wins 0.42 0.40 0.41
+step 122000 237 ms | train byte (router chains) 1.122 1.111 1.130 | cand 1.413 1.367 1.451 | router 5.173 5.061 5.368 | passes 2.99 2.57 3.83 | label=chain 0.34 0.36 0.33 | random wins 0.43 0.42 0.44
+step 122500 237 ms | train byte (router chains) 1.134 1.077 1.100 | cand 1.278 1.338 1.273 | router 5.002 5.011 5.030 | passes 2.29 2.70 2.72 | label=chain 0.35 0.35 0.36 | random wins 0.40 0.41 0.40
+step 123000 237 ms | train byte (router chains) 1.131 1.065 1.081 | cand 1.381 1.232 1.360 | router 5.131 4.879 5.072 | passes 2.88 2.53 3.34 | label=chain 0.35 0.37 0.35 | random wins 0.42 0.39 0.40
+step 123500 237 ms | train byte (router chains) 1.105 1.121 1.112 | cand 1.379 1.294 1.453 | router 5.289 5.044 5.229 | passes 3.13 2.65 3.44 | label=chain 0.31 0.35 0.33 | random wins 0.44 0.41 0.42
+step 124000 237 ms | train byte (router chains) 1.132 1.123 1.124 | cand 1.441 1.259 1.439 | router 5.251 4.919 5.170 | passes 3.05 2.42 3.40 | label=chain 0.33 0.37 0.34 | random wins 0.43 0.40 0.40
+step 124500 237 ms | train byte (router chains) 1.047 1.104 1.121 | cand 1.364 1.399 1.398 | router 5.199 5.182 5.085 | passes 3.11 3.06 3.03 | label=chain 0.33 0.34 0.34 | random wins 0.44 0.42 0.40
+step 125000 237 ms | train byte (router chains) 1.117 1.123 1.053 | cand 1.338 1.447 1.453 | router 5.184 5.265 5.182 | passes 2.83 3.30 3.69 | label=chain 0.32 0.33 0.33 | random wins 0.43 0.44 0.40
+step 125500 237 ms | train byte (router chains) 1.072 1.059 1.092 | cand 1.344 1.280 1.439 | router 5.090 5.014 5.244 | passes 2.63 2.65 3.51 | label=chain 0.34 0.36 0.33 | random wins 0.42 0.41 0.41
+step 126000 237 ms | train byte (router chains) 1.079 1.110 1.129 | cand 1.326 1.221 1.451 | router 5.135 4.907 5.287 | passes 2.65 2.45 3.52 | label=chain 0.33 0.38 0.32 | random wins 0.42 0.40 0.41
+step 126500 237 ms | train byte (router chains) 1.127 1.098 1.076 | cand 1.475 1.266 1.372 | router 5.246 4.981 5.199 | passes 2.97 2.45 3.20 | label=chain 0.32 0.35 0.33 | random wins 0.43 0.39 0.40
+step 127000 474 ms | train byte (router chains) 1.113 1.069 1.045 | cand 1.424 1.268 1.393 | router 5.262 4.942 5.157 | passes 3.22 2.64 3.46 | label=chain 0.32 0.37 0.34 | random wins 0.44 0.40 0.41
+step 127500 1202 ms | train byte (router chains) 1.086 1.142 1.070 | cand 1.390 1.327 1.401 | router 5.154 5.126 5.140 | passes 2.95 2.56 3.30 | label=chain 0.34 0.35 0.34 | random wins 0.43 0.43 0.40
+step 128000 1012 ms | train byte (router chains) 1.078 1.082 1.079 | cand 1.325 1.153 1.367 | router 4.989 4.755 5.066 | passes 2.40 2.23 3.01 | label=chain 0.35 0.38 0.34 | random wins 0.41 0.38 0.39
+step 128500 572 ms | train byte (router chains) 1.099 1.150 1.085 | cand 1.321 1.388 1.414 | router 5.095 5.090 5.255 | passes 2.61 2.68 3.60 | label=chain 0.34 0.34 0.33 | random wins 0.41 0.42 0.43
+step 129000 500 ms | train byte (router chains) 1.076 1.122 1.052 | cand 1.303 1.238 1.378 | router 4.983 4.993 5.123 | passes 2.51 2.54 3.46 | label=chain 0.36 0.36 0.35 | random wins 0.39 0.41 0.40
+step 129500 553 ms | train byte (router chains) 1.053 1.105 1.147 | cand 1.294 1.391 1.476 | router 4.940 5.110 5.300 | passes 2.42 2.92 3.84 | label=chain 0.35 0.34 0.32 | random wins 0.39 0.43 0.42
+step 130000 470 ms | train byte (router chains) 1.114 1.068 1.085 | cand 1.368 1.261 1.438 | router 5.110 4.876 5.260 | passes 2.56 2.61 3.40 | label=chain 0.34 0.37 0.33 | random wins 0.41 0.39 0.42
+eval step 130000 model 0 val 1.0433 passes 2.36 used 102/143 (>0.1%: 89) attention used 32/32
+eval step 130000 model 1 val 1.0308 passes 2.69 used 113/143 (>0.1%: 92) attention used 32/32
+eval step 130000 model 2 val 1.0314 passes 3.38 used 108/143 (>0.1%: 93) attention used 32/32
+eval took 14.9s over 256 windows
+step 130500 315 ms | train byte (router chains) 1.113 1.113 1.100 | cand 1.382 1.308 1.383 | router 5.241 4.984 5.164 | passes 3.01 2.52 3.26 | label=chain 0.33 0.37 0.33 | random wins 0.42 0.42 0.40
+step 131000 288 ms | train byte (router chains) 1.076 1.104 1.107 | cand 1.257 1.259 1.279 | router 5.114 4.927 4.842 | passes 2.72 2.57 2.69 | label=chain 0.34 0.37 0.37 | random wins 0.43 0.40 0.37
+step 131500 237 ms | train byte (router chains) 1.132 1.103 1.095 | cand 1.413 1.306 1.395 | router 5.170 4.985 5.041 | passes 2.87 2.64 3.09 | label=chain 0.33 0.37 0.34 | random wins 0.43 0.41 0.40
+step 132000 238 ms | train byte (router chains) 1.122 1.066 1.110 | cand 1.406 1.250 1.351 | router 5.204 4.785 4.981 | passes 2.88 2.43 2.97 | label=chain 0.34 0.38 0.36 | random wins 0.44 0.39 0.39
+step 132500 238 ms | train byte (router chains) 1.131 1.081 1.065 | cand 1.273 1.301 1.144 | router 4.985 4.993 4.669 | passes 2.35 2.68 2.34 | label=chain 0.36 0.35 0.39 | random wins 0.39 0.40 0.35
+step 133000 238 ms | train byte (router chains) 1.024 1.084 1.072 | cand 1.318 1.288 1.258 | router 5.024 5.044 4.868 | passes 2.70 2.88 2.72 | label=chain 0.35 0.35 0.37 | random wins 0.41 0.42 0.38
+step 133500 237 ms | train byte (router chains) 1.073 1.114 1.091 | cand 1.344 1.357 1.304 | router 5.211 5.114 4.994 | passes 3.11 3.00 2.89 | label=chain 0.33 0.35 0.35 | random wins 0.43 0.43 0.40
+step 134000 237 ms | train byte (router chains) 1.132 1.125 1.104 | cand 1.272 1.383 1.146 | router 4.988 5.106 4.657 | passes 2.51 2.82 2.23 | label=chain 0.35 0.35 0.40 | random wins 0.39 0.42 0.36
+step 134500 237 ms | train byte (router chains) 1.107 1.085 1.062 | cand 1.393 1.255 1.241 | router 5.073 5.075 4.785 | passes 2.87 2.77 2.75 | label=chain 0.34 0.35 0.38 | random wins 0.41 0.42 0.37
+step 135000 237 ms | train byte (router chains) 1.112 1.166 1.108 | cand 1.346 1.347 1.285 | router 5.093 5.128 4.887 | passes 2.80 2.92 2.68 | label=chain 0.34 0.35 0.36 | random wins 0.40 0.44 0.38
+step 135500 237 ms | train byte (router chains) 1.076 1.086 1.104 | cand 1.306 1.244 1.329 | router 5.060 5.085 4.977 | passes 2.76 2.74 2.77 | label=chain 0.35 0.35 0.36 | random wins 0.41 0.42 0.40
+step 136000 237 ms | train byte (router chains) 1.070 1.115 1.126 | cand 1.342 1.256 1.254 | router 5.199 4.988 4.851 | passes 3.11 2.45 2.43 | label=chain 0.33 0.37 0.37 | random wins 0.43 0.41 0.38
+step 136500 238 ms | train byte (router chains) 1.085 1.108 1.119 | cand 1.382 1.317 1.323 | router 5.198 4.989 4.901 | passes 2.91 2.58 2.63 | label=chain 0.33 0.35 0.37 | random wins 0.43 0.41 0.38
+step 137000 237 ms | train byte (router chains) 1.088 1.059 1.031 | cand 1.324 1.267 1.276 | router 5.119 5.109 4.921 | passes 2.80 2.96 2.71 | label=chain 0.34 0.35 0.36 | random wins 0.42 0.44 0.39
+step 137500 238 ms | train byte (router chains) 1.121 1.075 1.109 | cand 1.338 1.269 1.273 | router 5.079 4.917 4.883 | passes 2.52 2.48 2.47 | label=chain 0.34 0.37 0.36 | random wins 0.42 0.39 0.37
+step 138000 237 ms | train byte (router chains) 1.065 1.068 1.086 | cand 1.391 1.188 1.173 | router 5.204 4.927 4.709 | passes 3.08 2.50 2.30 | label=chain 0.33 0.37 0.38 | random wins 0.42 0.40 0.35
+step 138500 238 ms | train byte (router chains) 1.078 1.108 1.049 | cand 1.353 1.320 1.219 | router 5.129 5.080 4.779 | passes 2.71 2.97 2.49 | label=chain 0.34 0.35 0.38 | random wins 0.42 0.42 0.36
+step 139000 238 ms | train byte (router chains) 1.124 1.092 1.122 | cand 1.421 1.388 1.195 | router 5.178 5.300 4.689 | passes 2.96 3.51 2.22 | label=chain 0.33 0.32 0.39 | random wins 0.42 0.44 0.36
+step 139500 237 ms | train byte (router chains) 1.091 1.085 1.084 | cand 1.409 1.353 1.230 | router 5.189 5.137 4.812 | passes 2.94 2.98 2.59 | label=chain 0.33 0.34 0.37 | random wins 0.43 0.42 0.37
+step 140000 237 ms | train byte (router chains) 1.136 1.133 1.080 | cand 1.469 1.394 1.277 | router 5.297 5.257 4.928 | passes 3.47 3.27 2.75 | label=chain 0.32 0.33 0.36 | random wins 0.44 0.45 0.38
+eval step 140000 model 0 val 1.0382 passes 3.25 used 102/143 (>0.1%: 88) attention used 32/32
+eval step 140000 model 1 val 1.0361 passes 3.24 used 114/143 (>0.1%: 90) attention used 32/32
+eval step 140000 model 2 val 1.0294 passes 2.72 used 113/143 (>0.1%: 100) attention used 32/32
+eval took 9.1s over 256 windows
+step 140500 237 ms | train byte (router chains) 1.097 1.070 1.104 | cand 1.330 1.320 1.272 | router 5.162 5.015 4.956 | passes 2.93 2.71 2.68 | label=chain 0.34 0.36 0.36 | random wins 0.43 0.42 0.39
+step 141000 237 ms | train byte (router chains) 1.098 1.094 1.046 | cand 1.412 1.347 1.205 | router 5.266 5.199 4.791 | passes 3.22 3.09 2.41 | label=chain 0.33 0.33 0.38 | random wins 0.44 0.43 0.36
+step 141500 237 ms | train byte (router chains) 1.087 1.065 1.061 | cand 1.335 1.279 1.215 | router 5.223 4.961 4.822 | passes 2.92 2.46 2.63 | label=chain 0.33 0.36 0.38 | random wins 0.43 0.41 0.38
+step 142000 237 ms | train byte (router chains) 1.070 1.089 1.096 | cand 1.363 1.244 1.231 | router 5.215 4.970 4.984 | passes 3.13 2.52 2.47 | label=chain 0.33 0.36 0.36 | random wins 0.43 0.41 0.38
+step 142500 237 ms | train byte (router chains) 1.083 1.087 1.098 | cand 1.319 1.354 1.296 | router 5.181 5.098 5.047 | passes 2.95 2.87 2.87 | label=chain 0.33 0.34 0.36 | random wins 0.42 0.41 0.40
+step 143000 237 ms | train byte (router chains) 1.129 1.052 1.102 | cand 1.359 1.238 1.232 | router 5.253 4.958 4.854 | passes 3.17 2.44 2.43 | label=chain 0.33 0.36 0.38 | random wins 0.44 0.40 0.38
+step 143500 237 ms | train byte (router chains) 1.062 1.073 1.060 | cand 1.413 1.253 1.236 | router 5.268 4.919 4.923 | passes 3.36 2.50 2.73 | label=chain 0.33 0.37 0.36 | random wins 0.45 0.40 0.38
+step 144000 949 ms | train byte (router chains) 1.078 1.072 1.097 | cand 1.183 1.349 1.253 | router 4.998 5.139 4.916 | passes 2.54 2.84 2.50 | label=chain 0.35 0.33 0.36 | random wins 0.41 0.42 0.38
+step 144500 1144 ms | train byte (router chains) 1.083 1.117 1.086 | cand 1.304 1.257 1.243 | router 5.003 5.096 5.027 | passes 2.57 2.76 2.72 | label=chain 0.36 0.35 0.35 | random wins 0.41 0.42 0.40
+step 145000 794 ms | train byte (router chains) 1.097 1.101 1.032 | cand 1.353 1.347 1.205 | router 5.164 5.045 4.871 | passes 2.85 2.59 2.58 | label=chain 0.34 0.35 0.37 | random wins 0.42 0.42 0.38
+step 145500 754 ms | train byte (router chains) 1.130 1.076 1.071 | cand 1.389 1.335 1.328 | router 5.089 5.097 5.089 | passes 2.67 2.91 3.09 | label=chain 0.34 0.35 0.35 | random wins 0.42 0.43 0.40
+step 146000 1115 ms | train byte (router chains) 1.062 1.120 1.066 | cand 1.190 1.454 1.235 | router 4.914 5.230 4.800 | passes 2.35 2.98 2.56 | label=chain 0.36 0.33 0.39 | random wins 0.39 0.42 0.37
+step 146500 531 ms | train byte (router chains) 1.020 1.109 1.067 | cand 1.297 1.426 1.177 | router 4.961 5.189 4.793 | passes 2.75 3.09 2.46 | label=chain 0.35 0.34 0.38 | random wins 0.40 0.44 0.38
+step 147000 391 ms | train byte (router chains) 1.085 1.059 1.149 | cand 1.336 1.212 1.396 | router 5.125 4.894 5.109 | passes 2.73 2.39 3.09 | label=chain 0.33 0.36 0.34 | random wins 0.43 0.38 0.40
+step 147500 347 ms | train byte (router chains) 1.022 1.179 1.112 | cand 1.287 1.357 1.314 | router 5.097 5.205 5.073 | passes 3.06 2.80 2.97 | label=chain 0.34 0.34 0.35 | random wins 0.42 0.42 0.40
+step 148000 266 ms | train byte (router chains) 1.099 1.085 1.100 | cand 1.240 1.263 1.293 | router 5.116 4.970 4.899 | passes 2.80 2.25 2.68 | label=chain 0.34 0.35 0.37 | random wins 0.41 0.40 0.39
+step 148500 237 ms | train byte (router chains) 1.107 1.131 1.093 | cand 1.252 1.392 1.278 | router 5.000 5.164 4.942 | passes 2.54 2.83 2.82 | label=chain 0.35 0.34 0.35 | random wins 0.40 0.43 0.38
+step 149000 237 ms | train byte (router chains) 1.087 1.130 1.035 | cand 1.319 1.427 1.321 | router 5.149 5.201 5.019 | passes 2.88 3.11 2.99 | label=chain 0.33 0.33 0.36 | random wins 0.42 0.43 0.40
+step 149500 237 ms | train byte (router chains) 1.054 1.039 1.064 | cand 1.239 1.324 1.114 | router 5.009 5.007 4.764 | passes 2.69 2.78 2.41 | label=chain 0.35 0.35 0.38 | random wins 0.40 0.41 0.37
+step 150000 237 ms | train byte (router chains) 1.060 1.042 1.075 | cand 1.305 1.349 1.276 | router 5.106 5.157 4.998 | passes 2.86 3.15 3.02 | label=chain 0.33 0.34 0.36 | random wins 0.41 0.43 0.39
+eval step 150000 model 0 val 1.0194 passes 2.81 used 102/143 (>0.1%: 89) attention used 32/32
+eval step 150000 model 1 val 1.0411 passes 3.09 used 116/143 (>0.1%: 95) attention used 32/32
+eval step 150000 model 2 val 1.0219 passes 2.75 used 117/143 (>0.1%: 103) attention used 32/32
+eval took 9.1s over 256 windows
+step 150500 238 ms | train byte (router chains) 1.109 1.064 1.102 | cand 1.247 1.298 1.260 | router 4.975 4.953 4.930 | passes 2.47 2.46 2.68 | label=chain 0.36 0.36 0.36 | random wins 0.40 0.40 0.38
+step 151000 238 ms | train byte (router chains) 1.114 1.133 1.101 | cand 1.431 1.278 1.247 | router 5.260 5.004 4.870 | passes 3.03 2.57 2.49 | label=chain 0.32 0.36 0.37 | random wins 0.43 0.40 0.38
+step 151500 237 ms | train byte (router chains) 1.067 1.091 1.086 | cand 1.164 1.226 1.270 | router 4.978 4.889 4.933 | passes 2.42 2.36 2.78 | label=chain 0.35 0.36 0.36 | random wins 0.39 0.39 0.38
+step 152000 237 ms | train byte (router chains) 1.125 1.027 1.140 | cand 1.357 1.280 1.278 | router 5.158 5.099 4.890 | passes 2.57 3.01 2.67 | label=chain 0.33 0.35 0.37 | random wins 0.41 0.43 0.39
+step 152500 238 ms | train byte (router chains) 1.070 1.110 1.069 | cand 1.253 1.329 1.250 | router 5.020 5.196 4.922 | passes 2.72 2.90 2.83 | label=chain 0.36 0.34 0.37 | random wins 0.41 0.43 0.39
+step 153000 238 ms | train byte (router chains) 1.041 1.082 1.058 | cand 1.238 1.268 1.252 | router 4.956 5.047 4.920 | passes 2.78 2.67 2.80 | label=chain 0.36 0.35 0.36 | random wins 0.41 0.42 0.38
+step 153500 238 ms | train byte (router chains) 1.017 1.090 1.046 | cand 1.296 1.319 1.286 | router 4.995 5.050 4.995 | passes 2.74 2.67 2.74 | label=chain 0.35 0.34 0.36 | random wins 0.41 0.40 0.39
+step 154000 238 ms | train byte (router chains) 1.065 1.083 1.113 | cand 1.170 1.353 1.239 | router 4.828 5.063 4.845 | passes 2.21 2.65 2.43 | label=chain 0.37 0.35 0.37 | random wins 0.39 0.42 0.37
+step 154500 237 ms | train byte (router chains) 1.112 1.138 1.117 | cand 1.347 1.464 1.244 | router 5.049 5.209 4.903 | passes 2.83 3.05 2.52 | label=chain 0.34 0.33 0.36 | random wins 0.41 0.43 0.38
+step 155000 238 ms | train byte (router chains) 1.044 1.077 1.102 | cand 1.203 1.361 1.308 | router 4.890 5.086 4.911 | passes 2.46 2.89 2.58 | label=chain 0.37 0.34 0.37 | random wins 0.39 0.42 0.39
+step 155500 238 ms | train byte (router chains) 1.031 1.074 1.057 | cand 1.196 1.286 1.282 | router 4.932 4.990 5.079 | passes 2.49 2.74 2.92 | label=chain 0.36 0.36 0.35 | random wins 0.39 0.41 0.41
+step 156000 238 ms | train byte (router chains) 1.106 1.063 1.110 | cand 1.301 1.306 1.340 | router 5.186 4.995 4.985 | passes 2.89 2.80 2.74 | label=chain 0.32 0.35 0.36 | random wins 0.42 0.41 0.39
+step 156500 238 ms | train byte (router chains) 1.086 1.078 1.049 | cand 1.220 1.336 1.278 | router 4.980 5.083 5.022 | passes 2.44 2.79 2.88 | label=chain 0.35 0.34 0.35 | random wins 0.39 0.41 0.39
+step 157000 237 ms | train byte (router chains) 1.083 1.067 1.094 | cand 1.373 1.320 1.318 | router 5.224 4.986 5.068 | passes 3.02 2.83 2.97 | label=chain 0.32 0.36 0.35 | random wins 0.43 0.42 0.40
+step 157500 237 ms | train byte (router chains) 1.095 1.054 1.070 | cand 1.253 1.387 1.260 | router 4.908 5.113 4.964 | passes 2.23 3.08 2.75 | label=chain 0.36 0.34 0.36 | random wins 0.38 0.42 0.39
+step 158000 237 ms | train byte (router chains) 1.064 1.070 1.070 | cand 1.227 1.415 1.246 | router 4.967 5.137 4.887 | passes 2.47 3.26 2.57 | label=chain 0.35 0.34 0.37 | random wins 0.38 0.43 0.37
+step 158500 238 ms | train byte (router chains) 1.098 1.097 1.089 | cand 1.245 1.351 1.245 | router 5.017 5.087 4.881 | passes 2.54 2.99 2.56 | label=chain 0.35 0.35 0.37 | random wins 0.40 0.42 0.38
+--- resumed on a new G4 session from the step-153000 .part (log above ran to 158500) ---
+config Cfg(d=64 heads=4 mlp=128 router=256 exp_h=2 E=143 W=256 P_max=10 k_max=4 RB32 K3 router)  params per model 269,568  models 3
+model 0: attention-expert bank of 32, SiLU gate skip, lr 0.005, k 4, passes 10, margin 0.02, seed 0
+model 1: attention-expert bank of 32, SiLU gate skip, lr 0.005, k 4, passes 10, margin 0.02, seed 1
+model 2: attention-expert bank of 32, SiLU gate skip, lr 0.003, k 4, passes 10, margin 0.02, seed 0
+data: train 1,888,347,899 bytes, val 19,125,958 bytes
+resumed from /content/te/te_final_rb32k3_p10.pt.part at step 153000
+step 153500 1547 ms | train byte (router chains) 1.018 1.095 1.043 | cand 1.302 1.396 1.275 | router 5.039 5.243 4.919 | passes 3.01 3.45 2.71 | label=chain 0.34 0.32 0.36 | random wins 0.42 0.44 0.39
+step 154000 1012 ms | train byte (router chains) 1.076 1.077 1.107 | cand 1.352 1.394 1.341 | router 5.176 5.205 5.014 | passes 2.95 3.29 2.78 | label=chain 0.34 0.33 0.35 | random wins 0.43 0.44 0.39
+step 154500 559 ms | train byte (router chains) 1.113 1.127 1.124 | cand 1.389 1.433 1.287 | router 5.176 5.114 4.983 | passes 3.08 3.05 2.78 | label=chain 0.34 0.33 0.36 | random wins 0.43 0.42 0.39
+step 155000 618 ms | train byte (router chains) 1.039 1.065 1.103 | cand 1.201 1.404 1.254 | router 4.928 5.193 4.895 | passes 2.34 3.31 2.61 | label=chain 0.36 0.33 0.37 | random wins 0.40 0.44 0.38
+step 155500 631 ms | train byte (router chains) 1.036 1.072 1.056 | cand 1.205 1.284 1.174 | router 4.884 4.950 4.888 | passes 2.40 2.73 2.60 | label=chain 0.36 0.36 0.37 | random wins 0.38 0.41 0.38
+step 156000 331 ms | train byte (router chains) 1.096 1.073 1.108 | cand 1.281 1.358 1.295 | router 4.981 4.964 4.959 | passes 2.39 2.70 2.72 | label=chain 0.36 0.35 0.37 | random wins 0.39 0.42 0.39
+step 156500 331 ms | train byte (router chains) 1.081 1.082 1.063 | cand 1.173 1.309 1.231 | router 4.883 5.034 4.909 | passes 2.22 2.98 2.66 | label=chain 0.36 0.35 0.37 | random wins 0.39 0.41 0.39
+step 157000 264 ms | train byte (router chains) 1.088 1.073 1.085 | cand 1.299 1.375 1.207 | router 5.053 5.140 4.934 | passes 2.66 3.25 2.53 | label=chain 0.35 0.34 0.36 | random wins 0.41 0.44 0.39
+step 157500 237 ms | train byte (router chains) 1.086 1.067 1.075 | cand 1.348 1.270 1.271 | router 5.124 4.954 4.904 | passes 2.63 2.62 2.49 | label=chain 0.34 0.36 0.37 | random wins 0.41 0.41 0.38
+step 158000 237 ms | train byte (router chains) 1.058 1.069 1.074 | cand 1.385 1.279 1.200 | router 5.110 4.969 4.817 | passes 2.69 2.52 2.34 | label=chain 0.33 0.36 0.37 | random wins 0.41 0.41 0.37
+step 158500 238 ms | train byte (router chains) 1.105 1.102 1.074 | cand 1.255 1.263 1.277 | router 5.033 4.927 4.913 | passes 2.59 2.49 2.65 | label=chain 0.34 0.36 0.36 | random wins 0.40 0.40 0.38
+step 159000 237 ms | train byte (router chains) 1.066 1.065 1.065 | cand 1.281 1.354 1.224 | router 5.062 5.146 4.898 | passes 2.66 3.06 2.56 | label=chain 0.34 0.34 0.37 | random wins 0.40 0.44 0.39
+step 159500 237 ms | train byte (router chains) 1.088 1.085 1.037 | cand 1.180 1.383 1.157 | router 4.866 5.139 4.804 | passes 2.18 3.23 2.54 | label=chain 0.37 0.33 0.37 | random wins 0.37 0.44 0.37
+step 160000 237 ms | train byte (router chains) 1.122 1.054 1.037 | cand 1.365 1.164 1.226 | router 5.171 4.861 4.872 | passes 2.86 2.31 2.68 | label=chain 0.33 0.37 0.37 | random wins 0.42 0.40 0.39
+eval step 160000 model 0 val 1.0364 passes 2.59 used 103/143 (>0.1%: 92) attention used 32/32
+eval step 160000 model 1 val 1.0513 passes 2.28 used 116/143 (>0.1%: 101) attention used 32/32
+eval step 160000 model 2 val 1.0172 passes 2.71 used 121/143 (>0.1%: 107) attention used 32/32
+eval took 9.3s over 256 windows
+step 160500 237 ms | train byte (router chains) 1.099 1.099 1.082 | cand 1.229 1.380 1.275 | router 4.980 5.163 5.004 | passes 2.62 2.88 2.82 | label=chain 0.36 0.34 0.35 | random wins 0.40 0.43 0.40
+step 161000 237 ms | train byte (router chains) 1.140 1.089 1.109 | cand 1.320 1.348 1.228 | router 5.090 5.187 4.965 | passes 2.70 2.93 2.55 | label=chain 0.34 0.33 0.36 | random wins 0.41 0.43 0.40
+step 161500 237 ms | train byte (router chains) 1.109 1.093 1.071 | cand 1.349 1.336 1.183 | router 4.999 5.067 4.934 | passes 2.50 2.62 2.54 | label=chain 0.35 0.34 0.36 | random wins 0.39 0.41 0.38
+step 162000 237 ms | train byte (router chains) 1.087 1.084 1.043 | cand 1.248 1.383 1.183 | router 5.107 5.210 4.831 | passes 2.64 3.17 2.39 | label=chain 0.33 0.34 0.38 | random wins 0.40 0.45 0.38
+step 162500 237 ms | train byte (router chains) 1.092 1.111 1.084 | cand 1.248 1.342 1.241 | router 5.043 5.105 4.910 | passes 2.69 2.86 2.51 | label=chain 0.35 0.34 0.36 | random wins 0.41 0.43 0.38
+step 163000 237 ms | train byte (router chains) 1.102 1.078 1.077 | cand 1.271 1.404 1.237 | router 5.024 5.205 4.869 | passes 2.51 3.16 2.46 | label=chain 0.34 0.34 0.37 | random wins 0.41 0.44 0.38
+step 163500 238 ms | train byte (router chains) 1.071 1.070 1.145 | cand 1.250 1.395 1.237 | router 4.963 5.140 4.888 | passes 2.63 3.24 2.33 | label=chain 0.35 0.34 0.38 | random wins 0.39 0.44 0.38
+step 164000 237 ms | train byte (router chains) 1.061 1.068 1.092 | cand 1.221 1.357 1.287 | router 4.901 5.069 4.995 | passes 2.49 2.86 2.60 | label=chain 0.36 0.35 0.35 | random wins 0.38 0.42 0.38
+step 164500 237 ms | train byte (router chains) 1.121 1.057 1.010 | cand 1.354 1.317 1.269 | router 5.113 5.105 4.883 | passes 2.83 2.90 2.76 | label=chain 0.34 0.35 0.36 | random wins 0.41 0.43 0.38
+step 165000 237 ms | train byte (router chains) 1.046 1.055 1.062 | cand 1.307 1.352 1.155 | router 5.076 5.167 4.824 | passes 3.13 3.05 2.37 | label=chain 0.33 0.33 0.37 | random wins 0.40 0.43 0.38
+step 165500 238 ms | train byte (router chains) 1.082 1.096 1.074 | cand 1.325 1.300 1.258 | router 5.081 5.051 4.861 | passes 2.73 2.59 2.53 | label=chain 0.34 0.35 0.37 | random wins 0.41 0.41 0.38
+step 166000 237 ms | train byte (router chains) 1.076 1.082 1.024 | cand 1.273 1.356 1.224 | router 5.124 5.158 4.852 | passes 2.84 3.05 2.66 | label=chain 0.34 0.33 0.36 | random wins 0.42 0.43 0.37
+step 166500 237 ms | train byte (router chains) 1.144 1.034 1.024 | cand 1.418 1.277 1.185 | router 5.174 4.997 4.772 | passes 2.96 2.69 2.40 | label=chain 0.33 0.36 0.38 | random wins 0.43 0.41 0.36
+step 167000 237 ms | train byte (router chains) 1.137 1.073 1.070 | cand 1.340 1.243 1.214 | router 5.132 4.908 4.798 | passes 2.71 2.54 2.54 | label=chain 0.34 0.35 0.39 | random wins 0.41 0.40 0.37
+step 167500 237 ms | train byte (router chains) 1.083 1.070 1.058 | cand 1.281 1.296 1.181 | router 5.047 5.070 4.681 | passes 2.61 2.67 2.23 | label=chain 0.34 0.35 0.39 | random wins 0.40 0.42 0.36
+step 168000 237 ms | train byte (router chains) 1.091 1.049 1.099 | cand 1.288 1.307 1.159 | router 5.181 5.049 4.810 | passes 2.93 2.90 2.34 | label=chain 0.32 0.34 0.38 | random wins 0.42 0.42 0.37
+step 168500 237 ms | train byte (router chains) 1.099 1.084 1.059 | cand 1.363 1.288 1.149 | router 5.190 5.069 4.705 | passes 2.88 2.67 2.28 | label=chain 0.33 0.35 0.39 | random wins 0.42 0.42 0.36
+step 169000 237 ms | train byte (router chains) 1.042 1.052 1.088 | cand 1.156 1.297 1.210 | router 4.865 5.021 4.818 | passes 2.16 2.76 2.40 | label=chain 0.36 0.35 0.37 | random wins 0.38 0.41 0.37
+step 169500 237 ms | train byte (router chains) 1.056 1.054 0.977 | cand 1.223 1.323 1.102 | router 4.937 5.095 4.611 | passes 2.52 3.04 2.31 | label=chain 0.36 0.35 0.39 | random wins 0.39 0.43 0.35
+step 170000 237 ms | train byte (router chains) 1.096 1.120 1.011 | cand 1.281 1.271 1.108 | router 4.984 5.063 4.624 | passes 2.44 2.72 2.24 | label=chain 0.34 0.35 0.40 | random wins 0.40 0.42 0.36
+eval step 170000 model 0 val 1.0207 passes 2.27 used 98/143 (>0.1%: 92) attention used 32/32
+eval step 170000 model 1 val 1.0281 passes 2.70 used 119/143 (>0.1%: 103) attention used 32/32
+eval step 170000 model 2 val 1.0213 passes 2.20 used 125/143 (>0.1%: 104) attention used 32/32
+eval took 9.2s over 256 windows
+step 170500 237 ms | train byte (router chains) 1.097 1.021 1.067 | cand 1.341 1.310 1.228 | router 5.132 4.989 4.856 | passes 2.89 2.96 2.68 | label=chain 0.33 0.35 0.37 | random wins 0.42 0.41 0.39
+step 171000 237 ms | train byte (router chains) 1.098 1.067 1.072 | cand 1.372 1.408 1.191 | router 5.151 5.203 4.811 | passes 2.90 3.30 2.45 | label=chain 0.33 0.32 0.38 | random wins 0.41 0.43 0.38
+step 171500 236 ms | train byte (router chains) 1.019 1.079 1.111 | cand 1.244 1.281 1.242 | router 5.004 4.958 4.929 | passes 2.67 2.66 2.60 | label=chain 0.34 0.36 0.36 | random wins 0.39 0.41 0.38
+step 172000 237 ms | train byte (router chains) 1.061 1.085 1.064 | cand 1.370 1.327 1.201 | router 5.148 5.062 4.840 | passes 2.91 2.94 2.57 | label=chain 0.33 0.34 0.37 | random wins 0.42 0.42 0.38
+step 172500 237 ms | train byte (router chains) 1.107 1.115 1.063 | cand 1.243 1.360 1.203 | router 4.983 5.060 4.925 | passes 2.31 2.78 2.63 | label=chain 0.35 0.36 0.37 | random wins 0.38 0.42 0.37
+step 173000 237 ms | train byte (router chains) 1.156 1.088 1.048 | cand 1.291 1.300 1.281 | router 4.949 5.029 4.993 | passes 2.14 2.79 2.95 | label=chain 0.35 0.35 0.36 | random wins 0.37 0.42 0.39
+step 173500 237 ms | train byte (router chains) 1.074 1.118 1.081 | cand 1.226 1.394 1.209 | router 4.917 5.226 4.941 | passes 2.63 3.20 2.73 | label=chain 0.36 0.33 0.37 | random wins 0.38 0.45 0.39
+step 174000 237 ms | train byte (router chains) 1.081 1.114 1.091 | cand 1.305 1.328 1.238 | router 5.135 5.009 4.933 | passes 2.92 2.65 2.76 | label=chain 0.33 0.35 0.37 | random wins 0.41 0.42 0.38
+step 174500 236 ms | train byte (router chains) 1.042 1.078 1.033 | cand 1.255 1.283 1.194 | router 5.130 5.058 4.841 | passes 2.75 2.89 2.67 | label=chain 0.33 0.34 0.37 | random wins 0.42 0.42 0.37
+step 175000 237 ms | train byte (router chains) 1.092 1.069 1.064 | cand 1.296 1.281 1.255 | router 5.131 5.012 4.850 | passes 2.71 2.78 2.47 | label=chain 0.33 0.35 0.37 | random wins 0.41 0.42 0.37
+step 175500 237 ms | train byte (router chains) 1.046 1.025 1.059 | cand 1.165 1.267 1.209 | router 4.913 4.989 4.937 | passes 2.51 2.75 2.53 | label=chain 0.36 0.35 0.36 | random wins 0.40 0.41 0.38
+step 176000 237 ms | train byte (router chains) 1.091 1.092 1.045 | cand 1.305 1.381 1.352 | router 5.018 5.118 5.083 | passes 2.64 3.01 3.11 | label=chain 0.35 0.34 0.34 | random wins 0.40 0.43 0.38
+step 176500 237 ms | train byte (router chains) 1.016 1.064 1.133 | cand 1.286 1.355 1.280 | router 5.033 5.011 4.998 | passes 2.73 2.83 2.62 | label=chain 0.34 0.35 0.35 | random wins 0.41 0.41 0.38
+step 177000 236 ms | train byte (router chains) 1.099 1.062 1.014 | cand 1.364 1.339 1.135 | router 5.062 5.033 4.765 | passes 2.72 2.87 2.53 | label=chain 0.33 0.35 0.38 | random wins 0.41 0.42 0.36
+step 177500 236 ms | train byte (router chains) 1.064 1.045 1.092 | cand 1.320 1.291 1.261 | router 4.998 5.072 5.018 | passes 2.69 2.98 2.75 | label=chain 0.34 0.35 0.36 | random wins 0.39 0.42 0.39
+step 178000 237 ms | train byte (router chains) 1.036 1.170 1.053 | cand 1.264 1.404 1.339 | router 5.025 5.118 5.081 | passes 2.62 2.87 3.20 | label=chain 0.34 0.34 0.35 | random wins 0.39 0.42 0.40
+step 178500 236 ms | train byte (router chains) 1.105 1.079 1.115 | cand 1.382 1.300 1.281 | router 5.120 5.088 4.965 | passes 2.78 3.18 2.80 | label=chain 0.33 0.35 0.36 | random wins 0.41 0.42 0.39
+step 179000 237 ms | train byte (router chains) 1.075 1.094 1.037 | cand 1.278 1.337 1.283 | router 4.957 5.140 4.986 | passes 2.58 3.19 2.87 | label=chain 0.35 0.34 0.35 | random wins 0.39 0.43 0.39
+step 179500 237 ms | train byte (router chains) 1.106 1.064 1.024 | cand 1.341 1.270 1.257 | router 5.108 5.042 4.857 | passes 2.78 2.93 2.69 | label=chain 0.33 0.35 0.36 | random wins 0.40 0.42 0.38
+step 180000 237 ms | train byte (router chains) 1.101 1.102 1.017 | cand 1.262 1.276 1.236 | router 5.040 5.120 4.942 | passes 2.63 2.83 2.93 | label=chain 0.34 0.35 0.36 | random wins 0.40 0.43 0.39
+eval step 180000 model 0 val 1.0238 passes 2.43 used 105/143 (>0.1%: 95) attention used 32/32
+eval step 180000 model 1 val 1.0170 passes 2.71 used 122/143 (>0.1%: 99) attention used 32/32
+eval step 180000 model 2 val 1.0235 passes 2.83 used 127/143 (>0.1%: 109) attention used 32/32
+eval took 9.2s over 256 windows
+step 180500 237 ms | train byte (router chains) 1.103 1.067 1.074 | cand 1.374 1.217 1.320 | router 5.135 4.961 5.052 | passes 2.74 2.65 3.06 | label=chain 0.33 0.35 0.35 | random wins 0.41 0.40 0.40
+step 181000 236 ms | train byte (router chains) 1.085 1.094 1.112 | cand 1.409 1.183 1.342 | router 5.199 4.947 5.091 | passes 3.13 2.41 2.98 | label=chain 0.32 0.37 0.34 | random wins 0.41 0.40 0.39
+step 181500 236 ms | train byte (router chains) 1.090 1.069 1.043 | cand 1.344 1.310 1.304 | router 5.084 5.184 4.976 | passes 2.80 3.18 2.89 | label=chain 0.33 0.34 0.35 | random wins 0.39 0.43 0.39
+step 182000 236 ms | train byte (router chains) 1.058 1.064 1.060 | cand 1.270 1.278 1.288 | router 4.974 4.973 5.033 | passes 2.66 2.70 2.86 | label=chain 0.35 0.37 0.35 | random wins 0.39 0.42 0.40
+step 182500 236 ms | train byte (router chains) 1.104 1.066 1.080 | cand 1.214 1.305 1.278 | router 5.014 5.112 5.049 | passes 2.49 3.08 2.80 | label=chain 0.34 0.34 0.35 | random wins 0.39 0.44 0.40
+step 183000 236 ms | train byte (router chains) 1.090 1.057 1.086 | cand 1.179 1.314 1.229 | router 4.939 5.073 4.892 | passes 2.54 2.98 2.52 | label=chain 0.35 0.35 0.36 | random wins 0.38 0.42 0.37
+step 183500 237 ms | train byte (router chains) 1.043 1.094 1.026 | cand 1.175 1.340 1.274 | router 4.934 5.107 4.969 | passes 2.63 3.06 2.88 | label=chain 0.35 0.35 0.35 | random wins 0.38 0.42 0.38
+step 184000 236 ms | train byte (router chains) 1.047 1.076 1.069 | cand 1.230 1.350 1.296 | router 4.964 5.083 4.990 | passes 2.77 3.01 2.77 | label=chain 0.34 0.35 0.35 | random wins 0.39 0.42 0.38
+step 184500 236 ms | train byte (router chains) 1.104 1.059 1.084 | cand 1.292 1.252 1.222 | router 5.134 4.997 4.827 | passes 2.75 2.69 2.38 | label=chain 0.34 0.35 0.37 | random wins 0.41 0.40 0.37
+step 185000 237 ms | train byte (router chains) 1.055 1.062 1.031 | cand 1.258 1.291 1.290 | router 4.824 5.132 5.054 | passes 2.48 3.04 3.02 | label=chain 0.36 0.35 0.35 | random wins 0.37 0.43 0.40
+step 185500 236 ms | train byte (router chains) 1.050 1.036 1.052 | cand 1.375 1.302 1.367 | router 5.171 5.074 5.239 | passes 3.33 2.91 3.48 | label=chain 0.32 0.35 0.33 | random wins 0.42 0.42 0.43
+step 186000 236 ms | train byte (router chains) 1.086 1.022 1.049 | cand 1.247 1.258 1.296 | router 4.967 5.062 5.130 | passes 2.56 2.92 3.18 | label=chain 0.34 0.35 0.34 | random wins 0.38 0.42 0.40
+step 186500 236 ms | train byte (router chains) 1.048 1.062 1.059 | cand 1.181 1.275 1.370 | router 4.975 5.008 5.148 | passes 2.58 2.77 3.17 | label=chain 0.34 0.36 0.34 | random wins 0.40 0.41 0.40
+step 187000 237 ms | train byte (router chains) 1.065 1.104 1.066 | cand 1.352 1.264 1.382 | router 5.087 4.987 5.230 | passes 2.99 2.49 3.42 | label=chain 0.33 0.36 0.33 | random wins 0.41 0.40 0.42
+step 187500 236 ms | train byte (router chains) 1.096 1.033 1.065 | cand 1.284 1.302 1.310 | router 5.146 5.093 5.079 | passes 2.83 2.94 3.08 | label=chain 0.33 0.34 0.34 | random wins 0.42 0.41 0.39
+step 188000 236 ms | train byte (router chains) 1.077 1.094 1.037 | cand 1.289 1.257 1.315 | router 4.995 5.066 5.064 | passes 2.48 2.65 2.96 | label=chain 0.35 0.35 0.35 | random wins 0.40 0.41 0.39
+step 188500 236 ms | train byte (router chains) 1.096 1.032 1.047 | cand 1.290 1.149 1.352 | router 5.032 4.834 5.121 | passes 2.73 2.37 3.19 | label=chain 0.34 0.37 0.34 | random wins 0.41 0.39 0.40
+step 189000 237 ms | train byte (router chains) 1.087 1.063 1.063 | cand 1.232 1.367 1.241 | router 4.960 5.200 4.923 | passes 2.52 3.22 2.54 | label=chain 0.35 0.33 0.36 | random wins 0.38 0.43 0.38
+step 189500 237 ms | train byte (router chains) 1.077 1.044 1.079 | cand 1.246 1.260 1.369 | router 4.914 5.093 5.221 | passes 2.59 2.87 3.29 | label=chain 0.35 0.34 0.33 | random wins 0.38 0.43 0.41
+step 190000 236 ms | train byte (router chains) 1.047 1.099 1.045 | cand 1.338 1.310 1.311 | router 5.028 5.119 5.140 | passes 2.87 2.86 3.21 | label=chain 0.34 0.33 0.33 | random wins 0.38 0.42 0.40
+eval step 190000 model 0 val 1.0230 passes 2.80 used 112/143 (>0.1%: 97) attention used 32/32
+eval step 190000 model 1 val 1.0172 passes 2.74 used 117/143 (>0.1%: 96) attention used 32/32
+eval step 190000 model 2 val 1.0326 passes 3.17 used 129/143 (>0.1%: 105) attention used 32/32
+eval took 9.2s over 256 windows
+step 190500 236 ms | train byte (router chains) 1.075 1.022 1.041 | cand 1.377 1.226 1.261 | router 5.087 4.973 5.019 | passes 2.79 2.78 2.86 | label=chain 0.33 0.35 0.35 | random wins 0.39 0.40 0.39
+step 191000 236 ms | train byte (router chains) 1.092 1.005 1.034 | cand 1.284 1.309 1.320 | router 5.060 5.065 5.067 | passes 2.62 3.01 3.20 | label=chain 0.34 0.34 0.35 | random wins 0.40 0.41 0.40
+step 191500 236 ms | train byte (router chains) 1.014 1.020 1.078 | cand 1.271 1.196 1.374 | router 5.034 4.953 5.192 | passes 2.85 2.71 3.37 | label=chain 0.34 0.35 0.33 | random wins 0.41 0.40 0.39
+step 192000 236 ms | train byte (router chains) 1.050 1.091 1.066 | cand 1.332 1.309 1.349 | router 5.135 4.964 5.127 | passes 2.83 2.59 3.05 | label=chain 0.33 0.35 0.34 | random wins 0.41 0.40 0.39
+step 192500 237 ms | train byte (router chains) 1.048 1.022 1.058 | cand 1.230 1.247 1.278 | router 5.027 4.994 4.996 | passes 2.60 2.69 2.91 | label=chain 0.34 0.34 0.35 | random wins 0.39 0.40 0.38
+step 193000 237 ms | train byte (router chains) 1.097 1.061 1.039 | cand 1.243 1.324 1.286 | router 4.996 5.046 5.069 | passes 2.53 2.79 3.03 | label=chain 0.35 0.35 0.34 | random wins 0.39 0.41 0.38
+step 193500 237 ms | train byte (router chains) 1.035 1.067 1.086 | cand 1.239 1.338 1.379 | router 4.970 5.026 5.196 | passes 2.55 2.81 3.38 | label=chain 0.34 0.35 0.33 | random wins 0.38 0.41 0.41
+step 194000 237 ms | train byte (router chains) 1.068 1.070 1.073 | cand 1.281 1.300 1.379 | router 5.055 5.008 5.105 | passes 2.66 2.74 3.37 | label=chain 0.33 0.35 0.34 | random wins 0.40 0.40 0.39
+step 194500 237 ms | train byte (router chains) 1.040 1.060 1.090 | cand 1.185 1.313 1.354 | router 4.872 4.981 5.118 | passes 2.51 2.59 3.07 | label=chain 0.35 0.35 0.34 | random wins 0.38 0.40 0.40
+step 195000 236 ms | train byte (router chains) 1.075 1.113 1.054 | cand 1.314 1.317 1.331 | router 5.089 5.029 5.041 | passes 2.80 2.65 3.10 | label=chain 0.34 0.34 0.35 | random wins 0.40 0.41 0.38
+step 195500 237 ms | train byte (router chains) 1.072 1.060 1.075 | cand 1.188 1.259 1.390 | router 4.828 4.901 5.145 | passes 2.21 2.42 3.23 | label=chain 0.37 0.36 0.34 | random wins 0.35 0.39 0.40
+step 196000 237 ms | train byte (router chains) 1.113 1.075 1.050 | cand 1.281 1.297 1.353 | router 5.032 5.018 5.144 | passes 2.57 2.78 3.29 | label=chain 0.34 0.35 0.34 | random wins 0.39 0.41 0.40
+step 196500 237 ms | train byte (router chains) 1.040 1.050 1.031 | cand 1.269 1.277 1.318 | router 5.003 4.975 5.046 | passes 2.41 2.61 3.10 | label=chain 0.34 0.36 0.35 | random wins 0.38 0.40 0.38
+step 197000 237 ms | train byte (router chains) 1.055 1.028 1.053 | cand 1.325 1.308 1.330 | router 5.061 5.050 5.147 | passes 2.63 3.00 3.15 | label=chain 0.34 0.34 0.33 | random wins 0.39 0.42 0.39
+step 197500 236 ms | train byte (router chains) 1.054 1.018 1.060 | cand 1.211 1.312 1.341 | router 4.844 5.025 5.089 | passes 2.16 3.00 3.10 | label=chain 0.37 0.35 0.34 | random wins 0.37 0.40 0.38
+step 198000 237 ms | train byte (router chains) 1.046 1.073 1.045 | cand 1.236 1.269 1.328 | router 4.897 4.974 5.080 | passes 2.36 2.60 3.24 | label=chain 0.36 0.35 0.34 | random wins 0.39 0.40 0.38
+step 198500 237 ms | train byte (router chains) 1.038 1.035 1.116 | cand 1.120 1.299 1.410 | router 4.740 5.093 5.220 | passes 2.11 2.92 3.31 | label=chain 0.38 0.33 0.33 | random wins 0.37 0.41 0.40
+step 199000 237 ms | train byte (router chains) 1.057 1.107 1.100 | cand 1.267 1.307 1.350 | router 4.907 5.064 5.116 | passes 2.47 2.70 3.11 | label=chain 0.35 0.35 0.34 | random wins 0.38 0.41 0.39
+step 199500 237 ms | train byte (router chains) 1.058 1.027 1.047 | cand 1.234 1.269 1.349 | router 5.009 5.067 5.168 | passes 2.57 2.85 3.42 | label=chain 0.35 0.34 0.33 | random wins 0.39 0.40 0.39
+step 200000 237 ms | train byte (router chains) 1.070 1.035 1.066 | cand 1.214 1.206 1.359 | router 4.912 4.880 5.156 | passes 2.35 2.47 3.24 | label=chain 0.36 0.36 0.34 | random wins 0.38 0.39 0.39
+eval step 200000 model 0 val 1.0175 passes 2.27 used 110/143 (>0.1%: 102) attention used 32/32
+eval step 200000 model 1 val 1.0163 passes 2.35 used 119/143 (>0.1%: 101) attention used 32/32
+eval step 200000 model 2 val 1.0179 passes 3.34 used 131/143 (>0.1%: 99) attention used 32/32
+eval took 9.1s over 256 windows
+step 200500 237 ms | train byte (router chains) 1.058 1.060 1.087 | cand 1.147 1.203 1.362 | router 4.917 4.861 5.083 | passes 2.43 2.55 2.95 | label=chain 0.36 0.38 0.35 | random wins 0.39 0.40 0.39
+step 201000 237 ms | train byte (router chains) 1.057 1.031 1.086 | cand 1.353 1.232 1.411 | router 5.099 4.935 5.150 | passes 2.80 2.57 3.26 | label=chain 0.33 0.36 0.34 | random wins 0.40 0.39 0.40
+step 201500 237 ms | train byte (router chains) 1.078 1.024 1.007 | cand 1.226 1.181 1.316 | router 4.917 4.885 5.006 | passes 2.39 2.54 3.12 | label=chain 0.35 0.36 0.35 | random wins 0.38 0.39 0.37
+step 202000 237 ms | train byte (router chains) 1.055 1.132 1.027 | cand 1.224 1.248 1.331 | router 4.999 5.098 5.107 | passes 2.59 2.83 3.29 | label=chain 0.34 0.35 0.35 | random wins 0.39 0.42 0.40
+step 202500 237 ms | train byte (router chains) 1.071 1.103 1.026 | cand 1.235 1.321 1.360 | router 4.959 5.106 5.096 | passes 2.52 2.87 3.20 | label=chain 0.35 0.34 0.34 | random wins 0.39 0.42 0.38
+step 203000 237 ms | train byte (router chains) 1.075 1.087 1.045 | cand 1.302 1.226 1.337 | router 4.994 5.091 5.130 | passes 2.63 2.77 3.37 | label=chain 0.34 0.34 0.34 | random wins 0.40 0.41 0.39
+step 203500 237 ms | train byte (router chains) 1.080 1.086 1.062 | cand 1.314 1.221 1.352 | router 5.046 5.038 5.140 | passes 2.86 2.68 3.41 | label=chain 0.33 0.35 0.34 | random wins 0.40 0.40 0.39
+step 204000 236 ms | train byte (router chains) 1.064 1.022 1.022 | cand 1.246 1.192 1.359 | router 4.936 4.808 5.048 | passes 2.55 2.32 3.16 | label=chain 0.35 0.37 0.35 | random wins 0.39 0.37 0.39
+step 204500 236 ms | train byte (router chains) 1.082 1.066 1.046 | cand 1.341 1.253 1.351 | router 5.092 5.066 5.127 | passes 2.82 2.69 3.31 | label=chain 0.34 0.35 0.34 | random wins 0.39 0.41 0.38
+step 205000 237 ms | train byte (router chains) 1.072 1.062 1.052 | cand 1.200 1.269 1.393 | router 4.824 5.107 5.149 | passes 2.45 2.91 3.39 | label=chain 0.37 0.34 0.34 | random wins 0.38 0.40 0.38
+step 205500 237 ms | train byte (router chains) 1.070 1.039 1.038 | cand 1.226 1.241 1.358 | router 4.888 4.948 5.031 | passes 2.41 2.76 3.13 | label=chain 0.35 0.36 0.35 | random wins 0.38 0.40 0.38
+step 206000 237 ms | train byte (router chains) 1.075 1.086 1.037 | cand 1.229 1.255 1.328 | router 4.805 5.022 4.997 | passes 2.22 2.71 3.08 | label=chain 0.37 0.35 0.35 | random wins 0.37 0.40 0.37
+step 206500 237 ms | train byte (router chains) 1.028 1.021 1.021 | cand 1.253 1.284 1.366 | router 4.947 5.010 5.054 | passes 2.46 2.85 3.19 | label=chain 0.35 0.35 0.36 | random wins 0.39 0.40 0.39
+step 207000 237 ms | train byte (router chains) 1.058 1.066 1.038 | cand 1.244 1.257 1.334 | router 4.965 5.074 5.017 | passes 2.55 2.91 3.21 | label=chain 0.35 0.34 0.36 | random wins 0.39 0.41 0.38
+step 207500 237 ms | train byte (router chains) 1.057 1.048 1.092 | cand 1.199 1.254 1.380 | router 4.943 4.976 5.116 | passes 2.60 2.79 3.41 | label=chain 0.36 0.35 0.35 | random wins 0.39 0.40 0.40
+step 208000 237 ms | train byte (router chains) 1.049 1.079 1.052 | cand 1.263 1.297 1.382 | router 4.948 5.059 5.055 | passes 2.65 2.85 3.28 | label=chain 0.35 0.34 0.35 | random wins 0.40 0.40 0.38
+step 208500 237 ms | train byte (router chains) 1.080 1.084 1.066 | cand 1.250 1.338 1.347 | router 4.929 5.152 5.067 | passes 2.47 3.00 3.19 | label=chain 0.35 0.33 0.34 | random wins 0.38 0.42 0.38
+step 209000 237 ms | train byte (router chains) 0.995 1.052 1.034 | cand 1.177 1.252 1.370 | router 4.919 5.101 5.062 | passes 2.48 3.02 3.28 | label=chain 0.36 0.33 0.34 | random wins 0.39 0.40 0.38
+step 209500 237 ms | train byte (router chains) 1.068 1.016 1.084 | cand 1.294 1.270 1.387 | router 4.951 4.999 5.124 | passes 2.72 2.74 3.20 | label=chain 0.35 0.35 0.34 | random wins 0.40 0.40 0.40
+step 210000 237 ms | train byte (router chains) 1.038 1.007 1.056 | cand 1.289 1.256 1.389 | router 5.134 5.014 5.095 | passes 3.01 2.77 3.35 | label=chain 0.33 0.34 0.34 | random wins 0.42 0.39 0.39
+eval step 210000 model 0 val 1.0210 passes 2.90 used 111/143 (>0.1%: 96) attention used 32/32
+eval step 210000 model 1 val 1.0241 passes 2.68 used 122/143 (>0.1%: 102) attention used 32/32
+eval step 210000 model 2 val 1.0053 passes 3.40 used 129/143 (>0.1%: 101) attention used 32/32
+eval took 9.2s over 256 windows
+step 210500 237 ms | train byte (router chains) 1.074 1.024 1.051 | cand 1.296 1.244 1.390 | router 4.968 5.067 5.088 | passes 2.60 2.94 3.36 | label=chain 0.34 0.34 0.34 | random wins 0.40 0.40 0.39
+step 211000 237 ms | train byte (router chains) 1.050 1.060 1.059 | cand 1.270 1.252 1.397 | router 4.876 4.926 5.071 | passes 2.50 2.74 3.23 | label=chain 0.36 0.35 0.35 | random wins 0.38 0.39 0.39
+step 211500 237 ms | train byte (router chains) 1.039 1.032 1.040 | cand 1.134 1.272 1.357 | router 4.805 5.015 5.083 | passes 2.26 2.91 3.24 | label=chain 0.36 0.35 0.34 | random wins 0.36 0.40 0.40
+step 212000 237 ms | train byte (router chains) 0.998 1.066 1.079 | cand 1.232 1.278 1.364 | router 4.898 5.023 4.998 | passes 2.42 2.70 2.91 | label=chain 0.35 0.35 0.36 | random wins 0.38 0.40 0.39
+step 212500 237 ms | train byte (router chains) 1.058 1.095 1.080 | cand 1.314 1.301 1.373 | router 5.080 5.118 5.138 | passes 2.71 2.92 3.26 | label=chain 0.33 0.34 0.34 | random wins 0.40 0.41 0.39
+step 213000 237 ms | train byte (router chains) 1.030 1.054 1.069 | cand 1.301 1.281 1.344 | router 5.002 5.090 5.021 | passes 2.60 2.90 3.20 | label=chain 0.34 0.34 0.34 | random wins 0.38 0.40 0.38
+step 213500 236 ms | train byte (router chains) 1.062 1.068 1.036 | cand 1.277 1.278 1.360 | router 5.044 5.097 5.032 | passes 2.69 2.94 3.34 | label=chain 0.34 0.34 0.35 | random wins 0.39 0.41 0.38
+step 214000 237 ms | train byte (router chains) 1.090 1.040 1.001 | cand 1.379 1.149 1.335 | router 5.084 5.033 4.982 | passes 2.94 2.78 3.18 | label=chain 0.34 0.36 0.34 | random wins 0.40 0.41 0.37
+step 214500 237 ms | train byte (router chains) 1.038 1.010 1.058 | cand 1.267 1.193 1.361 | router 4.923 4.957 5.059 | passes 2.60 2.52 3.08 | label=chain 0.35 0.36 0.34 | random wins 0.38 0.39 0.39
+step 215000 237 ms | train byte (router chains) 1.045 1.045 1.090 | cand 1.251 1.281 1.402 | router 4.984 4.992 5.032 | passes 2.48 2.67 3.14 | label=chain 0.34 0.35 0.35 | random wins 0.38 0.40 0.38
+step 215500 237 ms | train byte (router chains) 1.066 1.063 1.105 | cand 1.262 1.268 1.383 | router 5.094 5.005 5.075 | passes 2.84 2.70 3.07 | label=chain 0.34 0.35 0.34 | random wins 0.40 0.39 0.39
+step 216000 237 ms | train byte (router chains) 1.089 1.034 1.094 | cand 1.180 1.248 1.391 | router 4.835 4.901 5.156 | passes 2.16 2.53 3.31 | label=chain 0.36 0.36 0.33 | random wins 0.36 0.38 0.39
+step 216500 237 ms | train byte (router chains) 1.004 1.007 1.011 | cand 1.302 1.323 1.322 | router 5.058 5.108 5.105 | passes 2.74 3.05 3.33 | label=chain 0.34 0.33 0.34 | random wins 0.40 0.41 0.39
+step 217000 237 ms | train byte (router chains) 1.087 1.066 1.092 | cand 1.298 1.270 1.340 | router 5.020 4.954 4.972 | passes 2.45 2.73 2.85 | label=chain 0.34 0.35 0.35 | random wins 0.40 0.39 0.37
+step 217500 237 ms | train byte (router chains) 1.063 1.060 1.038 | cand 1.265 1.210 1.342 | router 5.008 4.961 4.999 | passes 2.50 2.54 3.01 | label=chain 0.35 0.35 0.34 | random wins 0.40 0.39 0.37
+step 218000 237 ms | train byte (router chains) 1.012 1.029 1.028 | cand 1.275 1.230 1.282 | router 4.992 4.991 4.878 | passes 2.65 2.61 2.67 | label=chain 0.34 0.35 0.36 | random wins 0.39 0.40 0.36
+step 218500 237 ms | train byte (router chains) 1.036 1.063 1.048 | cand 1.243 1.256 1.385 | router 4.970 5.032 5.108 | passes 2.52 2.58 3.32 | label=chain 0.34 0.34 0.34 | random wins 0.38 0.39 0.39
+step 219000 237 ms | train byte (router chains) 1.069 1.079 1.053 | cand 1.183 1.265 1.345 | router 4.859 5.043 5.043 | passes 2.26 2.60 2.93 | label=chain 0.36 0.35 0.35 | random wins 0.39 0.40 0.39
+step 219500 236 ms | train byte (router chains) 1.049 1.028 1.055 | cand 1.302 1.314 1.366 | router 5.005 5.142 5.045 | passes 2.70 3.08 3.02 | label=chain 0.34 0.34 0.35 | random wins 0.39 0.42 0.39
+step 220000 236 ms | train byte (router chains) 1.024 1.041 1.100 | cand 1.257 1.264 1.399 | router 4.959 5.045 5.152 | passes 2.67 2.73 3.07 | label=chain 0.35 0.35 0.34 | random wins 0.39 0.40 0.39
+eval step 220000 model 0 val 1.0222 passes 2.58 used 109/143 (>0.1%: 93) attention used 32/32
+eval step 220000 model 1 val 1.0289 passes 2.73 used 124/143 (>0.1%: 103) attention used 32/32
+eval step 220000 model 2 val 1.0100 passes 3.04 used 129/143 (>0.1%: 103) attention used 32/32
+eval took 9.2s over 256 windows
+step 220500 237 ms | train byte (router chains) 1.037 1.040 1.047 | cand 1.258 1.198 1.377 | router 5.008 5.027 5.087 | passes 2.80 2.62 3.16 | label=chain 0.34 0.35 0.34 | random wins 0.40 0.40 0.39
+step 221000 236 ms | train byte (router chains) 1.061 1.032 1.031 | cand 1.239 1.309 1.363 | router 4.967 5.087 5.073 | passes 2.44 2.82 3.14 | label=chain 0.35 0.34 0.34 | random wins 0.39 0.41 0.38
+step 221500 237 ms | train byte (router chains) 1.057 1.086 1.057 | cand 1.205 1.364 1.394 | router 4.815 5.155 5.117 | passes 2.35 2.99 3.31 | label=chain 0.37 0.34 0.34 | random wins 0.37 0.42 0.39
+step 222000 237 ms | train byte (router chains) 1.070 1.048 1.042 | cand 1.312 1.285 1.359 | router 5.051 5.013 5.040 | passes 2.75 2.67 3.08 | label=chain 0.34 0.35 0.35 | random wins 0.39 0.40 0.38
+step 222500 237 ms | train byte (router chains) 1.117 1.060 1.043 | cand 1.299 1.269 1.395 | router 4.980 5.008 5.150 | passes 2.54 2.67 3.31 | label=chain 0.34 0.35 0.33 | random wins 0.39 0.39 0.38
+step 223000 237 ms | train byte (router chains) 1.051 1.022 1.070 | cand 1.190 1.276 1.413 | router 4.936 4.973 5.065 | passes 2.33 2.79 3.17 | label=chain 0.34 0.34 0.34 | random wins 0.37 0.38 0.38
+step 223500 237 ms | train byte (router chains) 1.048 1.064 1.036 | cand 1.288 1.223 1.389 | router 4.978 4.830 5.030 | passes 2.59 2.33 3.15 | label=chain 0.34 0.37 0.35 | random wins 0.39 0.37 0.39
+step 224000 236 ms | train byte (router chains) 1.030 1.056 1.082 | cand 1.233 1.250 1.416 | router 4.982 5.118 5.088 | passes 2.62 2.86 3.22 | label=chain 0.35 0.34 0.34 | random wins 0.39 0.42 0.39
+step 224500 236 ms | train byte (router chains) 1.076 1.042 1.091 | cand 1.322 1.272 1.402 | router 5.059 5.061 5.171 | passes 2.87 2.84 3.38 | label=chain 0.33 0.34 0.33 | random wins 0.40 0.41 0.40
+step 225000 236 ms | train byte (router chains) 1.016 1.033 0.978 | cand 1.302 1.267 1.269 | router 5.106 5.085 4.869 | passes 3.00 3.02 2.91 | label=chain 0.33 0.34 0.37 | random wins 0.41 0.41 0.37
+step 225500 236 ms | train byte (router chains) 1.027 1.013 1.045 | cand 1.268 1.255 1.335 | router 4.955 5.035 5.031 | passes 2.54 2.91 3.16 | label=chain 0.35 0.34 0.34 | random wins 0.39 0.41 0.39
+step 226000 236 ms | train byte (router chains) 1.080 0.960 1.062 | cand 1.300 1.170 1.412 | router 5.085 4.808 5.089 | passes 2.78 2.49 3.15 | label=chain 0.33 0.37 0.35 | random wins 0.40 0.38 0.40
+step 226500 236 ms | train byte (router chains) 1.069 1.050 1.057 | cand 1.328 1.225 1.359 | router 5.085 4.918 4.996 | passes 2.73 2.45 3.04 | label=chain 0.34 0.36 0.35 | random wins 0.40 0.38 0.38
+step 227000 237 ms | train byte (router chains) 1.071 1.014 1.032 | cand 1.365 1.229 1.386 | router 5.146 4.886 4.981 | passes 2.83 2.51 3.09 | label=chain 0.32 0.36 0.35 | random wins 0.41 0.38 0.37
+step 227500 237 ms | train byte (router chains) 1.035 1.043 1.030 | cand 1.191 1.132 1.349 | router 4.853 4.844 5.089 | passes 2.39 2.32 3.27 | label=chain 0.36 0.37 0.34 | random wins 0.38 0.37 0.39
+step 228000 237 ms | train byte (router chains) 1.030 0.981 1.070 | cand 1.243 1.171 1.390 | router 4.882 4.892 5.090 | passes 2.33 2.60 3.22 | label=chain 0.36 0.36 0.34 | random wins 0.39 0.40 0.39
+step 228500 237 ms | train byte (router chains) 1.042 1.052 1.053 | cand 1.192 1.181 1.345 | router 4.795 4.794 5.043 | passes 2.26 2.26 3.10 | label=chain 0.37 0.38 0.34 | random wins 0.37 0.37 0.38
+step 229000 237 ms | train byte (router chains) 1.079 1.064 1.089 | cand 1.254 1.199 1.383 | router 4.889 4.873 5.090 | passes 2.48 2.46 3.11 | label=chain 0.36 0.36 0.34 | random wins 0.38 0.38 0.38
+step 229500 237 ms | train byte (router chains) 1.052 1.057 1.071 | cand 1.206 1.347 1.396 | router 4.862 5.151 5.042 | passes 2.42 2.98 3.15 | label=chain 0.36 0.34 0.35 | random wins 0.37 0.42 0.38
+step 230000 236 ms | train byte (router chains) 1.039 1.025 1.048 | cand 1.239 1.277 1.357 | router 4.967 4.911 4.983 | passes 2.70 2.59 3.19 | label=chain 0.35 0.36 0.35 | random wins 0.39 0.40 0.37
+eval step 230000 model 0 val 1.0229 passes 2.50 used 114/143 (>0.1%: 105) attention used 32/32
+eval step 230000 model 1 val 1.0229 passes 2.53 used 130/143 (>0.1%: 100) attention used 32/32
+eval step 230000 model 2 val 1.0091 passes 3.28 used 130/143 (>0.1%: 100) attention used 32/32
+eval took 9.2s over 256 windows
+step 230500 236 ms | train byte (router chains) 1.086 1.045 1.023 | cand 1.297 1.288 1.321 | router 5.065 4.982 4.958 | passes 2.90 2.71 3.00 | label=chain 0.33 0.36 0.35 | random wins 0.39 0.40 0.36
+final step 230511 model 0 val 1.0728 passes 2.77 used 115/143 (>0.1%: 101) attention used 32/32
+final step 230511 model 1 val 1.0660 passes 2.54 used 129/143 (>0.1%: 103) attention used 32/32
+final step 230511 model 2 val 1.0662 passes 3.24 used 131/143 (>0.1%: 101) attention used 32/32
+final took 74.1s over 2048 windows
+final-ema0.999 step 230511 model 0 val 1.0331 passes 2.60 used 115/143 (>0.1%: 101) attention used 32/32
+final-ema0.999 step 230511 model 1 val 1.0220 passes 2.59 used 130/143 (>0.1%: 99) attention used 32/32
+final-ema0.999 step 230511 model 2 val 1.0238 passes 3.30 used 131/143 (>0.1%: 101) attention used 32/32
+final-ema0.999 took 74.1s over 2048 windows
+final-ema0.9999 step 230511 model 0 val 1.0498 passes 2.23 used 111/143 (>0.1%: 93) attention used 32/32
+final-ema0.9999 step 230511 model 1 val 1.0593 passes 2.37 used 119/143 (>0.1%: 92) attention used 32/32
+final-ema0.9999 step 230511 model 2 val 1.0443 passes 3.11 used 131/143 (>0.1%: 90) attention used 32/32
+final-ema0.9999 took 74.0s over 2048 windows
+select step 230511 model 0 val 1.1186 passes 2.85 used 115/143 (>0.1%: 101) attention used 32/32
+select step 230511 model 1 val 1.1042 passes 2.59 used 129/143 (>0.1%: 102) attention used 32/32
+select step 230511 model 2 val 1.1039 passes 3.29 used 131/143 (>0.1%: 103) attention used 32/32
+select took 73.6s over 2048 windows
+select_ema0.999 step 230511 model 0 val 1.0738 passes 2.66 used 115/143 (>0.1%: 101) attention used 32/32
+select_ema0.999 step 230511 model 1 val 1.0626 passes 2.67 used 130/143 (>0.1%: 100) attention used 32/32
+select_ema0.999 step 230511 model 2 val 1.0634 passes 3.36 used 131/143 (>0.1%: 98) attention used 32/32
+select_ema0.999 took 74.0s over 2048 windows
+select_ema0.9999 step 230511 model 0 val 1.0886 passes 2.24 used 111/143 (>0.1%: 90) attention used 32/32
+select_ema0.9999 step 230511 model 1 val 1.0886 passes 2.41 used 118/143 (>0.1%: 91) attention used 32/32
+select_ema0.9999 step 230511 model 2 val 1.0793 passes 3.15 used 131/143 (>0.1%: 92) attention used 32/32
+select_ema0.9999 took 74.0s over 2048 windows
+RESULTS [{"model": 0, "name": "attention-expert bank of 32, SiLU gate skip, lr 0.005, k 4, passes 10, margin 0.02, seed 0", "step": 230511, "val_nats_per_byte": 1.0728, "mean_passes": 2.771, "experts_used": 115, "experts_over_0.1pct": 101, "frozen_nonfinite": false, "attention_experts_used": 32, "attention_expert_shares": [0.012, 0.1489, 0.0118, 0.0166, 0.0211, 0.0131, 0.0145, 0.0166, 0.0172, 0.0148, 0.0165, 0.0126, 0.0174, 0.0298, 0.0168, 0.0131, 0.0113, 0.0136, 0.0141, 0.0117, 0.0555, 0.0061, 0.0147, 0.0104, 0.0311, 0.0139, 0.0115, 0.0142, 0.0331, 0.0152, 0.1055, 0.2451], "val_ema0.999": 1.0331, "val_ema0.9999": 1.04984, "select": 1.11861, "select_ema0.999": 1.07377, "select_ema0.9999": 1.08858, "mean_gate_on_noise": 0.7388}, {"model": 1, "name": "attention-expert bank of 32, SiLU gate skip, lr 0.005, k 4, passes 10, margin 0.02, seed 1", "step": 230511, "val_nats_per_byte": 1.066, "mean_passes": 2.543, "experts_used": 129, "experts_over_0.1pct": 103, "frozen_nonfinite": false, "attention_experts_used": 32, "attention_expert_shares": [0.0132, 0.0112, 0.0083, 0.0185, 0.0174, 0.1678, 0.0186, 0.0135, 0.0532, 0.0194, 0.0126, 0.0172, 0.0181, 0.0101, 0.0172, 0.0126, 0.0193, 0.0285, 0.019, 0.0119, 0.1786, 0.0626, 0.0173, 0.0751, 0.0209, 0.0245, 0.035, 0.0129, 0.0194, 0.0197, 0.0092, 0.0174], "val_ema0.999": 1.02202, "val_ema0.9999": 1.05929, "select": 1.10417, "select_ema0.999": 1.06255, "select_ema0.9999": 1.08855, "mean_gate_on_noise": 0.7259}, {"model": 2, "name": "attention-expert bank of 32, SiLU gate skip, lr 0.003, k 4, passes 10, margin 0.02, seed 0", "step": 230511, "val_nats_per_byte": 1.06624, "mean_passes": 3.237, "experts_used": 131, "experts_over_0.1pct": 101, "frozen_nonfinite": false, "attention_experts_used": 32, "attention_expert_shares": [0.0149, 0.2184, 0.0134, 0.0192, 0.0105, 0.0168, 0.0165, 0.0209, 0.0291, 0.0062, 0.0163, 0.0097, 0.0115, 0.0181, 0.0112, 0.0115, 0.0401, 0.008, 0.0126, 0.0298, 0.0252, 0.0152, 0.0131, 0.0133, 0.0278, 0.0231, 0.0159, 0.0126, 0.016, 0.0394, 0.013, 0.2506], "val_ema0.999": 1.02378, "val_ema0.9999": 1.04426, "select": 1.10386, "select_ema0.999": 1.06337, "select_ema0.9999": 1.07931, "mean_gate_on_noise": 0.7928}]
+steady 258.7 ms/step over 77511 steps
+peak memory 14.11 GB
+
+done: te_final_rb32k3_p10 3 models, best val 1.0660

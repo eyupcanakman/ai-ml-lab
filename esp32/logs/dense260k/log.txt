@@ -1,0 +1,2 @@
+config {"dim": 64, "n_layers": 5, "n_heads": 8, "n_kv_heads": 4, "vocab_size": 512, "multiple_of": 4, "max_seq_len": 512, "dropout": 0.05, "hidden_dim": 0} params 260,032 args {"mode": "train", "ckpt": "", "device": "mps", "dim": 64, "layers": 5, "heads": 8, "kv": 4, "hidden": 0, "dropout": 0.05, "lr": 0.001, "wd": 0.01, "warmup": 1000, "iters": 100000, "batch": 128, "bf16": 1, "seed": 1337, "log_every": 100, "eval_every": 2000, "eval_windows": 2000, "out": "runs/dense260k"}
+iter 100 loss 5.7509 lr 9.90e-05 52,980 tok/s

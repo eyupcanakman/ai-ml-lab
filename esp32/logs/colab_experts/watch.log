@@ -1,0 +1,793 @@
+17:00:18 2 
+17:02:20 10 
+17:04:22 18 
+17:06:24 26 
+17:08:26 36 
+17:10:32 44 
+17:12:34 DATA_READY 50 
+17:14:36 DATA_READY config {"dim": 64, "n_layers": 5, "n_heads": 8, "n_kv_heads": 4, "vocab_size": 512, "multiple_of": 4, "max_seq_len": 512, "dropout": 0.05, "hidden_dim": 188, "window": 0, "fetch_layer": 2, "pk_sub": 256, "pk_dim": 32, "pk_topk": 32, "fetch_k": 256, "pk_cos": 1, "pk_tmax": 30.0} params 259,777 (device) 8,388,608 (server bank) amp torch.float16 args {"mode": "train", "ckpt": "", "device": "cuda", "dim": 64, "layers": 5, "heads": 8, "kv": 4, "hidden": 188, "dropout": 0.05, "lr": 0.001, "wd": 0.01, "warmup": 1000, "iters": 100000, "seq": 128, "batch": 512, "fetch_layer": 2, "pk_sub": 256, "pk_dim": 32, "pk_topk": 32, "fetch_k": 256, "pk_cos": 1, "pk_tmax": 30.0, "micro": 1, "max_steps_run": 0, "amp": 1, "compile": 1, "seed": 1337, "log_every": 200, "eval_every": 5000, "eval_windows": 2000, "eval_window": 128, "final_windows": 0, "out": "runs/experts65k"} iter 200 loss 4.9975 lr 1.99e-04 122,744 tok/s scale 6.55e+04 50 
+17:16:49 DATA_READY config {"dim": 64, "n_layers": 5, "n_heads": 8, "n_kv_heads": 4, "vocab_size": 512, "multiple_of": 4, "max_seq_len": 512, "dropout": 0.05, "hidden_dim": 188, "window": 0, "fetch_layer": 2, "pk_sub": 256, "pk_dim": 32, "pk_topk": 32, "fetch_k": 256, "pk_cos": 1, "pk_tmax": 30.0} params 259,777 (device) 8,388,608 (server bank) amp torch.float16 args {"mode": "train", "ckpt": "", "device": "cuda", "dim": 64, "layers": 5, "heads": 8, "kv": 4, "hidden": 188, "dropout": 0.05, "lr": 0.001, "wd": 0.01, "warmup": 1000, "iters": 100000, "seq": 128, "batch": 512, "fetch_layer": 2, "pk_sub": 256, "pk_dim": 32, "pk_topk": 32, "fetch_k": 256, "pk_cos": 1, "pk_tmax": 30.0, "micro": 1, "max_steps_run": 0, "amp": 1, "compile": 1, "seed": 1337, "log_every": 200, "eval_every": 5000, "eval_windows": 2000, "eval_window": 128, "final_windows": 0, "out": "runs/experts65k"} iter 600 loss 2.2691 lr 5.99e-04 215,900 tok/s scale 6.55e+04 50 
+17:18:52 DATA_READY config {"dim": 64, "n_layers": 5, "n_heads": 8, "n_kv_heads": 4, "vocab_size": 512, "multiple_of": 4, "max_seq_len": 512, "dropout": 0.05, "hidden_dim": 188, "window": 0, "fetch_layer": 2, "pk_sub": 256, "pk_dim": 32, "pk_topk": 32, "fetch_k": 256, "pk_cos": 1, "pk_tmax": 30.0} params 259,777 (device) 8,388,608 (server bank) amp torch.float16 args {"mode": "train", "ckpt": "", "device": "cuda", "dim": 64, "layers": 5, "heads": 8, "kv": 4, "hidden": 188, "dropout": 0.05, "lr": 0.001, "wd": 0.01, "warmup": 1000, "iters": 100000, "seq": 128, "batch": 512, "fetch_layer": 2, "pk_sub": 256, "pk_dim": 32, "pk_topk": 32, "fetch_k": 256, "pk_cos": 1, "pk_tmax": 30.0, "micro": 1, "max_steps_run": 0, "amp": 1, "compile": 1, "seed": 1337, "log_every": 200, "eval_every": 5000, "eval_windows": 2000, "eval_window": 128, "final_windows": 0, "out": "runs/experts65k"} iter 1000 loss 1.7501 lr 9.99e-04 209,642 tok/s scale 6.55e+04 50 
+17:20:59 DATA_READY config {"dim": 64, "n_layers": 5, "n_heads": 8, "n_kv_heads": 4, "vocab_size": 512, "multiple_of": 4, "max_seq_len": 512, "dropout": 0.05, "hidden_dim": 188, "window": 0, "fetch_layer": 2, "pk_sub": 256, "pk_dim": 32, "pk_topk": 32, "fetch_k": 256, "pk_cos": 1, "pk_tmax": 30.0} params 259,777 (device) 8,388,608 (server bank) amp torch.float16 args {"mode": "train", "ckpt": "", "device": "cuda", "dim": 64, "layers": 5, "heads": 8, "kv": 4, "hidden": 188, "dropout": 0.05, "lr": 0.001, "wd": 0.01, "warmup": 1000, "iters": 100000, "seq": 128, "batch": 512, "fetch_layer": 2, "pk_sub": 256, "pk_dim": 32, "pk_topk": 32, "fetch_k": 256, "pk_cos": 1, "pk_tmax": 30.0, "micro": 1, "max_steps_run": 0, "amp": 1, "compile": 1, "seed": 1337, "log_every": 200, "eval_every": 5000, "eval_windows": 2000, "eval_window": 128, "final_windows": 0, "out": "runs/experts65k"} iter 1400 loss 1.5821 lr 1.00e-03 209,004 tok/s scale 6.55e+04 50 
+17:26:10 
+17:28:12 step 400/100,000 (0.4%)  loss(last 5 logs) 4.2243  228,154 tok/s  scale 6.55e+04  remaining 7.95 h  last log 1s ago
+17:30:15 step 600/100,000 (0.6%)  loss(last 5 logs) 3.5741  215,267 tok/s  scale 6.55e+04  remaining 8.41 h  last log 62s ago
+17:32:17 step 1,000/100,000 (1.0%)  loss(last 5 logs) 2.8735  209,313 tok/s  scale 6.55e+04  remaining 8.61 h  last log 58s ago
+17:34:20 step 1,400/100,000 (1.4%)  loss(last 5 logs) 1.8326  209,104 tok/s  scale 6.55e+04  remaining 8.58 h  last log 54s ago
+17:36:27 step 1,800/100,000 (1.8%)  loss(last 5 logs) 1.6189  208,418 tok/s  scale 6.55e+04  remaining 8.58 h  last log 53s ago
+17:38:29 step 2,200/100,000 (2.2%)  loss(last 5 logs) 1.5334  210,526 tok/s  scale 1.31e+05  remaining 8.46 h  last log 50s ago
+17:40:33 step 2,600/100,000 (2.6%)  loss(last 5 logs) 1.4827  209,624 tok/s  scale 1.31e+05  remaining 8.46 h  last log 47s ago
+17:42:36 step 3,000/100,000 (3.0%)  loss(last 5 logs) 1.4531  208,351 tok/s  scale 1.31e+05  remaining 8.48 h  last log 43s ago
+17:44:39 step 3,400/100,000 (3.4%)  loss(last 5 logs) 1.4256  210,019 tok/s  scale 1.31e+05  remaining 8.37 h  last log 39s ago
+17:46:47 step 3,800/100,000 (3.8%)  loss(last 5 logs) 1.4102  208,859 tok/s  scale 1.31e+05  remaining 8.38 h  last log 40s ago
+17:49:00 step 4,200/100,000 (4.2%)  loss(last 5 logs) 1.3894  210,800 tok/s  scale 2.62e+05  remaining 8.27 h  last log 37s ago
+17:51:03 step 4,600/100,000 (4.6%)  loss(last 5 logs) 1.3724  209,007 tok/s  scale 2.62e+05  remaining 8.31 h  last log 43s ago
+17:53:07 step 5,000/100,000 (5.0%)  loss(last 5 logs) 1.3555  209,222 tok/s  scale 2.62e+05  remaining 8.27 h  last log 32s ago
+17:55:09 step 5,400/100,000 (5.4%)  loss(last 5 logs) 1.3493  209,609 tok/s  scale 2.62e+05  remaining 8.22 h  last log 22s ago
+17:55:24 pulled ckpt_005000.pt
+17:55:39 pulled best.pt
+17:57:46 step 5,800/100,000 (5.8%)  loss(last 5 logs) 1.3449  208,778 tok/s  scale 2.62e+05  remaining 8.21 h  last log 52s ago
+17:59:49 step 6,200/100,000 (6.2%)  loss(last 5 logs) 1.3373  210,636 tok/s  scale 5.24e+05  remaining 8.11 h  last log 49s ago
+18:01:53 step 6,600/100,000 (6.6%)  loss(last 5 logs) 1.3292  209,107 tok/s  scale 5.24e+05  remaining 8.13 h  last log 46s ago
+18:03:59 step 7,000/100,000 (7.0%)  loss(last 5 logs) 1.3294  210,835 tok/s  scale 5.24e+05  remaining 8.03 h  last log 45s ago
+18:06:02 step 7,400/100,000 (7.4%)  loss(last 5 logs) 1.3304  209,220 tok/s  scale 5.24e+05  remaining 8.06 h  last log 42s ago
+18:08:09 step 7,800/100,000 (7.8%)  loss(last 5 logs) 1.3198  209,078 tok/s  scale 5.24e+05  remaining 8.03 h  last log 42s ago
+18:10:12 step 8,200/100,000 (8.2%)  loss(last 5 logs) 1.3038  210,991 tok/s  scale 1.05e+06  remaining 7.92 h  last log 39s ago
+18:12:15 step 8,600/100,000 (8.6%)  loss(last 5 logs) 1.3020  209,415 tok/s  scale 1.05e+06  remaining 7.95 h  last log 35s ago
+18:14:17 step 9,000/100,000 (9.0%)  loss(last 5 logs) 1.2989  210,439 tok/s  scale 1.05e+06  remaining 7.87 h  last log 31s ago
+18:16:29 step 9,400/100,000 (9.4%)  loss(last 5 logs) 1.2889  210,593 tok/s  scale 1.05e+06  remaining 7.83 h  last log 27s ago
+18:18:36 step 9,800/100,000 (9.8%)  loss(last 5 logs) 1.2796  209,277 tok/s  scale 1.05e+06  remaining 7.85 h  last log 37s ago
+18:20:38 step 10,200/100,000 (10.2%)  loss(last 5 logs) 1.2810  208,546 tok/s  scale 2.1e+06  remaining 7.84 h  last log 19s ago
+18:20:55 pulled ckpt_010000.pt
+18:21:11 pulled best.pt
+18:23:14 step 10,600/100,000 (10.6%)  loss(last 5 logs) 1.2826  209,980 tok/s  scale 2.1e+06  remaining 7.75 h  last log 48s ago
+18:25:18 step 11,000/100,000 (11.0%)  loss(last 5 logs) 1.2837  211,199 tok/s  scale 2.1e+06  remaining 7.67 h  last log 46s ago
+18:27:31 step 11,400/100,000 (11.4%)  loss(last 5 logs) 1.2762  210,684 tok/s  scale 2.1e+06  remaining 7.66 h  last log 44s ago
+18:29:40 step 11,800/100,000 (11.8%)  loss(last 5 logs) 1.2720  209,996 tok/s  scale 2.1e+06  remaining 7.65 h  last log 56s ago
+18:31:53 step 12,200/100,000 (12.2%)  loss(last 5 logs) 1.2729  211,406 tok/s  scale 2.1e+06  remaining 7.56 h  last log 53s ago
+18:34:02 step 12,800/100,000 (12.8%)  loss(last 5 logs) 1.2674  209,395 tok/s  scale 1.05e+06  remaining 7.58 h  last log 2s ago
+18:36:07 step 13,000/100,000 (13.0%)  loss(last 5 logs) 1.2667  210,165 tok/s  scale 1.05e+06  remaining 7.54 h  last log 63s ago
+18:38:11 step 13,400/100,000 (13.4%)  loss(last 5 logs) 1.2591  210,679 tok/s  scale 1.05e+06  remaining 7.48 h  last log 62s ago
+18:40:18 step 14,000/100,000 (14.0%)  loss(last 5 logs) 1.2559  211,235 tok/s  scale 1.05e+06  remaining 7.41 h  last log 1s ago
+18:42:20 step 14,200/100,000 (14.2%)  loss(last 5 logs) 1.2539  210,296 tok/s  scale 1.05e+06  remaining 7.43 h  last log 60s ago
+18:44:22 step 14,600/100,000 (14.6%)  loss(last 5 logs) 1.2511  210,129 tok/s  scale 1.05e+06  remaining 7.40 h  last log 55s ago
+18:46:25 step 15,000/100,000 (15.0%)  loss(last 5 logs) 1.2448  211,291 tok/s  scale 2.1e+06  remaining 7.32 h  last log 44s ago
+18:48:27 step 15,400/100,000 (15.4%)  loss(last 5 logs) 1.2477  209,575 tok/s  scale 2.1e+06  remaining 7.35 h  last log 39s ago
+18:48:41 pulled ckpt_015000.pt
+18:48:56 pulled best.pt
+18:51:01 step 16,000/100,000 (16.0%)  loss(last 5 logs) 1.2518  210,103 tok/s  scale 2.1e+06  remaining 7.28 h  last log 4s ago
+18:53:03 step 16,400/100,000 (16.4%)  loss(last 5 logs) 1.2534  211,513 tok/s  scale 1.05e+06  remaining 7.20 h  last log 0s ago
+18:55:05 step 16,600/100,000 (16.6%)  loss(last 5 logs) 1.2511  210,186 tok/s  scale 1.05e+06  remaining 7.22 h  last log 59s ago
+18:57:07 step 17,000/100,000 (17.0%)  loss(last 5 logs) 1.2465  210,293 tok/s  scale 1.05e+06  remaining 7.19 h  last log 55s ago
+18:59:09 step 17,400/100,000 (17.4%)  loss(last 5 logs) 1.2400  211,611 tok/s  scale 1.05e+06  remaining 7.11 h  last log 51s ago
+19:01:15 step 17,800/100,000 (17.8%)  loss(last 5 logs) 1.2401  210,955 tok/s  scale 1.05e+06  remaining 7.09 h  last log 51s ago
+19:03:17 step 18,200/100,000 (18.2%)  loss(last 5 logs) 1.2334  209,620 tok/s  scale 2.1e+06  remaining 7.10 h  last log 46s ago
+19:05:19 step 18,600/100,000 (18.6%)  loss(last 5 logs) 1.2294  211,378 tok/s  scale 2.1e+06  remaining 7.01 h  last log 43s ago
+19:07:21 step 19,000/100,000 (19.0%)  loss(last 5 logs) 1.2276  210,620 tok/s  scale 2.1e+06  remaining 7.00 h  last log 39s ago
+19:09:23 step 19,400/100,000 (19.4%)  loss(last 5 logs) 1.2288  209,864 tok/s  scale 2.1e+06  remaining 6.99 h  last log 34s ago
+19:11:29 step 19,800/100,000 (19.8%)  loss(last 5 logs) 1.2330  209,982 tok/s  scale 2.1e+06  remaining 6.95 h  last log 34s ago
+19:13:31 step 20,200/100,000 (20.2%)  loss(last 5 logs) 1.2321  211,286 tok/s  scale 2.1e+06  remaining 6.88 h  last log 22s ago
+19:13:51 pulled ckpt_020000.pt
+19:14:08 pulled best.pt
+19:16:10 step 20,600/100,000 (20.6%)  loss(last 5 logs) 1.2298  210,879 tok/s  scale 2.1e+06  remaining 6.85 h  last log 56s ago
+19:18:14 step 21,000/100,000 (21.0%)  loss(last 5 logs) 1.2160  211,660 tok/s  scale 1.05e+06  remaining 6.79 h  last log 53s ago
+19:20:16 step 21,400/100,000 (21.4%)  loss(last 5 logs) 1.2133  210,094 tok/s  scale 1.05e+06  remaining 6.81 h  last log 50s ago
+19:22:23 step 21,800/100,000 (21.8%)  loss(last 5 logs) 1.2167  211,621 tok/s  scale 1.05e+06  remaining 6.73 h  last log 51s ago
+19:24:26 step 22,200/100,000 (22.2%)  loss(last 5 logs) 1.2140  209,644 tok/s  scale 1.05e+06  remaining 6.76 h  last log 47s ago
+19:26:28 step 22,600/100,000 (22.6%)  loss(last 5 logs) 1.2139  211,277 tok/s  scale 1.05e+06  remaining 6.67 h  last log 43s ago
+19:28:30 step 23,000/100,000 (23.0%)  loss(last 5 logs) 1.2114  210,416 tok/s  scale 2.1e+06  remaining 6.66 h  last log 40s ago
+19:30:32 step 23,400/100,000 (23.4%)  loss(last 5 logs) 1.2143  210,800 tok/s  scale 1.05e+06  remaining 6.62 h  last log 36s ago
+19:32:41 step 23,800/100,000 (23.8%)  loss(last 5 logs) 1.2108  211,644 tok/s  scale 1.05e+06  remaining 6.55 h  last log 39s ago
+19:34:43 step 24,200/100,000 (24.2%)  loss(last 5 logs) 1.2147  210,462 tok/s  scale 1.05e+06  remaining 6.56 h  last log 35s ago
+19:36:46 step 24,600/100,000 (24.6%)  loss(last 5 logs) 1.2191  210,973 tok/s  scale 1.05e+06  remaining 6.51 h  last log 32s ago
+19:38:47 step 25,000/100,000 (25.0%)  loss(last 5 logs) 1.2198  210,594 tok/s  scale 1.05e+06  remaining 6.48 h  last log 20s ago
+19:40:50 step 25,400/100,000 (25.4%)  loss(last 5 logs) 1.2077  211,310 tok/s  scale 1.05e+06  remaining 6.43 h  last log 16s ago
+19:41:04 pulled ckpt_025000.pt
+19:41:18 pulled best.pt
+19:43:24 step 25,800/100,000 (25.8%)  loss(last 5 logs) 1.2061  210,724 tok/s  scale 1.05e+06  remaining 6.41 h  last log 44s ago
+19:45:37 step 26,200/100,000 (26.2%)  loss(last 5 logs) 1.2080  209,860 tok/s  scale 1.05e+06  remaining 6.40 h  last log 41s ago
+19:47:40 step 26,600/100,000 (26.6%)  loss(last 5 logs) 1.2039  211,891 tok/s  scale 1.05e+06  remaining 6.31 h  last log 48s ago
+19:49:44 step 27,000/100,000 (27.0%)  loss(last 5 logs) 1.2082  211,313 tok/s  scale 1.05e+06  remaining 6.29 h  last log 46s ago
+19:51:46 step 27,400/100,000 (27.4%)  loss(last 5 logs) 1.2026  211,423 tok/s  scale 1.05e+06  remaining 6.25 h  last log 43s ago
+19:53:53 step 27,800/100,000 (27.8%)  loss(last 5 logs) 1.2049  211,586 tok/s  scale 1.05e+06  remaining 6.21 h  last log 44s ago
+19:55:55 step 28,200/100,000 (28.2%)  loss(last 5 logs) 1.1993  211,613 tok/s  scale 1.05e+06  remaining 6.18 h  last log 41s ago
+19:57:57 step 28,600/100,000 (28.6%)  loss(last 5 logs) 1.2010  211,390 tok/s  scale 1.05e+06  remaining 6.15 h  last log 37s ago
+19:59:59 step 29,000/100,000 (29.0%)  loss(last 5 logs) 1.1964  210,747 tok/s  scale 1.05e+06  remaining 6.13 h  last log 33s ago
+20:02:01 step 29,400/100,000 (29.4%)  loss(last 5 logs) 1.1949  211,822 tok/s  scale 2.1e+06  remaining 6.07 h  last log 30s ago
+20:04:08 step 29,800/100,000 (29.8%)  loss(last 5 logs) 1.1947  211,493 tok/s  scale 2.1e+06  remaining 6.04 h  last log 31s ago
+20:06:10 step 30,200/100,000 (30.2%)  loss(last 5 logs) 1.1936  209,114 tok/s  scale 1.05e+06  remaining 6.08 h  last log 13s ago
+20:06:26 pulled ckpt_030000.pt
+20:06:41 pulled best.pt
+20:08:44 step 30,600/100,000 (30.6%)  loss(last 5 logs) 1.1908  210,407 tok/s  scale 1.05e+06  remaining 6.00 h  last log 40s ago
+20:10:46 step 31,000/100,000 (31.0%)  loss(last 5 logs) 1.1972  211,709 tok/s  scale 1.05e+06  remaining 5.93 h  last log 37s ago
+20:12:48 step 31,400/100,000 (31.4%)  loss(last 5 logs) 1.1974  211,249 tok/s  scale 1.05e+06  remaining 5.91 h  last log 33s ago
+20:14:53 step 31,800/100,000 (31.8%)  loss(last 5 logs) 1.1969  211,086 tok/s  scale 1.05e+06  remaining 5.88 h  last log 33s ago
+20:16:55 step 32,200/100,000 (32.2%)  loss(last 5 logs) 1.1969  211,739 tok/s  scale 1.05e+06  remaining 5.83 h  last log 30s ago
+20:18:57 step 32,600/100,000 (32.6%)  loss(last 5 logs) 1.1981  211,180 tok/s  scale 1.05e+06  remaining 5.81 h  last log 26s ago
+20:20:59 step 33,000/100,000 (33.0%)  loss(last 5 logs) 1.1946  211,617 tok/s  scale 1.05e+06  remaining 5.76 h  last log 22s ago
+20:23:01 step 33,400/100,000 (33.4%)  loss(last 5 logs) 1.1929  211,687 tok/s  scale 1.05e+06  remaining 5.73 h  last log 19s ago
+20:25:07 step 33,800/100,000 (33.8%)  loss(last 5 logs) 1.1884  211,661 tok/s  scale 1.05e+06  remaining 5.69 h  last log 19s ago
+20:27:10 step 34,200/100,000 (34.2%)  loss(last 5 logs) 1.1927  210,821 tok/s  scale 2.1e+06  remaining 5.68 h  last log 17s ago
+20:29:13 step 34,600/100,000 (34.6%)  loss(last 5 logs) 1.1872  211,713 tok/s  scale 1.05e+06  remaining 5.62 h  last log 14s ago
+20:31:15 step 35,000/100,000 (35.0%)  loss(last 5 logs) 1.1815  212,011 tok/s  scale 1.05e+06  remaining 5.58 h  last log 3s ago
+20:33:18 step 35,200/100,000 (35.2%)  loss(last 5 logs) 1.1832  211,757 tok/s  scale 1.05e+06  remaining 5.57 h  last log 62s ago
+20:33:35 pulled ckpt_035000.pt
+20:33:52 pulled best.pt
+20:35:58 step 35,800/100,000 (35.8%)  loss(last 5 logs) 1.1777  210,613 tok/s  scale 1.05e+06  remaining 5.55 h  last log 33s ago
+20:38:01 step 36,200/100,000 (36.2%)  loss(last 5 logs) 1.1790  211,132 tok/s  scale 1.05e+06  remaining 5.50 h  last log 30s ago
+20:40:03 step 36,600/100,000 (36.6%)  loss(last 5 logs) 1.1818  211,673 tok/s  scale 1.05e+06  remaining 5.45 h  last log 27s ago
+20:42:05 step 37,000/100,000 (37.0%)  loss(last 5 logs) 1.1806  211,036 tok/s  scale 1.05e+06  remaining 5.43 h  last log 24s ago
+20:44:17 step 37,400/100,000 (37.4%)  loss(last 5 logs) 1.1791  211,803 tok/s  scale 1.05e+06  remaining 5.38 h  last log 20s ago
+20:46:23 step 37,800/100,000 (37.8%)  loss(last 5 logs) 1.1755  211,712 tok/s  scale 1.05e+06  remaining 5.35 h  last log 31s ago
+20:48:26 step 38,200/100,000 (38.2%)  loss(last 5 logs) 1.1775  211,451 tok/s  scale 1.05e+06  remaining 5.32 h  last log 28s ago
+20:50:28 step 38,600/100,000 (38.6%)  loss(last 5 logs) 1.1782  211,521 tok/s  scale 1.05e+06  remaining 5.28 h  last log 24s ago
+20:52:30 step 39,000/100,000 (39.0%)  loss(last 5 logs) 1.1807  212,465 tok/s  scale 1.05e+06  remaining 5.23 h  last log 21s ago
+20:54:33 step 39,400/100,000 (39.4%)  loss(last 5 logs) 1.1773  211,763 tok/s  scale 1.05e+06  remaining 5.21 h  last log 18s ago
+20:56:40 step 39,800/100,000 (39.8%)  loss(last 5 logs) 1.1740  211,556 tok/s  scale 1.05e+06  remaining 5.18 h  last log 20s ago
+20:58:43 step 40,200/100,000 (40.2%)  loss(last 5 logs) 1.1780  210,027 tok/s  scale 1.05e+06  remaining 5.18 h  last log 3s ago
+20:58:59 pulled ckpt_040000.pt
+20:59:14 pulled best.pt
+21:01:17 step 40,600/100,000 (40.6%)  loss(last 5 logs) 1.1778  211,066 tok/s  scale 2.1e+06  remaining 5.12 h  last log 32s ago
+21:03:29 step 41,000/100,000 (41.0%)  loss(last 5 logs) 1.1787  212,098 tok/s  scale 1.05e+06  remaining 5.06 h  last log 29s ago
+21:05:31 step 41,400/100,000 (41.4%)  loss(last 5 logs) 1.1827  211,877 tok/s  scale 1.05e+06  remaining 5.03 h  last log 36s ago
+21:07:36 step 41,800/100,000 (41.8%)  loss(last 5 logs) 1.1801  211,921 tok/s  scale 1.05e+06  remaining 5.00 h  last log 36s ago
+21:09:38 step 42,200/100,000 (42.2%)  loss(last 5 logs) 1.1763  211,907 tok/s  scale 1.05e+06  remaining 4.97 h  last log 33s ago
+21:11:41 step 42,600/100,000 (42.6%)  loss(last 5 logs) 1.1765  211,457 tok/s  scale 1.05e+06  remaining 4.94 h  last log 30s ago
+21:13:43 step 43,000/100,000 (43.0%)  loss(last 5 logs) 1.1732  211,103 tok/s  scale 1.05e+06  remaining 4.92 h  last log 26s ago
+21:15:45 step 43,400/100,000 (43.4%)  loss(last 5 logs) 1.1724  211,780 tok/s  scale 1.05e+06  remaining 4.87 h  last log 23s ago
+21:17:51 step 43,800/100,000 (43.8%)  loss(last 5 logs) 1.1712  211,237 tok/s  scale 1.05e+06  remaining 4.84 h  last log 23s ago
+21:19:53 step 44,200/100,000 (44.2%)  loss(last 5 logs) 1.1721  211,244 tok/s  scale 1.05e+06  remaining 4.81 h  last log 19s ago
+21:21:55 step 44,600/100,000 (44.6%)  loss(last 5 logs) 1.1814  212,627 tok/s  scale 1.05e+06  remaining 4.74 h  last log 16s ago
+21:23:57 step 45,000/100,000 (45.0%)  loss(last 5 logs) 1.1815  211,529 tok/s  scale 1.05e+06  remaining 4.73 h  last log 5s ago
+21:26:00 step 45,200/100,000 (45.2%)  loss(last 5 logs) 1.1839  209,245 tok/s  scale 1.05e+06  remaining 4.77 h  last log 57s ago
+21:26:19 pulled ckpt_045000.pt
+21:26:35 pulled best.pt
+21:28:51 step 45,800/100,000 (45.8%)  loss(last 5 logs) 1.1695  212,468 tok/s  scale 1.05e+06  remaining 4.64 h  last log 30s ago
+21:30:54 step 46,200/100,000 (46.2%)  loss(last 5 logs) 1.1638  212,406 tok/s  scale 1.05e+06  remaining 4.61 h  last log 38s ago
+21:33:05 step 46,600/100,000 (46.6%)  loss(last 5 logs) 1.1621  211,685 tok/s  scale 1.05e+06  remaining 4.59 h  last log 34s ago
+21:35:07 step 47,000/100,000 (47.0%)  loss(last 5 logs) 1.1611  211,600 tok/s  scale 1.05e+06  remaining 4.56 h  last log 41s ago
+21:37:10 step 47,400/100,000 (47.4%)  loss(last 5 logs) 1.1606  211,741 tok/s  scale 1.05e+06  remaining 4.52 h  last log 38s ago
+21:39:15 step 47,800/100,000 (47.8%)  loss(last 5 logs) 1.1639  211,828 tok/s  scale 1.05e+06  remaining 4.49 h  last log 38s ago
+21:41:17 step 48,200/100,000 (48.2%)  loss(last 5 logs) 1.1688  211,806 tok/s  scale 1.05e+06  remaining 4.45 h  last log 34s ago
+21:43:20 step 48,600/100,000 (48.6%)  loss(last 5 logs) 1.1673  211,456 tok/s  scale 1.05e+06  remaining 4.43 h  last log 31s ago
+21:45:22 step 49,000/100,000 (49.0%)  loss(last 5 logs) 1.1650  211,741 tok/s  scale 1.05e+06  remaining 4.38 h  last log 28s ago
+21:47:25 step 49,400/100,000 (49.4%)  loss(last 5 logs) 1.1588  211,618 tok/s  scale 1.05e+06  remaining 4.35 h  last log 25s ago
+21:49:34 step 49,800/100,000 (49.8%)  loss(last 5 logs) 1.1599  211,613 tok/s  scale 1.05e+06  remaining 4.32 h  last log 29s ago
+21:51:37 step 50,200/100,000 (50.2%)  loss(last 5 logs) 1.1670  210,998 tok/s  scale 1.05e+06  remaining 4.30 h  last log 18s ago
+21:51:52 pulled ckpt_050000.pt
+21:52:09 pulled best.pt
+21:54:11 step 50,600/100,000 (50.6%)  loss(last 5 logs) 1.1724  212,549 tok/s  scale 1.05e+06  remaining 4.23 h  last log 47s ago
+21:56:14 step 51,000/100,000 (51.0%)  loss(last 5 logs) 1.1671  212,181 tok/s  scale 2.1e+06  remaining 4.20 h  last log 45s ago
+21:58:16 step 51,400/100,000 (51.4%)  loss(last 5 logs) 1.1629  211,871 tok/s  scale 1.05e+06  remaining 4.18 h  last log 42s ago
+22:00:21 step 51,800/100,000 (51.8%)  loss(last 5 logs) 1.1590  211,830 tok/s  scale 1.05e+06  remaining 4.14 h  last log 42s ago
+22:02:24 step 52,200/100,000 (52.2%)  loss(last 5 logs) 1.1590  211,882 tok/s  scale 1.05e+06  remaining 4.11 h  last log 39s ago
+22:04:26 step 52,600/100,000 (52.6%)  loss(last 5 logs) 1.1620  211,783 tok/s  scale 1.05e+06  remaining 4.07 h  last log 36s ago
+22:06:29 step 53,000/100,000 (53.0%)  loss(last 5 logs) 1.1619  212,276 tok/s  scale 1.05e+06  remaining 4.03 h  last log 33s ago
+22:08:31 step 53,400/100,000 (53.4%)  loss(last 5 logs) 1.1561  212,093 tok/s  scale 1.05e+06  remaining 4.00 h  last log 31s ago
+22:10:37 step 53,800/100,000 (53.8%)  loss(last 5 logs) 1.1642  212,143 tok/s  scale 1.05e+06  remaining 3.96 h  last log 31s ago
+22:12:39 step 54,200/100,000 (54.2%)  loss(last 5 logs) 1.1592  211,632 tok/s  scale 1.05e+06  remaining 3.94 h  last log 27s ago
+22:14:41 step 54,600/100,000 (54.6%)  loss(last 5 logs) 1.1626  212,049 tok/s  scale 1.05e+06  remaining 3.90 h  last log 24s ago
+22:16:43 step 55,000/100,000 (55.0%)  loss(last 5 logs) 1.1601  211,798 tok/s  scale 1.05e+06  remaining 3.87 h  last log 13s ago
+22:18:45 step 55,400/100,000 (55.4%)  loss(last 5 logs) 1.1619  212,287 tok/s  scale 1.05e+06  remaining 3.82 h  last log 4s ago
+22:18:59 pulled ckpt_055000.pt
+22:19:13 pulled best.pt
+22:21:22 step 55,800/100,000 (55.8%)  loss(last 5 logs) 1.1584  212,445 tok/s  scale 1.05e+06  remaining 3.79 h  last log 35s ago
+22:23:24 step 56,200/100,000 (56.2%)  loss(last 5 logs) 1.1565  211,683 tok/s  scale 1.05e+06  remaining 3.77 h  last log 32s ago
+22:25:27 step 56,600/100,000 (56.6%)  loss(last 5 logs) 1.1589  212,645 tok/s  scale 1.05e+06  remaining 3.72 h  last log 30s ago
+22:27:29 step 57,000/100,000 (57.0%)  loss(last 5 logs) 1.1605  211,616 tok/s  scale 1.05e+06  remaining 3.70 h  last log 27s ago
+22:29:32 step 57,400/100,000 (57.4%)  loss(last 5 logs) 1.1644  211,454 tok/s  scale 1.05e+06  remaining 3.67 h  last log 24s ago
+22:31:40 step 57,800/100,000 (57.8%)  loss(last 5 logs) 1.1638  212,489 tok/s  scale 1.05e+06  remaining 3.62 h  last log 27s ago
+22:33:42 step 58,200/100,000 (58.2%)  loss(last 5 logs) 1.1554  211,171 tok/s  scale 1.05e+06  remaining 3.60 h  last log 24s ago
+22:35:45 step 58,600/100,000 (58.6%)  loss(last 5 logs) 1.1592  211,297 tok/s  scale 1.05e+06  remaining 3.57 h  last log 20s ago
+22:37:48 step 59,000/100,000 (59.0%)  loss(last 5 logs) 1.1638  212,076 tok/s  scale 1.05e+06  remaining 3.52 h  last log 18s ago
+22:39:51 step 59,400/100,000 (59.4%)  loss(last 5 logs) 1.1644  211,805 tok/s  scale 1.05e+06  remaining 3.49 h  last log 16s ago
+22:42:00 step 59,800/100,000 (59.8%)  loss(last 5 logs) 1.1644  210,906 tok/s  scale 1.05e+06  remaining 3.47 h  last log 19s ago
+22:44:02 step 60,200/100,000 (60.2%)  loss(last 5 logs) 1.1582  210,783 tok/s  scale 1.05e+06  remaining 3.44 h  last log 3s ago
+22:44:19 pulled ckpt_060000.pt
+22:44:36 pulled best.pt
+22:46:38 step 60,600/100,000 (60.6%)  loss(last 5 logs) 1.1592  211,071 tok/s  scale 1.05e+06  remaining 3.40 h  last log 33s ago
+22:48:40 step 61,000/100,000 (61.0%)  loss(last 5 logs) 1.1575  211,273 tok/s  scale 1.05e+06  remaining 3.36 h  last log 30s ago
+22:50:42 step 61,400/100,000 (61.4%)  loss(last 5 logs) 1.1631  211,966 tok/s  scale 1.05e+06  remaining 3.32 h  last log 26s ago
+22:52:48 step 61,800/100,000 (61.8%)  loss(last 5 logs) 1.1639  211,904 tok/s  scale 1.05e+06  remaining 3.28 h  last log 27s ago
+22:54:51 step 62,200/100,000 (62.2%)  loss(last 5 logs) 1.1595  211,534 tok/s  scale 1.05e+06  remaining 3.25 h  last log 25s ago
+22:56:53 step 62,600/100,000 (62.6%)  loss(last 5 logs) 1.1572  211,828 tok/s  scale 1.05e+06  remaining 3.21 h  last log 22s ago
+22:58:55 step 63,000/100,000 (63.0%)  loss(last 5 logs) 1.1542  212,326 tok/s  scale 1.05e+06  remaining 3.17 h  last log 19s ago
+23:00:58 step 63,400/100,000 (63.4%)  loss(last 5 logs) 1.1470  212,043 tok/s  scale 2.1e+06  remaining 3.14 h  last log 16s ago
+23:03:04 step 63,800/100,000 (63.8%)  loss(last 5 logs) 1.1393  211,358 tok/s  scale 1.05e+06  remaining 3.12 h  last log 17s ago
+23:05:07 step 64,200/100,000 (64.2%)  loss(last 5 logs) 1.1445  211,430 tok/s  scale 1.05e+06  remaining 3.08 h  last log 14s ago
+23:07:10 step 64,600/100,000 (64.6%)  loss(last 5 logs) 1.1573  212,768 tok/s  scale 1.05e+06  remaining 3.03 h  last log 11s ago
+23:09:13 step 65,000/100,000 (65.0%)  loss(last 5 logs) 1.1576  210,726 tok/s  scale 1.05e+06  remaining 3.02 h  last log 1s ago
+23:11:16 step 65,200/100,000 (65.2%)  loss(last 5 logs) 1.1556  212,222 tok/s  scale 1.05e+06  remaining 2.99 h  last log 61s ago
+23:11:33 pulled ckpt_065000.pt
+23:11:48 pulled best.pt
+23:13:53 step 65,800/100,000 (65.8%)  loss(last 5 logs) 1.1479  211,378 tok/s  scale 1.05e+06  remaining 2.95 h  last log 30s ago
+23:15:55 step 66,200/100,000 (66.2%)  loss(last 5 logs) 1.1443  212,442 tok/s  scale 1.05e+06  remaining 2.90 h  last log 27s ago
+23:17:59 step 66,600/100,000 (66.6%)  loss(last 5 logs) 1.1454  211,285 tok/s  scale 1.05e+06  remaining 2.88 h  last log 24s ago
+23:20:01 step 67,000/100,000 (67.0%)  loss(last 5 logs) 1.1532  211,612 tok/s  scale 1.05e+06  remaining 2.84 h  last log 22s ago
+23:22:03 step 67,400/100,000 (67.4%)  loss(last 5 logs) 1.1509  211,791 tok/s  scale 1.05e+06  remaining 2.80 h  last log 19s ago
+23:24:08 step 67,800/100,000 (67.8%)  loss(last 5 logs) 1.1520  212,090 tok/s  scale 1.05e+06  remaining 2.76 h  last log 18s ago
+23:26:20 step 68,200/100,000 (68.2%)  loss(last 5 logs) 1.1522  210,937 tok/s  scale 1.05e+06  remaining 2.74 h  last log 15s ago
+23:28:22 step 68,600/100,000 (68.6%)  loss(last 5 logs) 1.1558  211,799 tok/s  scale 1.05e+06  remaining 2.70 h  last log 21s ago
+23:30:37 step 69,000/100,000 (69.0%)  loss(last 5 logs) 1.1500  212,106 tok/s  scale 1.05e+06  remaining 2.66 h  last log 21s ago
+23:32:39 step 69,400/100,000 (69.4%)  loss(last 5 logs) 1.1558  211,017 tok/s  scale 1.05e+06  remaining 2.64 h  last log 28s ago
+23:34:45 step 69,800/100,000 (69.8%)  loss(last 5 logs) 1.1550  212,083 tok/s  scale 2.1e+06  remaining 2.59 h  last log 28s ago
+23:36:47 step 70,200/100,000 (70.2%)  loss(last 5 logs) 1.1480  209,568 tok/s  scale 1.05e+06  remaining 2.59 h  last log 9s ago
+23:37:05 pulled ckpt_070000.pt
+23:37:22 pulled best.pt
+23:39:24 step 70,600/100,000 (70.6%)  loss(last 5 logs) 1.1417  212,066 tok/s  scale 1.05e+06  remaining 2.52 h  last log 42s ago
+23:41:27 step 71,000/100,000 (71.0%)  loss(last 5 logs) 1.1381  212,838 tok/s  scale 1.05e+06  remaining 2.48 h  last log 39s ago
+23:43:30 step 71,400/100,000 (71.4%)  loss(last 5 logs) 1.1411  211,855 tok/s  scale 1.05e+06  remaining 2.46 h  last log 37s ago
+23:45:38 step 71,800/100,000 (71.8%)  loss(last 5 logs) 1.1513  211,504 tok/s  scale 1.05e+06  remaining 2.43 h  last log 39s ago
+23:47:42 step 72,200/100,000 (72.2%)  loss(last 5 logs) 1.1482  211,920 tok/s  scale 1.05e+06  remaining 2.39 h  last log 38s ago
+23:49:45 step 72,600/100,000 (72.6%)  loss(last 5 logs) 1.1507  211,421 tok/s  scale 1.05e+06  remaining 2.36 h  last log 36s ago
+23:51:48 step 73,000/100,000 (73.0%)  loss(last 5 logs) 1.1502  211,495 tok/s  scale 1.05e+06  remaining 2.32 h  last log 33s ago
+23:53:51 step 73,400/100,000 (73.4%)  loss(last 5 logs) 1.1534  211,743 tok/s  scale 1.05e+06  remaining 2.29 h  last log 30s ago
+23:55:57 step 73,800/100,000 (73.8%)  loss(last 5 logs) 1.1493  211,665 tok/s  scale 1.05e+06  remaining 2.25 h  last log 32s ago
+23:58:09 step 74,200/100,000 (74.2%)  loss(last 5 logs) 1.1465  212,513 tok/s  scale 2.1e+06  remaining 2.21 h  last log 28s ago
+00:00:12 step 74,600/100,000 (74.6%)  loss(last 5 logs) 1.1442  211,269 tok/s  scale 1.05e+06  remaining 2.19 h  last log 35s ago
+00:02:14 step 75,000/100,000 (75.0%)  loss(last 5 logs) 1.1456  211,596 tok/s  scale 1.05e+06  remaining 2.15 h  last log 24s ago
+00:04:16 step 75,400/100,000 (75.4%)  loss(last 5 logs) 1.1423  211,774 tok/s  scale 1.05e+06  remaining 2.11 h  last log 20s ago
+00:04:32 pulled ckpt_075000.pt
+00:04:48 pulled best.pt
+00:06:54 step 75,800/100,000 (75.8%)  loss(last 5 logs) 1.1400  210,851 tok/s  scale 1.05e+06  remaining 2.09 h  last log 52s ago
+00:08:56 step 76,200/100,000 (76.2%)  loss(last 5 logs) 1.1449  211,485 tok/s  scale 1.05e+06  remaining 2.05 h  last log 49s ago
+00:10:59 step 76,600/100,000 (76.6%)  loss(last 5 logs) 1.1492  212,837 tok/s  scale 1.05e+06  remaining 2.00 h  last log 46s ago
+00:13:01 step 77,000/100,000 (77.0%)  loss(last 5 logs) 1.1478  211,275 tok/s  scale 1.05e+06  remaining 1.98 h  last log 43s ago
+00:15:04 step 77,400/100,000 (77.4%)  loss(last 5 logs) 1.1436  211,863 tok/s  scale 1.05e+06  remaining 1.94 h  last log 40s ago
+00:17:12 step 77,800/100,000 (77.8%)  loss(last 5 logs) 1.1343  211,746 tok/s  scale 1.05e+06  remaining 1.91 h  last log 44s ago
+00:19:26 step 78,200/100,000 (78.2%)  loss(last 5 logs) 1.1364  211,970 tok/s  scale 1.05e+06  remaining 1.87 h  last log 42s ago
+00:21:38 step 78,600/100,000 (78.6%)  loss(last 5 logs) 1.1392  211,568 tok/s  scale 2.1e+06  remaining 1.84 h  last log 49s ago
+00:23:41 step 79,000/100,000 (79.0%)  loss(last 5 logs) 1.1403  212,231 tok/s  scale 2.1e+06  remaining 1.80 h  last log 57s ago
+00:25:45 step 79,400/100,000 (79.4%)  loss(last 5 logs) 1.1401  212,168 tok/s  scale 2.1e+06  remaining 1.77 h  last log 55s ago
+00:27:57 step 79,800/100,000 (79.8%)  loss(last 5 logs) 1.1451  211,237 tok/s  scale 2.1e+06  remaining 1.74 h  last log 61s ago
+00:29:59 step 80,200/100,000 (80.2%)  loss(last 5 logs) 1.1413  209,773 tok/s  scale 1.05e+06  remaining 1.72 h  last log 43s ago
+00:30:15 pulled ckpt_080000.pt
+00:30:28 pulled best.pt
+00:32:30 step 80,800/100,000 (80.8%)  loss(last 5 logs) 1.1379  212,605 tok/s  scale 1.05e+06  remaining 1.64 h  last log 7s ago
+00:34:33 step 81,200/100,000 (81.2%)  loss(last 5 logs) 1.1354  211,808 tok/s  scale 1.05e+06  remaining 1.62 h  last log 4s ago
+00:36:36 step 81,600/100,000 (81.6%)  loss(last 5 logs) 1.1308  211,607 tok/s  scale 1.05e+06  remaining 1.58 h  last log 1s ago
+00:38:49 step 82,000/100,000 (82.0%)  loss(last 5 logs) 1.1375  212,361 tok/s  scale 1.05e+06  remaining 1.54 h  last log 9s ago
+00:40:54 step 82,400/100,000 (82.4%)  loss(last 5 logs) 1.1370  211,350 tok/s  scale 1.05e+06  remaining 1.52 h  last log 7s ago
+00:43:02 step 82,800/100,000 (82.8%)  loss(last 5 logs) 1.1373  212,398 tok/s  scale 1.05e+06  remaining 1.47 h  last log 11s ago
+00:45:05 step 83,200/100,000 (83.2%)  loss(last 5 logs) 1.1347  211,575 tok/s  scale 1.05e+06  remaining 1.45 h  last log 9s ago
+00:47:03 step 83,600/100,000 (83.6%)  loss(last 5 logs) 1.1383  212,110 tok/s  scale 1.05e+06  remaining 1.41 h  last log 2s ago
+00:49:08 step 84,000/100,000 (84.0%)  loss(last 5 logs) 1.1438  211,671 tok/s  scale 1.05e+06  remaining 1.38 h  last log 1s ago
+00:51:11 step 84,200/100,000 (84.2%)  loss(last 5 logs) 1.1448  210,949 tok/s  scale 2.1e+06  remaining 1.36 h  last log 62s ago
+00:53:16 step 84,600/100,000 (84.6%)  loss(last 5 logs) 1.1479  212,511 tok/s  scale 2.1e+06  remaining 1.32 h  last log 61s ago
+00:55:21 step 85,000/100,000 (85.0%)  loss(last 5 logs) 1.1488  212,082 tok/s  scale 1.05e+06  remaining 1.29 h  last log 53s ago
+00:57:30 step 85,400/100,000 (85.4%)  loss(last 5 logs) 1.1502  212,854 tok/s  scale 1.05e+06  remaining 1.25 h  last log 51s ago
+00:57:44 pulled ckpt_085000.pt
+00:57:59 pulled best.pt
+01:00:02 step 86,000/100,000 (86.0%)  loss(last 5 logs) 1.1416  212,201 tok/s  scale 1.05e+06  remaining 1.20 h  last log 15s ago
+01:02:05 step 86,400/100,000 (86.4%)  loss(last 5 logs) 1.1448  212,662 tok/s  scale 1.05e+06  remaining 1.16 h  last log 13s ago
+01:04:07 step 86,800/100,000 (86.8%)  loss(last 5 logs) 1.1530  211,137 tok/s  scale 2.1e+06  remaining 1.14 h  last log 10s ago
+01:06:10 step 87,200/100,000 (87.2%)  loss(last 5 logs) 1.1498  211,062 tok/s  scale 2.1e+06  remaining 1.10 h  last log 7s ago
+01:08:21 step 87,600/100,000 (87.6%)  loss(last 5 logs) 1.1473  212,790 tok/s  scale 1.05e+06  remaining 1.06 h  last log 12s ago
+01:10:24 step 88,000/100,000 (88.0%)  loss(last 5 logs) 1.1452  211,313 tok/s  scale 1.05e+06  remaining 1.03 h  last log 10s ago
+01:12:27 step 88,400/100,000 (88.4%)  loss(last 5 logs) 1.1425  211,628 tok/s  scale 1.05e+06  remaining 1.00 h  last log 8s ago
+01:14:31 step 88,800/100,000 (88.8%)  loss(last 5 logs) 1.1383  212,797 tok/s  scale 1.05e+06  remaining 0.96 h  last log 6s ago
+01:16:34 step 89,200/100,000 (89.2%)  loss(last 5 logs) 1.1334  211,693 tok/s  scale 1.05e+06  remaining 0.93 h  last log 4s ago
+01:18:42 step 89,600/100,000 (89.6%)  loss(last 5 logs) 1.1486  211,504 tok/s  scale 2.1e+06  remaining 0.90 h  last log 7s ago
+01:20:45 step 90,000/100,000 (90.0%)  loss(last 5 logs) 1.1514  211,603 tok/s  scale 2.1e+06  remaining 0.86 h  last log 5s ago
+01:22:49 step 90,200/100,000 (90.2%)  loss(last 5 logs) 1.1489  210,320 tok/s  scale 2.1e+06  remaining 0.85 h  last log 51s ago
+01:23:07 pulled ckpt_090000.pt
+01:23:28 pulled best.pt
+01:25:31 step 90,800/100,000 (90.8%)  loss(last 5 logs) 1.1391  210,776 tok/s  scale 2.1e+06  remaining 0.79 h  last log 25s ago
+01:27:35 step 91,200/100,000 (91.2%)  loss(last 5 logs) 1.1471  212,131 tok/s  scale 2.1e+06  remaining 0.76 h  last log 24s ago
+01:29:44 step 91,600/100,000 (91.6%)  loss(last 5 logs) 1.1468  212,123 tok/s  scale 2.1e+06  remaining 0.72 h  last log 27s ago
+01:31:47 step 92,000/100,000 (92.0%)  loss(last 5 logs) 1.1409  211,071 tok/s  scale 2.1e+06  remaining 0.69 h  last log 25s ago
+01:33:51 step 92,400/100,000 (92.4%)  loss(last 5 logs) 1.1445  212,277 tok/s  scale 2.1e+06  remaining 0.65 h  last log 23s ago
+01:35:53 step 92,800/100,000 (92.8%)  loss(last 5 logs) 1.1469  211,553 tok/s  scale 2.1e+06  remaining 0.62 h  last log 21s ago
+01:37:56 step 93,200/100,000 (93.2%)  loss(last 5 logs) 1.1480  211,719 tok/s  scale 2.1e+06  remaining 0.58 h  last log 17s ago
+01:40:03 step 93,600/100,000 (93.6%)  loss(last 5 logs) 1.1424  211,610 tok/s  scale 2.1e+06  remaining 0.55 h  last log 19s ago
+01:42:07 step 94,000/100,000 (94.0%)  loss(last 5 logs) 1.1379  211,326 tok/s  scale 2.1e+06  remaining 0.52 h  last log 17s ago
+01:44:11 step 94,400/100,000 (94.4%)  loss(last 5 logs) 1.1415  212,252 tok/s  scale 2.1e+06  remaining 0.48 h  last log 16s ago
+01:46:15 step 94,800/100,000 (94.8%)  loss(last 5 logs) 1.1413  210,794 tok/s  scale 2.1e+06  remaining 0.45 h  last log 14s ago
+01:48:17 step 95,000/100,000 (95.0%)  loss(last 5 logs) 1.1454  211,393 tok/s  scale 2.1e+06  remaining 0.43 h  last log 66s ago
+01:48:33 pulled best.pt
+01:50:42 step 95,600/100,000 (95.6%)  loss(last 5 logs) 1.1493  211,831 tok/s  scale 2.1e+06  remaining 0.38 h  last log 16s ago
+01:50:57 pulled ckpt_095000.pt
+01:52:59 step 96,000/100,000 (96.0%)  loss(last 5 logs) 1.1477  211,666 tok/s  scale 2.1e+06  remaining 0.34 h  last log 28s ago
+01:55:02 step 96,400/100,000 (96.4%)  loss(last 5 logs) 1.1438  211,105 tok/s  scale 2.1e+06  remaining 0.31 h  last log 25s ago
+01:57:06 step 96,800/100,000 (96.8%)  loss(last 5 logs) 1.1339  211,227 tok/s  scale 2.1e+06  remaining 0.28 h  last log 22s ago
+01:59:09 step 97,200/100,000 (97.2%)  loss(last 5 logs) 1.1282  211,653 tok/s  scale 2.1e+06  remaining 0.24 h  last log 20s ago
+02:01:20 step 97,600/100,000 (97.6%)  loss(last 5 logs) 1.1362  211,476 tok/s  scale 2.1e+06  remaining 0.21 h  last log 26s ago
+02:03:23 step 98,000/100,000 (98.0%)  loss(last 5 logs) 1.1420  212,395 tok/s  scale 2.1e+06  remaining 0.17 h  last log 24s ago
+02:05:26 step 98,400/100,000 (98.4%)  loss(last 5 logs) 1.1414  211,967 tok/s  scale 2.1e+06  remaining 0.14 h  last log 22s ago
+02:07:29 step 98,800/100,000 (98.8%)  loss(last 5 logs) 1.1426  211,074 tok/s  scale 2.1e+06  remaining 0.10 h  last log 19s ago
+02:09:32 step 99,200/100,000 (99.2%)  loss(last 5 logs) 1.1361  212,504 tok/s  scale 2.1e+06  remaining 0.07 h  last log 16s ago
+02:11:43 step 99,600/100,000 (99.6%)  loss(last 5 logs) 1.1340  210,766 tok/s  scale 2.1e+06  remaining 0.03 h  last log 22s ago
+02:13:46 step 100,000/100,000 (100.0%)  loss(last 5 logs) 1.1354  212,109 tok/s  scale 2.1e+06  remaining 0.00 h  last log 19s ago
+02:15:50 step 100,000/100,000 (100.0%)  loss(last 5 logs) 1.1354  212,109 tok/s  scale 2.1e+06  remaining 0.00 h  last log 143s ago
+02:17:54 step 100,000/100,000 (100.0%)  loss(last 5 logs) 1.1354  212,109 tok/s  scale 2.1e+06  remaining 0.00 h  last log 267s ago
+02:19:58 step 100,000/100,000 (100.0%)  loss(last 5 logs) 1.1354  212,109 tok/s  scale 2.1e+06  remaining 0.00 h  last log 113s ago
+02:22:10 step 100,000/100,000 (100.0%)  loss(last 5 logs) 1.1354  212,109 tok/s  scale 2.1e+06  remaining 0.00 h  last log 94s ago
+-rw-r--r--@ 1 user  staff  103842295 25 Ara 02:22 runs/colab_experts/experts65k_last.pt
+02:22:29 FINAL_PULLED experts65k
+02:25:32 keepalive 1 
+02:25:32 new run detected, watcher continues
+02:27:36 step 10,200/100,000 (10.2%)  loss(last 5 logs) 1.1136  80,104 tok/s  scale 2.1e+06  remaining 20.41 h  last log 97s ago
+02:29:40 step 10,400/100,000 (10.4%)  loss(last 5 logs) 1.1166  109,757 tok/s  scale 2.1e+06  remaining 14.86 h  last log 101s ago
+02:31:53 step 10,600/100,000 (10.6%)  loss(last 5 logs) 1.1107  109,069 tok/s  scale 2.1e+06  remaining 14.92 h  last log 103s ago
+02:33:57 step 10,800/100,000 (10.8%)  loss(last 5 logs) 1.1172  109,003 tok/s  scale 2.1e+06  remaining 14.90 h  last log 115s ago
+02:36:05 step 11,200/100,000 (11.2%)  loss(last 5 logs) 1.1168  108,854 tok/s  scale 2.1e+06  remaining 14.85 h  last log 0s ago
+02:38:08 step 11,400/100,000 (11.4%)  loss(last 5 logs) 1.1139  108,927 tok/s  scale 2.1e+06  remaining 14.81 h  last log 1s ago
+02:40:11 step 11,600/100,000 (11.6%)  loss(last 5 logs) 1.1147  108,909 tok/s  scale 2.1e+06  remaining 14.78 h  last log 3s ago
+02:42:13 step 11,800/100,000 (11.8%)  loss(last 5 logs) 1.1065  109,048 tok/s  scale 2.1e+06  remaining 14.72 h  last log 3s ago
+02:44:16 step 12,000/100,000 (12.0%)  loss(last 5 logs) 1.1035  109,056 tok/s  scale 4.19e+06  remaining 14.69 h  last log 4s ago
+02:46:25 step 12,200/100,000 (12.2%)  loss(last 5 logs) 1.1002  108,843 tok/s  scale 2.1e+06  remaining 14.68 h  last log 12s ago
+02:48:27 step 12,400/100,000 (12.4%)  loss(last 5 logs) 1.0953  109,068 tok/s  scale 2.1e+06  remaining 14.62 h  last log 13s ago
+02:50:31 step 12,600/100,000 (12.6%)  loss(last 5 logs) 1.0955  109,060 tok/s  scale 2.1e+06  remaining 14.59 h  last log 15s ago
+02:52:33 step 12,800/100,000 (12.8%)  loss(last 5 logs) 1.0928  108,880 tok/s  scale 2.1e+06  remaining 14.58 h  last log 16s ago
+02:54:35 step 13,000/100,000 (13.0%)  loss(last 5 logs) 1.0918  108,875 tok/s  scale 2.1e+06  remaining 14.55 h  last log 17s ago
+02:56:44 step 13,200/100,000 (13.2%)  loss(last 5 logs) 1.0908  108,987 tok/s  scale 2.1e+06  remaining 14.50 h  last log 23s ago
+02:58:47 step 13,400/100,000 (13.4%)  loss(last 5 logs) 1.0930  108,832 tok/s  scale 2.1e+06  remaining 14.49 h  last log 25s ago
+03:00:50 step 13,600/100,000 (13.6%)  loss(last 5 logs) 1.0933  108,900 tok/s  scale 2.1e+06  remaining 14.44 h  last log 26s ago
+03:02:53 step 13,800/100,000 (13.8%)  loss(last 5 logs) 1.0927  108,902 tok/s  scale 2.1e+06  remaining 14.41 h  last log 28s ago
+03:04:55 step 14,000/100,000 (14.0%)  loss(last 5 logs) 1.0900  109,035 tok/s  scale 2.1e+06  remaining 14.36 h  last log 29s ago
+03:07:03 step 14,200/100,000 (14.2%)  loss(last 5 logs) 1.0895  108,842 tok/s  scale 2.1e+06  remaining 14.35 h  last log 35s ago
+03:09:05 step 14,400/100,000 (14.4%)  loss(last 5 logs) 1.0837  109,002 tok/s  scale 2.1e+06  remaining 14.30 h  last log 35s ago
+03:11:07 step 14,600/100,000 (14.6%)  loss(last 5 logs) 1.0820  108,714 tok/s  scale 2.1e+06  remaining 14.30 h  last log 36s ago
+03:13:10 step 14,800/100,000 (14.8%)  loss(last 5 logs) 1.0856  109,100 tok/s  scale 2.1e+06  remaining 14.22 h  last log 37s ago
+03:15:12 step 15,000/100,000 (15.0%)  loss(last 5 logs) 1.0811  109,052 tok/s  scale 2.1e+06  remaining 14.19 h  last log 19s ago
+03:17:19 step 15,200/100,000 (15.2%)  loss(last 5 logs) 1.0811  108,835 tok/s  scale 2.1e+06  remaining 14.18 h  last log 21s ago
+03:18:08 pulled ckpt_015000.pt
+03:19:01 pulled best.pt
+03:21:04 step 15,600/100,000 (15.6%)  loss(last 5 logs) 1.0799  108,910 tok/s  scale 2.1e+06  remaining 14.11 h  last log 3s ago
+03:23:06 step 15,800/100,000 (15.8%)  loss(last 5 logs) 1.0719  108,888 tok/s  scale 2.1e+06  remaining 14.08 h  last log 4s ago
+03:25:09 step 16,000/100,000 (16.0%)  loss(last 5 logs) 1.0721  108,917 tok/s  scale 2.1e+06  remaining 14.04 h  last log 5s ago
+03:27:12 step 16,200/100,000 (16.2%)  loss(last 5 logs) 1.0693  109,153 tok/s  scale 2.1e+06  remaining 13.98 h  last log 7s ago
+03:29:21 step 16,400/100,000 (16.4%)  loss(last 5 logs) 1.0636  108,970 tok/s  scale 2.1e+06  remaining 13.97 h  last log 15s ago
+03:31:24 step 16,600/100,000 (16.6%)  loss(last 5 logs) 1.0670  108,979 tok/s  scale 2.1e+06  remaining 13.93 h  last log 16s ago
+03:33:26 step 16,800/100,000 (16.8%)  loss(last 5 logs) 1.0676  108,903 tok/s  scale 2.1e+06  remaining 13.91 h  last log 17s ago
+03:35:30 step 17,000/100,000 (17.0%)  loss(last 5 logs) 1.0694  108,904 tok/s  scale 2.1e+06  remaining 13.87 h  last log 18s ago
+03:37:32 step 17,200/100,000 (17.2%)  loss(last 5 logs) 1.0679  109,219 tok/s  scale 2.1e+06  remaining 13.80 h  last log 20s ago
+03:39:41 step 17,400/100,000 (17.4%)  loss(last 5 logs) 1.0692  108,922 tok/s  scale 2.1e+06  remaining 13.81 h  last log 28s ago
+03:41:44 step 17,600/100,000 (17.6%)  loss(last 5 logs) 1.0661  109,047 tok/s  scale 2.1e+06  remaining 13.76 h  last log 29s ago
+03:43:47 step 17,800/100,000 (17.8%)  loss(last 5 logs) 1.0663  109,302 tok/s  scale 2.1e+06  remaining 13.69 h  last log 30s ago
+03:45:49 step 18,000/100,000 (18.0%)  loss(last 5 logs) 1.0659  108,907 tok/s  scale 2.1e+06  remaining 13.71 h  last log 31s ago
+03:47:52 step 18,200/100,000 (18.2%)  loss(last 5 logs) 1.0621  108,913 tok/s  scale 2.1e+06  remaining 13.67 h  last log 32s ago
+03:50:00 step 18,400/100,000 (18.4%)  loss(last 5 logs) 1.0615  109,212 tok/s  scale 2.1e+06  remaining 13.60 h  last log 39s ago
+03:52:03 step 18,600/100,000 (18.6%)  loss(last 5 logs) 1.0612  109,255 tok/s  scale 2.1e+06  remaining 13.56 h  last log 41s ago
+03:54:15 step 18,800/100,000 (18.8%)  loss(last 5 logs) 1.0600  108,953 tok/s  scale 2.1e+06  remaining 13.57 h  last log 42s ago
+03:56:17 step 19,000/100,000 (19.0%)  loss(last 5 logs) 1.0584  109,145 tok/s  scale 2.1e+06  remaining 13.51 h  last log 53s ago
+03:58:20 step 19,200/100,000 (19.2%)  loss(last 5 logs) 1.0603  108,894 tok/s  scale 2.1e+06  remaining 13.51 h  last log 53s ago
+04:00:27 step 19,400/100,000 (19.4%)  loss(last 5 logs) 1.0620  108,895 tok/s  scale 2.1e+06  remaining 13.47 h  last log 59s ago
+04:02:29 step 19,600/100,000 (19.6%)  loss(last 5 logs) 1.0580  108,885 tok/s  scale 2.1e+06  remaining 13.44 h  last log 60s ago
+04:04:32 step 19,800/100,000 (19.8%)  loss(last 5 logs) 1.0550  109,388 tok/s  scale 2.1e+06  remaining 13.35 h  last log 61s ago
+04:06:34 step 20,000/100,000 (20.0%)  loss(last 5 logs) 1.0502  109,052 tok/s  scale 2.1e+06  remaining 13.35 h  last log 43s ago
+04:08:36 step 20,200/100,000 (20.2%)  loss(last 5 logs) 1.0451  108,955 tok/s  scale 2.1e+06  remaining 13.33 h  last log 37s ago
+04:09:23 pulled ckpt_020000.pt
+04:10:10 pulled best.pt
+04:12:17 step 20,600/100,000 (20.6%)  loss(last 5 logs) 1.0441  108,884 tok/s  scale 2.1e+06  remaining 13.27 h  last log 16s ago
+04:14:20 step 20,800/100,000 (20.8%)  loss(last 5 logs) 1.0445  109,015 tok/s  scale 2.1e+06  remaining 13.23 h  last log 16s ago
+04:16:22 step 21,000/100,000 (21.0%)  loss(last 5 logs) 1.0438  108,926 tok/s  scale 2.1e+06  remaining 13.20 h  last log 17s ago
+04:18:24 step 21,200/100,000 (21.2%)  loss(last 5 logs) 1.0459  108,846 tok/s  scale 2.1e+06  remaining 13.18 h  last log 18s ago
+04:20:26 step 21,400/100,000 (21.4%)  loss(last 5 logs) 1.0430  109,103 tok/s  scale 2.1e+06  remaining 13.11 h  last log 19s ago
+04:22:33 step 21,600/100,000 (21.6%)  loss(last 5 logs) 1.0429  109,023 tok/s  scale 2.1e+06  remaining 13.09 h  last log 24s ago
+04:24:35 step 21,800/100,000 (21.8%)  loss(last 5 logs) 1.0415  108,892 tok/s  scale 2.1e+06  remaining 13.07 h  last log 25s ago
+04:26:38 step 22,000/100,000 (22.0%)  loss(last 5 logs) 1.0436  109,019 tok/s  scale 2.1e+06  remaining 13.02 h  last log 26s ago
+04:28:40 step 22,200/100,000 (22.2%)  loss(last 5 logs) 1.0442  108,846 tok/s  scale 2.1e+06  remaining 13.01 h  last log 27s ago
+04:30:43 step 22,400/100,000 (22.4%)  loss(last 5 logs) 1.0405  108,855 tok/s  scale 2.1e+06  remaining 12.98 h  last log 28s ago
+04:32:50 step 22,600/100,000 (22.6%)  loss(last 5 logs) 1.0432  108,974 tok/s  scale 2.1e+06  remaining 12.93 h  last log 33s ago
+04:35:03 step 22,800/100,000 (22.8%)  loss(last 5 logs) 1.0429  109,069 tok/s  scale 2.1e+06  remaining 12.89 h  last log 34s ago
+04:37:06 step 23,000/100,000 (23.0%)  loss(last 5 logs) 1.0417  109,016 tok/s  scale 2.1e+06  remaining 12.86 h  last log 46s ago
+04:39:08 step 23,200/100,000 (23.2%)  loss(last 5 logs) 1.0407  108,916 tok/s  scale 2.1e+06  remaining 12.84 h  last log 47s ago
+04:41:11 step 23,400/100,000 (23.4%)  loss(last 5 logs) 1.0429  108,911 tok/s  scale 2.1e+06  remaining 12.80 h  last log 48s ago
+04:43:18 step 23,600/100,000 (23.6%)  loss(last 5 logs) 1.0377  108,855 tok/s  scale 2.1e+06  remaining 12.78 h  last log 53s ago
+04:45:20 step 23,800/100,000 (23.8%)  loss(last 5 logs) 1.0367  109,174 tok/s  scale 2.1e+06  remaining 12.71 h  last log 54s ago
+04:47:22 step 24,000/100,000 (24.0%)  loss(last 5 logs) 1.0373  108,894 tok/s  scale 2.1e+06  remaining 12.71 h  last log 54s ago
+04:49:23 step 24,200/100,000 (24.2%)  loss(last 5 logs) 1.0368  108,903 tok/s  scale 2.1e+06  remaining 12.67 h  last log 55s ago
+04:51:26 step 24,400/100,000 (24.4%)  loss(last 5 logs) 1.0368  109,145 tok/s  scale 2.1e+06  remaining 12.61 h  last log 55s ago
+04:53:42 step 24,600/100,000 (24.6%)  loss(last 5 logs) 1.0397  108,879 tok/s  scale 2.1e+06  remaining 12.61 h  last log 60s ago
+04:55:44 step 24,800/100,000 (24.8%)  loss(last 5 logs) 1.0400  109,147 tok/s  scale 2.1e+06  remaining 12.54 h  last log 71s ago
+04:57:46 step 25,000/100,000 (25.0%)  loss(last 5 logs) 1.0355  109,149 tok/s  scale 2.1e+06  remaining 12.51 h  last log 53s ago
+04:59:49 step 25,200/100,000 (25.2%)  loss(last 5 logs) 1.0369  108,929 tok/s  scale 2.1e+06  remaining 12.50 h  last log 48s ago
+05:00:35 pulled ckpt_025000.pt
+05:01:23 pulled best.pt
+05:03:25 step 25,600/100,000 (25.6%)  loss(last 5 logs) 1.0351  108,837 tok/s  scale 2.1e+06  remaining 12.44 h  last log 21s ago
+05:05:30 step 25,800/100,000 (25.8%)  loss(last 5 logs) 1.0367  109,075 tok/s  scale 2.1e+06  remaining 12.38 h  last log 24s ago
+05:07:32 step 26,000/100,000 (26.0%)  loss(last 5 logs) 1.0354  108,846 tok/s  scale 2.1e+06  remaining 12.38 h  last log 25s ago
+05:09:34 step 26,200/100,000 (26.2%)  loss(last 5 logs) 1.0320  108,923 tok/s  scale 2.1e+06  remaining 12.33 h  last log 25s ago
+05:11:35 step 26,400/100,000 (26.4%)  loss(last 5 logs) 1.0273  109,292 tok/s  scale 2.1e+06  remaining 12.26 h  last log 26s ago
+05:13:47 step 26,600/100,000 (26.6%)  loss(last 5 logs) 1.0243  108,853 tok/s  scale 2.1e+06  remaining 12.28 h  last log 26s ago
+05:15:52 step 26,800/100,000 (26.8%)  loss(last 5 logs) 1.0249  109,188 tok/s  scale 2.1e+06  remaining 12.20 h  last log 40s ago
+05:17:54 step 27,000/100,000 (27.0%)  loss(last 5 logs) 1.0292  109,027 tok/s  scale 2.1e+06  remaining 12.19 h  last log 40s ago
+05:19:56 step 27,200/100,000 (27.2%)  loss(last 5 logs) 1.0305  108,950 tok/s  scale 2.1e+06  remaining 12.16 h  last log 40s ago
+05:21:58 step 27,400/100,000 (27.4%)  loss(last 5 logs) 1.0340  109,058 tok/s  scale 2.1e+06  remaining 12.12 h  last log 41s ago
+05:24:00 step 27,600/100,000 (27.6%)  loss(last 5 logs) 1.0307  108,973 tok/s  scale 2.1e+06  remaining 12.09 h  last log 41s ago
+05:26:08 step 27,800/100,000 (27.8%)  loss(last 5 logs) 1.0326  109,210 tok/s  scale 2.1e+06  remaining 12.04 h  last log 48s ago
+05:28:10 step 28,000/100,000 (28.0%)  loss(last 5 logs) 1.0297  108,944 tok/s  scale 2.1e+06  remaining 12.03 h  last log 49s ago
+05:30:12 step 28,200/100,000 (28.2%)  loss(last 5 logs) 1.0267  108,916 tok/s  scale 2.1e+06  remaining 12.00 h  last log 49s ago
+05:32:14 step 28,400/100,000 (28.4%)  loss(last 5 logs) 1.0263  108,997 tok/s  scale 2.1e+06  remaining 11.96 h  last log 50s ago
+05:34:16 step 28,600/100,000 (28.6%)  loss(last 5 logs) 1.0253  109,007 tok/s  scale 2.1e+06  remaining 11.92 h  last log 51s ago
+05:36:21 step 28,800/100,000 (28.8%)  loss(last 5 logs) 1.0189  108,905 tok/s  scale 2.1e+06  remaining 11.90 h  last log 54s ago
+05:38:23 step 29,000/100,000 (29.0%)  loss(last 5 logs) 1.0214  109,225 tok/s  scale 2.1e+06  remaining 11.83 h  last log 55s ago
+05:40:25 step 29,200/100,000 (29.2%)  loss(last 5 logs) 1.0185  108,921 tok/s  scale 2.1e+06  remaining 11.83 h  last log 55s ago
+05:42:27 step 29,400/100,000 (29.4%)  loss(last 5 logs) 1.0157  108,906 tok/s  scale 2.1e+06  remaining 11.80 h  last log 56s ago
+05:44:39 step 29,600/100,000 (29.6%)  loss(last 5 logs) 1.0131  109,248 tok/s  scale 2.1e+06  remaining 11.73 h  last log 56s ago
+05:46:44 step 29,800/100,000 (29.8%)  loss(last 5 logs) 1.0123  108,883 tok/s  scale 2.1e+06  remaining 11.74 h  last log 70s ago
+05:48:46 step 30,000/100,000 (30.0%)  loss(last 5 logs) 1.0087  109,107 tok/s  scale 2.1e+06  remaining 11.68 h  last log 51s ago
+05:50:48 step 30,200/100,000 (30.2%)  loss(last 5 logs) 1.0145  108,880 tok/s  scale 4.19e+06  remaining 11.67 h  last log 46s ago
+05:51:34 pulled ckpt_030000.pt
+05:52:21 pulled best.pt
+05:54:23 step 30,600/100,000 (30.6%)  loss(last 5 logs) 1.0148  108,907 tok/s  scale 2.1e+06  remaining 11.60 h  last log 17s ago
+05:56:25 step 30,800/100,000 (30.8%)  loss(last 5 logs) 1.0156  108,935 tok/s  scale 2.1e+06  remaining 11.56 h  last log 18s ago
+05:58:29 step 31,000/100,000 (31.0%)  loss(last 5 logs) 1.0170  108,943 tok/s  scale 2.1e+06  remaining 11.53 h  last log 21s ago
+06:00:32 step 31,200/100,000 (31.2%)  loss(last 5 logs) 1.0133  109,178 tok/s  scale 2.1e+06  remaining 11.47 h  last log 22s ago
+06:02:34 step 31,400/100,000 (31.4%)  loss(last 5 logs) 1.0136  108,895 tok/s  scale 2.1e+06  remaining 11.47 h  last log 22s ago
+06:04:35 step 31,600/100,000 (31.6%)  loss(last 5 logs) 1.0152  109,069 tok/s  scale 2.1e+06  remaining 11.42 h  last log 23s ago
+06:06:37 step 31,800/100,000 (31.8%)  loss(last 5 logs) 1.0156  109,108 tok/s  scale 2.1e+06  remaining 11.38 h  last log 23s ago
+06:08:42 step 32,000/100,000 (32.0%)  loss(last 5 logs) 1.0114  108,920 tok/s  scale 2.1e+06  remaining 11.37 h  last log 27s ago
+06:10:44 step 32,200/100,000 (32.2%)  loss(last 5 logs) 1.0097  108,862 tok/s  scale 2.1e+06  remaining 11.34 h  last log 27s ago
+06:12:46 step 32,400/100,000 (32.4%)  loss(last 5 logs) 1.0092  109,454 tok/s  scale 2.1e+06  remaining 11.24 h  last log 28s ago
+06:14:48 step 32,600/100,000 (32.6%)  loss(last 5 logs) 1.0067  108,911 tok/s  scale 2.1e+06  remaining 11.27 h  last log 28s ago
+06:16:50 step 32,800/100,000 (32.8%)  loss(last 5 logs) 1.0042  108,905 tok/s  scale 2.1e+06  remaining 11.23 h  last log 28s ago
+06:18:55 step 33,000/100,000 (33.0%)  loss(last 5 logs) 1.0045  108,893 tok/s  scale 2.1e+06  remaining 11.20 h  last log 32s ago
+06:20:57 step 33,200/100,000 (33.2%)  loss(last 5 logs) 1.0036  108,890 tok/s  scale 2.1e+06  remaining 11.17 h  last log 32s ago
+06:23:00 step 33,400/100,000 (33.4%)  loss(last 5 logs) 1.0033  109,492 tok/s  scale 2.1e+06  remaining 11.07 h  last log 34s ago
+06:25:02 step 33,600/100,000 (33.6%)  loss(last 5 logs) 1.0032  109,079 tok/s  scale 2.1e+06  remaining 11.08 h  last log 35s ago
+06:27:04 step 33,800/100,000 (33.8%)  loss(last 5 logs) 1.0050  109,101 tok/s  scale 2.1e+06  remaining 11.05 h  last log 36s ago
+06:29:12 step 34,000/100,000 (34.0%)  loss(last 5 logs) 1.0083  108,855 tok/s  scale 2.1e+06  remaining 11.04 h  last log 42s ago
+06:31:14 step 34,200/100,000 (34.2%)  loss(last 5 logs) 1.0130  109,088 tok/s  scale 2.1e+06  remaining 10.98 h  last log 43s ago
+06:33:16 step 34,400/100,000 (34.4%)  loss(last 5 logs) 1.0152  108,917 tok/s  scale 2.1e+06  remaining 10.96 h  last log 44s ago
+06:35:19 step 34,600/100,000 (34.6%)  loss(last 5 logs) 1.0143  109,066 tok/s  scale 2.1e+06  remaining 10.92 h  last log 45s ago
+06:37:22 step 34,800/100,000 (34.8%)  loss(last 5 logs) 1.0104  108,958 tok/s  scale 2.1e+06  remaining 10.89 h  last log 47s ago
+06:39:28 step 35,000/100,000 (35.0%)  loss(last 5 logs) 1.0094  109,153 tok/s  scale 2.1e+06  remaining 10.84 h  last log 34s ago
+06:41:31 step 35,200/100,000 (35.2%)  loss(last 5 logs) 1.0063  108,887 tok/s  scale 2.1e+06  remaining 10.83 h  last log 24s ago
+06:42:20 pulled ckpt_035000.pt
+06:43:08 pulled best.pt
+06:45:10 step 35,600/100,000 (35.6%)  loss(last 5 logs) 1.0081  108,899 tok/s  scale 2.1e+06  remaining 10.77 h  last log 0s ago
+06:47:13 step 35,800/100,000 (35.8%)  loss(last 5 logs) 1.0141  109,095 tok/s  scale 2.1e+06  remaining 10.71 h  last log 2s ago
+06:49:15 step 36,000/100,000 (36.0%)  loss(last 5 logs) 1.0134  109,032 tok/s  scale 2.1e+06  remaining 10.69 h  last log 3s ago
+06:51:22 step 36,200/100,000 (36.2%)  loss(last 5 logs) 1.0119  108,924 tok/s  scale 2.1e+06  remaining 10.66 h  last log 8s ago
+06:53:24 step 36,400/100,000 (36.4%)  loss(last 5 logs) 1.0080  108,874 tok/s  scale 2.1e+06  remaining 10.63 h  last log 8s ago
+06:55:26 step 36,600/100,000 (36.6%)  loss(last 5 logs) 1.0095  108,892 tok/s  scale 2.1e+06  remaining 10.60 h  last log 9s ago
+06:57:38 step 36,800/100,000 (36.8%)  loss(last 5 logs) 1.0040  108,964 tok/s  scale 2.1e+06  remaining 10.56 h  last log 9s ago
+06:59:40 step 37,000/100,000 (37.0%)  loss(last 5 logs) 1.0002  108,922 tok/s  scale 2.1e+06  remaining 10.53 h  last log 20s ago
+07:01:47 step 37,200/100,000 (37.2%)  loss(last 5 logs) 1.0001  108,901 tok/s  scale 2.1e+06  remaining 10.50 h  last log 25s ago
+07:03:49 step 37,400/100,000 (37.4%)  loss(last 5 logs) 1.0036  108,901 tok/s  scale 2.1e+06  remaining 10.46 h  last log 26s ago
+07:05:52 step 37,600/100,000 (37.6%)  loss(last 5 logs) 1.0043  108,945 tok/s  scale 2.1e+06  remaining 10.43 h  last log 27s ago
+07:07:55 step 37,800/100,000 (37.8%)  loss(last 5 logs) 1.0068  108,829 tok/s  scale 2.1e+06  remaining 10.40 h  last log 28s ago
+07:09:57 step 38,000/100,000 (38.0%)  loss(last 5 logs) 1.0086  109,215 tok/s  scale 2.1e+06  remaining 10.33 h  last log 29s ago
+07:12:06 step 38,200/100,000 (38.2%)  loss(last 5 logs) 1.0075  109,211 tok/s  scale 2.1e+06  remaining 10.30 h  last log 36s ago
+07:14:08 step 38,400/100,000 (38.4%)  loss(last 5 logs) 1.0026  108,950 tok/s  scale 2.1e+06  remaining 10.29 h  last log 38s ago
+07:16:11 step 38,600/100,000 (38.6%)  loss(last 5 logs) 0.9995  108,887 tok/s  scale 2.1e+06  remaining 10.27 h  last log 38s ago
+07:18:13 step 38,800/100,000 (38.8%)  loss(last 5 logs) 0.9956  108,972 tok/s  scale 2.1e+06  remaining 10.22 h  last log 39s ago
+07:20:25 step 39,000/100,000 (39.0%)  loss(last 5 logs) 0.9958  108,827 tok/s  scale 2.1e+06  remaining 10.20 h  last log 40s ago
+07:22:34 step 39,200/100,000 (39.2%)  loss(last 5 logs) 0.9960  109,054 tok/s  scale 2.1e+06  remaining 10.15 h  last log 57s ago
+07:24:38 step 39,400/100,000 (39.4%)  loss(last 5 logs) 0.9990  108,917 tok/s  scale 2.1e+06  remaining 10.13 h  last log 59s ago
+07:26:41 step 39,600/100,000 (39.6%)  loss(last 5 logs) 0.9974  108,821 tok/s  scale 2.1e+06  remaining 10.10 h  last log 60s ago
+07:28:43 step 39,800/100,000 (39.8%)  loss(last 5 logs) 0.9984  108,897 tok/s  scale 2.1e+06  remaining 10.06 h  last log 62s ago
+07:30:46 step 40,000/100,000 (40.0%)  loss(last 5 logs) 0.9962  108,912 tok/s  scale 2.1e+06  remaining 10.03 h  last log 45s ago
+07:32:53 step 40,200/100,000 (40.2%)  loss(last 5 logs) 0.9960  108,696 tok/s  scale 2.1e+06  remaining 10.02 h  last log 47s ago
+07:33:42 pulled ckpt_040000.pt
+07:34:31 pulled best.pt
+07:36:34 step 40,600/100,000 (40.6%)  loss(last 5 logs) 0.9967  109,011 tok/s  scale 2.1e+06  remaining 9.92 h  last log 25s ago
+07:38:36 step 40,800/100,000 (40.8%)  loss(last 5 logs) 0.9935  108,878 tok/s  scale 2.1e+06  remaining 9.90 h  last log 26s ago
+07:40:40 step 41,000/100,000 (41.0%)  loss(last 5 logs) 0.9937  109,022 tok/s  scale 2.1e+06  remaining 9.85 h  last log 29s ago
+07:42:53 step 41,200/100,000 (41.2%)  loss(last 5 logs) 0.9916  108,915 tok/s  scale 2.1e+06  remaining 9.83 h  last log 30s ago
+07:45:05 step 41,400/100,000 (41.4%)  loss(last 5 logs) 0.9908  108,872 tok/s  scale 2.1e+06  remaining 9.80 h  last log 50s ago
+07:47:08 step 41,600/100,000 (41.6%)  loss(last 5 logs) 0.9924  109,095 tok/s  scale 2.1e+06  remaining 9.75 h  last log 52s ago
+07:49:11 step 41,800/100,000 (41.8%)  loss(last 5 logs) 0.9972  108,853 tok/s  scale 2.1e+06  remaining 9.73 h  last log 53s ago
+07:51:15 step 42,000/100,000 (42.0%)  loss(last 5 logs) 0.9984  109,023 tok/s  scale 2.1e+06  remaining 9.68 h  last log 55s ago
+07:53:19 step 42,200/100,000 (42.2%)  loss(last 5 logs) 0.9996  108,942 tok/s  scale 2.1e+06  remaining 9.66 h  last log 58s ago
+07:55:36 step 42,400/100,000 (42.4%)  loss(last 5 logs) 0.9933  108,807 tok/s  scale 2.1e+06  remaining 9.64 h  last log 74s ago
+07:57:39 step 42,600/100,000 (42.6%)  loss(last 5 logs) 0.9922  109,251 tok/s  scale 2.1e+06  remaining 9.56 h  last log 76s ago
+07:59:43 step 42,800/100,000 (42.8%)  loss(last 5 logs) 0.9870  108,886 tok/s  scale 2.1e+06  remaining 9.56 h  last log 77s ago
+08:01:47 step 43,000/100,000 (43.0%)  loss(last 5 logs) 0.9856  108,877 tok/s  scale 2.1e+06  remaining 9.53 h  last log 80s ago
+08:03:49 step 43,200/100,000 (43.2%)  loss(last 5 logs) 0.9856  108,922 tok/s  scale 2.1e+06  remaining 9.49 h  last log 81s ago
+08:06:09 step 43,400/100,000 (43.4%)  loss(last 5 logs) 0.9882  109,018 tok/s  scale 2.1e+06  remaining 9.45 h  last log 90s ago
+08:08:12 step 43,600/100,000 (43.6%)  loss(last 5 logs) 0.9943  109,232 tok/s  scale 2.1e+06  remaining 9.40 h  last log 101s ago
+08:10:15 step 43,800/100,000 (43.8%)  loss(last 5 logs) 0.9987  108,950 tok/s  scale 2.1e+06  remaining 9.39 h  last log 103s ago
+08:12:19 step 44,000/100,000 (44.0%)  loss(last 5 logs) 0.9977  108,894 tok/s  scale 2.1e+06  remaining 9.36 h  last log 104s ago
+08:14:22 step 44,200/100,000 (44.2%)  loss(last 5 logs) 0.9994  109,067 tok/s  scale 2.1e+06  remaining 9.31 h  last log 107s ago
+08:16:37 step 44,400/100,000 (44.4%)  loss(last 5 logs) 0.9991  109,131 tok/s  scale 2.1e+06  remaining 9.27 h  last log 119s ago
+08:18:46 step 44,800/100,000 (44.8%)  loss(last 5 logs) 0.9950  109,207 tok/s  scale 2.1e+06  remaining 9.20 h  last log 5s ago
+08:20:50 step 45,000/100,000 (45.0%)  loss(last 5 logs) 0.9941  108,911 tok/s  scale 2.1e+06  remaining 9.19 h  last log 9s ago
+08:22:53 step 45,000/100,000 (45.0%)  loss(last 5 logs) 0.9941  108,911 tok/s  scale 2.1e+06  remaining 9.19 h  last log 120s ago
+08:23:45 pulled ckpt_045000.pt
+08:24:36 pulled best.pt
+08:26:49 step 45,400/100,000 (45.4%)  loss(last 5 logs) 0.9901  108,946 tok/s  scale 2.1e+06  remaining 9.12 h  last log 99s ago
+08:29:01 step 45,600/100,000 (45.6%)  loss(last 5 logs) 0.9856  108,923 tok/s  scale 2.1e+06  remaining 9.09 h  last log 119s ago
+08:31:06 step 46,000/100,000 (46.0%)  loss(last 5 logs) 0.9829  108,884 tok/s  scale 2.1e+06  remaining 9.03 h  last log 1s ago
+08:33:13 step 46,200/100,000 (46.2%)  loss(last 5 logs) 0.9839  108,928 tok/s  scale 2.1e+06  remaining 8.99 h  last log 7s ago
+08:35:16 step 46,400/100,000 (46.4%)  loss(last 5 logs) 0.9830  109,230 tok/s  scale 2.1e+06  remaining 8.93 h  last log 9s ago
+08:37:19 step 46,600/100,000 (46.6%)  loss(last 5 logs) 0.9824  109,100 tok/s  scale 2.1e+06  remaining 8.91 h  last log 10s ago
+08:39:35 step 46,800/100,000 (46.8%)  loss(last 5 logs) 0.9827  108,890 tok/s  scale 2.1e+06  remaining 8.89 h  last log 24s ago
+08:41:38 step 47,000/100,000 (47.0%)  loss(last 5 logs) 0.9827  108,907 tok/s  scale 2.1e+06  remaining 8.86 h  last log 26s ago
+08:43:44 step 47,200/100,000 (47.2%)  loss(last 5 logs) 0.9835  108,800 tok/s  scale 2.1e+06  remaining 8.83 h  last log 30s ago
+08:45:52 step 47,400/100,000 (47.4%)  loss(last 5 logs) 0.9830  109,270 tok/s  scale 2.1e+06  remaining 8.76 h  last log 37s ago
+08:47:55 step 47,600/100,000 (47.6%)  loss(last 5 logs) 0.9836  108,965 tok/s  scale 2.1e+06  remaining 8.75 h  last log 39s ago
+08:50:06 step 47,800/100,000 (47.8%)  loss(last 5 logs) 0.9837  108,819 tok/s  scale 2.1e+06  remaining 8.73 h  last log 48s ago
+08:52:09 step 48,000/100,000 (48.0%)  loss(last 5 logs) 0.9858  109,108 tok/s  scale 2.1e+06  remaining 8.68 h  last log 50s ago
+08:54:12 step 48,200/100,000 (48.2%)  loss(last 5 logs) 0.9843  108,979 tok/s  scale 2.1e+06  remaining 8.65 h  last log 51s ago
+08:56:15 step 48,400/100,000 (48.4%)  loss(last 5 logs) 0.9847  108,895 tok/s  scale 2.1e+06  remaining 8.63 h  last log 52s ago
+08:58:18 step 48,600/100,000 (48.6%)  loss(last 5 logs) 0.9820  109,007 tok/s  scale 2.1e+06  remaining 8.58 h  last log 54s ago
+09:00:29 step 48,800/100,000 (48.8%)  loss(last 5 logs) 0.9822  109,029 tok/s  scale 2.1e+06  remaining 8.55 h  last log 64s ago
+09:02:32 step 49,000/100,000 (49.0%)  loss(last 5 logs) 0.9813  108,894 tok/s  scale 2.1e+06  remaining 8.53 h  last log 65s ago
+09:04:37 step 49,200/100,000 (49.2%)  loss(last 5 logs) 0.9802  109,165 tok/s  scale 2.1e+06  remaining 8.47 h  last log 68s ago
+09:06:40 step 49,400/100,000 (49.4%)  loss(last 5 logs) 0.9795  108,905 tok/s  scale 2.1e+06  remaining 8.46 h  last log 70s ago
+09:08:43 step 49,600/100,000 (49.6%)  loss(last 5 logs) 0.9843  108,930 tok/s  scale 2.1e+06  remaining 8.42 h  last log 72s ago
+09:10:56 step 49,800/100,000 (49.8%)  loss(last 5 logs) 0.9839  109,179 tok/s  scale 2.1e+06  remaining 8.37 h  last log 83s ago
+09:12:59 step 50,000/100,000 (50.0%)  loss(last 5 logs) 0.9863  108,853 tok/s  scale 2.1e+06  remaining 8.36 h  last log 68s ago
+09:13:50 pulled ckpt_050000.pt
+09:14:47 pulled best.pt
+09:16:51 step 50,400/100,000 (50.4%)  loss(last 5 logs) 0.9888  109,044 tok/s  scale 2.1e+06  remaining 8.28 h  last log 51s ago
+09:18:53 step 50,600/100,000 (50.6%)  loss(last 5 logs) 0.9847  108,901 tok/s  scale 2.1e+06  remaining 8.26 h  last log 52s ago
+09:20:57 step 50,800/100,000 (50.8%)  loss(last 5 logs) 0.9842  108,926 tok/s  scale 2.1e+06  remaining 8.22 h  last log 54s ago
+09:23:08 step 51,000/100,000 (51.0%)  loss(last 5 logs) 0.9836  109,014 tok/s  scale 2.1e+06  remaining 8.18 h  last log 64s ago
+09:25:11 step 51,200/100,000 (51.2%)  loss(last 5 logs) 0.9813  108,875 tok/s  scale 2.1e+06  remaining 8.16 h  last log 65s ago
+09:27:16 step 51,400/100,000 (51.4%)  loss(last 5 logs) 0.9824  108,893 tok/s  scale 2.1e+06  remaining 8.12 h  last log 68s ago
+09:29:20 step 51,600/100,000 (51.6%)  loss(last 5 logs) 0.9840  108,908 tok/s  scale 2.1e+06  remaining 8.09 h  last log 70s ago
+09:31:22 step 51,800/100,000 (51.8%)  loss(last 5 logs) 0.9852  108,900 tok/s  scale 2.1e+06  remaining 8.06 h  last log 72s ago
+09:33:33 step 52,000/100,000 (52.0%)  loss(last 5 logs) 0.9790  108,980 tok/s  scale 2.1e+06  remaining 8.02 h  last log 81s ago
+09:35:38 step 52,200/100,000 (52.2%)  loss(last 5 logs) 0.9762  108,888 tok/s  scale 2.1e+06  remaining 7.99 h  last log 84s ago
+09:37:41 step 52,400/100,000 (52.4%)  loss(last 5 logs) 0.9752  108,989 tok/s  scale 2.1e+06  remaining 7.95 h  last log 85s ago
+09:39:44 step 52,600/100,000 (52.6%)  loss(last 5 logs) 0.9761  108,897 tok/s  scale 2.1e+06  remaining 7.92 h  last log 87s ago
+09:41:47 step 52,800/100,000 (52.8%)  loss(last 5 logs) 0.9749  108,911 tok/s  scale 2.1e+06  remaining 7.89 h  last log 88s ago
+09:43:58 step 53,000/100,000 (53.0%)  loss(last 5 logs) 0.9801  109,005 tok/s  scale 2.1e+06  remaining 7.85 h  last log 98s ago
+09:46:01 step 53,200/100,000 (53.2%)  loss(last 5 logs) 0.9799  108,927 tok/s  scale 2.1e+06  remaining 7.82 h  last log 99s ago
+09:48:13 step 53,400/100,000 (53.4%)  loss(last 5 logs) 0.9784  109,017 tok/s  scale 2.1e+06  remaining 7.78 h  last log 100s ago
+09:50:16 step 53,600/100,000 (53.6%)  loss(last 5 logs) 0.9763  108,873 tok/s  scale 2.1e+06  remaining 7.76 h  last log 112s ago
+09:52:20 step 53,800/100,000 (53.8%)  loss(last 5 logs) 0.9764  109,135 tok/s  scale 2.1e+06  remaining 7.71 h  last log 114s ago
+09:54:28 step 54,000/100,000 (54.0%)  loss(last 5 logs) 0.9751  109,185 tok/s  scale 2.1e+06  remaining 7.67 h  last log 121s ago
+09:56:31 step 54,400/100,000 (54.4%)  loss(last 5 logs) 0.9818  108,895 tok/s  scale 2.1e+06  remaining 7.62 h  last log 1s ago
+09:58:35 step 54,600/100,000 (54.6%)  loss(last 5 logs) 0.9860  109,040 tok/s  scale 2.1e+06  remaining 7.58 h  last log 4s ago
+10:00:40 step 54,800/100,000 (54.8%)  loss(last 5 logs) 0.9861  108,934 tok/s  scale 2.1e+06  remaining 7.55 h  last log 7s ago
+10:02:43 step 55,000/100,000 (55.0%)  loss(last 5 logs) 0.9854  109,604 tok/s  scale 2.1e+06  remaining 7.47 h  last log 9s ago
+10:04:52 step 55,000/100,000 (55.0%)  loss(last 5 logs) 0.9854  109,604 tok/s  scale 2.1e+06  remaining 7.47 h  last log 121s ago
+10:05:43 pulled ckpt_055000.pt
+10:06:35 pulled best.pt
+10:08:38 step 55,400/100,000 (55.4%)  loss(last 5 logs) 0.9815  109,178 tok/s  scale 2.1e+06  remaining 7.44 h  last log 91s ago
+10:10:41 step 55,600/100,000 (55.6%)  loss(last 5 logs) 0.9835  109,397 tok/s  scale 2.1e+06  remaining 7.39 h  last log 93s ago
+10:12:45 step 55,800/100,000 (55.8%)  loss(last 5 logs) 0.9816  108,910 tok/s  scale 2.1e+06  remaining 7.39 h  last log 95s ago
+10:14:48 step 56,000/100,000 (56.0%)  loss(last 5 logs) 0.9822  109,226 tok/s  scale 2.1e+06  remaining 7.33 h  last log 97s ago
+10:17:00 step 56,200/100,000 (56.2%)  loss(last 5 logs) 0.9855  108,983 tok/s  scale 2.1e+06  remaining 7.32 h  last log 107s ago
+10:19:03 step 56,400/100,000 (56.4%)  loss(last 5 logs) 0.9859  108,897 tok/s  scale 2.1e+06  remaining 7.29 h  last log 109s ago
+10:21:15 step 56,600/100,000 (56.6%)  loss(last 5 logs) 0.9808  109,150 tok/s  scale 2.1e+06  remaining 7.24 h  last log 110s ago
+10:23:17 step 56,800/100,000 (56.8%)  loss(last 5 logs) 0.9779  109,138 tok/s  scale 1.05e+06  remaining 7.21 h  last log 121s ago
+10:25:20 step 57,200/100,000 (57.2%)  loss(last 5 logs) 0.9696  109,336 tok/s  scale 1.05e+06  remaining 7.13 h  last log 1s ago
+10:27:29 step 57,400/100,000 (57.4%)  loss(last 5 logs) 0.9678  109,089 tok/s  scale 1.05e+06  remaining 7.11 h  last log 9s ago
+10:29:33 step 57,600/100,000 (57.6%)  loss(last 5 logs) 0.9683  108,899 tok/s  scale 1.05e+06  remaining 7.09 h  last log 10s ago
+10:31:37 step 57,800/100,000 (57.8%)  loss(last 5 logs) 0.9737  109,221 tok/s  scale 1.05e+06  remaining 7.03 h  last log 13s ago
+10:33:39 step 58,000/100,000 (58.0%)  loss(last 5 logs) 0.9792  108,964 tok/s  scale 1.05e+06  remaining 7.02 h  last log 15s ago
+10:35:42 step 58,200/100,000 (58.2%)  loss(last 5 logs) 0.9822  108,954 tok/s  scale 1.05e+06  remaining 6.98 h  last log 16s ago
+10:37:51 step 58,400/100,000 (58.4%)  loss(last 5 logs) 0.9826  108,958 tok/s  scale 1.05e+06  remaining 6.95 h  last log 23s ago
+10:39:53 step 58,600/100,000 (58.6%)  loss(last 5 logs) 0.9811  109,191 tok/s  scale 1.05e+06  remaining 6.90 h  last log 24s ago
+10:41:56 step 58,800/100,000 (58.8%)  loss(last 5 logs) 0.9798  108,959 tok/s  scale 2.1e+06  remaining 6.88 h  last log 25s ago
+10:43:58 step 59,000/100,000 (59.0%)  loss(last 5 logs) 0.9751  108,926 tok/s  scale 2.1e+06  remaining 6.85 h  last log 26s ago
+10:46:00 step 59,200/100,000 (59.2%)  loss(last 5 logs) 0.9739  109,056 tok/s  scale 2.1e+06  remaining 6.81 h  last log 27s ago
+10:48:07 step 59,400/100,000 (59.4%)  loss(last 5 logs) 0.9744  108,902 tok/s  scale 2.1e+06  remaining 6.79 h  last log 32s ago
+10:50:10 step 59,600/100,000 (59.6%)  loss(last 5 logs) 0.9788  109,419 tok/s  scale 2.1e+06  remaining 6.72 h  last log 34s ago
+10:52:13 step 59,800/100,000 (59.8%)  loss(last 5 logs) 0.9797  108,909 tok/s  scale 2.1e+06  remaining 6.72 h  last log 35s ago
+10:54:15 step 60,000/100,000 (60.0%)  loss(last 5 logs) 0.9815  108,924 tok/s  scale 2.1e+06  remaining 6.69 h  last log 18s ago
+10:56:17 step 60,200/100,000 (60.2%)  loss(last 5 logs) 0.9840  109,148 tok/s  scale 2.1e+06  remaining 6.64 h  last log 11s ago
+10:57:07 pulled ckpt_060000.pt
+10:57:56 pulled best.pt
+11:00:03 step 60,400/100,000 (60.4%)  loss(last 5 logs) 0.9805  109,000 tok/s  scale 2.1e+06  remaining 6.61 h  last log 115s ago
+11:02:06 step 60,600/100,000 (60.6%)  loss(last 5 logs) 0.9727  109,205 tok/s  scale 2.1e+06  remaining 6.57 h  last log 116s ago
+11:04:08 step 60,800/100,000 (60.8%)  loss(last 5 logs) 0.9702  109,443 tok/s  scale 2.1e+06  remaining 6.52 h  last log 117s ago
+11:06:12 step 61,000/100,000 (61.0%)  loss(last 5 logs) 0.9687  108,924 tok/s  scale 2.1e+06  remaining 6.52 h  last log 120s ago
+11:08:15 step 61,400/100,000 (61.4%)  loss(last 5 logs) 0.9729  109,431 tok/s  scale 2.1e+06  remaining 6.42 h  last log 0s ago
+11:10:21 step 61,600/100,000 (61.6%)  loss(last 5 logs) 0.9764  108,977 tok/s  scale 2.1e+06  remaining 6.41 h  last log 5s ago
+11:12:23 step 61,800/100,000 (61.8%)  loss(last 5 logs) 0.9741  108,908 tok/s  scale 2.1e+06  remaining 6.39 h  last log 6s ago
+11:14:26 step 62,000/100,000 (62.0%)  loss(last 5 logs) 0.9745  109,247 tok/s  scale 2.1e+06  remaining 6.33 h  last log 7s ago
+11:16:29 step 62,200/100,000 (62.2%)  loss(last 5 logs) 0.9749  108,875 tok/s  scale 2.1e+06  remaining 6.32 h  last log 8s ago
+11:18:32 step 62,400/100,000 (62.4%)  loss(last 5 logs) 0.9736  109,127 tok/s  scale 2.1e+06  remaining 6.27 h  last log 10s ago
+11:20:44 step 62,600/100,000 (62.6%)  loss(last 5 logs) 0.9743  109,262 tok/s  scale 2.1e+06  remaining 6.23 h  last log 21s ago
+11:22:47 step 62,800/100,000 (62.8%)  loss(last 5 logs) 0.9786  109,030 tok/s  scale 2.1e+06  remaining 6.21 h  last log 23s ago
+11:24:50 step 63,000/100,000 (63.0%)  loss(last 5 logs) 0.9775  108,939 tok/s  scale 2.1e+06  remaining 6.18 h  last log 24s ago
+11:26:54 step 63,200/100,000 (63.2%)  loss(last 5 logs) 0.9706  109,367 tok/s  scale 2.1e+06  remaining 6.13 h  last log 27s ago
+11:28:58 step 63,400/100,000 (63.4%)  loss(last 5 logs) 0.9667  109,025 tok/s  scale 2.1e+06  remaining 6.11 h  last log 29s ago
+11:31:16 step 63,600/100,000 (63.6%)  loss(last 5 logs) 0.9650  108,924 tok/s  scale 2.1e+06  remaining 6.08 h  last log 46s ago
+11:33:30 step 63,800/100,000 (63.8%)  loss(last 5 logs) 0.9592  108,951 tok/s  scale 2.1e+06  remaining 6.05 h  last log 48s ago
+11:35:35 step 64,000/100,000 (64.0%)  loss(last 5 logs) 0.9572  109,212 tok/s  scale 2.1e+06  remaining 6.00 h  last log 62s ago
+11:37:39 step 64,200/100,000 (64.2%)  loss(last 5 logs) 0.9592  108,998 tok/s  scale 2.1e+06  remaining 5.98 h  last log 65s ago
+11:39:44 step 64,400/100,000 (64.4%)  loss(last 5 logs) 0.9615  109,152 tok/s  scale 2.1e+06  remaining 5.94 h  last log 68s ago
+11:41:58 step 64,600/100,000 (64.6%)  loss(last 5 logs) 0.9640  108,884 tok/s  scale 2.1e+06  remaining 5.92 h  last log 81s ago
+11:44:02 step 64,800/100,000 (64.8%)  loss(last 5 logs) 0.9651  109,132 tok/s  scale 2.1e+06  remaining 5.87 h  last log 83s ago
+11:46:05 step 65,000/100,000 (65.0%)  loss(last 5 logs) 0.9671  109,215 tok/s  scale 2.1e+06  remaining 5.83 h  last log 68s ago
+11:47:48 pulled ckpt_065000.pt
+11:48:47 pulled best.pt
+11:50:50 step 65,400/100,000 (65.4%)  loss(last 5 logs) 0.9708  109,006 tok/s  scale 2.1e+06  remaining 5.78 h  last log 103s ago
+11:52:52 step 65,600/100,000 (65.6%)  loss(last 5 logs) 0.9689  108,956 tok/s  scale 2.1e+06  remaining 5.75 h  last log 104s ago
+11:55:01 step 65,800/100,000 (65.8%)  loss(last 5 logs) 0.9732  108,957 tok/s  scale 2.1e+06  remaining 5.71 h  last log 111s ago
+11:57:04 step 66,000/100,000 (66.0%)  loss(last 5 logs) 0.9745  108,969 tok/s  scale 2.1e+06  remaining 5.68 h  last log 113s ago
+11:59:07 step 66,200/100,000 (66.2%)  loss(last 5 logs) 0.9730  109,326 tok/s  scale 2.1e+06  remaining 5.63 h  last log 114s ago
+12:01:09 step 66,400/100,000 (66.4%)  loss(last 5 logs) 0.9754  108,895 tok/s  scale 2.1e+06  remaining 5.62 h  last log 115s ago
+12:03:11 step 66,600/100,000 (66.6%)  loss(last 5 logs) 0.9719  108,908 tok/s  scale 2.1e+06  remaining 5.58 h  last log 116s ago
+12:05:19 step 66,800/100,000 (66.8%)  loss(last 5 logs) 0.9740  109,108 tok/s  scale 2.1e+06  remaining 5.54 h  last log 121s ago
+12:07:23 step 67,200/100,000 (67.2%)  loss(last 5 logs) 0.9720  108,862 tok/s  scale 2.1e+06  remaining 5.48 h  last log 2s ago
+12:09:25 step 67,400/100,000 (67.4%)  loss(last 5 logs) 0.9670  109,119 tok/s  scale 2.1e+06  remaining 5.44 h  last log 4s ago
+12:11:37 step 67,600/100,000 (67.6%)  loss(last 5 logs) 0.9703  109,191 tok/s  scale 2.1e+06  remaining 5.40 h  last log 5s ago
+12:13:40 step 67,800/100,000 (67.8%)  loss(last 5 logs) 0.9651  108,901 tok/s  scale 2.1e+06  remaining 5.38 h  last log 15s ago
+12:15:45 step 68,000/100,000 (68.0%)  loss(last 5 logs) 0.9644  109,198 tok/s  scale 2.1e+06  remaining 5.33 h  last log 20s ago
+12:17:49 step 68,200/100,000 (68.2%)  loss(last 5 logs) 0.9623  109,317 tok/s  scale 2.1e+06  remaining 5.30 h  last log 22s ago
+12:19:51 step 68,400/100,000 (68.4%)  loss(last 5 logs) 0.9632  109,435 tok/s  scale 2.1e+06  remaining 5.26 h  last log 23s ago
+12:21:53 step 68,600/100,000 (68.6%)  loss(last 5 logs) 0.9613  109,301 tok/s  scale 2.1e+06  remaining 5.23 h  last log 24s ago
+12:23:55 step 68,800/100,000 (68.8%)  loss(last 5 logs) 0.9599  109,116 tok/s  scale 2.1e+06  remaining 5.21 h  last log 25s ago
+12:26:02 step 69,000/100,000 (69.0%)  loss(last 5 logs) 0.9603  109,191 tok/s  scale 2.1e+06  remaining 5.17 h  last log 30s ago
+12:28:04 step 69,200/100,000 (69.2%)  loss(last 5 logs) 0.9594  109,254 tok/s  scale 2.1e+06  remaining 5.13 h  last log 31s ago
+12:30:07 step 69,400/100,000 (69.4%)  loss(last 5 logs) 0.9633  109,331 tok/s  scale 2.1e+06  remaining 5.10 h  last log 33s ago
+12:32:09 step 69,600/100,000 (69.6%)  loss(last 5 logs) 0.9610  109,399 tok/s  scale 2.1e+06  remaining 5.06 h  last log 35s ago
+12:34:13 step 69,800/100,000 (69.8%)  loss(last 5 logs) 0.9614  109,137 tok/s  scale 2.1e+06  remaining 5.04 h  last log 36s ago
+12:36:25 step 70,000/100,000 (70.0%)  loss(last 5 logs) 0.9623  109,245 tok/s  scale 2.1e+06  remaining 5.00 h  last log 36s ago
+12:38:27 step 70,200/100,000 (70.2%)  loss(last 5 logs) 0.9617  108,851 tok/s  scale 2.1e+06  remaining 4.98 h  last log 33s ago
+12:39:22 pulled ckpt_070000.pt
+12:40:13 pulled best.pt
+12:42:15 step 70,600/100,000 (70.6%)  loss(last 5 logs) 0.9571  108,896 tok/s  scale 2.1e+06  remaining 4.91 h  last log 18s ago
+12:44:18 step 70,800/100,000 (70.8%)  loss(last 5 logs) 0.9588  109,013 tok/s  scale 2.1e+06  remaining 4.88 h  last log 19s ago
+12:46:21 step 71,000/100,000 (71.0%)  loss(last 5 logs) 0.9579  109,097 tok/s  scale 2.1e+06  remaining 4.84 h  last log 21s ago
+12:48:38 step 71,200/100,000 (71.2%)  loss(last 5 logs) 0.9631  108,957 tok/s  scale 2.1e+06  remaining 4.81 h  last log 27s ago
+12:50:41 step 71,400/100,000 (71.4%)  loss(last 5 logs) 0.9646  109,058 tok/s  scale 2.1e+06  remaining 4.77 h  last log 38s ago
+12:52:54 step 71,600/100,000 (71.6%)  loss(last 5 logs) 0.9678  109,074 tok/s  scale 2.1e+06  remaining 4.74 h  last log 40s ago
+12:54:57 step 71,800/100,000 (71.8%)  loss(last 5 logs) 0.9641  109,253 tok/s  scale 2.1e+06  remaining 4.70 h  last log 51s ago
+12:56:59 step 72,000/100,000 (72.0%)  loss(last 5 logs) 0.9609  109,117 tok/s  scale 2.1e+06  remaining 4.67 h  last log 52s ago
+12:59:06 step 72,200/100,000 (72.2%)  loss(last 5 logs) 0.9642  109,145 tok/s  scale 2.1e+06  remaining 4.64 h  last log 58s ago
+13:01:09 step 72,400/100,000 (72.4%)  loss(last 5 logs) 0.9678  108,906 tok/s  scale 2.1e+06  remaining 4.61 h  last log 59s ago
+13:03:11 step 72,600/100,000 (72.6%)  loss(last 5 logs) 0.9646  109,032 tok/s  scale 2.1e+06  remaining 4.57 h  last log 60s ago
+13:05:13 step 72,800/100,000 (72.8%)  loss(last 5 logs) 0.9648  109,128 tok/s  scale 2.1e+06  remaining 4.54 h  last log 61s ago
+13:07:16 step 73,000/100,000 (73.0%)  loss(last 5 logs) 0.9665  108,921 tok/s  scale 2.1e+06  remaining 4.51 h  last log 61s ago
+13:09:21 step 73,200/100,000 (73.2%)  loss(last 5 logs) 0.9643  108,889 tok/s  scale 2.1e+06  remaining 4.48 h  last log 66s ago
+13:11:34 step 73,400/100,000 (73.4%)  loss(last 5 logs) 0.9596  109,033 tok/s  scale 2.1e+06  remaining 4.44 h  last log 67s ago
+13:13:36 step 73,600/100,000 (73.6%)  loss(last 5 logs) 0.9603  109,227 tok/s  scale 2.1e+06  remaining 4.40 h  last log 78s ago
+13:15:43 step 73,800/100,000 (73.8%)  loss(last 5 logs) 0.9590  108,953 tok/s  scale 2.1e+06  remaining 4.38 h  last log 82s ago
+13:17:46 step 74,000/100,000 (74.0%)  loss(last 5 logs) 0.9603  109,160 tok/s  scale 2.1e+06  remaining 4.34 h  last log 85s ago
+13:19:56 step 74,200/100,000 (74.2%)  loss(last 5 logs) 0.9503  108,897 tok/s  scale 2.1e+06  remaining 4.31 h  last log 93s ago
+13:21:59 step 74,400/100,000 (74.4%)  loss(last 5 logs) 0.9501  109,273 tok/s  scale 2.1e+06  remaining 4.26 h  last log 95s ago
+13:24:03 step 74,600/100,000 (74.6%)  loss(last 5 logs) 0.9491  109,177 tok/s  scale 2.1e+06  remaining 4.24 h  last log 97s ago
+13:26:07 step 74,800/100,000 (74.8%)  loss(last 5 logs) 0.9572  108,901 tok/s  scale 2.1e+06  remaining 4.21 h  last log 100s ago
+13:28:13 step 75,000/100,000 (75.0%)  loss(last 5 logs) 0.9560  109,212 tok/s  scale 2.1e+06  remaining 4.17 h  last log 87s ago
+13:29:22 pulled ckpt_075000.pt
+13:30:20 pulled best.pt
+13:32:43 step 75,400/100,000 (75.4%)  loss(last 5 logs) 0.9568  108,984 tok/s  scale 2.1e+06  remaining 4.11 h  last log 100s ago
+13:34:52 step 75,600/100,000 (75.6%)  loss(last 5 logs) 0.9607  109,139 tok/s  scale 2.1e+06  remaining 4.07 h  last log 118s ago
+13:36:58 step 76,000/100,000 (76.0%)  loss(last 5 logs) 0.9499  109,053 tok/s  scale 2.1e+06  remaining 4.01 h  last log 0s ago
+13:39:12 step 76,200/100,000 (76.2%)  loss(last 5 logs) 0.9543  108,909 tok/s  scale 2.1e+06  remaining 3.98 h  last log 3s ago
+13:41:17 step 76,400/100,000 (76.4%)  loss(last 5 logs) 0.9514  109,195 tok/s  scale 2.1e+06  remaining 3.93 h  last log 17s ago
+13:43:34 step 76,600/100,000 (76.6%)  loss(last 5 logs) 0.9478  109,358 tok/s  scale 2.1e+06  remaining 3.90 h  last log 33s ago
+13:45:48 step 76,800/100,000 (76.8%)  loss(last 5 logs) 0.9497  109,466 tok/s  scale 2.1e+06  remaining 3.86 h  last log 36s ago
+13:47:51 step 77,000/100,000 (77.0%)  loss(last 5 logs) 0.9602  109,398 tok/s  scale 2.1e+06  remaining 3.83 h  last log 48s ago
+13:49:54 step 77,200/100,000 (77.2%)  loss(last 5 logs) 0.9596  109,047 tok/s  scale 2.1e+06  remaining 3.81 h  last log 50s ago
+13:51:57 step 77,400/100,000 (77.4%)  loss(last 5 logs) 0.9629  108,965 tok/s  scale 2.1e+06  remaining 3.78 h  last log 51s ago
+13:54:03 step 77,600/100,000 (77.6%)  loss(last 5 logs) 0.9621  109,442 tok/s  scale 2.1e+06  remaining 3.73 h  last log 57s ago
+13:56:07 step 77,800/100,000 (77.8%)  loss(last 5 logs) 0.9642  109,166 tok/s  scale 2.1e+06  remaining 3.70 h  last log 59s ago
+13:58:09 step 78,000/100,000 (78.0%)  loss(last 5 logs) 0.9569  109,101 tok/s  scale 2.1e+06  remaining 3.67 h  last log 60s ago
+14:00:12 step 78,200/100,000 (78.2%)  loss(last 5 logs) 0.9565  109,361 tok/s  scale 2.1e+06  remaining 3.63 h  last log 61s ago
+14:02:15 step 78,400/100,000 (78.4%)  loss(last 5 logs) 0.9532  108,895 tok/s  scale 2.1e+06  remaining 3.61 h  last log 63s ago
+14:04:22 step 78,600/100,000 (78.6%)  loss(last 5 logs) 0.9556  109,091 tok/s  scale 2.1e+06  remaining 3.57 h  last log 68s ago
+14:06:24 step 78,800/100,000 (78.8%)  loss(last 5 logs) 0.9558  109,234 tok/s  scale 2.1e+06  remaining 3.53 h  last log 69s ago
+14:08:26 step 79,000/100,000 (79.0%)  loss(last 5 logs) 0.9580  108,920 tok/s  scale 2.1e+06  remaining 3.51 h  last log 70s ago
+14:10:29 step 79,200/100,000 (79.2%)  loss(last 5 logs) 0.9563  108,942 tok/s  scale 2.1e+06  remaining 3.48 h  last log 71s ago
+14:12:31 step 79,400/100,000 (79.4%)  loss(last 5 logs) 0.9564  109,299 tok/s  scale 2.1e+06  remaining 3.43 h  last log 72s ago
+14:14:37 step 79,600/100,000 (79.6%)  loss(last 5 logs) 0.9607  108,889 tok/s  scale 2.1e+06  remaining 3.41 h  last log 77s ago
+14:16:40 step 79,800/100,000 (79.8%)  loss(last 5 logs) 0.9576  109,348 tok/s  scale 2.1e+06  remaining 3.36 h  last log 78s ago
+14:18:42 step 80,000/100,000 (80.0%)  loss(last 5 logs) 0.9525  109,248 tok/s  scale 2.1e+06  remaining 3.33 h  last log 62s ago
+14:19:42 pulled best.pt
+14:21:44 step 80,200/100,000 (80.2%)  loss(last 5 logs) 0.9551  108,821 tok/s  scale 2.1e+06  remaining 3.31 h  last log 118s ago
+14:22:42 pulled ckpt_080000.pt
+14:24:44 step 80,600/100,000 (80.6%)  loss(last 5 logs) 0.9501  109,127 tok/s  scale 2.1e+06  remaining 3.24 h  last log 56s ago
+14:26:52 step 80,800/100,000 (80.8%)  loss(last 5 logs) 0.9543  109,053 tok/s  scale 2.1e+06  remaining 3.21 h  last log 62s ago
+14:28:54 step 81,000/100,000 (81.0%)  loss(last 5 logs) 0.9545  109,264 tok/s  scale 2.1e+06  remaining 3.17 h  last log 63s ago
+14:30:57 step 81,200/100,000 (81.2%)  loss(last 5 logs) 0.9570  108,967 tok/s  scale 2.1e+06  remaining 3.14 h  last log 64s ago
+14:33:00 step 81,400/100,000 (81.4%)  loss(last 5 logs) 0.9611  109,021 tok/s  scale 2.1e+06  remaining 3.11 h  last log 65s ago
+14:35:02 step 81,600/100,000 (81.6%)  loss(last 5 logs) 0.9635  109,096 tok/s  scale 2.1e+06  remaining 3.07 h  last log 66s ago
+14:37:08 step 81,800/100,000 (81.8%)  loss(last 5 logs) 0.9580  109,035 tok/s  scale 2.1e+06  remaining 3.04 h  last log 71s ago
+14:39:11 step 82,000/100,000 (82.0%)  loss(last 5 logs) 0.9627  108,880 tok/s  scale 2.1e+06  remaining 3.01 h  last log 72s ago
+14:41:13 step 82,200/100,000 (82.2%)  loss(last 5 logs) 0.9612  108,900 tok/s  scale 2.1e+06  remaining 2.98 h  last log 73s ago
+14:43:15 step 82,400/100,000 (82.4%)  loss(last 5 logs) 0.9586  109,019 tok/s  scale 2.1e+06  remaining 2.94 h  last log 74s ago
+14:45:18 step 82,600/100,000 (82.6%)  loss(last 5 logs) 0.9556  108,842 tok/s  scale 2.1e+06  remaining 2.91 h  last log 74s ago
+14:47:24 step 82,800/100,000 (82.8%)  loss(last 5 logs) 0.9535  109,191 tok/s  scale 2.1e+06  remaining 2.87 h  last log 79s ago
+14:49:26 step 83,000/100,000 (83.0%)  loss(last 5 logs) 0.9493  109,170 tok/s  scale 2.1e+06  remaining 2.83 h  last log 80s ago
+14:51:29 step 83,200/100,000 (83.2%)  loss(last 5 logs) 0.9482  108,898 tok/s  scale 2.1e+06  remaining 2.81 h  last log 82s ago
+14:53:32 step 83,400/100,000 (83.4%)  loss(last 5 logs) 0.9507  109,149 tok/s  scale 2.1e+06  remaining 2.77 h  last log 83s ago
+14:55:34 step 83,600/100,000 (83.6%)  loss(last 5 logs) 0.9513  109,294 tok/s  scale 2.1e+06  remaining 2.73 h  last log 84s ago
+14:57:40 step 83,800/100,000 (83.8%)  loss(last 5 logs) 0.9573  108,910 tok/s  scale 2.1e+06  remaining 2.71 h  last log 88s ago
+14:59:42 step 84,000/100,000 (84.0%)  loss(last 5 logs) 0.9590  108,891 tok/s  scale 2.1e+06  remaining 2.67 h  last log 89s ago
+15:01:44 step 84,200/100,000 (84.2%)  loss(last 5 logs) 0.9583  108,997 tok/s  scale 2.1e+06  remaining 2.64 h  last log 90s ago
+15:03:47 step 84,400/100,000 (84.4%)  loss(last 5 logs) 0.9502  109,053 tok/s  scale 2.1e+06  remaining 2.60 h  last log 91s ago
+15:05:49 step 84,600/100,000 (84.6%)  loss(last 5 logs) 0.9498  108,893 tok/s  scale 2.1e+06  remaining 2.57 h  last log 91s ago
+15:07:55 step 84,800/100,000 (84.8%)  loss(last 5 logs) 0.9489  108,878 tok/s  scale 2.1e+06  remaining 2.54 h  last log 96s ago
+15:09:57 step 85,000/100,000 (85.0%)  loss(last 5 logs) 0.9494  108,895 tok/s  scale 2.1e+06  remaining 2.51 h  last log 79s ago
+15:10:47 pulled ckpt_085000.pt
+15:11:45 pulled best.pt
+15:13:47 step 85,400/100,000 (85.4%)  loss(last 5 logs) 0.9572  108,926 tok/s  scale 2.1e+06  remaining 2.44 h  last log 61s ago
+15:15:49 step 85,600/100,000 (85.6%)  loss(last 5 logs) 0.9608  108,898 tok/s  scale 2.1e+06  remaining 2.41 h  last log 61s ago
+15:17:51 step 85,800/100,000 (85.8%)  loss(last 5 logs) 0.9617  108,934 tok/s  scale 2.1e+06  remaining 2.37 h  last log 62s ago
+15:19:57 step 86,000/100,000 (86.0%)  loss(last 5 logs) 0.9644  109,241 tok/s  scale 2.1e+06  remaining 2.33 h  last log 67s ago
+15:22:00 step 86,200/100,000 (86.2%)  loss(last 5 logs) 0.9606  108,874 tok/s  scale 2.1e+06  remaining 2.31 h  last log 68s ago
+15:24:02 step 86,400/100,000 (86.4%)  loss(last 5 logs) 0.9588  108,921 tok/s  scale 2.1e+06  remaining 2.27 h  last log 69s ago
+15:26:04 step 86,600/100,000 (86.6%)  loss(last 5 logs) 0.9568  108,921 tok/s  scale 2.1e+06  remaining 2.24 h  last log 69s ago
+15:28:07 step 86,800/100,000 (86.8%)  loss(last 5 logs) 0.9563  109,094 tok/s  scale 2.1e+06  remaining 2.20 h  last log 70s ago
+15:30:22 step 87,000/100,000 (87.0%)  loss(last 5 logs) 0.9509  109,634 tok/s  scale 2.1e+06  remaining 2.16 h  last log 75s ago
+15:32:25 step 87,200/100,000 (87.2%)  loss(last 5 logs) 0.9545  108,962 tok/s  scale 2.1e+06  remaining 2.14 h  last log 86s ago
+15:34:27 step 87,400/100,000 (87.4%)  loss(last 5 logs) 0.9566  108,901 tok/s  scale 2.1e+06  remaining 2.11 h  last log 87s ago
+15:36:29 step 87,600/100,000 (87.6%)  loss(last 5 logs) 0.9539  109,112 tok/s  scale 2.1e+06  remaining 2.07 h  last log 87s ago
+15:38:31 step 87,800/100,000 (87.8%)  loss(last 5 logs) 0.9514  108,933 tok/s  scale 2.1e+06  remaining 2.04 h  last log 88s ago
+15:40:37 step 88,000/100,000 (88.0%)  loss(last 5 logs) 0.9549  108,887 tok/s  scale 2.1e+06  remaining 2.01 h  last log 92s ago
+15:42:39 step 88,200/100,000 (88.2%)  loss(last 5 logs) 0.9506  108,892 tok/s  scale 2.1e+06  remaining 1.97 h  last log 93s ago
+15:44:41 step 88,400/100,000 (88.4%)  loss(last 5 logs) 0.9493  108,889 tok/s  scale 2.1e+06  remaining 1.94 h  last log 93s ago
+15:46:45 step 88,600/100,000 (88.6%)  loss(last 5 logs) 0.9513  108,916 tok/s  scale 2.1e+06  remaining 1.91 h  last log 96s ago
+15:48:47 step 88,800/100,000 (88.8%)  loss(last 5 logs) 0.9526  109,257 tok/s  scale 2.1e+06  remaining 1.87 h  last log 96s ago
+15:50:53 step 89,000/100,000 (89.0%)  loss(last 5 logs) 0.9524  109,244 tok/s  scale 2.1e+06  remaining 1.83 h  last log 102s ago
+15:52:55 step 89,200/100,000 (89.2%)  loss(last 5 logs) 0.9563  108,887 tok/s  scale 2.1e+06  remaining 1.81 h  last log 102s ago
+15:54:58 step 89,400/100,000 (89.4%)  loss(last 5 logs) 0.9566  108,890 tok/s  scale 2.1e+06  remaining 1.77 h  last log 103s ago
+15:57:00 step 89,600/100,000 (89.6%)  loss(last 5 logs) 0.9541  108,930 tok/s  scale 2.1e+06  remaining 1.74 h  last log 103s ago
+15:59:02 step 89,800/100,000 (89.8%)  loss(last 5 logs) 0.9562  108,954 tok/s  scale 2.1e+06  remaining 1.70 h  last log 104s ago
+16:01:18 step 90,000/100,000 (90.0%)  loss(last 5 logs) 0.9570  108,901 tok/s  scale 2.1e+06  remaining 1.67 h  last log 90s ago
+16:02:14 pulled ckpt_090000.pt
+16:03:15 pulled best.pt
+16:05:17 step 90,400/100,000 (90.4%)  loss(last 5 logs) 0.9540  109,037 tok/s  scale 2.1e+06  remaining 1.60 h  last log 91s ago
+16:07:20 step 90,600/100,000 (90.6%)  loss(last 5 logs) 0.9546  108,867 tok/s  scale 2.1e+06  remaining 1.57 h  last log 92s ago
+16:09:22 step 90,800/100,000 (90.8%)  loss(last 5 logs) 0.9555  109,171 tok/s  scale 2.1e+06  remaining 1.53 h  last log 93s ago
+16:11:25 step 91,000/100,000 (91.0%)  loss(last 5 logs) 0.9519  108,928 tok/s  scale 2.1e+06  remaining 1.50 h  last log 94s ago
+16:13:31 step 91,200/100,000 (91.2%)  loss(last 5 logs) 0.9557  108,889 tok/s  scale 2.1e+06  remaining 1.47 h  last log 98s ago
+16:15:33 step 91,400/100,000 (91.4%)  loss(last 5 logs) 0.9562  108,892 tok/s  scale 2.1e+06  remaining 1.44 h  last log 99s ago
+16:17:36 step 91,600/100,000 (91.6%)  loss(last 5 logs) 0.9551  108,885 tok/s  scale 2.1e+06  remaining 1.40 h  last log 100s ago
+16:19:38 step 91,800/100,000 (91.8%)  loss(last 5 logs) 0.9525  109,016 tok/s  scale 2.1e+06  remaining 1.37 h  last log 101s ago
+16:21:41 step 92,000/100,000 (92.0%)  loss(last 5 logs) 0.9591  108,949 tok/s  scale 2.1e+06  remaining 1.34 h  last log 102s ago
+16:23:47 step 92,200/100,000 (92.2%)  loss(last 5 logs) 0.9548  108,928 tok/s  scale 2.1e+06  remaining 1.30 h  last log 107s ago
+16:25:50 step 92,400/100,000 (92.4%)  loss(last 5 logs) 0.9554  109,023 tok/s  scale 2.1e+06  remaining 1.27 h  last log 108s ago
+16:27:52 step 92,600/100,000 (92.6%)  loss(last 5 logs) 0.9593  108,952 tok/s  scale 2.1e+06  remaining 1.24 h  last log 109s ago
+16:29:54 step 92,800/100,000 (92.8%)  loss(last 5 logs) 0.9615  108,909 tok/s  scale 4.19e+06  remaining 1.20 h  last log 110s ago
+16:31:57 step 93,000/100,000 (93.0%)  loss(last 5 logs) 0.9586  109,040 tok/s  scale 2.1e+06  remaining 1.17 h  last log 111s ago
+16:34:03 step 93,200/100,000 (93.2%)  loss(last 5 logs) 0.9593  109,293 tok/s  scale 2.1e+06  remaining 1.13 h  last log 116s ago
+16:36:05 step 93,400/100,000 (93.4%)  loss(last 5 logs) 0.9615  108,894 tok/s  scale 2.1e+06  remaining 1.10 h  last log 116s ago
+16:38:07 step 93,600/100,000 (93.6%)  loss(last 5 logs) 0.9598  109,272 tok/s  scale 2.1e+06  remaining 1.07 h  last log 117s ago
+16:40:10 step 93,800/100,000 (93.8%)  loss(last 5 logs) 0.9571  108,872 tok/s  scale 2.1e+06  remaining 1.04 h  last log 118s ago
+16:42:13 step 94,000/100,000 (94.0%)  loss(last 5 logs) 0.9552  109,127 tok/s  scale 2.1e+06  remaining 1.00 h  last log 120s ago
+16:44:19 step 94,400/100,000 (94.4%)  loss(last 5 logs) 0.9523  108,878 tok/s  scale 2.1e+06  remaining 0.94 h  last log 2s ago
+16:46:21 step 94,600/100,000 (94.6%)  loss(last 5 logs) 0.9544  109,155 tok/s  scale 2.1e+06  remaining 0.90 h  last log 3s ago
+16:48:23 step 94,800/100,000 (94.8%)  loss(last 5 logs) 0.9553  108,951 tok/s  scale 2.1e+06  remaining 0.87 h  last log 4s ago
+16:50:25 step 95,000/100,000 (95.0%)  loss(last 5 logs) 0.9597  108,974 tok/s  scale 2.1e+06  remaining 0.84 h  last log 5s ago
+16:52:28 step 95,000/100,000 (95.0%)  loss(last 5 logs) 0.9597  108,974 tok/s  scale 2.1e+06  remaining 0.84 h  last log 112s ago
+16:53:22 pulled ckpt_095000.pt
+16:54:20 pulled best.pt
+16:56:26 step 95,400/100,000 (95.4%)  loss(last 5 logs) 0.9586  109,232 tok/s  scale 2.1e+06  remaining 0.77 h  last log 103s ago
+16:58:27 
+17:00:28 
+17:00:28 session gone
+17:19:17 new session esp_t4d, resuming mp4x128 from 95K
+17:19:19 
+17:21:20 
+17:23:22 
+17:25:24 
+17:27:27 
+17:29:32 
+17:31:35 
+17:33:37 
+17:35:39 step 95,200/100,000 (95.2%)  loss(last 5 logs) 0.9452  76,199 tok/s  scale 2.1e+06  remaining 1.15 h  last log 14s ago
+17:37:41 step 95,400/100,000 (95.4%)  loss(last 5 logs) 0.9452  115,793 tok/s  scale 2.1e+06  remaining 0.72 h  last log 22s ago
+17:39:48 step 95,600/100,000 (95.6%)  loss(last 5 logs) 0.9421  115,756 tok/s  scale 2.1e+06  remaining 0.69 h  last log 34s ago
+17:41:50 step 95,800/100,000 (95.8%)  loss(last 5 logs) 0.9468  115,903 tok/s  scale 2.1e+06  remaining 0.66 h  last log 42s ago
+17:43:52 step 96,000/100,000 (96.0%)  loss(last 5 logs) 0.9467  115,549 tok/s  scale 2.1e+06  remaining 0.63 h  last log 50s ago
+17:45:55 step 96,200/100,000 (96.2%)  loss(last 5 logs) 0.9480  115,455 tok/s  scale 2.1e+06  remaining 0.60 h  last log 58s ago
+17:47:57 step 96,400/100,000 (96.4%)  loss(last 5 logs) 0.9442  115,711 tok/s  scale 2.1e+06  remaining 0.57 h  last log 66s ago
+17:50:03 step 96,600/100,000 (96.6%)  loss(last 5 logs) 0.9436  115,830 tok/s  scale 2.1e+06  remaining 0.53 h  last log 78s ago
+17:52:06 step 96,800/100,000 (96.8%)  loss(last 5 logs) 0.9418  115,855 tok/s  scale 2.1e+06  remaining 0.50 h  last log 86s ago
+17:54:08 step 97,000/100,000 (97.0%)  loss(last 5 logs) 0.9404  115,673 tok/s  scale 2.1e+06  remaining 0.47 h  last log 94s ago
+17:56:11 step 97,200/100,000 (97.2%)  loss(last 5 logs) 0.9434  115,725 tok/s  scale 2.1e+06  remaining 0.44 h  last log 102s ago
+17:58:13 step 97,400/100,000 (97.4%)  loss(last 5 logs) 0.9463  115,738 tok/s  scale 2.1e+06  remaining 0.41 h  last log 110s ago
+18:00:19 step 97,800/100,000 (97.8%)  loss(last 5 logs) 0.9541  115,558 tok/s  scale 2.1e+06  remaining 0.35 h  last log 7s ago
+18:02:21 step 98,000/100,000 (98.0%)  loss(last 5 logs) 0.9575  115,513 tok/s  scale 2.1e+06  remaining 0.32 h  last log 14s ago
+18:04:24 step 98,200/100,000 (98.2%)  loss(last 5 logs) 0.9540  115,520 tok/s  scale 2.1e+06  remaining 0.28 h  last log 22s ago
+18:06:26 step 98,400/100,000 (98.4%)  loss(last 5 logs) 0.9551  115,695 tok/s  scale 2.1e+06  remaining 0.25 h  last log 30s ago
+18:08:29 step 98,600/100,000 (98.6%)  loss(last 5 logs) 0.9546  115,861 tok/s  scale 2.1e+06  remaining 0.22 h  last log 38s ago
+18:10:37 step 98,800/100,000 (98.8%)  loss(last 5 logs) 0.9524  115,830 tok/s  scale 2.1e+06  remaining 0.19 h  last log 52s ago
+18:12:41 step 99,000/100,000 (99.0%)  loss(last 5 logs) 0.9536  115,850 tok/s  scale 2.1e+06  remaining 0.16 h  last log 62s ago
+18:14:44 step 99,200/100,000 (99.2%)  loss(last 5 logs) 0.9548  115,829 tok/s  scale 2.1e+06  remaining 0.13 h  last log 70s ago
+18:16:46 step 99,400/100,000 (99.4%)  loss(last 5 logs) 0.9546  115,893 tok/s  scale 2.1e+06  remaining 0.09 h  last log 79s ago
+18:18:49 step 99,600/100,000 (99.6%)  loss(last 5 logs) 0.9509  115,619 tok/s  scale 2.1e+06  remaining 0.06 h  last log 87s ago
+18:20:57 step 99,800/100,000 (99.8%)  loss(last 5 logs) 0.9515  115,522 tok/s  scale 2.1e+06  remaining 0.03 h  last log 100s ago
+18:22:59 step 100,000/100,000 (100.0%)  loss(last 5 logs) 0.9478  115,543 tok/s  scale 2.1e+06  remaining 0.00 h  last log 108s ago
+18:25:12 step 100,000/100,000 (100.0%)  loss(last 5 logs) 0.9478  115,543 tok/s  scale 2.1e+06  remaining 0.00 h  last log 231s ago
+18:27:15 step 100,000/100,000 (100.0%)  loss(last 5 logs) 0.9478  115,543 tok/s  scale 2.1e+06  remaining 0.00 h  last log 364s ago
+18:29:18 step 100,000/100,000 (100.0%)  loss(last 5 logs) 0.9478  115,543 tok/s  scale 2.1e+06  remaining 0.00 h  last log 85s ago
+18:31:26 step 100,000/100,000 (100.0%)  loss(last 5 logs) 0.9478  115,543 tok/s  scale 2.1e+06  remaining 0.00 h  last log 213s ago
+18:33:29 step 100,000/100,000 (100.0%)  loss(last 5 logs) 0.9478  115,543 tok/s  scale 2.1e+06  remaining 0.00 h  last log 59s ago
+-rw-r--r--@ 1 user  staff  405841607 25 Ara 18:34 runs/colab_experts/mp4x128_last.pt
+18:34:27 FINAL_PULLED mp4x128
+[colab] Stopping session 'esp_t4d'...
+[colab] Session terminated.
+18:34:30 stopped session

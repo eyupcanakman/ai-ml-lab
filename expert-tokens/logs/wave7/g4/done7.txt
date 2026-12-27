@@ -1,0 +1,10 @@
+10:02:46 data ready (tokens 0..3B)
+10:07:39 keyprobe exit 0
+10:07:39 KEYPROBE_DONE
+10:17:30 design4m_rfix4 started (total 7350, extra: --key-eps 1e-20 --chain-pass-offset)
+11:26:10 design4m_rfix4 started (total 7200, extra: --key-eps 1e-20 --chain-pass-offset --chain-key-spread 0.05)
+16:31:57 design4m_rfix4 exit 0
+16:33:19 generate exit 0
+16:40:23 design4m_rfix per-pass eval exit 0
+16:47:16 bench design4m_rfix exit 0
+16:47:16 RFIX_ALL_DONE

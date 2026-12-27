@@ -1,0 +1,43 @@
+[{"stream_name":"stdout","time":1.785663604,"data":"+ nvidia-smi --query-gpu=name,memory.total --format=csv; python -c 'import torch;print(torch.__version__)'\n"}
+,{"stream_name":"stdout","time":1.8199190440000002,"data":"name, memory.total [MiB]\n"}
+,{"stream_name":"stdout","time":1.819943334,"data":"Tesla T4, 15360 MiB\n"}
+,{"stream_name":"stdout","time":1.820005466,"data":"Tesla T4, 15360 MiB\n"}
+,{"stream_name":"stdout","time":16.53403633,"data":"2.11.0+cu130\n"}
+,{"stream_name":"stdout","time":21.666050565,"data":"+ mkdir -p /tmp/raw/shards data runs \u0026\u0026 curl -sSL -o /tmp/raw/all.tar.gz https://huggingface.co/datasets/roneneldan/TinyStories/resolve/main/TinyStories_all_data.tar.gz \u0026\u0026 tar -xzf /tmp/raw/all.tar.gz -C /tmp/raw/shards \u0026\u0026 rm /tmp/raw/all.tar.gz\n"}
+,{"stream_name":"stdout","time":91.270268338,"data":"+ mkdir -p data/raw \u0026\u0026 ln -sfn /tmp/raw/shards data/raw/shards \u0026\u0026 ESP_TOKDIR=/tmp/tok512 true\n"}
+,{"stream_name":"stdout","time":91.277570109,"data":"+ sed -i 's|^OUT = .*|OUT = \"/tmp/tok512\"|' prep.py \u0026\u0026 python prep.py 3 | tail -2 \u0026\u0026 md5sum /tmp/tok512/data00.bin /tmp/tok512/data49.bin\n"}
+,{"stream_name":"stdout","time":450.851743345,"data":"data49.bin: 67871 stories, 25,259,292 tokens\n"}
+,{"stream_name":"stdout","time":450.851788432,"data":"total 1,850,739,032 tokens\n"}
+,{"stream_name":"stdout","time":450.991339184,"data":"0640cd1b255f59b8b2beb8a7db7e339e  /tmp/tok512/data00.bin\n"}
+,{"stream_name":"stdout","time":451.079273222,"data":"3deb41846e7503eb76530ba3dc78835b  /tmp/tok512/data49.bin\n"}
+,{"stream_name":"stdout","time":451.079841835,"data":"+ ESP_TOKDIR=/tmp/tok512 python train.py train --out runs/dense520k --dim 96 --heads 6 --kv 3 --compile 1 2\u003e\u00261 | tee runs/dense520k.out | grep -E 'config|eval|final|DONE|Error|error' \n"}
+,{"stream_name":"stdout","time":7140.075247734,"data":"config {\"dim\": 96, \"n_layers\": 5, \"n_heads\": 6, \"n_kv_heads\": 3, \"vocab_size\": 512, \"multiple_of\": 4, \"max_seq_len\": 512, \"dropout\": 0.05, \"hidden_dim\": 0, \"window\": 0} params 557,088 amp torch.float16 args {\"mode\": \"train\", \"ckpt\": \"\", \"device\": \"cuda\", \"dim\": 96, \"layers\": 5, \"heads\": 6, \"kv\": 3, \"hidden\": 0, \"dropout\": 0.05, \"lr\": 0.001, \"wd\": 0.01, \"warmup\": 1000, \"iters\": 100000, \"seq\": 128, \"batch\": 512, \"amp\": 1, \"compile\": 1, \"seed\": 1337, \"log_every\": 200, \"eval_every\": 5000, \"eval_windows\": 2000, \"eval_window\": 128, \"final_windows\": 0, \"out\": \"runs/dense520k\"}\n"}
+,{"stream_name":"stdout","time":7140.075360417,"data":"eval iter 5000 val(w128) 1.2649 (2000 windows) best 1.2649\n"}
+,{"stream_name":"stdout","time":7140.075367785,"data":"eval iter 10000 val(w128) 1.2133 (2000 windows) best 1.2133\n"}
+,{"stream_name":"stdout","time":7140.075372689,"data":"eval iter 15000 val(w128) 1.1897 (2000 windows) best 1.1897\n"}
+,{"stream_name":"stdout","time":7140.075377853,"data":"eval iter 20000 val(w128) 1.1761 (2000 windows) best 1.1761\n"}
+,{"stream_name":"stdout","time":7140.075382819,"data":"eval iter 25000 val(w128) 1.1655 (2000 windows) best 1.1655\n"}
+,{"stream_name":"stdout","time":7140.075387769,"data":"eval iter 30000 val(w128) 1.1583 (2000 windows) best 1.1583\n"}
+,{"stream_name":"stdout","time":7140.075392376,"data":"eval iter 35000 val(w128) 1.1521 (2000 windows) best 1.1521\n"}
+,{"stream_name":"stdout","time":7140.075396837,"data":"eval iter 40000 val(w128) 1.1469 (2000 windows) best 1.1469\n"}
+,{"stream_name":"stdout","time":7140.075405264,"data":"eval iter 45000 val(w128) 1.1423 (2000 windows) best 1.1423\n"}
+,{"stream_name":"stdout","time":7140.075408459,"data":"eval iter 50000 val(w128) 1.1389 (2000 windows) best 1.1389\n"}
+,{"stream_name":"stdout","time":7140.075411593,"data":"eval iter 55000 val(w128) 1.1353 (2000 windows) best 1.1353\n"}
+,{"stream_name":"stdout","time":7140.075427856,"data":"eval iter 60000 val(w128) 1.1327 (2000 windows) best 1.1327\n"}
+,{"stream_name":"stdout","time":7140.075430639,"data":"eval iter 65000 val(w128) 1.1296 (2000 windows) best 1.1296\n"}
+,{"stream_name":"stdout","time":7140.07543298,"data":"eval iter 70000 val(w128) 1.1268 (2000 windows) best 1.1268\n"}
+,{"stream_name":"stdout","time":7140.075435399,"data":"eval iter 75000 val(w128) 1.1253 (2000 windows) best 1.1253\n"}
+,{"stream_name":"stdout","time":7140.075437845,"data":"eval iter 80000 val(w128) 1.1234 (2000 windows) best 1.1234\n"}
+,{"stream_name":"stdout","time":7140.075440135,"data":"eval iter 85000 val(w128) 1.1221 (2000 windows) best 1.1221\n"}
+,{"stream_name":"stdout","time":7140.075442481,"data":"eval iter 90000 val(w128) 1.1211 (2000 windows) best 1.1211\n"}
+,{"stream_name":"stdout","time":7140.075445373,"data":"eval iter 95000 val(w128) 1.1209 (2000 windows) best 1.1209\n"}
+,{"stream_name":"stdout","time":7140.075467167,"data":"final val(w128) 1.1157 over all 72839 val windows, params 557,088\n"}
+,{"stream_name":"stdout","time":7140.075471429,"data":"final val(w0) 2.9665 over all 72839 val windows, params 557,088\n"}
+,{"stream_name":"stdout","time":7140.075475852,"data":"DONE\n"}
+,{"stream_name":"stderr","time":7143.208076251,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":7143.208109157,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":7143.71318667,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":7143.713212884,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":7144.893364112,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":7146.424130456,"data":"[NbConvertApp] Writing 312287 bytes to __results__.html\n"}
+]

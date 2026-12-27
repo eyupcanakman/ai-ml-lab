@@ -1,0 +1,60 @@
+config PkCfg(V=16384 d=64 layers=4 mlp=160 pk_layers=[3] experts C=2048x2048 heads=4 k=4 h_exp=2 dk=16 topn=8 bal=0.01 W=1024 shared bank | device 1,243,712 fetched/byte 6,144 inference size 1,249,856 bank 1,610,612,736)  params per model 1,611,856,448  models 1
+model 0: tiny remote experts 4 layers, MLP 160, layers 3: bank 2048x2048=4,194,304, 4 heads x 4 picks, hidden 2, product keys (dk 16, top 8), decay only used experts, sparse bank updates (picked rows only), one bank shared by all pk layers, lr 0.03, k 4, passes 1, margin 0.02, seed 0
+/content/te6/te_train.py:356: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  train = torch.from_numpy(np.load(f"{a.data}/{unit}_train.npy",
+data: train 20,000,000,000 bytes, val 4,615,962 bytes
+step 1 0 ms | train byte (router chains) 10.226 | cand 0.000 | router 0.021 | passes 0.00
+step 100 1752 ms | train byte (router chains) 6.844 | cand 0.000 | router 0.020 | passes 0.00
+step 200 1808 ms | train byte (router chains) 5.804 | cand 0.000 | router 0.020 | passes 0.00
+step 300 2436 ms | train byte (router chains) 5.401 | cand 0.000 | router 0.020 | passes 0.00
+step 400 2220 ms | train byte (router chains) 5.250 | cand 0.000 | router 0.020 | passes 0.00
+step 500 2073 ms | train byte (router chains) 5.167 | cand 0.000 | router 0.020 | passes 0.00
+step 600 2073 ms | train byte (router chains) 5.165 | cand 0.000 | router 0.020 | passes 0.00
+step 700 2075 ms | train byte (router chains) 5.087 | cand 0.000 | router 0.020 | passes 0.00
+step 800 2048 ms | train byte (router chains) 5.000 | cand 0.000 | router 0.020 | passes 0.00
+step 900 1965 ms | train byte (router chains) 5.074 | cand 0.000 | router 0.020 | passes 0.00
+step 1000 1899 ms | train byte (router chains) 5.054 | cand 0.000 | router 0.020 | passes 0.00
+[W1207 19:58:17.923244967 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 9895936, total: 42405855232).
+eval step 1000 model 0 val 5.0060 bpb 1.6779 passes 0.00 used 432046/4194304 (>0.1%: 38)
+eval took 0.7s over 256 windows
+step 1100 1851 ms | train byte (router chains) 5.004 | cand 0.000 | router 0.020 | passes 0.00
+step 1200 1835 ms | train byte (router chains) 4.950 | cand 0.000 | router 0.020 | passes 0.00
+step 1300 1844 ms | train byte (router chains) 4.901 | cand 0.000 | router 0.020 | passes 0.00
+step 1400 1829 ms | train byte (router chains) 4.854 | cand 0.000 | router 0.020 | passes 0.00
+step 1500 1798 ms | train byte (router chains) 4.896 | cand 0.000 | router 0.020 | passes 0.00
+step 1600 1778 ms | train byte (router chains) 4.832 | cand 0.000 | router 0.020 | passes 0.00
+step 1700 1766 ms | train byte (router chains) 4.876 | cand 0.000 | router 0.020 | passes 0.00
+step 1800 1764 ms | train byte (router chains) 4.811 | cand 0.000 | router 0.020 | passes 0.00
+step 1900 1765 ms | train byte (router chains) 4.795 | cand 0.000 | router 0.020 | passes 0.00
+step 2000 1754 ms | train byte (router chains) 4.799 | cand 0.000 | router 0.020 | passes 0.00
+[W1207 20:28:16.758147815 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 16187392, total: 42405855232).
+eval step 2000 model 0 val 4.7405 bpb 1.5889 passes 0.00 used 647019/4194304 (>0.1%: 4)
+eval took 0.6s over 256 windows
+step 2100 2171 ms | train byte (router chains) 4.802 | cand 0.000 | router 0.020 | passes 0.00
+step 2200 2049 ms | train byte (router chains) 4.769 | cand 0.000 | router 0.020 | passes 0.00
+step 2300 1971 ms | train byte (router chains) 4.788 | cand 0.000 | router 0.020 | passes 0.00
+step 2400 1910 ms | train byte (router chains) 4.767 | cand 0.000 | router 0.020 | passes 0.00
+step 2500 1865 ms | train byte (router chains) 4.774 | cand 0.000 | router 0.020 | passes 0.00
+step 2600 1830 ms | train byte (router chains) 4.822 | cand 0.000 | router 0.020 | passes 0.00
+step 2700 1799 ms | train byte (router chains) 4.800 | cand 0.000 | router 0.020 | passes 0.00
+step 2800 1775 ms | train byte (router chains) 4.761 | cand 0.000 | router 0.020 | passes 0.00
+step 2900 1759 ms | train byte (router chains) 4.763 | cand 0.000 | router 0.020 | passes 0.00
+step 3000 1747 ms | train byte (router chains) 4.762 | cand 0.000 | router 0.020 | passes 0.00
+[W1207 21:00:50.484435616 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 16187392, total: 42405855232).
+[W1207 21:00:50.904689776 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 20381696, total: 42405855232).
+eval step 3000 model 0 val 4.6657 bpb 1.5638 passes 0.00 used 566028/4194304 (>0.1%: 11)
+eval took 0.8s over 256 windows
+step 3100 1741 ms | train byte (router chains) 4.749 | cand 0.000 | router 0.020 | passes 0.00
+step 3200 1733 ms | train byte (router chains) 4.757 | cand 0.000 | router 0.020 | passes 0.00
+step 3300 1725 ms | train byte (router chains) 4.740 | cand 0.000 | router 0.020 | passes 0.00
+step 3400 1724 ms | train byte (router chains) 4.775 | cand 0.000 | router 0.020 | passes 0.00
+step 3500 1709 ms | train byte (router chains) 4.750 | cand 0.000 | router 0.020 | passes 0.00
+step 3600 1712 ms | train byte (router chains) 4.741 | cand 0.000 | router 0.020 | passes 0.00
+step 3700 1708 ms | train byte (router chains) 4.729 | cand 0.000 | router 0.020 | passes 0.00
+step 3800 1706 ms | train byte (router chains) 4.772 | cand 0.000 | router 0.020 | passes 0.00
+step 3900 1697 ms | train byte (router chains) 4.804 | cand 0.000 | router 0.020 | passes 0.00
+step 4000 1701 ms | train byte (router chains) 4.752 | cand 0.000 | router 0.020 | passes 0.00
+[W1207 21:29:26.021898663 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 16187392, total: 42405855232).
+[W1207 21:29:27.286150072 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 20381696, total: 42405855232).
+eval step 4000 model 0 val 4.6563 bpb 1.5607 passes 0.00 used 589284/4194304 (>0.1%: 1)
+eval took 0.9s over 256 windows

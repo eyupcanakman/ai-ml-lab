@@ -1,0 +1,4 @@
+cuda autocast check ok
+bank16 bitwise equal loss: True
+bank16 bitwise equal loss: True
+CHAIN TESTS OK

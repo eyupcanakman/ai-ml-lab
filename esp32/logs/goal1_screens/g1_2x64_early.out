@@ -1,0 +1,55 @@
+config {"dim": 64, "n_layers": 5, "n_heads": 8, "n_kv_heads": 4, "vocab_size": 512, "multiple_of": 4, "max_seq_len": 512, "dropout": 0.05, "hidden_dim": 215, "window": 0, "fetch_layer": -1, "fetch_layers": "1,3", "route_from": -1, "pk_sub": 256, "pk_dim": 32, "pk_topk": 32, "fetch_k": 64, "pk_cos": 1, "pk_tmax": 30.0} params 259,714 (device) 16,777,216 (server bank) amp torch.float16 args {"mode": "train", "ckpt": "", "device": "cuda", "dim": 64, "layers": 5, "heads": 8, "kv": 4, "hidden": 215, "dropout": 0.05, "lr": 0.001, "wd": 0.01, "warmup": 1000, "iters": 100000, "seq": 128, "batch": 512, "fetch_layer": -1, "fetch_layers": "1,3", "pk_sub": 256, "pk_dim": 32, "pk_topk": 32, "fetch_k": 64, "pk_cos": 1, "pk_tmax": 30.0, "route_from": -1, "keep_ckpts": 0, "resume_from": "", "micro": 1, "max_steps_run": 10000, "amp": 1, "compile": 1, "seed": 1337, "log_every": 200, "eval_every": 5000, "eval_windows": 2000, "eval_window": 128, "final_windows": 0, "out": "runs/g1_2x64_early"}
+W1225 19:25:50.767000 45001 torch/_inductor/utils.py:1806] [0/0] Not enough SMs to use max_autotune_gemm mode
+iter 200 loss 4.9543 lr 1.99e-04 166,886 tok/s scale 6.55e+04
+iter 400 loss 3.3832 lr 3.99e-04 347,083 tok/s scale 6.55e+04
+iter 600 loss 2.2241 lr 5.99e-04 335,600 tok/s scale 6.55e+04
+iter 800 loss 1.8698 lr 7.99e-04 327,267 tok/s scale 6.55e+04
+iter 1000 loss 1.7255 lr 9.99e-04 326,930 tok/s scale 6.55e+04
+iter 1200 loss 1.6462 lr 1.00e-03 327,222 tok/s scale 6.55e+04
+iter 1400 loss 1.5633 lr 1.00e-03 327,486 tok/s scale 6.55e+04
+iter 1600 loss 1.5577 lr 1.00e-03 327,203 tok/s scale 6.55e+04
+iter 1800 loss 1.5009 lr 1.00e-03 327,789 tok/s scale 6.55e+04
+iter 2000 loss 1.4766 lr 1.00e-03 327,357 tok/s scale 1.31e+05
+iter 2200 loss 1.4509 lr 1.00e-03 327,798 tok/s scale 1.31e+05
+iter 2400 loss 1.4444 lr 1.00e-03 327,459 tok/s scale 1.31e+05
+iter 2600 loss 1.4094 lr 9.99e-04 327,710 tok/s scale 1.31e+05
+iter 2800 loss 1.3988 lr 9.99e-04 327,833 tok/s scale 1.31e+05
+iter 3000 loss 1.4125 lr 9.99e-04 327,855 tok/s scale 1.31e+05
+iter 3200 loss 1.3724 lr 9.99e-04 327,959 tok/s scale 1.31e+05
+iter 3400 loss 1.3614 lr 9.99e-04 327,749 tok/s scale 1.31e+05
+iter 3600 loss 1.3525 lr 9.98e-04 327,718 tok/s scale 1.31e+05
+iter 3800 loss 1.3593 lr 9.98e-04 327,897 tok/s scale 1.31e+05
+iter 4000 loss 1.3366 lr 9.98e-04 327,656 tok/s scale 2.62e+05
+iter 4200 loss 1.3182 lr 9.97e-04 327,879 tok/s scale 2.62e+05
+iter 4400 loss 1.3171 lr 9.97e-04 327,300 tok/s scale 2.62e+05
+iter 4600 loss 1.3013 lr 9.97e-04 325,177 tok/s scale 2.62e+05
+iter 4800 loss 1.3090 lr 9.96e-04 327,994 tok/s scale 2.62e+05
+iter 5000 loss 1.2980 lr 9.96e-04 327,592 tok/s scale 2.62e+05
+eval iter 5000 val(w128) 1.1775 (2000 windows) best 1.1775 experts used 58.3% effective 12,248 | health temp 6.77 qrms 0.494 gate_max 0.091 key_norm_max/med 1.36 fetch_norm_rms 2.54 experts used 99.5% effective 40,655 | health temp 8.45 qrms 0.527 gate_max 0.099 key_norm_max/med 1.38 fetch_norm_rms 4.61
+iter 5200 loss 1.2851 lr 9.96e-04 326,879 tok/s scale 2.62e+05
+iter 5400 loss 1.3002 lr 9.95e-04 327,032 tok/s scale 2.62e+05
+iter 5600 loss 1.2832 lr 9.95e-04 327,659 tok/s scale 2.62e+05
+iter 5800 loss 1.2766 lr 9.94e-04 327,775 tok/s scale 2.62e+05
+iter 6000 loss 1.2675 lr 9.94e-04 327,351 tok/s scale 5.24e+05
+iter 6200 loss 1.2558 lr 9.93e-04 327,595 tok/s scale 5.24e+05
+iter 6400 loss 1.2689 lr 9.93e-04 327,763 tok/s scale 5.24e+05
+iter 6600 loss 1.2569 lr 9.92e-04 327,534 tok/s scale 5.24e+05
+iter 6800 loss 1.2744 lr 9.92e-04 327,807 tok/s scale 5.24e+05
+iter 7000 loss 1.2619 lr 9.91e-04 327,638 tok/s scale 5.24e+05
+iter 7200 loss 1.2747 lr 9.90e-04 326,264 tok/s scale 5.24e+05
+iter 7400 loss 1.2403 lr 9.90e-04 325,682 tok/s scale 5.24e+05
+iter 7600 loss 1.2319 lr 9.89e-04 325,685 tok/s scale 5.24e+05
+iter 7800 loss 1.2447 lr 9.88e-04 324,961 tok/s scale 5.24e+05
+iter 8000 loss 1.2129 lr 9.88e-04 325,158 tok/s scale 1.05e+06
+iter 8200 loss 1.2349 lr 9.87e-04 324,855 tok/s scale 1.05e+06
+iter 8400 loss 1.2131 lr 9.86e-04 324,742 tok/s scale 1.05e+06
+iter 8600 loss 1.2366 lr 9.86e-04 324,525 tok/s scale 1.05e+06
+iter 8800 loss 1.2161 lr 9.85e-04 324,552 tok/s scale 1.05e+06
+iter 9000 loss 1.2196 lr 9.84e-04 324,635 tok/s scale 1.05e+06
+iter 9200 loss 1.2053 lr 9.83e-04 324,382 tok/s scale 1.05e+06
+iter 9400 loss 1.1835 lr 9.82e-04 323,543 tok/s scale 1.05e+06
+iter 9600 loss 1.2208 lr 9.82e-04 323,242 tok/s scale 1.05e+06
+iter 9800 loss 1.1773 lr 9.81e-04 323,617 tok/s scale 1.05e+06
+iter 10000 loss 1.2259 lr 9.80e-04 324,405 tok/s scale 2.1e+06
+eval iter 10000 val(w128) 1.0652 (2000 windows) best 1.0652 experts used 63.2% effective 14,276 | health temp 4.95 qrms 0.636 gate_max 0.057 key_norm_max/med 1.32 fetch_norm_rms 3.49 experts used 99.8% effective 43,442 | health temp 7.34 qrms 0.757 gate_max 0.080 key_norm_max/med 1.34 fetch_norm_rms 7.16
+stopping after 10000 steps (speed test), peak memory 3.35 GiB

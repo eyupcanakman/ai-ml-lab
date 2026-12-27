@@ -1,0 +1,28 @@
+config ChainCfg(V=16384 d=64 layers=4 mlp=160 dense loop MLP 191 passes 1..1 window=8 ragged_every=4 bal=0.01/8 W=1024 | device 1,243,520 fetched/pass 0 size at 1 passes 1,243,520, at 1 1,243,520, bank 0)  params per model 1,243,520  models 2
+model 0: dense 4 layers, MLP 160, last layer MLP 191, 1 pass, lr 0.06, seed 0
+model 1: dense 4 layers, MLP 160, last layer MLP 191, 1 pass, lr 0.06, seed 1
+/content/te7/te_train.py:499: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  train = torch.from_numpy(np.load(f"{a.data}/{unit}_train.npy",
+data: train 3,000,000,000 bytes, val 4,615,962 bytes
+step 1 0 ms | train byte (router chains) 10.218 10.166 | cand 0.000 0.000 | router 0.000 0.000 | passes 0.00 0.00 | T 1.0
+step 10 0 ms | train byte (router chains) 9.294 9.346 | cand 0.000 0.000 | router 0.000 0.000 | passes 0.00 0.00 | T 1.0
+step 20 1223 ms | train byte (router chains) 8.186 8.214 | cand 0.000 0.000 | router 0.000 0.000 | passes 0.00 0.00 | T 1.0
+saved stable checkpoint /content/probe/dense191.pt.stable25.part
+step 30 1225 ms | train byte (router chains) 7.494 7.536 | cand 0.000 0.000 | router 0.000 0.000 | passes 0.00 0.00 | T 1.0
+final step 30 model 0 val 7.3793 bpb 2.6433 passes 0.00 used 0/0 (>0.1%: 0) | after passes 1:2.6433
+final step 30 model 1 val 7.4415 bpb 2.6656 passes 0.00 used 0/0 (>0.1%: 0) | after passes 1:2.6656
+final took 0.1s over 16 windows
+final-ema0.999 step 30 model 0 val 7.4329 bpb 2.6625 passes 0.00 used 0/0 (>0.1%: 0) | after passes 1:2.6625
+final-ema0.999 step 30 model 1 val 7.4925 bpb 2.6839 passes 0.00 used 0/0 (>0.1%: 0) | after passes 1:2.6839
+final-ema0.999 took 0.0s over 16 windows
+select step 30 model 0 val 7.4036 bpb 2.3252 passes 0.00 used 0/0 (>0.1%: 0) | after passes 1:2.3253
+select step 30 model 1 val 7.4489 bpb 2.3395 passes 0.00 used 0/0 (>0.1%: 0) | after passes 1:2.3395
+select took 0.0s over 16 windows
+select_ema0.999 step 30 model 0 val 7.4677 bpb 2.3454 passes 0.00 used 0/0 (>0.1%: 0) | after passes 1:2.3454
+select_ema0.999 step 30 model 1 val 7.5071 bpb 2.3578 passes 0.00 used 0/0 (>0.1%: 0) | after passes 1:2.3578
+select_ema0.999 took 0.0s over 16 windows
+RESULTS [{"model": 0, "name": "dense 4 layers, MLP 160, last layer MLP 191, 1 pass, lr 0.06, seed 0", "step": 30, "val_nats_per_byte": 7.37932, "mean_passes": 0.0, "experts_used": 0, "experts_over_0.1pct": 0, "frozen_nonfinite": false, "val_bits_per_byte": 2.64334, "val_at_passes": {"1": 2.64334}, "val_ema0.999": 7.43287, "val_bits_per_byte_ema0.999": 2.66252, "val_at_passes_ema0.999": {"1": 2.66252}, "select": 7.40363, "select_val_bits_per_byte": 2.32525, "select_val_at_passes": {"1": 2.32525}, "select_ema0.999": 7.46774, "select_ema0.999_val_bits_per_byte": 2.34538, "select_ema0.999_val_at_passes": {"1": 2.34538}, "mean_gate_on_noise": 1.0}, {"model": 1, "name": "dense 4 layers, MLP 160, last layer MLP 191, 1 pass, lr 0.06, seed 1", "step": 30, "val_nats_per_byte": 7.44146, "mean_passes": 0.0, "experts_used": 0, "experts_over_0.1pct": 0, "frozen_nonfinite": false, "val_bits_per_byte": 2.66559, "val_at_passes": {"1": 2.66559}, "val_ema0.999": 7.49255, "val_bits_per_byte_ema0.999": 2.6839, "val_at_passes_ema0.999": {"1": 2.6839}, "select": 7.44894, "select_val_bits_per_byte": 2.33948, "select_val_at_passes": {"1": 2.33948}, "select_ema0.999": 7.50715, "select_ema0.999_val_bits_per_byte": 2.35776, "select_ema0.999_val_at_passes": {"1": 2.35776}, "mean_gate_on_noise": 1.0}]
+steady 1223.9 ms/step over 20 steps
+peak memory 4.29 GB
+
+done: dense191 2 models, best val 7.3793

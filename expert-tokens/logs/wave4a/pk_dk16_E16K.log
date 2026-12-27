@@ -1,0 +1,97 @@
+config PkCfg(V=4096 d=64 layers=4 mlp=160 pk_layers=[1, 3] experts C=128x128 heads=4 k=2 h_exp=2 dk=16 topn=8 bal=0.01 W=256 | device 401,984 fetched/byte 6,144 inference size 408,128 bank 12,582,912)  params per model 12,984,896  models 4
+model 0: tiny remote experts 4 layers, MLP 160, layers 1,3: bank 128x128=16,384, 4 heads x 2 picks, hidden 2, product keys (dk 16, top 8), decay only used experts, sparse Adam on experts, lr 0.015, k 4, passes 1, margin 0.02, seed 0
+model 1: tiny remote experts 4 layers, MLP 160, layers 1,3: bank 128x128=16,384, 4 heads x 2 picks, hidden 2, product keys (dk 16, top 8), decay only used experts, sparse Adam on experts, lr 0.015, k 4, passes 1, margin 0.02, seed 1
+model 2: tiny remote experts 4 layers, MLP 160, layers 1,3: bank 128x128=16,384, 4 heads x 2 picks, hidden 2, product keys (dk 16, top 8), decay only used experts, sparse Adam on experts, lr 0.03, k 4, passes 1, margin 0.02, seed 0
+model 3: tiny remote experts 4 layers, MLP 160, layers 1,3: bank 128x128=16,384, 4 heads x 2 picks, hidden 2, product keys (dk 16, top 8), decay only used experts, sparse Adam on experts, lr 0.03, k 4, passes 1, margin 0.02, seed 1
+data: train 475,980,208 bytes, val 4,801,166 bytes
+step 1 0 ms | train byte (router chains) 8.804 8.812 8.804 8.812 | cand 0.000 0.000 0.000 0.000 | router 0.041 0.041 0.041 0.041 | passes 0.00 0.00 0.00 0.00
+step 100 2180 ms | train byte (router chains) 3.840 3.884 3.615 3.649 | cand 0.000 0.000 0.000 0.000 | router 0.040 0.040 0.040 0.040 | passes 0.00 0.00 0.00 0.00
+step 200 1802 ms | train byte (router chains) 3.106 3.103 3.105 3.050 | cand 0.000 0.000 0.000 0.000 | router 0.040 0.040 0.040 0.040 | passes 0.00 0.00 0.00 0.00
+step 300 1695 ms | train byte (router chains) 2.774 2.810 2.785 2.765 | cand 0.000 0.000 0.000 0.000 | router 0.040 0.040 0.040 0.040 | passes 0.00 0.00 0.00 0.00
+step 400 1681 ms | train byte (router chains) 2.681 2.700 2.703 2.669 | cand 0.000 0.000 0.000 0.000 | router 0.040 0.040 0.040 0.040 | passes 0.00 0.00 0.00 0.00
+step 500 1686 ms | train byte (router chains) 2.613 2.652 2.649 2.668 | cand 0.000 0.000 0.000 0.000 | router 0.040 0.040 0.040 0.040 | passes 0.00 0.00 0.00 0.00
+step 600 1711 ms | train byte (router chains) 2.541 2.586 2.572 2.585 | cand 0.000 0.000 0.000 0.000 | router 0.040 0.040 0.040 0.040 | passes 0.00 0.00 0.00 0.00
+step 700 1706 ms | train byte (router chains) 2.474 2.511 2.509 2.533 | cand 0.000 0.000 0.000 0.000 | router 0.040 0.040 0.040 0.040 | passes 0.00 0.00 0.00 0.00
+step 800 1702 ms | train byte (router chains) 2.463 2.521 2.499 2.517 | cand 0.000 0.000 0.000 0.000 | router 0.040 0.040 0.040 0.040 | passes 0.00 0.00 0.00 0.00
+step 900 1732 ms | train byte (router chains) 2.435 2.481 2.474 2.484 | cand 0.000 0.000 0.000 0.000 | router 0.040 0.040 0.040 0.040 | passes 0.00 0.00 0.00 0.00
+step 1000 1739 ms | train byte (router chains) 2.411 2.417 2.449 2.434 | cand 0.000 0.000 0.000 0.000 | router 0.040 0.040 0.040 0.040 | passes 0.00 0.00 0.00 0.00
+eval step 1000 model 0 val 2.1480 bpb 0.7796 passes 0.00 used 32298/32768 (>0.1%: 3)
+eval step 1000 model 1 val 2.1682 bpb 0.7869 passes 0.00 used 31596/32768 (>0.1%: 7)
+eval step 1000 model 2 val 2.1966 bpb 0.7973 passes 0.00 used 31532/32768 (>0.1%: 1)
+eval step 1000 model 3 val 2.1948 bpb 0.7966 passes 0.00 used 30899/32768 (>0.1%: 12)
+eval took 0.4s over 256 windows
+step 1100 1716 ms | train byte (router chains) 2.330 2.422 2.387 2.463 | cand 0.000 0.000 0.000 0.000 | router 0.040 0.040 0.040 0.040 | passes 0.00 0.00 0.00 0.00
+step 1200 1709 ms | train byte (router chains) 2.349 2.372 2.396 2.399 | cand 0.000 0.000 0.000 0.000 | router 0.040 0.040 0.040 0.040 | passes 0.00 0.00 0.00 0.00
+step 1300 1711 ms | train byte (router chains) 2.352 2.362 2.404 2.398 | cand 0.000 0.000 0.000 0.000 | router 0.040 0.040 0.040 0.040 | passes 0.00 0.00 0.00 0.00
+step 1400 1715 ms | train byte (router chains) 2.323 2.383 2.365 2.413 | cand 0.000 0.000 0.000 0.000 | router 0.040 0.040 0.040 0.040 | passes 0.00 0.00 0.00 0.00
+step 1500 1710 ms | train byte (router chains) 2.300 2.301 2.344 2.342 | cand 0.000 0.000 0.000 0.000 | router 0.040 0.040 0.040 0.040 | passes 0.00 0.00 0.00 0.00
+step 1600 1702 ms | train byte (router chains) 2.314 2.325 2.358 2.353 | cand 0.000 0.000 0.000 0.000 | router 0.040 0.040 0.040 0.040 | passes 0.00 0.00 0.00 0.00
+step 1700 1697 ms | train byte (router chains) 2.296 2.324 2.343 2.356 | cand 0.000 0.000 0.000 0.000 | router 0.040 0.040 0.040 0.040 | passes 0.00 0.00 0.00 0.00
+step 1800 1704 ms | train byte (router chains) 2.289 2.300 2.334 2.332 | cand 0.000 0.000 0.000 0.000 | router 0.040 0.040 0.040 0.040 | passes 0.00 0.00 0.00 0.00
+step 1900 1700 ms | train byte (router chains) 2.257 2.303 2.311 2.336 | cand 0.000 0.000 0.000 0.000 | router 0.040 0.040 0.040 0.040 | passes 0.00 0.00 0.00 0.00
+step 2000 1422 ms | train byte (router chains) 2.238 2.286 2.294 2.330 | cand 0.000 0.000 0.000 0.000 | router 0.040 0.040 0.040 0.040 | passes 0.00 0.00 0.00 0.00
+eval step 2000 model 0 val 2.0020 bpb 0.7266 passes 0.00 used 32639/32768 (>0.1%: 2)
+eval step 2000 model 1 val 2.0192 bpb 0.7328 passes 0.00 used 32069/32768 (>0.1%: 1)
+eval step 2000 model 2 val 2.0585 bpb 0.7471 passes 0.00 used 32114/32768 (>0.1%: 1)
+eval step 2000 model 3 val 2.0732 bpb 0.7525 passes 0.00 used 31255/32768 (>0.1%: 5)
+eval took 0.3s over 256 windows
+step 2100 1276 ms | train byte (router chains) 2.237 2.274 2.285 2.302 | cand 0.000 0.000 0.000 0.000 | router 0.040 0.040 0.040 0.040 | passes 0.00 0.00 0.00 0.00
+step 2200 1274 ms | train byte (router chains) 2.231 2.227 2.270 2.273 | cand 0.000 0.000 0.000 0.000 | router 0.040 0.040 0.040 0.040 | passes 0.00 0.00 0.00 0.00
+step 2300 1269 ms | train byte (router chains) 2.241 2.248 2.284 2.284 | cand 0.000 0.000 0.000 0.000 | router 0.040 0.040 0.040 0.040 | passes 0.00 0.00 0.00 0.00
+step 2400 1098 ms | train byte (router chains) 2.205 2.258 2.251 2.290 | cand 0.000 0.000 0.000 0.000 | router 0.040 0.040 0.040 0.040 | passes 0.00 0.00 0.00 0.00
+step 2500 842 ms | train byte (router chains) 2.203 2.241 2.246 2.273 | cand 0.000 0.000 0.000 0.000 | router 0.040 0.040 0.040 0.040 | passes 0.00 0.00 0.00 0.00
+step 2600 658 ms | train byte (router chains) 2.187 2.211 2.226 2.246 | cand 0.000 0.000 0.000 0.000 | router 0.040 0.040 0.040 0.040 | passes 0.00 0.00 0.00 0.00
+step 2700 385 ms | train byte (router chains) 2.166 2.185 2.202 2.212 | cand 0.000 0.000 0.000 0.000 | router 0.040 0.040 0.040 0.040 | passes 0.00 0.00 0.00 0.00
+step 2800 383 ms | train byte (router chains) 2.144 2.194 2.182 2.225 | cand 0.000 0.000 0.000 0.000 | router 0.040 0.040 0.040 0.040 | passes 0.00 0.00 0.00 0.00
+step 2900 383 ms | train byte (router chains) 2.155 2.178 2.193 2.203 | cand 0.000 0.000 0.000 0.000 | router 0.040 0.040 0.040 0.040 | passes 0.00 0.00 0.00 0.00
+step 3000 383 ms | train byte (router chains) 2.131 2.166 2.160 2.195 | cand 0.000 0.000 0.000 0.000 | router 0.040 0.040 0.040 0.040 | passes 0.00 0.00 0.00 0.00
+eval step 3000 model 0 val 1.8904 bpb 0.6861 passes 0.00 used 32672/32768 (>0.1%: 1)
+eval step 3000 model 1 val 1.9153 bpb 0.6952 passes 0.00 used 32499/32768 (>0.1%: 0)
+eval step 3000 model 2 val 1.9232 bpb 0.6980 passes 0.00 used 32343/32768 (>0.1%: 0)
+eval step 3000 model 3 val 1.9420 bpb 0.7048 passes 0.00 used 32038/32768 (>0.1%: 4)
+eval took 0.1s over 256 windows
+step 3100 381 ms | train byte (router chains) 2.135 2.158 2.173 2.185 | cand 0.000 0.000 0.000 0.000 | router 0.040 0.040 0.040 0.040 | passes 0.00 0.00 0.00 0.00
+step 3200 381 ms | train byte (router chains) 2.129 2.167 2.164 2.189 | cand 0.000 0.000 0.000 0.000 | router 0.040 0.040 0.040 0.040 | passes 0.00 0.00 0.00 0.00
+step 3300 379 ms | train byte (router chains) 2.140 2.134 2.168 2.158 | cand 0.000 0.000 0.000 0.000 | router 0.040 0.040 0.040 0.040 | passes 0.00 0.00 0.00 0.00
+step 3400 379 ms | train byte (router chains) 2.109 2.155 2.132 2.176 | cand 0.000 0.000 0.000 0.000 | router 0.040 0.040 0.040 0.040 | passes 0.00 0.00 0.00 0.00
+step 3500 379 ms | train byte (router chains) 2.130 2.112 2.154 2.128 | cand 0.000 0.000 0.000 0.000 | router 0.040 0.040 0.040 0.040 | passes 0.00 0.00 0.00 0.00
+step 3600 379 ms | train byte (router chains) 2.097 2.112 2.117 2.128 | cand 0.000 0.000 0.000 0.000 | router 0.040 0.040 0.040 0.040 | passes 0.00 0.00 0.00 0.00
+step 3700 379 ms | train byte (router chains) 2.102 2.110 2.115 2.128 | cand 0.000 0.000 0.000 0.000 | router 0.040 0.040 0.040 0.040 | passes 0.00 0.00 0.00 0.00
+step 3800 379 ms | train byte (router chains) 2.107 2.139 2.129 2.149 | cand 0.000 0.000 0.000 0.000 | router 0.040 0.040 0.040 0.040 | passes 0.00 0.00 0.00 0.00
+step 3900 379 ms | train byte (router chains) 2.099 2.113 2.121 2.128 | cand 0.000 0.000 0.000 0.000 | router 0.040 0.040 0.040 0.040 | passes 0.00 0.00 0.00 0.00
+step 4000 378 ms | train byte (router chains) 2.087 2.094 2.107 2.106 | cand 0.000 0.000 0.000 0.000 | router 0.040 0.040 0.040 0.040 | passes 0.00 0.00 0.00 0.00
+final step 4000 model 0 val 2.1215 bpb 0.7627 passes 0.00 used 32768/32768 (>0.1%: 1)
+final step 4000 model 1 val 2.1436 bpb 0.7707 passes 0.00 used 32763/32768 (>0.1%: 0)
+final step 4000 model 2 val 2.1429 bpb 0.7704 passes 0.00 used 32763/32768 (>0.1%: 0)
+final step 4000 model 3 val 2.1568 bpb 0.7754 passes 0.00 used 32759/32768 (>0.1%: 0)
+final took 0.6s over 2048 windows
+final-ema0.999 step 4000 model 0 val 2.0999 bpb 0.7550 passes 0.00 used 32768/32768 (>0.1%: 1)
+final-ema0.999 step 4000 model 1 val 2.1212 bpb 0.7626 passes 0.00 used 32765/32768 (>0.1%: 0)
+final-ema0.999 step 4000 model 2 val 2.1087 bpb 0.7581 passes 0.00 used 32764/32768 (>0.1%: 0)
+final-ema0.999 step 4000 model 3 val 2.1252 bpb 0.7640 passes 0.00 used 32754/32768 (>0.1%: 0)
+final-ema0.999 took 0.6s over 2048 windows
+final-ema0.9999 step 4000 model 0 val 2.0999 bpb 0.7550 passes 0.00 used 32768/32768 (>0.1%: 1)
+final-ema0.9999 step 4000 model 1 val 2.1212 bpb 0.7626 passes 0.00 used 32765/32768 (>0.1%: 0)
+final-ema0.9999 step 4000 model 2 val 2.1087 bpb 0.7581 passes 0.00 used 32764/32768 (>0.1%: 0)
+final-ema0.9999 step 4000 model 3 val 2.1252 bpb 0.7640 passes 0.00 used 32754/32768 (>0.1%: 0)
+final-ema0.9999 took 0.6s over 2048 windows
+select step 4000 model 0 val 2.0398 bpb 0.7445 passes 0.00 used 32768/32768 (>0.1%: 0)
+select step 4000 model 1 val 2.0620 bpb 0.7526 passes 0.00 used 32762/32768 (>0.1%: 0)
+select step 4000 model 2 val 2.0611 bpb 0.7522 passes 0.00 used 32764/32768 (>0.1%: 0)
+select step 4000 model 3 val 2.0754 bpb 0.7575 passes 0.00 used 32761/32768 (>0.1%: 1)
+select took 0.6s over 2048 windows
+select_ema0.999 step 4000 model 0 val 2.0183 bpb 0.7366 passes 0.00 used 32768/32768 (>0.1%: 0)
+select_ema0.999 step 4000 model 1 val 2.0404 bpb 0.7447 passes 0.00 used 32762/32768 (>0.1%: 0)
+select_ema0.999 step 4000 model 2 val 2.0260 bpb 0.7394 passes 0.00 used 32767/32768 (>0.1%: 0)
+select_ema0.999 step 4000 model 3 val 2.0427 bpb 0.7455 passes 0.00 used 32747/32768 (>0.1%: 1)
+select_ema0.999 took 0.6s over 2048 windows
+select_ema0.9999 step 4000 model 0 val 2.0183 bpb 0.7366 passes 0.00 used 32768/32768 (>0.1%: 0)
+select_ema0.9999 step 4000 model 1 val 2.0404 bpb 0.7447 passes 0.00 used 32762/32768 (>0.1%: 0)
+select_ema0.9999 step 4000 model 2 val 2.0260 bpb 0.7394 passes 0.00 used 32767/32768 (>0.1%: 0)
+select_ema0.9999 step 4000 model 3 val 2.0427 bpb 0.7455 passes 0.00 used 32747/32768 (>0.1%: 1)
+select_ema0.9999 took 0.6s over 2048 windows
+RESULTS [{"model": 0, "name": "tiny remote experts 4 layers, MLP 160, layers 1,3: bank 128x128=16,384, 4 heads x 2 picks, hidden 2, product keys (dk 16, top 8), decay only used experts, sparse Adam on experts, lr 0.015, k 4, passes 1, margin 0.02, seed 0", "step": 4000, "val_nats_per_byte": 2.12151, "mean_passes": 0.0, "experts_used": 32768, "experts_over_0.1pct": 1, "frozen_nonfinite": false, "val_bits_per_byte": 0.7627, "val_ema0.999": 2.09994, "val_ema0.9999": 2.09994, "select": 2.03984, "select_ema0.999": 2.01828, "select_ema0.9999": 2.01828, "mean_gate_on_noise": 1.0}, {"model": 1, "name": "tiny remote experts 4 layers, MLP 160, layers 1,3: bank 128x128=16,384, 4 heads x 2 picks, hidden 2, product keys (dk 16, top 8), decay only used experts, sparse Adam on experts, lr 0.015, k 4, passes 1, margin 0.02, seed 1", "step": 4000, "val_nats_per_byte": 2.14363, "mean_passes": 0.0, "experts_used": 32763, "experts_over_0.1pct": 0, "frozen_nonfinite": false, "val_bits_per_byte": 0.77066, "val_ema0.999": 2.12122, "val_ema0.9999": 2.12122, "select": 2.06204, "select_ema0.999": 2.04036, "select_ema0.9999": 2.04036, "mean_gate_on_noise": 1.0}, {"model": 2, "name": "tiny remote experts 4 layers, MLP 160, layers 1,3: bank 128x128=16,384, 4 heads x 2 picks, hidden 2, product keys (dk 16, top 8), decay only used experts, sparse Adam on experts, lr 0.03, k 4, passes 1, margin 0.02, seed 0", "step": 4000, "val_nats_per_byte": 2.14293, "mean_passes": 0.0, "experts_used": 32763, "experts_over_0.1pct": 0, "frozen_nonfinite": false, "val_bits_per_byte": 0.7704, "val_ema0.999": 2.10871, "val_ema0.9999": 2.10871, "select": 2.06111, "select_ema0.999": 2.02604, "select_ema0.9999": 2.02604, "mean_gate_on_noise": 1.0}, {"model": 3, "name": "tiny remote experts 4 layers, MLP 160, layers 1,3: bank 128x128=16,384, 4 heads x 2 picks, hidden 2, product keys (dk 16, top 8), decay only used experts, sparse Adam on experts, lr 0.03, k 4, passes 1, margin 0.02, seed 1", "step": 4000, "val_nats_per_byte": 2.15681, "mean_passes": 0.0, "experts_used": 32759, "experts_over_0.1pct": 0, "frozen_nonfinite": false, "val_bits_per_byte": 0.7754, "val_ema0.999": 2.12516, "val_ema0.9999": 2.12516, "select": 2.07542, "select_ema0.999": 2.04268, "select_ema0.9999": 2.04268, "mean_gate_on_noise": 1.0}]
+steady 1141.1 ms/step over 3950 steps
+peak memory 13.89 GB
+
+done: pk_dk16_E16K 4 models, best val 2.1215

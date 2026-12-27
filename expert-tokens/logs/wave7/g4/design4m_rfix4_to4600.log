@@ -1,0 +1,22 @@
+config ChainCfg(V=16384 d=64 layers=4 mlp=160 experts C=2048x2048 heads=4 k=1 h_exp=2 dk=16 topn=8 pointers=False keys_server=True repeat_penalty=1.0 decay=0.5 passes 12..32 window=0 ragged_every=4 bal=0.01/8 W=1024 | device 1,227,464 fetched/pass 1,536 size at 12 passes 1,245,896, at 32 1,276,616, bank 1,610,612,736)  params per model 1,611,872,968  models 1
+model 0: chained tiny remote experts 4 layers, MLP 160, last layer looped (passes 12..32): bank 2048x2048=4,194,304, 4 heads x 1 picks per pass, hidden 2, no pointers, keys on server, repeat penalty 1, exits uniform, gradient through all passes, ragged every 4, sparse bank updates, lr 0.015, seed 0
+/content/te7/te_train.py:565: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  train = torch.from_numpy(np.load(f"{a.data}/{unit}_train.npy",
+data: train 3,000,000,000 bytes, val 4,615,962 bytes
+resume: gp not in checkpoint, kept at init
+resumed from /content/drive/MyDrive/te7/design4m_rfix.pt.part at step 4000
+step 4050 6765 ms | train byte (router chains) 4.606 | cand 0.000 | router 0.022 | passes 0.00 | T 21.9
+step 4100 6689 ms | train byte (router chains) 4.596 | cand 0.000 | router 0.022 | passes 0.00 | T 22.2
+step 4150 6740 ms | train byte (router chains) 4.551 | cand 0.000 | router 0.022 | passes 0.00 | T 22.1
+step 4200 6680 ms | train byte (router chains) 4.607 | cand 0.000 | router 0.022 | passes 0.00 | T 22.2
+step 4250 6703 ms | train byte (router chains) 4.575 | cand 0.000 | router 0.022 | passes 0.00 | T 22.0
+step 4300 6685 ms | train byte (router chains) 4.537 | cand 0.000 | router 0.022 | passes 0.00 | T 21.9
+step 4350 6658 ms | train byte (router chains) 4.580 | cand 0.000 | router 0.022 | passes 0.00 | T 21.8
+step 4400 6644 ms | train byte (router chains) 4.572 | cand 0.000 | router 0.022 | passes 0.00 | T 22.4
+step 4450 6655 ms | train byte (router chains) 4.567 | cand 0.000 | router 0.022 | passes 0.00 | T 22.2
+step 4500 6653 ms | train byte (router chains) 4.559 | cand 0.000 | router 0.022 | passes 0.00 | T 22.0
+eval step 4500 model 0 val 4.4629 bpb 1.4958 passes 0.00 used 139624/4194304 (>0.1%: 130) | after passes 12:1.4978 16:1.4944 32:1.4958
+eval took 4.7s over 256 windows
+health step 4500 {"step": 4500, "gate_scale": [6.9, 7.201, 6.899, 5.938], "gate_offset": [-2.648, -2.644, -2.584, -2.933], "q_top_energy": [[0.736, 0.446], [0.767, 0.419], [0.79, 0.438], [0.677, 0.502]], "keys": {"ka": {"twins_0.99": 949, "mean_pair_cos": 0.66, "row_rms": [1.0, 1.0, 1.0]}, "kb": {"twins_0.99": 900, "mean_pair_cos": 0.136, "row_rms": [1.0, 1.0, 1.0]}}, "gains_min_max_neg": {"nf": [0.195, 0.813, 0], "a0n": [0.746, 2.194, 0], "m0n": [0.881, 2.604, 0], "a1n": [0.923, 3.483, 0], "m1n": [1.022, 1.942, 0], "a2n": [1.679, 3.331, 0], "m2n": [1.136, 2.696, 0], "a3n": [0.144, 1.513, 0], "m3n": [-0.425, 0.795, 7]}, "pass_offset": {"1": [2.585, 2.886, 2.955, 1.44], "8": [3.136, 3.141, 3.243, 2.836], "16": [0.623, 0.741, 0.631, 0.55], "32": [-2.282, -2.234, -2.283, -2.181]}, "out_bias": [0.253, -2.448, 1.392], "bank": {"row_rms_med_p1_p99": [0.1617, 0.1229, 0.2202], "sqrt_v_median": 1.48e-08}, "heads": [{"gate_at_pass": {"1": 0.978, "4": 0.93, "8": 0.92, "16": 0.476, "32": 0.066}, "distinct": 11324, "top1_share": 0.0202, "top100_share": 0.4032, "a_rows": 511, "b_rows": 1009}, {"gate_at_pass": {"1": 0.984, "4": 0.936, "8": 0.925, "16": 0.536, "32": 0.078}, "distinct": 11158, "top1_share": 0.0172, "top100_share": 0.4515, "a_rows": 509, "b_rows": 1015}, {"gate_at_pass": {"1": 0.981, "4": 0.941, "8": 0.928, "16": 0.5, "32": 0.071}, "distinct": 11761, "top1_share": 0.0164, "top100_share": 0.3453, "a_rows": 423, "b_rows": 1016}, {"gate_at_pass": {"1": 0.94, "4": 0.887, "8": 0.895, "16": 0.473, "32": 0.08}, "distinct": 9850, "top1_share": 0.0133, "top100_share": 0.36, "a_rows": 371, "b_rows": 847}], "state_rms_and_max_dim_after_pass": {"1": [3.42, 13.22], "8": [4.06, 18.96], "32": [4.79, 23.55]}}
+step 4550 6625 ms | train byte (router chains) 4.578 | cand 0.000 | router 0.022 | passes 0.00 | T 21.8
+step 4600 6629 ms | train byte (router chains) 4.562 | cand 0.000 | router 0.022 | passes 0.00 | T 22.4

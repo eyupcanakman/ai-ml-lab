@@ -1,0 +1,21 @@
+config ChainCfg(V=16384 d=64 layers=4 mlp=160 experts C=512x512 heads=4 k=21 h_exp=2 dk=16 topn=8 pointers=False keys_server=True passes 1..1 window=8 ragged_every=4 bal=0.01/8 W=1024 | device 1,210,952 fetched/pass 32,256 size at 1 passes 1,243,208, at 1 1,243,208, bank 100,663,296)  params per model 101,882,440  models 2
+model 0: chained tiny remote experts 4 layers, MLP 160, last layer looped (1 pass): bank 512x512=262,144, 4 heads x 21 picks per pass, hidden 2, no pointers, keys on server, sparse bank updates, lr 0.03, seed 0
+model 1: chained tiny remote experts 4 layers, MLP 160, last layer looped (1 pass): bank 512x512=262,144, 4 heads x 21 picks per pass, hidden 2, no pointers, keys on server, sparse bank updates, lr 0.03, seed 1
+/tmp/new/te_train.py:499: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  train = torch.from_numpy(np.load(f"{a.data}/{unit}_train.npy",
+data: train 30,000,000 bytes, val 1,100,000 bytes
+resumed from /tmp/runs/single84.pt.part at step 8
+step 10 0 ms | train byte (router chains) 10.196 10.200 | cand 0.000 0.000 | router 0.020 0.020 | passes 0.00 0.00 | T 1.0
+saved stable checkpoint /tmp/runs/single84.pt.stable10.part
+step 12 0 ms | train byte (router chains) 10.198 10.190 | cand 0.000 0.000 | router 0.021 0.020 | passes 0.00 0.00 | T 1.0
+final step 12 model 0 val 10.1777 bpb 3.2252 passes 0.00 used 184811/262144 (>0.1%: 0) | after passes 1:3.2252
+final step 12 model 1 val 10.2024 bpb 3.2331 passes 0.00 used 201112/262144 (>0.1%: 0) | after passes 1:3.2331
+final took 0.1s over 8 windows
+final-ema0.999 step 12 model 0 val 10.1823 bpb 3.2267 passes 0.00 used 191128/262144 (>0.1%: 0) | after passes 1:3.2267
+final-ema0.999 step 12 model 1 val 10.2058 bpb 3.2342 passes 0.00 used 205068/262144 (>0.1%: 0) | after passes 1:3.2342
+final-ema0.999 took 0.1s over 8 windows
+RESULTS [{"model": 0, "name": "chained tiny remote experts 4 layers, MLP 160, last layer looped (1 pass): bank 512x512=262,144, 4 heads x 21 picks per pass, hidden 2, no pointers, keys on server, sparse bank updates, lr 0.03, seed 0", "step": 12, "val_nats_per_byte": 10.17765, "mean_passes": 0.0, "experts_used": 184811, "experts_over_0.1pct": 0, "frozen_nonfinite": false, "val_bits_per_byte": 3.22524, "val_at_passes": {"1": 3.22524}, "val_ema0.999": 10.18227, "val_bits_per_byte_ema0.999": 3.2267, "val_at_passes_ema0.999": {"1": 3.2267}, "mean_gate_on_noise": 1.0}, {"model": 1, "name": "chained tiny remote experts 4 layers, MLP 160, last layer looped (1 pass): bank 512x512=262,144, 4 heads x 21 picks per pass, hidden 2, no pointers, keys on server, sparse bank updates, lr 0.03, seed 1", "step": 12, "val_nats_per_byte": 10.20243, "mean_passes": 0.0, "experts_used": 201112, "experts_over_0.1pct": 0, "frozen_nonfinite": false, "val_bits_per_byte": 3.23309, "val_at_passes": {"1": 3.23309}, "val_ema0.999": 10.20583, "val_bits_per_byte_ema0.999": 3.23416, "val_at_passes_ema0.999": {"1": 3.23416}, "mean_gate_on_noise": 1.0}]
+steady 0.0 ms/step over 0 steps
+peak memory 10.93 GB
+
+done: single84 2 models, best val 10.1776

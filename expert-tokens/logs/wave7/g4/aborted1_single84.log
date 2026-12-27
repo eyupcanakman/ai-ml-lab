@@ -1,0 +1,15 @@
+config ChainCfg(V=16384 d=64 layers=4 mlp=160 experts C=512x512 heads=4 k=21 h_exp=2 dk=16 topn=8 pointers=False keys_server=True passes 1..1 window=8 ragged_every=4 bal=0.01/8 W=1024 | device 1,210,952 fetched/pass 32,256 size at 1 passes 1,243,208, at 1 1,243,208, bank 100,663,296)  params per model 101,882,440  models 2
+model 0: chained tiny remote experts 4 layers, MLP 160, last layer looped (1 pass): bank 512x512=262,144, 4 heads x 21 picks per pass, hidden 2, no pointers, keys on server, sparse bank updates, lr 0.03, seed 0
+model 1: chained tiny remote experts 4 layers, MLP 160, last layer looped (1 pass): bank 512x512=262,144, 4 heads x 21 picks per pass, hidden 2, no pointers, keys on server, sparse bank updates, lr 0.03, seed 1
+/content/te7/te_train.py:501: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  train = torch.from_numpy(np.load(f"{a.data}/{unit}_train.npy",
+data: train 3,000,000,000 bytes, val 4,615,962 bytes
+step 1 0 ms | train byte (router chains) 10.222 10.173 | cand 0.000 0.000 | router 0.020 0.020 | passes 0.00 0.00 | T 1.0
+step 50 0 ms | train byte (router chains) 7.320 7.351 | cand 0.000 0.000 | router 0.021 0.021 | passes 0.00 0.00 | T 1.0
+step 100 13129 ms | train byte (router chains) 6.327 6.316 | cand 0.000 0.000 | router 0.020 0.020 | passes 0.00 0.00 | T 1.0
+step 150 11464 ms | train byte (router chains) 5.765 5.811 | cand 0.000 0.000 | router 0.020 0.020 | passes 0.00 0.00 | T 1.0
+step 200 10911 ms | train byte (router chains) 5.451 5.500 | cand 0.000 0.000 | router 0.020 0.020 | passes 0.00 0.00 | T 1.0
+step 250 10757 ms | train byte (router chains) 5.295 5.326 | cand 0.000 0.000 | router 0.020 0.020 | passes 0.00 0.00 | T 1.0
+step 300 10570 ms | train byte (router chains) 5.239 5.204 | cand 0.000 0.000 | router 0.020 0.020 | passes 0.00 0.00 | T 1.0
+step 350 10652 ms | train byte (router chains) 5.172 5.118 | cand 0.000 0.000 | router 0.020 0.020 | passes 0.00 0.00 | T 1.0
+step 400 10805 ms | train byte (router chains) 5.104 5.160 | cand 0.000 0.000 | router 0.020 0.020 | passes 0.00 0.00 | T 1.0

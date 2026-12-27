@@ -1,0 +1,25 @@
+pk_zero exit 0
+pk_dense_h60 exit 0
+pk_dense_h64 exit 0
+pk_dense_h69 exit 0
+pk_E1K exit 0
+pk_E4K exit 0
+pk_dense_h80 exit 0
+pk_dense_h101 exit 0
+pk_E64 exit 0
+pk_E16K exit 0
+pk_dense_h123 exit 0
+pk_E65K exit 0
+pk_dense_h144 exit 0
+pk_E262K exit 0
+pk_E1M_dk16 exit 0
+pk_dense_h32 exit 0
+pk_dense_h75 exit 0
+pk_gran_h16_E1K exit 0
+pk_1layer_dense_h96 exit 0
+pk_dense_h48 exit 0
+pk_gran_h2_E8K exit 0
+pk_1layer_E16K exit 0
+pk_dk16_E16K exit 0
+ALLJOBSDONE
+ALLJOBSDONE_4B

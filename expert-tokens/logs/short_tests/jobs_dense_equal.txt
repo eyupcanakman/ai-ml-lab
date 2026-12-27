@@ -1,0 +1,3 @@
+te_dense_l1m128|--arch dense --dense-layers 1 --dense-mlp 128 --models "0.01,0,4,3,0.02;0.01,1,4,3,0.02"
+te_dense_l1m176|--arch dense --dense-layers 1 --dense-mlp 176 --models "0.01,0,4,3,0.02;0.01,1,4,3,0.02"
+te_dense_l2m128|--arch dense --dense-layers 2 --dense-mlp 128 --models "0.01,0,4,3,0.02;0.01,1,4,3,0.02"

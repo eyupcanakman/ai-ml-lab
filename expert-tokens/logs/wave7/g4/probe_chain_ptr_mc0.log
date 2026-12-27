@@ -1,0 +1,28 @@
+config ChainCfg(V=16384 d=64 layers=4 mlp=160 experts C=512x512 heads=4 k=1 h_exp=2 dk=16 topn=8 pointers=True keys_server=True passes 4..32 window=8 ragged_every=4 bal=0.01/8 W=1024 | device 1,211,080 fetched/pass 1,792 size at 4 passes 1,218,248, at 32 1,268,424, bank 117,440,512)  params per model 118,659,784  models 2
+model 0: chained tiny remote experts 4 layers, MLP 160, last layer looped (passes 4..32): bank 512x512=262,144, 4 heads x 1 picks per pass, hidden 2, pointer rows, keys on server, exits uniform, gradient through last 8 passes, ragged every 4, sparse bank updates, lr 0.03, seed 0
+model 1: chained tiny remote experts 4 layers, MLP 160, last layer looped (passes 4..32): bank 512x512=262,144, 4 heads x 1 picks per pass, hidden 2, pointer rows, keys on server, exits uniform, gradient through last 8 passes, ragged every 4, sparse bank updates, lr 0.03, seed 1
+/content/te7/te_train.py:499: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  train = torch.from_numpy(np.load(f"{a.data}/{unit}_train.npy",
+data: train 3,000,000,000 bytes, val 4,615,962 bytes
+step 1 0 ms | train byte (router chains) 10.213 10.178 | cand 0.000 0.000 | router 0.021 0.020 | passes 0.00 0.00 | T 17.5
+step 10 0 ms | train byte (router chains) 9.519 9.555 | cand 0.000 0.000 | router 0.023 0.023 | passes 0.00 0.00 | T 17.9
+step 20 5816 ms | train byte (router chains) 8.814 8.859 | cand 0.000 0.000 | router 0.022 0.022 | passes 0.00 0.00 | T 18.5
+saved stable checkpoint /content/probe/chain_ptr.pt.stable25.part
+step 30 6967 ms | train byte (router chains) 7.978 8.005 | cand 0.000 0.000 | router 0.021 0.021 | passes 0.00 0.00 | T 18.0
+final step 30 model 0 val 7.8606 bpb 2.8157 passes 0.00 used 2670/262144 (>0.1%: 224) | after passes 4:2.8106 8:2.8042 16:2.8079 32:2.8157
+final step 30 model 1 val 7.8902 bpb 2.8263 passes 0.00 used 2249/262144 (>0.1%: 213) | after passes 4:2.8221 8:2.8186 16:2.8215 32:2.8263
+final took 0.4s over 16 windows
+final-ema0.999 step 30 model 0 val 8.0714 bpb 2.8912 passes 0.00 used 2301/262144 (>0.1%: 220) | after passes 4:2.8837 8:2.8784 16:2.8833 32:2.8912
+final-ema0.999 step 30 model 1 val 8.1030 bpb 2.9026 passes 0.00 used 2203/262144 (>0.1%: 235) | after passes 4:2.8977 8:2.8949 16:2.8980 32:2.9026
+final-ema0.999 took 0.3s over 16 windows
+select step 30 model 0 val 7.8818 bpb 2.4754 passes 0.00 used 2678/262144 (>0.1%: 229) | after passes 4:2.4735 8:2.4674 16:2.4696 32:2.4754
+select step 30 model 1 val 7.8982 bpb 2.4806 passes 0.00 used 2157/262144 (>0.1%: 215) | after passes 4:2.4804 8:2.4759 16:2.4772 32:2.4806
+select took 0.3s over 16 windows
+select_ema0.999 step 30 model 0 val 8.0875 bpb 2.5400 passes 0.00 used 2299/262144 (>0.1%: 218) | after passes 4:2.5370 8:2.5311 16:2.5342 32:2.5400
+select_ema0.999 step 30 model 1 val 8.1080 bpb 2.5465 passes 0.00 used 2115/262144 (>0.1%: 236) | after passes 4:2.5457 8:2.5417 16:2.5432 32:2.5465
+select_ema0.999 took 0.3s over 16 windows
+RESULTS [{"model": 0, "name": "chained tiny remote experts 4 layers, MLP 160, last layer looped (passes 4..32): bank 512x512=262,144, 4 heads x 1 picks per pass, hidden 2, pointer rows, keys on server, exits uniform, gradient through last 8 passes, ragged every 4, sparse bank updates, lr 0.03, seed 0", "step": 30, "val_nats_per_byte": 7.86057, "mean_passes": 0.0, "experts_used": 2670, "experts_over_0.1pct": 224, "frozen_nonfinite": false, "val_bits_per_byte": 2.81572, "val_at_passes": {"4": 2.8106, "8": 2.80421, "16": 2.80788, "32": 2.81572}, "val_ema0.999": 8.07139, "val_bits_per_byte_ema0.999": 2.89124, "val_at_passes_ema0.999": {"4": 2.88372, "8": 2.87845, "16": 2.88327, "32": 2.89124}, "select": 7.88181, "select_val_bits_per_byte": 2.47543, "select_val_at_passes": {"4": 2.47347, "8": 2.46736, "16": 2.46961, "32": 2.47543}, "select_ema0.999": 8.08755, "select_ema0.999_val_bits_per_byte": 2.54005, "select_ema0.999_val_at_passes": {"4": 2.53698, "8": 2.53111, "16": 2.53416, "32": 2.54005}, "mean_gate_on_noise": 1.0}, {"model": 1, "name": "chained tiny remote experts 4 layers, MLP 160, last layer looped (passes 4..32): bank 512x512=262,144, 4 heads x 1 picks per pass, hidden 2, pointer rows, keys on server, exits uniform, gradient through last 8 passes, ragged every 4, sparse bank updates, lr 0.03, seed 1", "step": 30, "val_nats_per_byte": 7.89017, "mean_passes": 0.0, "experts_used": 2249, "experts_over_0.1pct": 213, "frozen_nonfinite": false, "val_bits_per_byte": 2.82633, "val_at_passes": {"4": 2.8221, "8": 2.81865, "16": 2.8215, "32": 2.82633}, "val_ema0.999": 8.10303, "val_bits_per_byte_ema0.999": 2.90258, "val_at_passes_ema0.999": {"4": 2.8977, "8": 2.89487, "16": 2.89798, "32": 2.90258}, "select": 7.89825, "select_val_bits_per_byte": 2.48059, "select_val_at_passes": {"4": 2.48039, "8": 2.47591, "16": 2.47722, "32": 2.48059}, "select_ema0.999": 8.10796, "select_ema0.999_val_bits_per_byte": 2.54646, "select_ema0.999_val_at_passes": {"4": 2.5457, "8": 2.54168, "16": 2.54322, "32": 2.54646}, "mean_gate_on_noise": 1.0}]
+steady 6391.5 ms/step over 20 steps
+peak memory 21.64 GB
+
+done: chain_ptr 2 models, best val 7.8606

@@ -1,0 +1,16 @@
+weights: fp32 from /content/drive/MyDrive/te7/loopdense191_lr015.pt.final.part
+config ChainCfg(V=16384 d=64 layers=4 mlp=160 dense loop MLP 191 passes 4..32 window=8 ragged_every=4 bal=0.01/8 W=1024 | device 1,243,520 fetched/pass 0 size at 4 passes 1,243,520, at 32 1,243,520, bank 0)
+per pass done 149s
+model 0 bpb after pass 1:2.7158 2:2.6391 3:2.5417 4:1.6846 5:1.6605 6:1.6526 7:1.6489 8:1.6467 9:1.6453 10:1.6443 11:1.6435 12:1.6429 13:1.6425 14:1.6422 15:1.6420 16:1.6419 17:1.6418 18:1.6418 19:1.6418 20:1.6419 21:1.6421 22:1.6422 23:1.6425 24:1.6427 25:1.6430 26:1.6433 27:1.6437 28:1.6441 29:1.6445 30:1.6449 31:1.6454 32:1.6459
+model 1 bpb after pass 1:2.8405 2:2.7411 3:2.5312 4:1.7936 5:1.6848 6:1.6598 7:1.6512 8:1.6468 9:1.6440 10:1.6422 11:1.6407 12:1.6397 13:1.6389 14:1.6383 15:1.6378 16:1.6376 17:1.6374 18:1.6373 19:1.6374 20:1.6375 21:1.6378 22:1.6381 23:1.6385 24:1.6389 25:1.6395 26:1.6401 27:1.6407 28:1.6414 29:1.6422 30:1.6430 31:1.6438 32:1.6447
+threshold 0.0: bpb 1.6846 1.7936 | passes 4.00 4.00
+threshold 0.2: bpb 1.6584 1.6755 | passes 20.47 20.14
+threshold 0.3: bpb 1.6529 1.6598 | passes 25.09 24.95
+threshold 0.4: bpb 1.6498 1.6524 | passes 27.75 27.69
+threshold 0.5: bpb 1.6480 1.6488 | passes 29.25 29.23
+threshold 0.6: bpb 1.6470 1.6469 | passes 30.14 30.15
+threshold 0.7: bpb 1.6464 1.6457 | passes 30.74 30.76
+threshold 0.8: bpb 1.6461 1.6451 | passes 31.21 31.23
+threshold 0.9: bpb 1.6459 1.6449 | passes 31.61 31.64
+threshold 1.01: bpb 1.6459 1.6447 | passes 32.00 32.00
+saved /content/drive/MyDrive/te7/evals_loopdense191_lr015.json (1507s)

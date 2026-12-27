@@ -1,0 +1,78 @@
+13:39:16 setup: 
+13:54:20 setup: 10:52:28 DATA_READY | 10:52:28 START screen g1f_4x64_d64
+14:09:24 setup: 10:52:28 DATA_READY | 10:52:28 START screen g1f_4x64_d64
+14:24:29 setup: 10:52:28 DATA_READY | 10:52:28 START screen g1f_4x64_d64
+14:39:34 setup: 10:52:28 DATA_READY | 10:52:28 START screen g1f_4x64_d64
+14:54:39 screen done, full run g1_4x64_d64_full
+14:54:39 setup: 10:52:28 DATA_READY | 10:52:28 START screen g1f_4x64_d64 | 11:51:23 SCREEN d64 10K val 1.0108 -> full run g1_4x64_d64_full
+15:09:43 setup: 10:52:28 DATA_READY | 10:52:28 START screen g1f_4x64_d64 | 11:51:23 SCREEN d64 10K val 1.0108 -> full run g1_4x64_d64_full
+15:24:47 setup: 10:52:28 DATA_READY | 10:52:28 START screen g1f_4x64_d64 | 11:51:23 SCREEN d64 10K val 1.0108 -> full run g1_4x64_d64_full
+15:39:52 setup: 10:52:28 DATA_READY | 10:52:28 START screen g1f_4x64_d64 | 11:51:23 SCREEN d64 10K val 1.0108 -> full run g1_4x64_d64_full
+15:54:58 setup: 10:52:28 DATA_READY | 10:52:28 START screen g1f_4x64_d64 | 11:51:23 SCREEN d64 10K val 1.0108 -> full run g1_4x64_d64_full
+16:10:02 setup: 10:52:28 DATA_READY | 10:52:28 START screen g1f_4x64_d64 | 11:51:23 SCREEN d64 10K val 1.0108 -> full run g1_4x64_d64_full
+16:25:06 setup: 10:52:28 DATA_READY | 10:52:28 START screen g1f_4x64_d64 | 11:51:23 SCREEN d64 10K val 1.0108 -> full run g1_4x64_d64_full
+16:40:12 setup: 10:52:28 DATA_READY | 10:52:28 START screen g1f_4x64_d64 | 11:51:23 SCREEN d64 10K val 1.0108 -> full run g1_4x64_d64_full
+16:55:17 setup: 10:52:28 DATA_READY | 10:52:28 START screen g1f_4x64_d64 | 11:51:23 SCREEN d64 10K val 1.0108 -> full run g1_4x64_d64_full
+16:56:18 pulled ckpt_020000.pt
+17:11:23 setup: 10:52:28 DATA_READY | 10:52:28 START screen g1f_4x64_d64 | 11:51:23 SCREEN d64 10K val 1.0108 -> full run g1_4x64_d64_full
+17:26:27 setup: 10:52:28 DATA_READY | 10:52:28 START screen g1f_4x64_d64 | 11:51:23 SCREEN d64 10K val 1.0108 -> full run g1_4x64_d64_full
+17:41:33 setup: 10:52:28 DATA_READY | 10:52:28 START screen g1f_4x64_d64 | 11:51:23 SCREEN d64 10K val 1.0108 -> full run g1_4x64_d64_full
+17:54:37 setup: 10:52:28 DATA_READY | 10:52:28 START screen g1f_4x64_d64 | 11:51:23 SCREEN d64 10K val 1.0108 -> full run g1_4x64_d64_full
+18:09:51 setup: 10:52:28 DATA_READY | 10:52:28 START screen g1f_4x64_d64 | 11:51:23 SCREEN d64 10K val 1.0108 -> full run g1_4x64_d64_full
+18:24:55 setup: 10:52:28 DATA_READY | 10:52:28 START screen g1f_4x64_d64 | 11:51:23 SCREEN d64 10K val 1.0108 -> full run g1_4x64_d64_full
+18:40:02 setup: 10:52:28 DATA_READY | 10:52:28 START screen g1f_4x64_d64 | 11:51:23 SCREEN d64 10K val 1.0108 -> full run g1_4x64_d64_full
+18:55:06 setup: 10:52:28 DATA_READY | 10:52:28 START screen g1f_4x64_d64 | 11:51:23 SCREEN d64 10K val 1.0108 -> full run g1_4x64_d64_full
+18:56:04 pulled ckpt_040000.pt
+19:11:08 setup: 10:52:28 DATA_READY | 10:52:28 START screen g1f_4x64_d64 | 11:51:23 SCREEN d64 10K val 1.0108 -> full run g1_4x64_d64_full
+19:26:25 setup: 10:52:28 DATA_READY | 10:52:28 START screen g1f_4x64_d64 | 11:51:23 SCREEN d64 10K val 1.0108 -> full run g1_4x64_d64_full
+19:41:30 setup: 10:52:28 DATA_READY | 10:52:28 START screen g1f_4x64_d64 | 11:51:23 SCREEN d64 10K val 1.0108 -> full run g1_4x64_d64_full
+19:56:45 setup: 10:52:28 DATA_READY | 10:52:28 START screen g1f_4x64_d64 | 11:51:23 SCREEN d64 10K val 1.0108 -> full run g1_4x64_d64_full
+20:11:49 setup: 10:52:28 DATA_READY | 10:52:28 START screen g1f_4x64_d64 | 11:51:23 SCREEN d64 10K val 1.0108 -> full run g1_4x64_d64_full
+20:26:56 setup: 10:52:28 DATA_READY | 10:52:28 START screen g1f_4x64_d64 | 11:51:23 SCREEN d64 10K val 1.0108 -> full run g1_4x64_d64_full
+20:42:00 setup: 10:52:28 DATA_READY | 10:52:28 START screen g1f_4x64_d64 | 11:51:23 SCREEN d64 10K val 1.0108 -> full run g1_4x64_d64_full
+20:42:59 pulled ckpt_060000.pt
+20:58:03 setup: 10:52:28 DATA_READY | 10:52:28 START screen g1f_4x64_d64 | 11:51:23 SCREEN d64 10K val 1.0108 -> full run g1_4x64_d64_full
+21:13:07 setup: 10:52:28 DATA_READY | 10:52:28 START screen g1f_4x64_d64 | 11:51:23 SCREEN d64 10K val 1.0108 -> full run g1_4x64_d64_full
+21:28:12 setup: 10:52:28 DATA_READY | 10:52:28 START screen g1f_4x64_d64 | 11:51:23 SCREEN d64 10K val 1.0108 -> full run g1_4x64_d64_full
+21:43:16 setup: 10:52:28 DATA_READY | 10:52:28 START screen g1f_4x64_d64 | 11:51:23 SCREEN d64 10K val 1.0108 -> full run g1_4x64_d64_full
+21:58:21 setup: 10:52:28 DATA_READY | 10:52:28 START screen g1f_4x64_d64 | 11:51:23 SCREEN d64 10K val 1.0108 -> full run g1_4x64_d64_full
+22:13:25 setup: 10:52:28 DATA_READY | 10:52:28 START screen g1f_4x64_d64 | 11:51:23 SCREEN d64 10K val 1.0108 -> full run g1_4x64_d64_full
+22:28:30 setup: 10:52:28 DATA_READY | 10:52:28 START screen g1f_4x64_d64 | 11:51:23 SCREEN d64 10K val 1.0108 -> full run g1_4x64_d64_full
+22:43:38 setup: 10:52:28 DATA_READY | 10:52:28 START screen g1f_4x64_d64 | 11:51:23 SCREEN d64 10K val 1.0108 -> full run g1_4x64_d64_full
+22:44:40 pulled ckpt_080000.pt
+23:00:35 setup: 10:52:28 DATA_READY | 10:52:28 START screen g1f_4x64_d64 | 11:51:23 SCREEN d64 10K val 1.0108 -> full run g1_4x64_d64_full
+23:15:36 session gone
+23:58:01 --- first VM died ~23:00; resumed from ckpt_080000 on session esp_t4j
+23:58:14 setup: 
+00:11:30 setup: 21:11:12 DATA_READY | 21:11:12 SCREEN d64 10K val 1.0108 -> full run g1_4x64_d64_full (resumed from 80K after the first VM died)
+00:26:43 setup: 21:11:12 DATA_READY | 21:11:12 SCREEN d64 10K val 1.0108 -> full run g1_4x64_d64_full (resumed from 80K after the first VM died)
+00:41:46 setup: 21:11:12 DATA_READY | 21:11:12 SCREEN d64 10K val 1.0108 -> full run g1_4x64_d64_full (resumed from 80K after the first VM died)
+00:56:50 setup: 21:11:12 DATA_READY | 21:11:12 SCREEN d64 10K val 1.0108 -> full run g1_4x64_d64_full (resumed from 80K after the first VM died)
+01:11:56 setup: 21:11:12 DATA_READY | 21:11:12 SCREEN d64 10K val 1.0108 -> full run g1_4x64_d64_full (resumed from 80K after the first VM died)
+01:27:01 setup: 21:11:12 DATA_READY | 21:11:12 SCREEN d64 10K val 1.0108 -> full run g1_4x64_d64_full (resumed from 80K after the first VM died)
+01:42:05 setup: 21:11:12 DATA_READY | 21:11:12 SCREEN d64 10K val 1.0108 -> full run g1_4x64_d64_full (resumed from 80K after the first VM died)
+01:57:09 setup: 21:11:12 DATA_READY | 21:11:12 SCREEN d64 10K val 1.0108 -> full run g1_4x64_d64_full (resumed from 80K after the first VM died)
+02:12:14 setup: 21:11:12 DATA_READY | 21:11:12 SCREEN d64 10K val 1.0108 -> full run g1_4x64_d64_full (resumed from 80K after the first VM died)
+02:27:18 setup: 21:11:12 DATA_READY | 21:11:12 SCREEN d64 10K val 1.0108 -> full run g1_4x64_d64_full (resumed from 80K after the first VM died) | 23:21:05 ALL
+total 4746136
+-rw-r--r--@ 1 user  staff  404991495 27 Ara 02:28 best.pt
+-rw-r--r--@ 1 user  staff  404993589 26 Ara 16:56 ckpt_020000.pt
+-rw-r--r--@ 1 user  staff  404993589 26 Ara 18:56 ckpt_040000.pt
+-rw-r--r--@ 1 user  staff  404993589 26 Ara 20:42 ckpt_060000.pt
+-rw-r--r--@ 1 user  staff  404993589 26 Ara 22:44 ckpt_080000.pt
+-rw-r--r--@ 1 user  staff      10277 27 Ara 02:28 g1_4x64_d64_full.out
+-rw-r--r--@ 1 user  staff       5412 26 Ara 14:54 g1f_4x64_d64.out
+-rw-r--r--@ 1 user  staff  404991495 27 Ara 02:28 last.pt
+-rw-r--r--@ 1 user  staff      10167 27 Ara 02:28 log.txt
+-rw-r--r--@ 1 user  staff       3234 27 Ara 02:27 progress.txt
+-rw-r--r--@ 1 user  staff        145 27 Ara 02:28 setup.log
+-rw-r--r--@ 1 user  staff       6651 27 Ara 02:27 watch.log
+-rw-r--r--@ 1 user  staff          6 27 Ara 00:10 watch.pid
+02:28:58 FINAL pulled; waiting for the queued route-from-0 screen
+02:44:00 rf0: 23:21:05 START g1f_4x64_d64_rf0
+02:59:03 rf0: eval iter 5000 val(w128) 1.2498 (2000 windows) best 1.2498 e
+03:14:08 rf0: eval iter 5000 val(w128) 1.2498 (2000 windows) best 1.2498 e
+03:29:10 rf0: eval iter 10000 val(w128) 1.1295 (2000 windows) best 1.1295 
+[colab] Stopping session 'esp_t4j'...
+[colab] Session terminated.
+03:29:13 RF0_DONE, session stopped

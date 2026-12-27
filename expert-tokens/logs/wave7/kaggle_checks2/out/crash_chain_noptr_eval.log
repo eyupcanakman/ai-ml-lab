@@ -1,0 +1,16 @@
+weights: fp32 from /tmp/runs/chain_noptr.pt.final.part
+config ChainCfg(V=16384 d=64 layers=4 mlp=160 experts C=512x512 heads=4 k=1 h_exp=2 dk=16 topn=8 pointers=False keys_server=True passes 4..32 window=8 ragged_every=4 bal=0.01/8 W=1024 | device 1,210,952 fetched/pass 1,536 size at 4 passes 1,217,096, at 32 1,260,104, bank 100,663,296)
+per pass done 3s
+model 0 bpb after pass 1:3.2263 2:3.2257 3:3.2250 4:3.2251 5:3.2249 6:3.2252 7:3.2250 8:3.2248 9:3.2248 10:3.2248 11:3.2244 12:3.2239 13:3.2232 14:3.2234 15:3.2233 16:3.2228 17:3.2223 18:3.2216 19:3.2213 20:3.2213 21:3.2212 22:3.2212 23:3.2210 24:3.2207 25:3.2204 26:3.2202 27:3.2201 28:3.2199 29:3.2197 30:3.2195 31:3.2194 32:3.2193
+model 1 bpb after pass 1:3.2353 2:3.2323 3:3.2302 4:3.2277 5:3.2254 6:3.2232 7:3.2220 8:3.2213 9:3.2199 10:3.2190 11:3.2181 12:3.2174 13:3.2168 14:3.2163 15:3.2158 16:3.2156 17:3.2154 18:3.2151 19:3.2150 20:3.2149 21:3.2146 22:3.2144 23:3.2142 24:3.2141 25:3.2139 26:3.2138 27:3.2136 28:3.2135 29:3.2134 30:3.2134 31:3.2133 32:3.2133
+threshold 0.0: bpb 3.2251 3.2277 | passes 4.00 4.00
+threshold 0.2: bpb 3.2193 3.2133 | passes 32.00 32.00
+threshold 0.3: bpb 3.2193 3.2133 | passes 32.00 32.00
+threshold 0.4: bpb 3.2193 3.2133 | passes 32.00 32.00
+threshold 0.5: bpb 3.2193 3.2133 | passes 32.00 32.00
+threshold 0.6: bpb 3.2193 3.2133 | passes 32.00 32.00
+threshold 0.7: bpb 3.2193 3.2133 | passes 32.00 32.00
+threshold 0.8: bpb 3.2193 3.2133 | passes 32.00 32.00
+threshold 0.9: bpb 3.2193 3.2133 | passes 32.00 32.00
+threshold 1.01: bpb 3.2193 3.2133 | passes 32.00 32.00
+saved /kaggle/working/out/crash_eval_chain_noptr.json (20s)

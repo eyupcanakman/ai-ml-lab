@@ -1,0 +1,11 @@
+config ChainCfg(V=16384 d=64 layers=4 mlp=160 dense loop MLP 191 passes 1..1 window=8 ragged_every=4 bal=0.01/8 W=1024 | device 1,243,520 fetched/pass 0 size at 1 passes 1,243,520, at 1 1,243,520, bank 0)  params per model 1,243,520  models 2
+model 0: dense 4 layers, MLP 160, last layer MLP 191, 1 pass, lr 0.06, seed 0
+model 1: dense 4 layers, MLP 160, last layer MLP 191, 1 pass, lr 0.06, seed 1
+Traceback (most recent call last):
+  File "/tmp/old/te_train.py", line 1109, in <module>
+    main()
+    ~~~~^^
+  File "/tmp/old/te_train.py", line 472, in main
+    if a.arch == "chain" and c.dyn:
+                             ^^^^^
+AttributeError: 'Cfg' object has no attribute 'dyn'

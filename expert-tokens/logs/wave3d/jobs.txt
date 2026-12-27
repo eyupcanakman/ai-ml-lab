@@ -1,0 +1,4 @@
+te_off_post_A|--reader R1 --skip K0 --mode off --core post --seed-streams seed --core-attn --models "0.005,0,4,3,0.02;0.005,1,4,3,0.02;0.01,0,4,3,0.02;0.01,1,4,3,0.02"
+te_off_post_C|--reader R1 --skip K0 --mode off --core post --seed-streams seed --final-attn --models "0.005,0,4,3,0.02;0.005,1,4,3,0.02;0.01,0,4,3,0.02;0.01,1,4,3,0.02"
+te_off_post_AC|--reader R1 --skip K0 --mode off --core post --seed-streams seed --core-attn --final-attn --models "0.005,0,4,3,0.02;0.005,1,4,3,0.02;0.01,0,4,3,0.02;0.01,1,4,3,0.02"
+te_r2k3_post_AC|--reader R2 --skip K3 --core post --seed-streams seed --core-attn --final-attn --models "0.005,0,4,3,0.02;0.005,1,4,3,0.02;0.01,0,4,3,0.02;0.01,1,4,3,0.02"

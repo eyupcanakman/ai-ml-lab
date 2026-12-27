@@ -1,0 +1,72 @@
+config Cfg(d=64 heads=4 mlp=128 router=256 exp_h=32 E=18 W=256 P_max=3 k_max=4 R2 K3 soft core-post frac-pos)  params per model 264,000  models 4
+model 0: two readers, SiLU gate skip, MLP 1/2 after reader 1, softmax-weighted routing (balancing 0.01), no stop, expert hidden 32, expert weights sum to 1, fractional positions, lr 0.005, k 4, passes 3, margin 0.02, seed 0
+model 1: two readers, SiLU gate skip, MLP 1/2 after reader 1, softmax-weighted routing (balancing 0.01), no stop, expert hidden 32, expert weights sum to 1, fractional positions, lr 0.005, k 4, passes 3, margin 0.02, seed 1
+model 2: two readers, SiLU gate skip, MLP 1/2 after reader 1, softmax-weighted routing (balancing 0.01), no stop, expert hidden 32, expert weights sum to 1, fractional positions, lr 0.01, k 4, passes 3, margin 0.02, seed 0
+model 3: two readers, SiLU gate skip, MLP 1/2 after reader 1, softmax-weighted routing (balancing 0.01), no stop, expert hidden 32, expert weights sum to 1, fractional positions, lr 0.01, k 4, passes 3, margin 0.02, seed 1
+data: train 295,191,184 bytes, val 19,125,958 bytes
+step 1 0 ms | train byte (router chains) 6.000 6.172 6.000 6.172 | cand 0.000 0.000 0.000 0.000 | router 0.010 0.010 0.010 0.010 | passes 3.00 3.00 3.00 3.00
+step 100 100 ms | train byte (router chains) 2.338 2.356 2.205 2.187 | cand 0.000 0.000 0.000 0.000 | router 0.011 0.010 0.012 0.011 | passes 3.00 3.00 3.00 3.00
+step 200 99 ms | train byte (router chains) 1.865 2.099 2.077 2.860 | cand 0.000 0.000 0.000 0.000 | router 0.012 0.014 0.017 0.151 | passes 3.00 3.00 3.00 3.00
+step 300 99 ms | train byte (router chains) 2.079 1.992 2.217 2.114 | cand 0.000 0.000 0.000 0.000 | router 0.019 0.029 0.055 0.099 | passes 3.00 3.00 3.00 3.00
+step 400 98 ms | train byte (router chains) 2.235 2.253 2.088 2.335 | cand 0.000 0.000 0.000 0.000 | router 0.028 0.050 0.060 0.054 | passes 3.00 3.00 3.00 3.00
+step 500 98 ms | train byte (router chains) 2.360 2.357 2.130 2.294 | cand 0.000 0.000 0.000 0.000 | router 0.059 0.041 0.049 0.109 | passes 3.00 3.00 3.00 3.00
+step 600 94 ms | train byte (router chains) 2.077 2.551 2.001 2.113 | cand 0.000 0.000 0.000 0.000 | router 0.097 0.057 0.056 0.101 | passes 3.00 3.00 3.00 3.00
+step 700 95 ms | train byte (router chains) 2.440 2.467 2.082 2.056 | cand 0.000 0.000 0.000 0.000 | router 0.092 0.076 0.038 0.107 | passes 3.00 3.00 3.00 3.00
+step 800 95 ms | train byte (router chains) 1.860 2.150 2.040 2.229 | cand 0.000 0.000 0.000 0.000 | router 0.065 0.080 0.040 0.099 | passes 3.00 3.00 3.00 3.00
+step 900 95 ms | train byte (router chains) 1.747 2.127 2.061 2.053 | cand 0.000 0.000 0.000 0.000 | router 0.064 0.067 0.056 0.085 | passes 3.00 3.00 3.00 3.00
+step 1000 95 ms | train byte (router chains) 2.038 2.272 2.017 2.007 | cand 0.000 0.000 0.000 0.000 | router 0.061 0.063 0.049 0.090 | passes 3.00 3.00 3.00 3.00
+step 1100 95 ms | train byte (router chains) 1.920 2.305 2.112 2.050 | cand 0.000 0.000 0.000 0.000 | router 0.045 0.083 0.049 0.088 | passes 3.00 3.00 3.00 3.00
+step 1200 95 ms | train byte (router chains) 1.700 2.094 2.062 1.954 | cand 0.000 0.000 0.000 0.000 | router 0.064 0.066 0.051 0.071 | passes 3.00 3.00 3.00 3.00
+step 1300 95 ms | train byte (router chains) 1.696 2.133 2.067 1.972 | cand 0.000 0.000 0.000 0.000 | router 0.069 0.095 0.055 0.077 | passes 3.00 3.00 3.00 3.00
+step 1400 95 ms | train byte (router chains) 1.638 2.072 2.113 2.136 | cand 0.000 0.000 0.000 0.000 | router 0.067 0.088 0.072 0.060 | passes 3.00 3.00 3.00 3.00
+step 1500 95 ms | train byte (router chains) 1.573 2.067 2.077 2.032 | cand 0.000 0.000 0.000 0.000 | router 0.067 0.083 0.109 0.062 | passes 3.00 3.00 3.00 3.00
+step 1600 96 ms | train byte (router chains) 1.558 1.997 2.061 1.958 | cand 0.000 0.000 0.000 0.000 | router 0.087 0.093 0.066 0.082 | passes 3.00 3.00 3.00 3.00
+step 1700 95 ms | train byte (router chains) 1.508 1.890 2.029 1.875 | cand 0.000 0.000 0.000 0.000 | router 0.084 0.092 0.097 0.062 | passes 3.00 3.00 3.00 3.00
+step 1800 96 ms | train byte (router chains) 1.464 1.997 2.125 1.906 | cand 0.000 0.000 0.000 0.000 | router 0.104 0.092 0.061 0.059 | passes 3.00 3.00 3.00 3.00
+step 1900 95 ms | train byte (router chains) 1.493 2.247 1.920 2.463 | cand 0.000 0.000 0.000 0.000 | router 0.104 0.161 0.127 0.050 | passes 3.00 3.00 3.00 3.00
+step 2000 96 ms | train byte (router chains) 1.382 1.940 1.909 1.996 | cand 0.000 0.000 0.000 0.000 | router 0.107 0.154 0.108 0.050 | passes 3.00 3.00 3.00 3.00
+eval step 2000 model 0 val 1.3528 passes 3.00 used 4/18 (>0.1%: 4)
+eval step 2000 model 1 val 1.8877 passes 3.00 used 2/18 (>0.1%: 2)
+eval step 2000 model 2 val 1.8895 passes 3.00 used 6/18 (>0.1%: 3)
+eval step 2000 model 3 val 1.9476 passes 3.00 used 5/18 (>0.1%: 5)
+eval took 27.3s over 256 windows
+step 2100 96 ms | train byte (router chains) 1.387 1.855 1.831 1.929 | cand 0.000 0.000 0.000 0.000 | router 0.106 0.175 0.134 0.048 | passes 3.00 3.00 3.00 3.00
+step 2200 89 ms | train byte (router chains) 1.383 1.718 1.815 1.851 | cand 0.000 0.000 0.000 0.000 | router 0.106 0.179 0.128 0.063 | passes 3.00 3.00 3.00 3.00
+step 2300 68 ms | train byte (router chains) 1.421 1.676 1.955 1.805 | cand 0.000 0.000 0.000 0.000 | router 0.106 0.180 0.089 0.072 | passes 3.00 3.00 3.00 3.00
+step 2400 69 ms | train byte (router chains) 1.318 1.632 1.865 2.374 | cand 0.000 0.000 0.000 0.000 | router 0.106 0.180 0.074 0.070 | passes 3.00 3.00 3.00 3.00
+step 2500 68 ms | train byte (router chains) 1.351 1.641 1.893 1.820 | cand 0.000 0.000 0.000 0.000 | router 0.106 0.180 0.075 0.076 | passes 3.00 3.00 3.00 3.00
+step 2600 79 ms | train byte (router chains) 1.401 1.580 1.853 1.714 | cand 0.000 0.000 0.000 0.000 | router 0.106 0.179 0.086 0.080 | passes 3.00 3.00 3.00 3.00
+step 2700 96 ms | train byte (router chains) 1.330 1.588 1.794 1.671 | cand 0.000 0.000 0.000 0.000 | router 0.106 0.179 0.086 0.096 | passes 3.00 3.00 3.00 3.00
+step 2800 96 ms | train byte (router chains) 1.320 1.511 1.761 1.580 | cand 0.000 0.000 0.000 0.000 | router 0.106 0.179 0.075 0.100 | passes 3.00 3.00 3.00 3.00
+step 2900 96 ms | train byte (router chains) 1.304 1.511 1.722 1.545 | cand 0.000 0.000 0.000 0.000 | router 0.106 0.178 0.078 0.097 | passes 3.00 3.00 3.00 3.00
+step 3000 96 ms | train byte (router chains) 1.298 1.468 1.710 1.556 | cand 0.000 0.000 0.000 0.000 | router 0.106 0.177 0.084 0.095 | passes 3.00 3.00 3.00 3.00
+step 3100 96 ms | train byte (router chains) 1.298 1.480 1.764 1.527 | cand 0.000 0.000 0.000 0.000 | router 0.106 0.175 0.081 0.094 | passes 3.00 3.00 3.00 3.00
+step 3200 96 ms | train byte (router chains) 1.353 1.704 1.824 1.532 | cand 0.000 0.000 0.000 0.000 | router 0.105 0.123 0.101 0.094 | passes 3.00 3.00 3.00 3.00
+step 3300 96 ms | train byte (router chains) 1.330 1.584 1.768 1.549 | cand 0.000 0.000 0.000 0.000 | router 0.105 0.122 0.091 0.091 | passes 3.00 3.00 3.00 3.00
+step 3400 96 ms | train byte (router chains) 1.258 1.525 1.708 1.519 | cand 0.000 0.000 0.000 0.000 | router 0.106 0.124 0.094 0.088 | passes 3.00 3.00 3.00 3.00
+step 3500 96 ms | train byte (router chains) 1.289 1.480 1.715 1.559 | cand 0.000 0.000 0.000 0.000 | router 0.105 0.123 0.095 0.084 | passes 3.00 3.00 3.00 3.00
+step 3600 95 ms | train byte (router chains) 1.300 1.542 1.721 1.635 | cand 0.000 0.000 0.000 0.000 | router 0.106 0.126 0.098 0.085 | passes 3.00 3.00 3.00 3.00
+step 3700 95 ms | train byte (router chains) 1.285 1.546 1.705 1.643 | cand 0.000 0.000 0.000 0.000 | router 0.106 0.135 0.094 0.088 | passes 3.00 3.00 3.00 3.00
+step 3800 95 ms | train byte (router chains) 1.292 1.468 1.715 1.620 | cand 0.000 0.000 0.000 0.000 | router 0.106 0.145 0.091 0.084 | passes 3.00 3.00 3.00 3.00
+step 3900 96 ms | train byte (router chains) 1.350 1.530 1.755 1.674 | cand 0.000 0.000 0.000 0.000 | router 0.106 0.141 0.087 0.086 | passes 3.00 3.00 3.00 3.00
+step 4000 95 ms | train byte (router chains) 1.293 1.520 1.678 1.700 | cand 0.000 0.000 0.000 0.000 | router 0.106 0.145 0.087 0.091 | passes 3.00 3.00 3.00 3.00
+final step 4000 model 0 val 1.2406 passes 3.00 used 4/18 (>0.1%: 3)
+final step 4000 model 1 val 1.4716 passes 3.00 used 4/18 (>0.1%: 3)
+final step 4000 model 2 val 1.6597 passes 3.00 used 9/18 (>0.1%: 4)
+final step 4000 model 3 val 1.6578 passes 3.00 used 6/18 (>0.1%: 6)
+final took 168.5s over 2048 windows
+final-ema0.999 step 4000 model 0 val 1.2414 passes 3.00 used 3/18 (>0.1%: 3)
+final-ema0.999 step 4000 model 1 val 1.5316 passes 3.00 used 5/18 (>0.1%: 3)
+final-ema0.999 step 4000 model 2 val 1.6647 passes 3.00 used 8/18 (>0.1%: 3)
+final-ema0.999 step 4000 model 3 val 1.5269 passes 3.00 used 6/18 (>0.1%: 5)
+final-ema0.999 took 134.3s over 2048 windows
+final-ema0.9999 step 4000 model 0 val 1.2414 passes 3.00 used 3/18 (>0.1%: 3)
+final-ema0.9999 step 4000 model 1 val 1.5316 passes 3.00 used 5/18 (>0.1%: 3)
+final-ema0.9999 step 4000 model 2 val 1.6647 passes 3.00 used 8/18 (>0.1%: 3)
+final-ema0.9999 step 4000 model 3 val 1.5269 passes 3.00 used 6/18 (>0.1%: 5)
+final-ema0.9999 took 134.2s over 2048 windows
+RESULTS [{"model": 0, "name": "two readers, SiLU gate skip, MLP 1/2 after reader 1, softmax-weighted routing (balancing 0.01), no stop, expert hidden 32, expert weights sum to 1, fractional positions, lr 0.005, k 4, passes 3, margin 0.02, seed 0", "step": 4000, "val_nats_per_byte": 1.24056, "mean_passes": 3.0, "experts_used": 4, "experts_over_0.1pct": 3, "frozen_nonfinite": false, "val_ema0.999": 1.24144, "val_ema0.9999": 1.24144, "mean_gate_on_noise": 0.8847}, {"model": 1, "name": "two readers, SiLU gate skip, MLP 1/2 after reader 1, softmax-weighted routing (balancing 0.01), no stop, expert hidden 32, expert weights sum to 1, fractional positions, lr 0.005, k 4, passes 3, margin 0.02, seed 1", "step": 4000, "val_nats_per_byte": 1.47157, "mean_passes": 3.0, "experts_used": 4, "experts_over_0.1pct": 3, "frozen_nonfinite": false, "val_ema0.999": 1.53156, "val_ema0.9999": 1.53156, "mean_gate_on_noise": 0.9421}, {"model": 2, "name": "two readers, SiLU gate skip, MLP 1/2 after reader 1, softmax-weighted routing (balancing 0.01), no stop, expert hidden 32, expert weights sum to 1, fractional positions, lr 0.01, k 4, passes 3, margin 0.02, seed 0", "step": 4000, "val_nats_per_byte": 1.65975, "mean_passes": 3.0, "experts_used": 9, "experts_over_0.1pct": 4, "frozen_nonfinite": false, "val_ema0.999": 1.66467, "val_ema0.9999": 1.66467, "mean_gate_on_noise": 0.749}, {"model": 3, "name": "two readers, SiLU gate skip, MLP 1/2 after reader 1, softmax-weighted routing (balancing 0.01), no stop, expert hidden 32, expert weights sum to 1, fractional positions, lr 0.01, k 4, passes 3, margin 0.02, seed 1", "step": 4000, "val_nats_per_byte": 1.6578, "mean_passes": 3.0, "experts_used": 6, "experts_over_0.1pct": 6, "frozen_nonfinite": false, "val_ema0.999": 1.52685, "val_ema0.9999": 1.52685, "mean_gate_on_noise": 0.8022}]
+steady 93.2 ms/step over 3950 steps
+peak memory 2.45 GB
+
+done: te_loop_h32_full 4 models, best val 1.2406

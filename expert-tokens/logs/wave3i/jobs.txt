@@ -1,0 +1,7 @@
+te_abc_h16|--reader R2 --skip K3 --core post --seed-streams seed --frac-pos --mode soft --no-stop --core-attn --ctx-slots --final-attn --exp-h 16 --models "0.005,0,4,3,0.02;0.005,1,4,3,0.02;0.01,0,4,3,0.02;0.01,1,4,3,0.02"
+te_abc_h32|--reader R2 --skip K3 --core post --seed-streams seed --frac-pos --mode soft --no-stop --core-attn --ctx-slots --final-attn --exp-h 32 --models "0.005,0,4,3,0.02;0.005,1,4,3,0.02;0.01,0,4,3,0.02;0.01,1,4,3,0.02"
+te_abc_large16_top2|--reader R2 --skip K3 --core post --seed-streams seed --frac-pos --mode soft --no-stop --core-attn --ctx-slots --final-attn --experts 16 --exp-h 540 --top 2 --weight full --models "0.005,0,4,1,0.02;0.005,1,4,1,0.02;0.01,0,4,1,0.02;0.01,1,4,1,0.02"
+te_abc_zero_p1|--reader R2 --skip K3 --core post --seed-streams seed --frac-pos --mode soft --no-stop --core-attn --ctx-slots --final-attn --zero-experts --models "0.005,0,4,1,0.02;0.005,1,4,1,0.02;0.01,0,4,1,0.02;0.01,1,4,1,0.02"
+te_large16_top2_r2|--reader R2 --skip K3 --core post --seed-streams seed --frac-pos --mode soft --no-stop --experts 16 --exp-h 540 --top 2 --weight full --models "0.005,0,4,1,0.02;0.005,1,4,1,0.02;0.01,0,4,1,0.02;0.01,1,4,1,0.02"
+te_dense_dev153k|--arch dense --dense-layers 5 --dense-mlp 56 --seed-streams seed --models "0.005,0,4,3,0.02;0.005,1,4,3,0.02;0.01,0,4,3,0.02;0.01,1,4,3,0.02"
+te_dense_dev187k|--arch dense --dense-layers 5 --dense-mlp 92 --seed-streams seed --models "0.005,0,4,3,0.02;0.005,1,4,3,0.02;0.01,0,4,3,0.02;0.01,1,4,3,0.02"

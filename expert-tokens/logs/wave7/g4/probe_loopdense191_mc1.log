@@ -1,0 +1,28 @@
+config ChainCfg(V=16384 d=64 layers=4 mlp=160 dense loop MLP 191 passes 4..32 window=8 ragged_every=4 bal=0.01/8 W=1024 | device 1,243,520 fetched/pass 0 size at 4 passes 1,243,520, at 32 1,243,520, bank 0)  params per model 1,243,520  models 2
+model 0: dense 4 layers, MLP 160, last layer MLP 191, passes 4..32, exits uniform, gradient through last 8 passes, ragged every 4, lr 0.06, seed 0
+model 1: dense 4 layers, MLP 160, last layer MLP 191, passes 4..32, exits uniform, gradient through last 8 passes, ragged every 4, lr 0.06, seed 1
+/content/te7/te_train.py:499: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  train = torch.from_numpy(np.load(f"{a.data}/{unit}_train.npy",
+data: train 3,000,000,000 bytes, val 4,615,962 bytes
+step 1 0 ms | train byte (router chains) 10.191 10.167 | cand 0.000 0.000 | router 0.000 0.000 | passes 0.00 0.00 | T 17.5
+step 10 0 ms | train byte (router chains) 9.248 9.289 | cand 0.000 0.000 | router 0.000 0.000 | passes 0.00 0.00 | T 18.0
+step 20 1363 ms | train byte (router chains) 8.145 8.163 | cand 0.000 0.000 | router 0.000 0.000 | passes 0.00 0.00 | T 18.2
+saved stable checkpoint /content/probe/loopdense191.pt.stable25.part
+step 30 1367 ms | train byte (router chains) 7.509 7.539 | cand 0.000 0.000 | router 0.000 0.000 | passes 0.00 0.00 | T 18.1
+final step 30 model 0 val 7.4261 bpb 2.6601 passes 0.00 used 0/0 (>0.1%: 0) | after passes 4:2.6484 8:2.6460 16:2.6511 32:2.6601
+final step 30 model 1 val 7.4733 bpb 2.6770 passes 0.00 used 0/0 (>0.1%: 0) | after passes 4:2.6645 8:2.6646 16:2.6698 32:2.6770
+final took 0.1s over 16 windows
+final-ema0.999 step 30 model 0 val 7.4685 bpb 2.6753 passes 0.00 used 0/0 (>0.1%: 0) | after passes 4:2.6642 8:2.6629 16:2.6677 32:2.6753
+final-ema0.999 step 30 model 1 val 7.5047 bpb 2.6883 passes 0.00 used 0/0 (>0.1%: 0) | after passes 4:2.6791 8:2.6776 16:2.6819 32:2.6883
+final-ema0.999 took 0.1s over 16 windows
+select step 30 model 0 val 7.4443 bpb 2.3380 passes 0.00 used 0/0 (>0.1%: 0) | after passes 4:2.3289 8:2.3269 16:2.3308 32:2.3380
+select step 30 model 1 val 7.4709 bpb 2.3464 passes 0.00 used 0/0 (>0.1%: 0) | after passes 4:2.3388 8:2.3377 16:2.3411 32:2.3464
+select took 0.1s over 16 windows
+select_ema0.999 step 30 model 0 val 7.4870 bpb 2.3514 passes 0.00 used 0/0 (>0.1%: 0) | after passes 4:2.3443 8:2.3423 16:2.3456 32:2.3514
+select_ema0.999 step 30 model 1 val 7.5074 bpb 2.3578 passes 0.00 used 0/0 (>0.1%: 0) | after passes 4:2.3526 8:2.3503 16:2.3531 32:2.3578
+select_ema0.999 took 0.1s over 16 windows
+RESULTS [{"model": 0, "name": "dense 4 layers, MLP 160, last layer MLP 191, passes 4..32, exits uniform, gradient through last 8 passes, ragged every 4, lr 0.06, seed 0", "step": 30, "val_nats_per_byte": 7.42609, "mean_passes": 0.0, "experts_used": 0, "experts_over_0.1pct": 0, "frozen_nonfinite": false, "val_bits_per_byte": 2.66009, "val_at_passes": {"4": 2.64835, "8": 2.64604, "16": 2.65111, "32": 2.66009}, "val_ema0.999": 7.46852, "val_bits_per_byte_ema0.999": 2.67529, "val_at_passes_ema0.999": {"4": 2.66421, "8": 2.66289, "16": 2.66771, "32": 2.67529}, "select": 7.44434, "select_val_bits_per_byte": 2.33803, "select_val_at_passes": {"4": 2.32891, "8": 2.3269, "16": 2.33084, "32": 2.33803}, "select_ema0.999": 7.48702, "select_ema0.999_val_bits_per_byte": 2.35144, "select_ema0.999_val_at_passes": {"4": 2.34435, "8": 2.34233, "16": 2.34561, "32": 2.35144}, "mean_gate_on_noise": 1.0}, {"model": 1, "name": "dense 4 layers, MLP 160, last layer MLP 191, passes 4..32, exits uniform, gradient through last 8 passes, ragged every 4, lr 0.06, seed 1", "step": 30, "val_nats_per_byte": 7.47333, "mean_passes": 0.0, "experts_used": 0, "experts_over_0.1pct": 0, "frozen_nonfinite": false, "val_bits_per_byte": 2.67701, "val_at_passes": {"4": 2.66448, "8": 2.66455, "16": 2.66981, "32": 2.67701}, "val_ema0.999": 7.50471, "val_bits_per_byte_ema0.999": 2.68825, "val_at_passes_ema0.999": {"4": 2.67915, "8": 2.67762, "16": 2.68189, "32": 2.68825}, "select": 7.47093, "select_val_bits_per_byte": 2.34638, "select_val_at_passes": {"4": 2.33878, "8": 2.33771, "16": 2.3411, "32": 2.34638}, "select_ema0.999": 7.50741, "select_ema0.999_val_bits_per_byte": 2.35784, "select_ema0.999_val_at_passes": {"4": 2.35263, "8": 2.3503, "16": 2.35308, "32": 2.35784}, "mean_gate_on_noise": 1.0}]
+steady 1365.1 ms/step over 20 steps
+peak memory 3.92 GB
+
+done: loopdense191 2 models, best val 7.4261

@@ -1,0 +1,15 @@
+weights: fp32 from /content/drive/MyDrive/te7/design_512k.pt.final.part
+config ChainCfg(V=16384 d=64 layers=4 mlp=160 experts C=512x512 heads=4 k=1 h_exp=2 dk=16 topn=8 pointers=False keys_server=True repeat_penalty=1.0 decay=0.5 passes 12..32 window=0 ragged_every=4 bal=0.01/8 W=1024 | device 1,210,952 fetched/pass 1,536 size at 12 passes 1,229,384, at 32 1,260,104, bank 100,663,296)
+per pass done 32s
+model 0 bpb after pass 1:1.6555 2:1.5947 3:1.5547 4:1.5272 5:1.5080 6:1.4940 7:1.4837 8:1.4761 9:1.4704 10:1.4660 11:1.4627 12:1.4601 13:1.4582 14:1.4566 15:1.4555 16:1.4546 17:1.4539 18:1.4535 19:1.4531 20:1.4529 21:1.4528 22:1.4527 23:1.4528 24:1.4529 25:1.4531 26:1.4533 27:1.4536 28:1.4539 29:1.4543 30:1.4547 31:1.4551 32:1.4556
+threshold 0.0: bpb 1.4601 | passes 12.00
+threshold 0.2: bpb 1.4574 | passes 21.95
+threshold 0.3: bpb 1.4565 | passes 25.35
+threshold 0.4: bpb 1.4561 | passes 27.40
+threshold 0.5: bpb 1.4559 | passes 28.66
+threshold 0.6: bpb 1.4558 | passes 29.50
+threshold 0.7: bpb 1.4557 | passes 30.11
+threshold 0.8: bpb 1.4557 | passes 30.62
+threshold 0.9: bpb 1.4557 | passes 31.13
+threshold 1.01: bpb 1.4556 | passes 32.00
+saved /content/drive/MyDrive/te7/evals_design_512k.json (311s)

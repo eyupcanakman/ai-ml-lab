@@ -1,0 +1,83 @@
+config ChainCfg(V=16384 d=64 layers=4 mlp=160 experts C=512x512 heads=4 k=1 h_exp=2 dk=16 topn=8 pointers=True keys_server=True passes 4..32 window=8 ragged_every=4 bal=0.01/8 W=1024 | device 1,211,080 fetched/pass 1,792 size at 4 passes 1,218,248, at 32 1,268,424, bank 117,440,512)  params per model 118,659,784  models 2
+model 0: chained tiny remote experts 4 layers, MLP 160, last layer looped (passes 4..32): bank 512x512=262,144, 4 heads x 1 picks per pass, hidden 2, pointer rows, keys on server, exits uniform, gradient through last 8 passes, ragged every 4, sparse bank updates, lr 0.03, seed 0
+model 1: chained tiny remote experts 4 layers, MLP 160, last layer looped (passes 4..32): bank 512x512=262,144, 4 heads x 1 picks per pass, hidden 2, pointer rows, keys on server, exits uniform, gradient through last 8 passes, ragged every 4, sparse bank updates, lr 0.03, seed 1
+/tmp/new/te_train.py:417: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  train = torch.from_numpy(np.load(f"{a.data}/{unit}_train.npy",
+data: train 30,000,000 bytes, val 1,100,000 bytes
+step 1 21640 ms | train byte (router chains) 10.201 10.203 | cand 0.000 0.000 | router 0.020 0.020 | passes 0.00 0.00 | T 17.5
+step 2 21900 ms | train byte (router chains) 10.203 10.203 | cand 0.000 0.000 | router 0.020 0.020 | passes 0.00 0.00 | T 17.9
+step 3 21901 ms | train byte (router chains) 10.202 10.200 | cand 0.000 0.000 | router 0.020 0.020 | passes 0.00 0.00 | T 18.5
+step 4 21302 ms | train byte (router chains) 10.202 10.199 | cand 0.000 0.000 | router 0.020 0.020 | passes 0.00 0.00 | T 18.0
+/usr/local/lib/python3.13/dist-packages/torch/profiler/profiler.py:224: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.
+  _warn_once(
+step 5 21946 ms | train byte (router chains) 10.198 10.196 | cand 0.000 0.000 | router 0.020 0.020 | passes 0.00 0.00 | T 17.8
+step 6 21804 ms | train byte (router chains) 10.194 10.193 | cand 0.000 0.000 | router 0.020 0.020 | passes 0.00 0.00 | T 17.6
+saved stable checkpoint /tmp/runs/prof.pt.stable6.part
+step 7 36916 ms | train byte (router chains) 10.189 10.184 | cand 0.000 0.000 | router 0.020 0.021 | passes 0.00 0.00 | T 18.1
+PROFILE steps 4..6 sorted by self_cuda_time_total
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                    Command Buffer Full        41.42%       33.154s        41.42%       33.154s     831.259us       75.494s       112.59%       75.494s       1.893ms         39884  
+                                              aten::bmm         0.98%     784.902ms         6.47%        5.183s     174.631us       18.305s        27.30%       22.808s     768.454us         29680  
+                                             aten::topk         0.21%     169.183ms         4.49%        3.596s       1.400ms       16.652s        24.83%       90.219s      35.132ms          2568  
+                                            aten::copy_         0.90%     723.907ms        17.17%       13.741s     165.536us        8.047s        12.00%        8.523s     102.673us         83008  
+void magma_sgemmEx_kernel<float, __nv_bfloat16, __nv...         0.00%       0.000us         0.00%       0.000us       0.000us        5.791s         8.64%        5.791s       1.586ms          3652  
+void at::native::mbtopk::computeBlockwiseWithinKCoun...         0.00%       0.000us         0.00%       0.000us       0.000us        4.410s         6.58%        4.410s       1.288ms          3424  
+                                             aten::add_         0.23%     183.690ms         3.15%        2.522s     122.612us        4.397s         6.56%        4.536s     220.475us         20572  
+void at::native::mbtopk::computeBlockDigitCounts<c10...         0.00%       0.000us         0.00%       0.000us       0.000us        4.352s         6.49%        4.352s       1.271ms          3424  
+void at::native::elementwise_kernel<128, 2, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us        4.074s         6.08%        4.074s       1.163ms          3504  
+                                              aten::mul         1.33%        1.065s         8.67%        6.941s      89.129us        3.987s         5.95%        4.039s      51.861us         77880  
+void at::native::mbtopk::gatherTopK<c10::BFloat16, u...         0.00%       0.000us         0.00%       0.000us       0.000us        3.299s         4.92%        3.299s       1.927ms          1712  
+void magma_sgemmEx_kernel<float, __nv_bfloat16, __nv...         0.00%       0.000us         0.00%       0.000us       0.000us        2.909s         4.34%        2.909s     532.758us          5460  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us        2.623s         3.91%        2.623s      87.701us         29908  
+                                         aten::_softmax         0.03%      24.155ms         0.10%      80.750ms      46.730us        2.565s         3.83%        2.607s       1.509ms          1728  
+void (anonymous namespace)::softmax_warp_forward<flo...         0.00%       0.000us         0.00%       0.000us       0.000us        2.458s         3.67%        2.458s       2.458ms          1000  
+at::native::mbtopk::computeDigitCumSum(short*, unsig...         0.00%       0.000us         0.00%       0.000us       0.000us        2.336s         3.48%        2.336s     682.132us          3424  
+                       Memcpy DtoH (Device -> Pageable)         0.00%       0.000us         0.00%       0.000us       0.000us        2.276s         3.39%        2.276s      11.852ms           192  
+                                            aten::where         0.06%      45.504ms         0.34%     274.360ms      70.151us        2.250s         3.36%        2.624s     670.910us          3911  
+void at::native::elementwise_kernel<128, 2, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us        2.249s         3.35%        2.249s     887.331us          2535  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us        2.161s         3.22%        2.161s     132.192us         16349  
+                                   volta_sgemm_64x64_nn         0.00%       0.000us         0.00%       0.000us       0.000us        2.149s         3.20%        2.149s       2.149ms          1000  
+                           aten::_softmax_backward_data         0.03%      20.038ms         0.16%     124.094ms     100.400us        1.881s         2.81%        3.722s       3.011ms          1236  
+void (anonymous namespace)::softmax_warp_backward<fl...         0.00%       0.000us         0.00%       0.000us       0.000us        1.726s         2.57%        1.726s       3.398ms           508  
+void at::native::unrolled_elementwise_kernel<at::nat...         0.00%       0.000us         0.00%       0.000us       0.000us        1.483s         2.21%        1.483s      74.191us         19993  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us        1.454s         2.17%        1.454s      60.937us         23856  
+void at::native::elementwise_kernel<128, 2, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us        1.382s         2.06%        1.382s      37.097us         37246  
+                                  volta_sgemm_128x64_nn         0.00%       0.000us         0.00%       0.000us       0.000us        1.276s         1.90%        1.276s       1.276ms          1000  
+                                         aten::isneginf         0.01%      10.967ms         0.03%      26.938ms      26.938us        1.249s         1.86%        1.302s       1.302ms          1000  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us        1.249s         1.86%        1.249s       1.249ms          1000  
+void magma_sgemmEx_kernel<float, __nv_bfloat16, __nv...         0.00%       0.000us         0.00%       0.000us       0.000us        1.249s         1.86%        1.249s     204.278us          6112  
+                                   volta_sgemm_64x64_tn         0.00%       0.000us         0.00%       0.000us       0.000us        1.040s         1.55%        1.040s       2.047ms           508  
+void at::native::sbtopk::gatherTopK<c10::BFloat16, u...         0.00%       0.000us         0.00%       0.000us       0.000us        1.024s         1.53%        1.024s       1.196ms           856  
+void gemmk1_kernel<int, float, 256, 5, false, false,...         0.00%       0.000us         0.00%       0.000us       0.000us     978.714ms         1.46%     978.714ms     582.568us          1680  
+                                            aten::index         0.18%     145.732ms        14.79%       11.838s       2.530ms     929.882ms         1.39%        1.019s     217.655us          4680  
+                                              aten::sub         0.04%      35.533ms         0.35%     283.042ms     122.848us     916.178ms         1.37%     928.497ms     402.994us          2304  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us     864.623ms         1.29%     864.623ms       4.503ms           192  
+void at::native::vectorized_gather_kernel<16, long>(...         0.00%       0.000us         0.00%       0.000us       0.000us     852.442ms         1.27%     852.442ms     492.741us          1730  
+                                   volta_sgemm_64x64_nt         0.00%       0.000us         0.00%       0.000us       0.000us     759.433ms         1.13%     759.433ms       1.495ms           508  
+                                       aten::index_add_         0.00%       1.164ms         0.01%       5.002ms      75.781us     755.041ms         1.13%     775.242ms      11.746ms            66  
+void at::native::indexFuncLargeIndex<float, long, un...         0.00%       0.000us         0.00%       0.000us       0.000us     747.174ms         1.11%     747.174ms      13.837ms            54  
+void at::native::elementwise_kernel<128, 2, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us     746.218ms         1.11%     746.218ms      71.177us         10484  
+                                              aten::cat         0.09%      75.297ms         0.36%     284.685ms     120.937us     659.730ms         0.98%     672.807ms     285.814us          2354  
+void at::native::bitonicSortKVInPlace<2, -1, 16, 16,...         0.00%       0.000us         0.00%       0.000us       0.000us     656.574ms         0.98%     656.574ms     383.513us          1712  
+void at::native::elementwise_kernel<128, 4, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us     640.226ms         0.95%     640.226ms     149.585us          4280  
+                                  volta_sgemm_128x64_tn         0.00%       0.000us         0.00%       0.000us       0.000us     637.238ms         0.95%     637.238ms       1.254ms           508  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 80.051s
+Self CUDA time total: 67.052s
+
+step 8 22159 ms | train byte (router chains) 10.182 10.180 | cand 0.000 0.000 | router 0.020 0.021 | passes 0.00 0.00 | T 17.9
+Traceback (most recent call last):
+  File "/tmp/new/te_train.py", line 981, in <module>
+    main()
+    ~~~~^^
+  File "/tmp/new/te_train.py", line 881, in main
+    final = eval_report("final", a.final_eval_windows)
+  File "/tmp/new/te_train.py", line 603, in eval_report
+    vl, vp, cnt, bpb, ext = evaluate(nwin, params or p, data)
+                            ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/new/te_train.py", line 584, in evaluate
+    w = src[j[:, None] + torch.arange(a.W + 1, device=dev)].long()
+        ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+NotImplementedError: "index_cuda" not implemented for 'UInt16'

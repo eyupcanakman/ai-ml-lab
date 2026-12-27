@@ -1,0 +1,4 @@
+pk_E1M_dk16|--arch pk --tokens --model-chunk 1 --dense-layers 4 --dense-mlp 160 --pk-layers 1,3 --seed-streams seed --pk-C 1024,1024 --pk-dk 16 --expert-wd used --sparse-adam --models "0.015,0,4,1,0.02;0.015,1,4,1,0.02"
+pk_dense_h123|--arch pk --tokens --model-chunk 1 --dense-layers 4 --dense-mlp 160 --pk-layers 1,3 --seed-streams seed --pk-dense-h 123 --models "0.015,0,4,1,0.02;0.015,1,4,1,0.02"
+pk_E262K|--arch pk --tokens --model-chunk 1 --dense-layers 4 --dense-mlp 160 --pk-layers 1,3 --seed-streams seed --pk-C 512,512 --expert-wd used --sparse-adam --models "0.015,0,4,1,0.02;0.015,1,4,1,0.02"
+pk_dense_h144|--arch pk --tokens --model-chunk 1 --dense-layers 4 --dense-mlp 160 --pk-layers 1,3 --seed-streams seed --pk-dense-h 144 --models "0.015,0,4,1,0.02;0.015,1,4,1,0.02"

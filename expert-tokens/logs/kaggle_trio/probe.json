@@ -1,0 +1,17 @@
+{
+ "prep_s": 558,
+ "probe_exit": {
+  "pk_E16K": 1,
+  "pk_dense_h80": 0,
+  "pk_zero": 0
+ },
+ "steady_ms": {
+  "pk_zero": 1523.7,
+  "pk_E16K": null,
+  "pk_dense_h80": 1662.8
+ },
+ "proj_lane0_s": 4600000000,
+ "proj_lane1_s": 14658,
+ "left_s": 38721,
+ "go": false
+}
