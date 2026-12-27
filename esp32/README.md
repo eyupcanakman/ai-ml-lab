@@ -1,11 +1,11 @@
 # A 33.8M-parameter language model on a plain ESP32 at 29 tokens per second, with 222K on the chip and 33.5M of experts over WiFi
 
-A TinyStories model for the basic ESP32-WROOM-32 (no PSRAM, 4 MB flash).
-221,892 numbers run on the chip, and 33,554,432 more sit on a server on the same home WiFi as 262,144 one-unit experts.
-For every word piece the chip routes, sends one request for 256 experts, and folds their rows into its own math.
-The server only looks rows up.
+This is a TinyStories model for the basic ESP32-WROOM-32, a chip with 4 MB of flash and no PSRAM.
+It runs 221,892 numbers itself, while another 33,554,432 sit on a server on the same home WiFi as 262,144 one-unit experts.
 
-Write-up and the browser demo, one page: https://lab.eyupcanakman.com/esp32llm/
+For every word piece the chip routes, sends one request for 256 experts and folds their rows into its own math, and all the server does is look those rows up.
+
+The write-up and the browser demo share one page at https://lab.eyupcanakman.com/esp32llm/
 
 | Model, TinyStories val, window 128 | On the chip | Loss | Board int8 | Board fp32 |
 |---|---:|---:|---:|---:|
@@ -13,8 +13,9 @@ Write-up and the browser demo, one page: https://lab.eyupcanakman.com/esp32llm/
 | our dense model, twice the size | 557K | 1.116 | 15.75 tok/s | |
 | this model (4 expert layers x 64 per token, one request) | 222K | 0.845 | 29.05 tok/s | 18.12 tok/s |
 
-Loss is per word piece (512-piece vocabulary), all 72,839 validation windows.
-0.845 includes the board's number formats (the float model scores 0.835).
+Loss is per word piece from a 512-piece vocabulary, measured over all 72,839 validation windows.
+The 0.845 already includes the board's number formats (the float model scores 0.835).
+
 Board speeds are means of five alternating 256-token rounds, and every board run wrote exactly the reference tokens.
 
 ## Layout
@@ -22,14 +23,14 @@ Board speeds are means of five alternating 256-token rounds, and every board run
 | Path | What it is |
 |---|---|
 | `prep.py` | tokenizes TinyStories with the llama2.c 512-piece tokenizer into 50 shards (shard 0 = validation) |
-| `llama.py` | the model: llama2.c-style blocks plus `FetchFFN`, a product-key expert bank (cosine routing, learned temperature) |
+| `llama.py` | the model, built from llama2.c-style blocks plus `FetchFFN`, a product-key expert bank (cosine routing, learned temperature) |
 | `train.py` | training and evaluation (every design in the write-up is a set of its flags) |
 | `fw_ref.py` | NumPy reference of exactly what the firmware computes, one token at a time |
 | `fw_export.py` | writes the firmware's model file and the server's expert banks (int8 or fp32 weights, 4-bit rows) |
-| `rowsrv_lan.py` | the row server: TCP and UDP, returns stored rows, no arithmetic |
+| `rowsrv_lan.py` | the row server, which returns stored rows over TCP and UDP and does no arithmetic |
 | `firmware/` | ESP-IDF 5.5 project (`main/main.c`): int8 or fp32 inference, routing, UDP fetch with resend, profiling |
 | `wifitest/` | stores WiFi credentials in the board's NVS over serial and measures round trips |
-| `web_export.py`, `web/` | the browser demo: device file, banks, JS port (`web/site/esp32llm`), Node check against the reference. `WEB_OUT=dense.bin` exports the dense 557K rival for the side-by-side race |
+| `web_export.py`, `web/` | the browser demo, with device file, banks, JS port (`web/site/esp32llm`), Node check against the reference. `WEB_OUT=dense.bin` exports the dense 557K rival for the side-by-side race |
 | `analyze_ckpt.py` | routing health of a checkpoint (expert use, gate sizes, key norms) |
 | `cloud/` | Colab and Kaggle launch, resume and watcher scripts used for every run |
 | `logs/` | training logs, eval lines and watcher logs of every run, plus a full board run in `logs/board/` |
@@ -45,10 +46,11 @@ FW_ROW_TOKENS=1 FW_ROWS4=1 FW_BANK4_DIR=banks FW_KEYS8=1 FW_KV_BF16=1 \
   FW_OUT=g1.bin python fw_export.py runs/g1/last.pt 256                  # firmware file + 4-bit banks
 ```
 
-For the firmware (ESP-IDF 5.5), set `SERVER_IP` in `firmware/main/main.c`, then `ESP_NET=1 ESP_NET_UDP=1 idf.py build flash`, write the model file at 0x110000, store WiFi credentials once with `wifitest`, and run `ROWBITS=4 BANKDIR=banks python rowsrv_lan.py` on the server.
-The board prints its tokens, a per-token profile and whether they match the reference.
+The firmware builds with ESP-IDF 5.5.
+Set `SERVER_IP` in `firmware/main/main.c`, then `ESP_NET=1 ESP_NET_UDP=1 idf.py build flash`, write the model file at 0x110000, store WiFi credentials once with `wifitest`, and run `ROWBITS=4 BANKDIR=banks python rowsrv_lan.py` on the server.
+Once it's running, the board prints its tokens with a per-token profile, and it also says whether they match the reference.
 
-Weights, firmware files and the 4-bit expert banks: https://huggingface.co/eyupcanakman/esp32-experts-33m
+You can download the weights, firmware files and 4-bit expert banks from https://huggingface.co/eyupcanakman/esp32-experts-33m
 
 ## What it ran on
 
@@ -64,9 +66,13 @@ Weights, firmware files and the 4-bit expert banks: https://huggingface.co/eyupc
 
 ## Credit
 
-stories260K, the 512-piece tokenizer and the training recipe come from Andrej Karpathy's llama2.c.
-TinyStories is by Ronen Eldan and Yuanzhi Li.
-Product-key memory is from Lample et al., 2019 (Large Memory Layers with Product Keys). One-unit experts picked by product keys are the PEER layer (Xu Owen He, 2024, "Mixture of A Million Experts").
-ESP32_LLM (JosephBiefed1) was the first plain-ESP32 baseline.
-The project was directed by Eyüp Can Akman, and the code and experiments were done with Claude Code, with Gemini as a second reviewer.
+stories260K, the 512-piece tokenizer and the training recipe come from Andrej Karpathy's llama2.c, and TinyStories itself is by Ronen Eldan and Yuanzhi Li.
+
+Product-key memory comes from Lample et al., 2019 (Large Memory Layers with Product Keys).
+Using those keys to pick one-unit experts is the PEER layer, which Xu Owen He described in 2024 in "Mixture of A Million Experts".
+The first plain-ESP32 baseline was ESP32_LLM by JosephBiefed1.
+
+Eyüp Can Akman directed the project.
+The code and experiments were done with Claude Code, and Gemini served as a second reviewer.
+
 MIT licence.

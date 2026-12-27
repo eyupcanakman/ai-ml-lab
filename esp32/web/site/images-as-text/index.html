@@ -15,19 +15,18 @@
   <a class="me" href="/">Eyüp Can Akman · Lab</a>
   <h1>A small chat model's loss on pictures written as text fell from 1.56 to 0.88, and its pictures stayed patches of color</h1>
   <p class="lede"><em>This project is paused.</em> I stopped work on it on June 23, 2026, before the training I had planned was done.</p>
-  <p class="lede">I took Qwen2.5-0.5B-Instruct, a chat model with about half a billion parameters (the numbers inside a model), and trained a small add-on to it so that a request like "Generate a 32x32 RGB image of: ship" is answered with a picture written out as text.</p>
-  <p class="lede">I scored it by its loss on pictures it had not trained on, where a lower loss means it gave higher probability to the next piece of real picture text.</p>
-  <p class="lede">The run that used a set of 5,000 pictures went from a loss of 1.559 to 0.880 after being shown 1,200 of them.</p>
+  <p class="lede">I took Qwen2.5-0.5B-Instruct, a chat model with about half a billion parameters (the numbers inside a model), and trained a small add-on to it. The hope was that a request like "Generate a 32x32 RGB image of: ship" would get back a picture written out as text.</p>
+  <p class="lede">My score was the loss on pictures it hadn't trained on, and a lower loss means it gave higher probability to the next piece of real picture text. On a set of 5,000 pictures, one run went from 1.559 to 0.880 after being shown 1,200 of them.</p>
 <p class="lede">Training then moved to a set of 50,000, where the first check read 0.838 on a different draw of test pictures. I still couldn't recognize any class in the June 23 sample pictures.</p>
   <p class="meta">April 8 to June 23, 2026 · <a href="https://github.com/eyupcanakman/ai-ml-lab/tree/main/images-as-text">Code and logs</a> · <a href="#path">How it went</a></p>
 </header>
 
 <main>
 <p><img src="ten_classes_june23.png" width="676" height="306" style="max-width:100%;height:auto" alt="Ten generated pictures labeled with their classes. Most are one or two flat color areas, and I cannot match any to its class."></p>
-<p>These are the last pictures, one per class, made on June 23 after the final training chunk. Each class has one sample, shown enlarged.</p>
+<p>I made these last pictures on June 23, after the final training chunk. There's one sample per class, shown enlarged.</p>
 <h2>How a picture becomes text</h2>
-<p>I used CIFAR-10, a public set of small photos in ten classes such as cat and ship. At 32 x 32 pixels, with a red, a green and a blue value in every pixel, a single photo comes to 3,072 numbers.</p>
-<p>Each value from 0 to 255 is rounded to one of 16 levels and written as one hex character, 0 to 9 and then a to f. A picture row is 96 characters and a picture is 32 rows.</p>
+<p>The photos come from CIFAR-10, a public set of small pictures in ten classes such as cat and ship. Each one is 32 x 32 pixels with a red, a green and a blue value in every pixel, which adds up to 3,072 numbers per photo.</p>
+<p>I round each value from 0 to 255 to one of 16 levels and write it as a single hex character (0 to 9, then a to f), so a picture row is 96 characters long and there are 32 rows.</p>
 <pre class="fig">photo 32 x 32 x 3  <b>-&gt;</b>  3,072 values, each 0..15  <b>-&gt;</b>  32 lines of text
 
 you    Generate a 32x32 RGB image of: ship
@@ -35,29 +34,28 @@ model  &lt;img&gt;
        9ab9ab8ab...     96 characters, the first row
        ...
        &lt;/img&gt;</pre>
-<p>Qwen reads this text in short pieces called tokens, each with its own ID number.</p>
-<p>On 500 pictures kept out of training, the whole picture answer, with its line breaks and the <code>&lt;img&gt;</code> lines around it, took 2,623 tokens on average, about 1.2 characters per token.</p>
-<p>The model learns by predicting each next token of real picture text. To generate, it predicts one token, appends it to its own output and repeats until it writes a marker that ends the answer. A short script then turns the hex characters back into pixels.</p>
+<p>Qwen reads this text in short pieces called tokens, each with its own ID number. On 500 pictures kept out of training, the whole picture answer, with its line breaks and the <code>&lt;img&gt;</code> lines around it, took 2,623 tokens on average, about 1.2 characters per token.</p>
+<p>The model learns by predicting each next token of real picture text. When it generates, it predicts one token, appends it to its own output and keeps going until it writes a marker that ends the answer, and then a short script turns the hex characters back into pixels.</p>
 
 <h3>The add-on that gets trained</h3>
-<p>Most of the parameters sit in matrices, which are grids that multiply an input list of numbers. LoRA (low-rank adaptation) freezes each chosen matrix W and adds a product of two thin matrices, B times A, beside it. Only A and B are trained, and together they are called an adapter.</p>
+<p>Most of the parameters sit in matrices, grids that multiply an input list of numbers. LoRA, short for low-rank adaptation, freezes each chosen matrix W and puts a product of two thin matrices, B times A, beside it. Training only touches A and B, which together are called an adapter.</p>
 <pre class="fig">            +--&gt; W  (frozen, 896 x 896) ------------+
 input (896)-+                                       +--&gt; sum
             +--&gt; A (16 x 896) --&gt; B (896 x 16) -----+
                  trained          trained, starts at zero</pre>
-<p>The drawing shows one 896 x 896 matrix, and other chosen matrices have other shapes. The number 16 in it is the rank, the width of the narrow middle. Because B starts at zero, the model before training behaves exactly like the original one. My runs used ranks 16, 32 and 64.</p>
+<p>The drawing has just one 896 x 896 matrix, and other chosen matrices have other shapes. The 16 is the rank, which is how wide the narrow middle is. B starts at zero, so before any training the model behaves exactly like the original one. My runs used ranks 16, 32 and 64.</p>
 
 <h2>The result</h2>
-<p>I didn't record the exact command for the June 23 pictures at the top, so I assume the script's default sampling settings. These are temperature 0.7, which favors likely tokens more strongly than the raw probabilities do, and top-p 0.95, which drops the least likely 5% of probability before picking.</p>
-<p>Two days earlier, after the 400-step run in the table below, the same script gave these. To my eye the June 23 set does not look any better.</p>
+<p>I didn't record the exact command for the June 23 pictures at the top, so I assume the script's default sampling settings. One is temperature 0.7, which favors likely tokens more strongly than the raw probabilities do. The other, top-p 0.95, drops the least likely 5% of probability before picking.</p>
+<p>Two days earlier, after the 400-step run in the table below, the same script gave the pictures that follow. To my eye the June 23 set doesn't look any better.</p>
 <p><img src="ten_classes_june21.png" width="676" height="306" style="max-width:100%;height:auto" alt="Ten generated pictures from June 21. Flat color areas, a white automobile, and a ship picture with horizontal stripes and a diagonal line."></p>
-<p>Gray areas at the end of some of these pictures may not come from the model. The script drops every character that is not hex, and if fewer than 3,072 remain it adds 8s (mid gray) at the end.</p>
+<p>Gray areas at the end of some of these pictures may not come from the model. The script drops every character that isn't hex, and if fewer than 3,072 remain it pads the end with 8s (mid gray).</p>
 <p>I didn't keep the printed character counts, so there's no way now to tell that filler from 8s the model wrote.</p>
 
 <h3>The training runs</h3>
-<p>The loss is the average of minus the natural logarithm of the probability the model gave to the correct next token. It is counted in nats, and lower is better.</p>
-<p>Validation means it is measured on pictures kept out of training. Training takes a few pictures, nudges the trained numbers once, and repeats. That group of pictures is a batch, and I call each of those updates a step.</p>
-<p>Attention mixes each token with earlier ones. The MLP (multi-layer perceptron) is the small network that follows attention in each of the 24 layers.</p>
+<p>For the loss, I take the natural logarithm of the probability the model gave to the correct next token, flip its sign and average. It's counted in nats, and lower is better.</p>
+<p>A validation loss is one measured on pictures kept out of training. Training itself takes a few pictures, called a batch, nudges the trained numbers once and repeats, and I call each of those updates a step.</p>
+<p>The table also mentions attention, which mixes each token with earlier ones, and the MLP (multi-layer perceptron), the small network that follows attention in each of the 24 layers.</p>
 <div class="tw"><table>
   <thead><tr><th>Run</th><th class="n">Trained parameters</th><th class="n">Peak memory</th><th class="n">Validation loss</th></tr></thead>
   <tbody>
@@ -67,14 +65,13 @@ input (896)-+                                       +--&gt; sum
     <tr><td>Jun 21, same adapter continued on 50,000 pictures, 5 per step, 300 steps</td><td class="n">8.8M</td><td class="n">21.9 GB</td><td class="n">0.838 at the start, later values not kept</td></tr>
   </tbody>
 </table></div>
-<p class="note">For each loss in this table the trainer used 25 batches, which is 25 to 200 pictures depending on the batch size.</p>
-<p class="note">It drew them at random from 500 validation pictures, so two losses, even within one run, are usually measured on different pictures. The lowest value, 0.886, is the best of 11 such checks, so I read little into small differences.</p>
-<p class="note">Each run had one random seed, which is the starting value for its random choices.</p>
-<p class="note">The 400-step run has no recorded loss after step 300. The next number I have is 0.838, which came after its last 100 steps and was scored on 125 pictures instead of 100.</p>
+<p class="note">For each loss in this table the trainer used 25 batches, which is 25 to 200 pictures depending on the batch size. It drew them at random from 500 validation pictures, so two losses, even within one run, are usually measured on different pictures.</p>
+<p class="note">The lowest value, 0.886, is the best of 11 such checks, and I read little into small differences. Each run had one random seed, the starting value for its random choices.</p>
+<p class="note">I have no recorded loss for the 400-step run after step 300. The next number is 0.838, which came after its last 100 steps and was scored on 125 pictures instead of 100.</p>
 
 <h3>A yardstick for the loss</h3>
-<p>To judge a loss of 0.880, while writing this page I built a table that uses no neural network at all and only counts which token followed which characters in 5,000 training pictures, and scored it on the 500 validation pictures.</p>
-<p>Where the earlier characters were rare in training, the table leans on how common each token is.</p>
+<p>To judge a loss of 0.880, I built a yardstick while writing this page. It's a table with no neural network in it that only counts which token followed which characters in 5,000 training pictures, and I scored it on the 500 validation pictures.</p>
+<p>When the earlier characters were rare in training, the table leans on how common each token is.</p>
 <div class="tw"><table>
   <thead><tr><th>Predictor</th><th class="n">Loss, nats per token</th></tr></thead>
   <tbody>
@@ -85,15 +82,14 @@ input (896)-+                                       +--&gt; sum
     <tr class="hi"><td>Qwen with the rank 16 adapter, June 21</td><td class="n">0.880</td></tr>
   </tbody>
 </table></div>
-<p class="note">The model rows come from the validation batches in the training logs. The table rows use all 500 pictures. The model's score also counts about 44 easy chat-format tokens per picture, which lowers its average a little.</p>
-<p class="note">The untrained range comes from the first check of seven runs, which used different numbers of pictures (15 to 200 where I know the batch size).</p>
-<p>The adapter is about 0.5 nats per token ahead of the larger table, though I can't tell from one number which patterns earn that gap. Before training, the chat model scored between the two tables that use earlier characters.</p>
+<p class="note">The model rows come from the validation batches in the training logs, while the table rows use all 500 pictures. The model's score also counts about 44 easy chat-format tokens per picture, which lowers its average a little.</p>
+<p class="note">I got the untrained range from the first check of seven runs, and those used different numbers of pictures (15 to 200 where I know the batch size).</p>
+<p>The adapter is about 0.5 nats per token ahead of the larger table, but one number can't tell me which patterns earn that gap. Before training, the chat model scored between the two tables that use earlier characters.</p>
 
 <h2>Low loss and flat pictures</h2>
-<p>This part is my reasoning, and I haven't tested it. During scoring the model is always given the real picture up to the current token, and in a photo the next value is usually close to its neighbors, so staying near them scores well.</p>
-<p>During generation it is given only its own earlier output. A run of similar values may then make the same values likely again until the picture settles into one flat area, and the validation loss does not test that. Too little training and the sampling settings could also contribute.</p>
-<p>The diagonal line in the June 21 ship is probably a text effect.</p>
-<p>The script removes the line breaks and cuts the characters into rows of exactly 96. If the model writes one character too many or too few in each row, a vertical stripe shifts a little on every row and turns diagonal.</p>
+<p>This part is my reasoning, and I haven't tested it. During scoring the model always gets the real picture up to the current token. In a photo the next value is usually close to its neighbors, so staying near them scores well.</p>
+<p>Generation is different because the only thing it gets is its own earlier output. Once there's a run of similar values, the same values may become likely again and again until the picture settles into one flat area. The validation loss doesn't test that. Too little training and the sampling settings could also contribute.</p>
+<p>The diagonal line in the June 21 ship is probably a text effect. The script removes the line breaks and cuts the characters into rows of exactly 96, so if the model writes one character too many or too few in each row, a vertical stripe shifts a little on every row and turns diagonal.</p>
 
 <h2>What existed before</h2>
 <div class="tw"><table>
@@ -107,27 +103,27 @@ input (896)-+                                       +--&gt; sum
     <tr><td><a href="https://www.cs.toronto.edu/~kriz/cifar.html">CIFAR-10</a> (Krizhevsky, 2009)</td><td>the pictures</td></tr>
   </tbody>
 </table></div>
-<p>Others had generated pictures as sequences years earlier, so the method is not new. My question was whether a small chat model trained on my own Mac could manage it.</p>
+<p>Others had generated pictures as sequences years earlier, so the method isn't new. What I wanted to know was whether a small chat model trained on my own Mac could manage it.</p>
 
 <h2 id="path">The path</h2>
 <ol class="path">
-  <li><span class="when">Apr 8</span>The question was whether an image generator could be made from a language model. I chose real photos over handwritten digits, CIFAR-10 at 32 x 32, and Qwen 0.5B. The first data format wrote every value as a decimal number with row tags.</li>
-  <li><span class="when">Apr 9</span>First training run, attention only, rank 32. It printed its starting loss of 1.516 and then took so much memory that the Mac was unusable, so I stopped it. I don't know what differed from the June run of the same adapter.</li>
+  <li><span class="when">Apr 8</span>I started by asking whether an image generator could be made from a language model. I chose real photos over handwritten digits, CIFAR-10 at 32 x 32, and Qwen 0.5B. My first data format wrote every value as a decimal number with row tags.</li>
+  <li><span class="when">Apr 9</span>The first training run was attention only, at rank 32. It printed its starting loss of 1.516 and then took so much memory that the Mac was unusable, so I stopped it. I don't know what differed from the June run of the same adapter.</li>
   <li><span class="when">Jun 20</span>I came back and ran the 1,000 steps, which peaked at 5.9 GB. In the ship picture made right afterwards, 1,023 of 1,024 pixels were exactly the gray that the script uses as filler.</li>
-  <li><span class="when">Jun 20</span>I tried a bigger adapter. At rank 64 and 8 pictures per step the GPU ran out of memory. With gradient checkpointing on (recomputing some values during training to save memory) it used 34.3 GB and took about 11.5 seconds per step, far too slow for me.</li>
-  <li><span class="when">Jun 21</span>My target became any visible shape from a short run. Rank 16 over attention and MLP, 4 pictures per step and a peak learning rate (the number that scales each update) raised from 0.00001 to 0.0002 reached 0.880, and the pictures showed areas of different color.</li>
+  <li><span class="when">Jun 20</span>Next I tried a bigger adapter, and at rank 64 with 8 pictures per step the GPU ran out of memory. With gradient checkpointing on, which saves memory by recomputing some values during training, it used 34.3 GB and took about 11.5 seconds per step. That's far too slow for me.</li>
+  <li><span class="when">Jun 21</span>By now my target was any visible shape from a short run. I used rank 16 over attention and MLP with 4 pictures per step, and raised the peak learning rate (the number that scales each update) from 0.00001 to 0.0002. That run reached 0.880, and the pictures showed areas of different color.</li>
   <li><span class="when">Jun 21</span>I moved to all 50,000 training pictures, in chunks of 300 steps that each continued from the last adapter. The first chunk started at 0.838 and was set to train on 1,500 pictures, 3% of the set.</li>
   <li><span class="when">Jun 23</span>One last chunk trained, and the last pictures followed.</li>
 </ol>
 
 <h2>Problems on the road</h2>
 <ul class="plain">
-  <li>Decimal numbers, my first format, ran to 7,168 tokens on average over the 10,000 test pictures. That is far past the 4,096-token limit I trained with, and switching to hex brought the average to 2,623 on 500 validation pictures.</li>
-  <li>Memory was the main limit. During training each attention layer stores a score for pairs of tokens, so with about 2,600 tokens per picture that memory grows with the square of the length, and apart from the first rank 64 attempts I trained with gradient checkpointing on.</li>
-  <li>My parameter estimate script had hand-written adapter sizes that were wrong. It listed rank 64 on all layers as about 3.6 million numbers, and the trainer reported 35.2 million.</li>
-  <li>The same script also guessed picture quality by comparing adapter size with such counts. Storing one average picture per class takes 30,720 numbers, but having more trainable numbers than that does not mean training will find that picture.</li>
-  <li>A comment in the data script said each pixel would be one token. Measured, a token covers about 1.2 characters, so a three-character pixel takes about 2.5 tokens.</li>
-  <li>I never saved any run's output to a file. The loss values I still have survived only because I had copied that terminal text elsewhere, and the later chunks are gone.</li>
+  <li>My first format, decimal numbers, ran to 7,168 tokens on average over the 10,000 test pictures, far past the 4,096-token limit I trained with. Switching to hex brought the average to 2,623 on 500 validation pictures.</li>
+  <li>Memory was the main limit. Each attention layer stores a score for pairs of tokens during training, and with about 2,600 tokens per picture that memory grows with the square of the length. Apart from the first rank 64 attempts, I trained with gradient checkpointing on.</li>
+  <li>I had written adapter sizes by hand into my parameter estimate script, and they were wrong. It listed rank 64 on all layers as about 3.6 million numbers, while the trainer reported 35.2 million.</li>
+  <li>The same script also guessed picture quality by comparing adapter size with such counts. Storing one average picture per class takes 30,720 numbers, but having more trainable numbers than that doesn't mean training will find that picture.</li>
+  <li>A comment in the data script said each pixel would be one token. When I measured it, a token covered about 1.2 characters, which puts a three-character pixel at about 2.5 tokens.</li>
+  <li>I never saved any run's output to a file. The loss values I still have only survived because I'd copied that terminal text elsewhere, and the later chunks are gone.</li>
 </ul>
 
 <h2>What it ran on</h2>
@@ -138,22 +134,20 @@ input (896)-+                                       +--&gt; sum
     <tr><td>MLX 0.31.2, MLX LM 0.31.3, Python 3.12</td><td>LoRA training and generation on the Mac GPU</td></tr>
   </tbody>
 </table></div>
-<p>All training and generation ran on the Mac, with no cloud computers.</p>
+<p>I didn't use any cloud computers, so all training and generation ran on the Mac.</p>
 
 <h2>What I learned</h2>
-<p>I learned that inside the model each token is a list of 896 numbers that every layer updates, and that nothing from later tokens enters that update.</p>
-<p>In practice batch size moved memory far more than rank did, and I came to trust a short memory test over my estimates.</p>
+<p>Inside the model, I learned, each token is a list of 896 numbers that every layer updates, and nothing from later tokens enters that update.</p>
+<p>In practice batch size moved memory far more than rank did. I came to trust a short memory test over my estimates.</p>
 
 <h2>Evidence and limits</h2>
-<p>The losses, parameter counts and memory peaks come from the trainer's printed output, which I had copied from the terminal and later saved in the code folder.</p>
-<p>The pictures are the saved files from June, and the yardstick table and the token counts were measured while writing, with scripts kept with the code.</p>
-<p>Every run had a single seed, so I don't know how much these losses would move if I ran it again.</p>
-<p>"No class is recognizable" is just me looking at one sample each. I also never wrote down how many chunks ran between June 21 and 23, so the final adapter's step count is unknown.</p>
-<p>I haven't done the class-name test, which would check whether the model uses the class name at all.</p>
-<p>I also haven't made fixed-seed samples from the final adapter, and the seed of the June 23 pictures wasn't recorded.</p>
+<p>The losses, parameter counts and memory peaks come from the trainer's printed output, which I had copied from the terminal and later saved in the code folder. The pictures are the saved files from June. I measured the yardstick table and the token counts while writing, using scripts that are kept with the code.</p>
+<p>With only a single seed per run, I don't know how much these losses would move if I ran it again. And "no class is recognizable" is just me looking at one sample each.</p>
+<p>I never wrote down how many chunks ran between June 21 and 23 either, so the final adapter's step count is unknown.</p>
+<p>Two checks are still missing. I haven't done the class-name test, which would show whether the model uses the class name at all, and I haven't made fixed-seed samples from the final adapter. The seed of the June 23 pictures wasn't recorded.</p>
 
 <h2>What is next</h2>
-<p>Before any more training I'd want to know what the final adapter really does. That means a validation loss for it, and a handful of samples for every class with fixed seeds and the character counts saved this time.</p>
+<p>Before any more training I'd want to know what the final adapter really does, which means getting a validation loss for it and a handful of samples for every class, this time with fixed seeds and the character counts saved.</p>
 
 <h2>Credit</h2>
 <p>I, Eyüp Can Akman, directed the project, and the code and experiments were done with Claude Code.</p>

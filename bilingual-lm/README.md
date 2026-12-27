@@ -1,28 +1,27 @@
 # A 52M-weight English and Turkish language model trained from scratch
 
-From August to October 2026 I wrote the training code, put together the training text and trained one version of this model after another.
+From August to October 2026 I wrote the training code and put together the training text, and with those I trained one version of this model after another.
 
 It has 52,125,696 weights.
-Its last run read 7.8 billion tokens (word pieces drawn from a list of 32,000) once, then 1.6 billion more while the updates shrank to zero.
+Its tokens are word pieces drawn from a list of 32,000.
+The last run read 7.8 billion of them once and then 1.6 billion more while the updates shrank to zero, which comes to about 48 billion with the earlier runs its weights came from.
 
-With the earlier runs its weights came from, that is about 48 billion tokens.
-The work is paused, and the end of this file lists what is still open.
+I've paused the work, and what's still open is listed at the end of this file.
 
 The weights are at [eyupcanakman/bilingual-lm-52m](https://huggingface.co/eyupcanakman/bilingual-lm-52m), for non-commercial use (CC BY-NC 4.0).
 
-The score is called loss and is measured in nats per character.
-It takes the probability the model gave to the text that really came next, applies the natural logarithm, flips the sign and divides by the number of characters.
-So lower is better.
+I score it by loss in nats per character, where lower is better.
+To get that number I take the natural logarithm of the probability the model gave to the text that really came next and flip its sign before dividing by the number of characters.
 
 ## Results
 
-The model is a stack of blocks, which are layers of the same design.
-In each block, attention lets a position (a token's place in the text) take information from earlier ones, and an MLP (a small two-layer network) then works on each position.
+The model is a stack of layers that share one design, and I call them blocks.
+Inside each one, attention lets a position (a token's place in the text) take information from earlier positions.
+After that an MLP, which is a small two-layer network, works on each position.
 
-The embedding table holds one row of numbers for each token, and softmax turns a list of scores into probabilities.
-
-Test text is 53 English and 56 Turkish Wikipedia articles created between September 5 and October 5, 2026, 200,000 characters per language.
-My model reads windows of 256 tokens, and the other models get windows with the same number of characters.
+For test text I took 53 English and 56 Turkish Wikipedia articles created between September 5 and October 5, 2026, at 200,000 characters per language.
+My model reads windows of 256 tokens.
+The other models get windows with the same number of characters.
 
 | Model | Weights | English | Turkish |
 |---|---:|---:|---:|
@@ -38,10 +37,10 @@ My model reads windows of 256 tokens, and the other models get windows with the 
 | pythia-14m | 14.1M | 1.021 | 1.669 |
 | TinyStories-33M | 68.5M | 2.231 | 5.016 |
 
-None of these references was built mainly for Turkish, and I did not compare against one that was.
-My training text also held a large share of Turkish Wikipedia, all older than the test articles.
+None of these references was built mainly for Turkish, and I didn't compare against one that was.
+My training text also held a large share of Turkish Wikipedia, all of it older than the test articles.
 
-I used the test articles to choose between my own later versions, so for my models they are no longer an untouched test.
+I did use those articles to choose between my own later versions, which means they're no longer an untouched test for my models.
 
 | Test, before and after the last training run | Before | After |
 |---|---:|---:|
@@ -54,18 +53,16 @@ I used the test articles to choose between my own later versions, so for my mode
 | Puzzles with worked steps, mean of 16 kinds | 0.5% | 53.2% |
 | Arithmetic, 400 held-out problems | 91.2% | 87.2% |
 
-The older model had never seen the puzzle format and was tested on 25 problems per kind.
-The newer one was tested on up to 100.
+For the puzzles, the older model had never seen the format and got 25 problems per kind, while the newer one was tested on up to 100.
+That newer model had trained on 119M tokens of puzzles from the same generator, though I kept the test problems apart.
 
-The newer model was trained on 119M tokens of puzzles from the same generator, with the test problems kept apart.
-chrF counts short character sequences shared with one reference translation.
+The chrF score counts short character sequences that a translation shares with one reference translation.
 
 ## Samples
 
-These are unedited outputs of the last version on held-out arithmetic problems, copied from `logs/c6_eval_2026-10-13/arith_c6.txt`.
-It always took the most likely token.
+Below are unedited outputs of the last version on held-out arithmetic problems, copied from `logs/c6_eval_2026-10-13/arith_c6.txt`, where it always took the most likely token.
 I picked one right and one wrong answer per language.
-In Turkish, "Soru" means question, "Çözüm" solution, "Cevap" answer and "kalan" remainder.
+The Turkish ones use "Soru" for question, "Çözüm" for solution, "Cevap" for answer and "kalan" for remainder.
 
 English, right
 
@@ -108,62 +105,64 @@ Cevap: 86 kalan 11
 
 ## What I found
 
-Switching from characters to tokens was the big step, from 0.574 down to 0.469 on the same validation text (text kept aside for scoring).
+The big step was switching from characters to tokens, which took loss from 0.574 down to 0.469 on the same validation text, which I'd kept aside for scoring.
 
-For a while two runs that differed only in their random seed (the number that starts a run's random choices) seemed to settle the noise at 0.0003, until five seeds spread over 0.0023.
+Noise took me longer to pin down.
+For a while two runs that differed only in the random seed that starts a run's random choices seemed to settle it at 0.0003.
+Then five seeds spread over 0.0023.
 
-Among models of one size, near 39.7M weights, loss improved from 9 to 20 blocks.
-The gaps among 18 to 28 blocks are within what chance can produce.
+Among models of one size, near 39.7M weights, loss improved from 9 to 20 blocks, but the gaps among 18 to 28 blocks are within what chance can produce.
 These are single runs, except 9 blocks, which is a mean of two.
-A second seed showed that 20 blocks buys almost nothing at equal training time.
 
-One long run diverged (its loss shot up) three times.
-It finished after I rescaled each row to a standard size just before the output scores, keeping a halved learning rate and two earlier limits.
+And at equal training time, a second seed showed that 20 blocks buys almost nothing.
 
-Restarting a finished model cost about 0.010 in English loss even with small updates (a low learning rate), on both new and old data.
-Those two short runs also added new extra heads, and much longer training later won the loss back.
+One long run diverged three times, with its loss shooting up.
+It did finish once I rescaled each row to a standard size just before the output scores, keeping a halved learning rate and two earlier limits.
 
-I also tried three extra heads that guess tokens further ahead.
-I dropped them because they did not help the main output and made each step 1.89 times slower.
+Restarting a finished model cost about 0.010 in English loss, on both new and old data, even though I kept the learning rate low and the updates small.
+Those two short runs also added new extra heads.
+Much longer training later won the loss back.
 
-My output scores also drifted up near 320, where bf16, the 16-bit number format I trained in, can only hold every second whole number, so the training loss was wrong until I added a z-loss, a small penalty that pulls the scores back toward zero.
+I also tried three extra heads that guess tokens further ahead, but they didn't help the main output and made each step 1.89 times slower, so I dropped them.
+
+My output scores also drifted up near 320.
+I trained in bf16, and up there this 16-bit number format can only hold every second whole number.
+The training loss was wrong until I added z-loss to pull the scores back toward zero with a small penalty.
 
 Arithmetic fell in the last run.
-My untested explanation is that the final low-learning-rate stretch held 32M arithmetic tokens instead of 566M.
-Dropping the extra heads is a second possible cause.
+My explanation, which I haven't tested, is that the final low-learning-rate stretch held 32M arithmetic tokens instead of 566M, and dropping the extra heads is a second possible cause.
 
 English and Turkish share internal directions in the early blocks.
 
 Newly taught facts crossed languages far more often when the name was spelled the same in both (58 to 73%) than when it differed (8 to 30%, where guessing gives 10%).
 
-The matching names were invented cities and the differing ones real, so spelling is not the only difference.
-The scripts for that test were kept in a temporary folder and are lost.
+The matching names were invented cities and the differing ones were real, so spelling isn't the only difference.
+I kept the scripts for that test in a temporary folder, and they're lost.
 
-A side branch read text as raw bits and predicted the next byte, all eight bits of it, with yes-or-no outputs.
-Its best version reached 1.549 nats per character and is paused.
+There was also a side branch that read text as raw bits and predicted the next byte, all eight bits of it, with yes-or-no outputs.
+It's paused, with its best version at 1.549 nats per character.
 
 ## The model
 
-There are eight blocks, and each keeps one row of 512 numbers for every position.
+Each of the eight blocks keeps one row of 512 numbers for every position.
+Every token also has a row of its own in the embedding table, and the model starts a position off by combining the table rows of the current token and the three before it.
 
-To build that row, it takes the current token and the three before it from the embedding table and combines them.
+A block first mixes each position with the two before it and then runs attention, in four side-by-side copies called heads.
 
-A block first mixes each position with the two before it, then runs attention.
-There are four copies of attention side by side, called heads.
+Inside attention, matrices A, B and C make three small rows per position.
+Each position's A row is multiplied with the B row of every position up to its own, and summing each product gives a score.
 
-In attention, matrices A, B and C make three small rows per position.
-A position's A row is multiplied with the B row of each position up to its own and summed, softmax turns those scores into weights, and the output is the weighted sum of the C rows.
+Softmax turns the scores into probabilities.
+Those serve as the weights in a sum of the C rows, which is the output.
 
-The MLP that ends the block is a gated one (SwiGLU, 2,560 wide).
-
+The block ends with its MLP, which is gated (SwiGLU) and 2,560 wide.
 After the last block, each position's row is normalised and multiplied with the embedding table again to score all 32,000 tokens.
 
 ## Checks not run
 
-I compared against no Turkish-specific baseline model.
-I never scored the final model with 1,024-token windows.
+I compared against no Turkish-specific baseline model, and I never scored the final model with 1,024-token windows.
 The corrected country fact scores exist only in the plan notes (`logs/corpus6_plan.md`).
-The knowledge-sharing numbers between English and Turkish come from session notes, because their scripts are gone.
+Because their scripts are gone, the knowledge-sharing numbers between English and Turkish come from session notes.
 
 ## Layout
 
@@ -183,7 +182,7 @@ The files import each other as if they sat in one folder.
 
 ## Reproduce
 
-The training text is not included, so a full rerun means downloading the sources first.
+A full rerun means downloading the sources first, since the training text isn't included.
 Put the code folders in one working directory.
 
 ```
@@ -202,28 +201,27 @@ corpus6 also needs the Wikidata, KELM, puzzle and quality-cut steps (`fetch_wiki
 Run these before `build_corpus6.py`.
 
 The quality cut dropped the weakest 500M tokens of documents.
-Its grades came from language model sessions and are not included, so it cannot be repeated exactly.
-Several sources must be downloaded by hand, and I have not rerun this chain from a clean machine.
+I can't include its grades, which came from language model sessions, so that step can't be repeated exactly.
+Several sources must be downloaded by hand, and I haven't rerun this chain from a clean machine.
 
-The exact training command of each cloud run of this project is in `cloud/g4_queue.py`.
+You'll find the exact training command of each cloud run of this project in `cloud/g4_queue.py`.
 The session-handling scripts are not included.
 
 ## What it ran on
 
-Almost all training ran on a Colab G4 (RTX PRO 6000 Blackwell).
-The four-pass run took about 25 GPU hours and 223 compute units.
+I ran almost all the training on a Colab G4 (RTX PRO 6000 Blackwell), where the four-pass run took about 25 GPU hours and 223 compute units.
+A Mac with an Apple M5 Pro built the data and ran the tests, and Kaggle held the data and logs along with the checkpoints.
 
-A Mac with an Apple M5 Pro built the data and ran the tests.
-Kaggle held the data, checkpoints and logs.
-A100, Modal, Lightning and vast.ai were used for short runs and probes.
+For short runs and probes I used A100, Modal, Lightning and vast.ai.
 
-Sessions were lost often, and one night the compute units ran out with two runs unfinished.
+Sessions were lost often.
+One night the compute units ran out with two runs unfinished.
 
 ## Data
 
 No training text is included.
 
-I filtered for writing quality, never for topic, so the model also saw real prose on sex education, relationships and gambling, in both languages.
+My filter judged writing quality and never removed text for its topic, which is why the model also saw real prose on sex education, relationships and gambling in both languages.
 That topic part is about 7M tokens, filtered for spam and for any sign of minors.
 
 | Source | Licence as listed |
@@ -248,12 +246,13 @@ Prior work used in the model includes [RoPE](https://arxiv.org/abs/2104.09864), 
 
 ## Open questions
 
-The arithmetic test with about 10% arithmetic in the finishing run has not been run.
-Adding a ninth block, writing more phrasings for each fact and pairing English and Turkish spellings are untested ideas.
+I haven't run the arithmetic test with about 10% arithmetic in the finishing run.
+Adding a ninth block is still an untested idea.
+So are writing more phrasings for each fact and pairing English and Turkish spellings.
 
 ## Credit
 
-The project was directed by Eyüp Can Akman, and the code and experiments were done with Claude Code.
+Eyüp Can Akman directed the project, and the code and experiments were done with Claude Code.
 
 The code is under the MIT licence and the weights under CC BY-NC 4.0.
 Data sources keep their own licences.
