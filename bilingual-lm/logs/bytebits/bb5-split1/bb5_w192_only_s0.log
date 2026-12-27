@@ -1,0 +1,40 @@
+byte model, 8-bit output head: window 256 bytes, width 192, 14 blocks, 7,949,708 params, 208 distinct bytes in the data
+outputs: 8 data bits + 4 parity questions over data bits [(0, 1, 3, 4, 6), (0, 2, 3, 5, 6), (1, 2, 3, 7), (4, 5, 6, 7)]
+/content/c2/build_byte_bits.py:284: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  train_t = torch.from_numpy(np.asarray(train, np.uint8))
+/usr/local/lib/python3.13/dist-packages/torch/_dynamo/utils.py:3895: UserWarning: Mismatch dtype between input and weight: input dtype = c10::BFloat16, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at /pytorch/aten/src/ATen/native/layer_norm.cpp:344.)
+  return node.target(*args, **kwargs)  # type: ignore[operator]
+timing: 11.9 ms/step -> 24414 steps
+step   3051  lr 0.00386  train bit-loss/byte 3.7287  val nats/byte 2.0532  nats/char 2.1123  data bits alone nats/char 2.1920  byte right 58.78% (data-bit threshold 54.99%)  output right 85.06%  unseen byte 0.01%
+  by group, nats/char (byte right): code 1.8401 (66.3%)  en 1.9943 (58.7%)  math 2.0516 (60.1%)  tr 2.4108 (57.5%)
+step   6102  lr 0.00343  train bit-loss/byte 3.4347  val nats/byte 2.0155  nats/char 2.0727  data bits alone nats/char 2.1063  byte right 60.58% (data-bit threshold 57.09%)  output right 85.67%  unseen byte 0.01%
+  by group, nats/char (byte right): code 1.7799 (68.2%)  en 1.9740 (60.4%)  math 2.0237 (61.6%)  tr 2.3325 (59.5%)
+step   9153  lr 0.00278  train bit-loss/byte 3.5219  val nats/byte 1.9308  nats/char 1.9858  data bits alone nats/char 2.0418  byte right 61.74% (data-bit threshold 58.16%)  output right 86.11%  unseen byte 0.01%
+  by group, nats/char (byte right): code 1.7073 (69.6%)  en 1.8859 (61.5%)  math 1.9478 (62.6%)  tr 2.2439 (60.9%)
+step  12204  lr 0.00201  train bit-loss/byte 3.3889  val nats/byte 1.8802  nats/char 1.9336  data bits alone nats/char 1.9885  byte right 62.73% (data-bit threshold 59.36%)  output right 86.48%  unseen byte 0.01%
+  by group, nats/char (byte right): code 1.6257 (70.8%)  en 1.8410 (62.4%)  math 1.9217 (63.5%)  tr 2.1764 (61.9%)
+step  15255  lr 0.00124  train bit-loss/byte 3.2764  val nats/byte 1.8329  nats/char 1.8848  data bits alone nats/char 1.9318  byte right 63.87% (data-bit threshold 60.66%)  output right 86.89%  unseen byte 0.01%
+  by group, nats/char (byte right): code 1.5687 (71.9%)  en 1.7977 (63.5%)  math 1.8739 (64.5%)  tr 2.1175 (63.2%)
+step  18306  lr 0.00059  train bit-loss/byte 3.1904  val nats/byte 1.7833  nats/char 1.8337  data bits alone nats/char 1.8666  byte right 65.11% (data-bit threshold 62.08%)  output right 87.32%  unseen byte 0.01%
+  by group, nats/char (byte right): code 1.5096 (73.0%)  en 1.7539 (64.7%)  math 1.8319 (65.7%)  tr 2.0507 (64.6%)
+step  21357  lr 0.00015  train bit-loss/byte 3.0911  val nats/byte 1.7160  nats/char 1.7646  data bits alone nats/char 1.8149  byte right 66.01% (data-bit threshold 63.08%)  output right 87.66%  unseen byte 0.01%
+  by group, nats/char (byte right): code 1.4542 (73.8%)  en 1.6860 (65.6%)  math 1.7631 (66.5%)  tr 1.9769 (65.6%)
+step  24408  lr 0.00000  train bit-loss/byte 3.0628  val nats/byte 1.6973  nats/char 1.7451  data bits alone nats/char 1.7987  byte right 66.33% (data-bit threshold 63.40%)  output right 87.78%  unseen byte 0.01%
+  by group, nats/char (byte right): code 1.4440 (74.1%)  en 1.6694 (65.9%)  math 1.7460 (66.8%)  tr 1.9498 (65.9%)
+step  24414  lr 0.00000  train bit-loss/byte 3.0551  val nats/byte 1.6973  nats/char 1.7451  data bits alone nats/char 1.7987  byte right 66.33% (data-bit threshold 63.40%)  output right 87.78%  unseen byte 0.01%
+  by group, nats/char (byte right): code 1.4440 (74.1%)  en 1.6694 (65.9%)  math 1.7460 (66.8%)  tr 1.9498 (65.9%)
+done: 24414 steps, 302s training, 663,282 bytes/s
+PROMPT (en_wiki): Andrew J. Tomlin
+
+Andrew Jackson Tomlin (March 15, 1845 - November 1, 1906) was a United States Marine and a recipient of the Am 
+MOST LIKELY BYTE DECODING: erican Commission and the Commission of Queensland and the Commission of Queensland and the Commission of Queensland and the Commission of Queensland and the Commission of Queensland and the Commission of Queensland and the Commission of Queensland and the Commission of Queensland and the Commission of Queensland and the Commission of Queensland and the Commission of Queensland and the Commission 
+PROMPT (tr_wiki): 2001
+
+2001 (MMI) pazartesi günü başlayan yıl.
+
+Olaylar
+
+Ocak
+8 Ocak - İstanbul Sabiha Gökçen Uluslararası Havalimanı hi 
+MOST LIKELY BYTE DECODING: zmeti altında administrative and administrative and administrative and administrative and administrative and administrative and administrative and administrative and administrative and administrative and administrative and administrative and administrative and administrative and administrative and administrative and administrative and administrative and administrative and administrative and admin
+saved bb5_w192_only_s0.pt

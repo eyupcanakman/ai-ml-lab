@@ -1,0 +1,20 @@
+byte model, 8-bit output head: window 256 bytes, width 128, 14 blocks, 3,547,020 params, 70 distinct bytes in the data
+outputs: 8 data bits + 4 parity questions over data bits [(0, 1, 3, 4, 6), (0, 2, 3, 5, 6), (1, 2, 3, 7), (4, 5, 6, 7)]
+build_byte_bits.py:233: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at ~/work/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:219.)
+  train_t = torch.from_numpy(np.asarray(train, np.uint8))
+.venv/lib/python3.12/site-packages/torch/_dynamo/utils.py:4231: UserWarning: Mismatch dtype between input and weight: input dtype = c10::BFloat16, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at ~/work/pytorch/pytorch/aten/src/ATen/native/layer_norm.cpp:349.)
+  return node.target(*args, **kwargs)  # type: ignore[operator]
+timing: 105.6 ms/step -> 2400 steps
+step    300  lr 0.00393  train bit-loss/byte 3.1280  val nats/byte 1.7589  nats/char 1.7592  data bits alone nats/char 1.7514  byte right 65.73% (data-bit threshold 61.73%)  output right 87.78%  unseen byte 0.57%
+step    600  lr 0.00355  train bit-loss/byte 2.7471  val nats/byte 1.4999  nats/char 1.5001  data bits alone nats/char 1.5248  byte right 70.65% (data-bit threshold 67.37%)  output right 89.47%  unseen byte 0.44%
+step    900  lr 0.00292  train bit-loss/byte 2.6909  val nats/byte 1.3735  nats/char 1.3737  data bits alone nats/char 1.4206  byte right 72.61% (data-bit threshold 69.95%)  output right 90.21%  unseen byte 0.32%
+step   1200  lr 0.00214  train bit-loss/byte 2.6347  val nats/byte 1.2855  nats/char 1.2857  data bits alone nats/char 1.3544  byte right 74.02% (data-bit threshold 71.07%)  output right 90.72%  unseen byte 0.32%
+step   1500  lr 0.00133  train bit-loss/byte 2.3939  val nats/byte 1.2398  nats/char 1.2400  data bits alone nats/char 1.2915  byte right 75.35% (data-bit threshold 72.93%)  output right 91.16%  unseen byte 0.32%
+step   1800  lr 0.00063  train bit-loss/byte 2.4182  val nats/byte 1.1746  nats/char 1.1748  data bits alone nats/char 1.2455  byte right 76.00% (data-bit threshold 73.63%)  output right 91.46%  unseen byte 0.29%
+step   2100  lr 0.00017  train bit-loss/byte 2.3196  val nats/byte 1.1567  nats/char 1.1569  data bits alone nats/char 1.2109  byte right 76.78% (data-bit threshold 74.54%)  output right 91.69%  unseen byte 0.24%
+step   2400  lr 0.00000  train bit-loss/byte 2.1033  val nats/byte 1.1485  nats/char 1.1487  data bits alone nats/char 1.2027  byte right 76.94% (data-bit threshold 74.71%)  output right 91.76%  unseen byte 0.25%
+done: 2400 steps, 258s training, 76,228 bytes/s
+PROMPT: Jane was a persistent girl. She loved to watch the Earth from her bedroom window. Every day, she thought about the Earth and all 
+MOST LIKELY BYTE DECODING:  the games were ready to go get again. Charlie was so `arkled and she was so `arkled and she was so `ad because she bemembered the beasies and gave her a big hug. Charlie was so `arkle`d and `sagged her mom and ran away. 
+The little girl was so amazed that she began to come back and she was so happy that she became good friends. She was so happy that she began to come back and forth and be good fr
+saved results/bytebits/par12_compiled.pt

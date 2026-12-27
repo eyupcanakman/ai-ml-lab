@@ -1,0 +1,235 @@
+{
+ "cut_tokens": {
+  "en": 323471365.86808395,
+  "tr": 176529340.03378794
+ },
+ "puzzle_freed_tokens": 88135544.62151395,
+ "fw2hq_shortfall_tokens": 40866795.81825831,
+ "refill_target_tokens": {
+  "en": 367539138.17884094,
+  "tr": 261463908.16280323
+ },
+ "parts": {
+  "c5_code": {
+   "docs": 804744,
+   "chars": 1300000920,
+   "tokens_est": 437807730.4702919
+  },
+  "c5_en_books": {
+   "docs": 2580,
+   "chars": 995801464,
+   "tokens_est": 242734942.85616195
+  },
+  "c5_en_dclm": {
+   "docs": 397633,
+   "chars": 2378071960,
+   "tokens_est": 589279248.3400514
+  },
+  "c5_en_dialogue": {
+   "docs": 424074,
+   "chars": 382864635,
+   "tokens_est": 91380379.76314835
+  },
+  "c5_en_news": {
+   "docs": 226929,
+   "chars": 682742188,
+   "tokens_est": 164494505.41160718
+  },
+  "c5_en_pdfs": {
+   "docs": 35259,
+   "chars": 903041361,
+   "tokens_est": 228126017.08402163
+  },
+  "c5_en_phrase": {
+   "docs": 803748,
+   "chars": 1519924690,
+   "tokens_est": 356217305.8819086
+  },
+  "c5_en_qa": {
+   "docs": 407310,
+   "chars": 399779607,
+   "tokens_est": 114523469.596454
+  },
+  "c5_en_se": {
+   "docs": 81663,
+   "chars": 399997568,
+   "tokens_est": 92757825.73603727
+  },
+  "c5_en_simplestories": {
+   "docs": 404142,
+   "chars": 500001646,
+   "tokens_est": 106512628.0
+  },
+  "c5_en_textbooks": {
+   "docs": 520051,
+   "chars": 1994634564,
+   "tokens_est": 401549213.67091256
+  },
+  "c5_en_tinystories": {
+   "docs": 113101,
+   "chars": 100000027,
+   "tokens_est": 22475957.000000004
+  },
+  "c5_en_web": {
+   "docs": 881810,
+   "chars": 4456386276,
+   "tokens_est": 1025789847.0774366
+  },
+  "c5_en_wiki": {
+   "docs": 288881,
+   "chars": 988353620,
+   "tokens_est": 265964365.19164026
+  },
+  "c5_math": {
+   "docs": 246025,
+   "chars": 1123664586,
+   "tokens_est": 355319986.85924685
+  },
+  "c5_tr_akademik": {
+   "docs": 304755,
+   "chars": 399320062,
+   "tokens_est": 79177706.11925794
+  },
+  "c5_tr_bilge": {
+   "docs": 103221,
+   "chars": 487780849,
+   "tokens_est": 97770391.34677385
+  },
+  "c5_tr_cosmos": {
+   "docs": 5140,
+   "chars": 35931905,
+   "tokens_est": 8018789.840557784
+  },
+  "c5_tr_court": {
+   "docs": 7146,
+   "chars": 148583806,
+   "tokens_est": 41869079.00499361
+  },
+  "c5_tr_evrimagaci": {
+   "docs": 7723,
+   "chars": 41496954,
+   "tokens_est": 8929009.942018652
+  },
+  "c5_tr_finepdfs": {
+   "docs": 42551,
+   "chars": 1833233373,
+   "tokens_est": 465540056.63565445
+  },
+  "c5_tr_forum": {
+   "docs": 90740,
+   "chars": 139995356,
+   "tokens_est": 35438474.61298207
+  },
+  "c5_tr_fw2hq": {
+   "docs": 380301,
+   "chars": 1761821468,
+   "tokens_est": 395554628.42481846
+  },
+  "c5_tr_news": {
+   "docs": 56891,
+   "chars": 197681481,
+   "tokens_est": 45955610.37315393
+  },
+  "c5_tr_ozenli": {
+   "docs": 106329,
+   "chars": 389123059,
+   "tokens_est": 88139562.10918699
+  },
+  "c5_tr_stories": {
+   "docs": 359504,
+   "chars": 241526090,
+   "tokens_est": 51085308.0
+  },
+  "c5_tr_synthetic": {
+   "docs": 68794,
+   "chars": 299334645,
+   "tokens_est": 71075792.2508516
+  },
+  "c5_tr_wiki": {
+   "docs": 232034,
+   "chars": 659190277,
+   "tokens_est": 173146187.4689399
+  },
+  "p2_arith": {
+   "chars": 313632506
+  },
+  "p2_translate": {
+   "chars": 315005424
+  },
+  "par_nllb": {
+   "chars": 435103177
+  },
+  "par_opensubs_restricted": {
+   "chars": 721327773
+  },
+  "par_ted_restricted": {
+   "chars": 65875142
+  },
+  "par_wikimedia": {
+   "chars": 153343959
+  },
+  "topic_adult_en": {
+   "chars": 5487429
+  },
+  "topic_adult_en_restricted": {
+   "chars": 5193102
+  },
+  "topic_adult_tr": {
+   "chars": 3993129
+  },
+  "topic_gambling_en": {
+   "chars": 10083874
+  },
+  "topic_gambling_tr": {
+   "chars": 7004205
+  },
+  "puzzles": {
+   "chars": 280779783
+  },
+  "facts_wikidata_en": {
+   "chars": 214003457
+  },
+  "facts_wikidata_tr": {
+   "chars": 191444434
+  },
+  "facts_kelm": {
+   "chars": 215278431
+  },
+  "facts_tr_wiki": {
+   "chars": 5963212
+  },
+  "prose_tr_akademik": {
+   "chars": 553501318
+  },
+  "prose_tr_finepdfs": {
+   "chars": 215257421
+  },
+  "prose_tr_fw2hq": {
+   "chars": 286853202
+  },
+  "prose_tr_ozenli": {
+   "chars": 241026773
+  },
+  "refill_en_web": {
+   "docs": 303853,
+   "chars": 1596719792,
+   "tokens_est": 367539717.12060726,
+   "min_score_taken": 2.0045104026794434,
+   "pool_docs": 654077
+  },
+  "refill_tr_akademik": {
+   "docs": 43593,
+   "chars": 659326291,
+   "tokens_est": 130732082.54059207,
+   "min_score_taken": 1.9596320390701294,
+   "pool_docs": 80970
+  },
+  "refill_tr_finepdfs": {
+   "docs": 13172,
+   "chars": 514852285,
+   "tokens_est": 130744053.34748185,
+   "min_score_taken": 1.6744320392608643,
+   "pool_docs": 28107
+  }
+ }
+}

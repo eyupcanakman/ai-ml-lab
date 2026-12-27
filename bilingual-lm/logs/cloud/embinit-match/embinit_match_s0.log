@@ -1,0 +1,38 @@
+emb initialised from /content/emb/c3champ_emb.pt (32,000 x 448), head tied: True, row norm 10.7397 x 0.0394 = 0.4231 (fresh init 0.4231)
+/usr/local/lib/python3.13/dist-packages/torch/_dynamo/utils.py:3895: UserWarning: Mismatch dtype between input and weight: input dtype = c10::BFloat16, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at /pytorch/aten/src/ATen/native/layer_norm.cpp:344.)
+  return node.target(*args, **kwargs)  # type: ignore[operator]
+corpus /content/c3/tok32000: 1,621,483,304 tokens, vocab 32000   E 448, H 448, 9 blocks x 4 heads, win 256, slots 4: 39,732,864 parameters
+  adamw embed: 14,336,000 params, wd 0.0, betas (0.9, 0.999)
+  adamw matrix: 24,514,560 params, wd 0.1, betas (0.9, 0.999)
+  adamw adapter: 802,816 params, wd 0.0, betas (0.9, 0.999)
+  adamw scalar: 79,488 params, wd 0.0, betas (0.9, 0.999)
+step      0  lr  0.00001  train/tok 10.3985  val/char 2.2181  val/tok 10.3489
+step   2000  lr  0.00499  train/tok 4.0151  val/char 0.6031  val/tok 2.8139
+step   4000  lr  0.00494  train/tok 3.5912  val/char 0.5738  val/tok 2.6772
+step   6000  lr  0.00485  train/tok 3.7516  val/char 0.5619  val/tok 2.6216
+step   8000  lr  0.00472  train/tok 3.8113  val/char 0.5504  val/tok 2.5679
+step  10000  lr  0.00455  train/tok 3.7573  val/char 0.5398  val/tok 2.5187
+step  12000  lr  0.00435  train/tok 3.7279  val/char 0.5343  val/tok 2.4928
+step  14000  lr  0.00412  train/tok 3.6064  val/char 0.5299  val/tok 2.4723
+step  16000  lr  0.00386  train/tok 3.7170  val/char 0.5206  val/tok 2.4289
+step  18000  lr  0.00358  train/tok 3.4545  val/char 0.5133  val/tok 2.3947
+step  20000  lr  0.00329  train/tok 3.3737  val/char 0.5106  val/tok 2.3823
+step  22000  lr  0.00298  train/tok 3.4405  val/char 0.5034  val/tok 2.3487
+step  24000  lr  0.00266  train/tok 3.3529  val/char 0.4990  val/tok 2.3283
+step  26000  lr  0.00234  train/tok 3.5369  val/char 0.4943  val/tok 2.3061
+step  28000  lr  0.00202  train/tok 3.0579  val/char 0.4866  val/tok 2.2702
+step  30000  lr  0.00171  train/tok 3.3299  val/char 0.4794  val/tok 2.2367
+step  32000  lr  0.00141  train/tok 3.2006  val/char 0.4739  val/tok 2.2111
+step  34000  lr  0.00113  train/tok 3.3192  val/char 0.4656  val/tok 2.1726
+step  36000  lr  0.00088  train/tok 3.1394  val/char 0.4592  val/tok 2.1424
+step  38000  lr  0.00065  train/tok 3.3559  val/char 0.4520  val/tok 2.1091
+step  40000  lr  0.00045  train/tok 3.2039  val/char 0.4462  val/tok 2.0817
+step  42000  lr  0.00028  train/tok 3.3149  val/char 0.4389  val/tok 2.0480
+step  44000  lr  0.00015  train/tok 3.2631  val/char 0.4340  val/tok 2.0247
+step  46000  lr  0.00006  train/tok 3.1743  val/char 0.4305  val/tok 2.0088
+step  48000  lr  0.00001  train/tok 3.0328  val/char 0.4288  val/tok 2.0006
+step  49484  lr  0.00000  train/tok 3.1411  val/char 0.4286  val/tok 1.9998
+49484 steps in 2864.5s
+steady 57.27 ms/step (0.572M tok/s)
+peak GPU 9.30 GB
+saved embinit_match_s0.pt

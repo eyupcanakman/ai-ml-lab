@@ -1,0 +1,10 @@
+{"ctx_mult": 4, "model": "roneneldan/TinyStories-33M", "params": 68514048, "nonemb": 29916672, "freshen": 2.2687, "freshtr": 5.0175}
+{"ctx_mult": 4, "model": "gpt2", "params": 124439808, "nonemb": 85842432, "freshen": 0.7674, "freshtr": 1.6014}
+{"ctx_mult": 4, "model": "EleutherAI/pythia-14m", "params": 14067712, "nonemb": 1189888, "freshen": 0.9848, "freshtr": 1.4732}
+{"ctx_mult": 4, "model": "EleutherAI/pythia-70m", "params": 70426624, "nonemb": 18915328, "freshen": 0.8329, "freshtr": 1.1969}
+{"ctx_mult": 4, "model": "EleutherAI/pythia-160m", "params": 162322944, "nonemb": 85056000, "freshen": 0.7346, "freshtr": 1.034}
+{"ctx_mult": 4, "model": "HuggingFaceTB/SmolLM2-135M", "params": 134515008, "nonemb": 106203456, "freshen": 0.6812, "freshtr": 1.0559}
+{"ctx_mult": 4, "model": "EleutherAI/pythia-410m", "params": 405334016, "nonemb": 302311424, "freshen": 0.639, "freshtr": 0.8302}
+{"ctx_mult": 4, "model": "gpt2-medium", "params": 354823168, "nonemb": 303360000, "freshen": 0.7004, "freshtr": 1.4468}
+{"ctx_mult": 4, "model": "HuggingFaceTB/SmolLM2-360M", "params": 361821120, "nonemb": 314635200, "freshen": 0.6223, "freshtr": 0.8972}
+{"ctx_mult": 4, "model": "Qwen/Qwen2.5-0.5B", "params": 494032768, "nonemb": 357898112, "freshen": 0.6358, "freshtr": 0.7394}

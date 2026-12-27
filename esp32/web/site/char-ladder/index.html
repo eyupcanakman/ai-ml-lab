@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A character model built one rung at a time, from a count table at 2.29 nats per character to an 8-block attention model at 0.57</title>
+<meta name="description" content="A count table, a learned table, a hidden layer, an average of the past and stacked attention blocks, each built and measured on TinyStories text before the next one.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Space+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/lab.css">
+</head>
+<body>
+<header>
+  <a class="me" href="/">Eyüp Can Akman · Lab</a>
+  <h1>A character model built one rung at a time, from a count table at 2.29 nats per character to an 8-block attention model at 0.57</h1>
+  <p class="lede">A character model reads text one character at a time (spaces and punctuation count too) and gives a probability to every character that could come next. I built a row of them, each adding one idea to the one before, and called each step a rung.</p>
+  <p class="lede">The score is nats per character. Take the probability given to the character that really came next, take minus its natural logarithm, and average over the text.</p>
+<p class="lede">Lower is better. The children's stories I used, a public set called TinyStories, use 68 different symbols (67 characters and an end-of-story mark), and giving all of them the same chance scores 4.22.</p>
+  <p class="lede">The last rungs also trained on much more text than the first ones, so the whole drop from 2.29 to 0.57 does not come from design alone. The results tables say what each model trained on.</p>
+  <p class="meta">August 10 to 22, 2026 · <a href="https://github.com/eyupcanakman/ai-ml-lab/tree/main/char-ladder">Code and logs</a> · <a href="https://huggingface.co/eyupcanakman/char-ladder-tinystories">Weights</a> · <a href="#path">How it went</a></p>
+</header>
+
+<main>
+<h2>What each rung does</h2>
+<p>What changes from rung to rung is how a score gets made for each possible next character. The last step stays the same everywhere, a softmax, which raises the number e to each score and divides by the sum so that the results work as probabilities adding to 1.</p>
+<ol>
+  <li>The count tables came first, with no network at all. One pass over the text counts how often each character follows each other one, and dividing each row of that table by its sum gives probabilities. I added 0.01 to every count, so no character gets probability zero.</li>
+  <li>Then I threw the counts away and tried to get the same table by learning, which gives the learned table in the results.<br><br>It starts as all zeros. For a small group of examples at a time (a batch), each number moves so that the real next characters get more probability. The method is gradient descent, and I'll call the numbers it moves parameters.</li>
+  <li>Looking further back with one table gets expensive fast, since each extra character multiplies the number of rows by 68.<br><br>So I also tried a cheap route that I call added rows, a small table for each earlier position with the looked-up rows simply added.<br><br>
+  Some of these models also add a row for the position in the story, counted in characters, where 67 and beyond share one row.</li>
+  <li>Then I put a hidden layer in the middle. The looked-up rows now add into an inner list of 256 numbers, anything negative there is set to zero, and the 68 scores are computed from what's left.<br><br>So an inner number can stay off for one character alone and switch on when two show up together.</li>
+  <li>Next came shared features (usually called an embedding). Every character gets one short list of learned numbers, the same list wherever it appears, and these lists feed the hidden layer.</li>
+  <li>Averaging was my first way to reach further back. The model works on a window, a stretch of consecutive characters, and its input is the lists of the last 16 of them one by one plus the plain average of every character in the window so far (the last 16 included).</li>
+  <li>Attention replaces the equal weights of an average with learned ones.<br><br>Three learned grids of numbers (matrices) turn each position into three new lists, A, B and C. To score an earlier position, multiply the current position's A list by the earlier position's B list, number by number, sum, and divide by a fixed number.<br><br>Softmax makes the scores into shares, and the C lists are added up in those proportions. Only the current and earlier positions take part.</li>
+  <li>On the last rung I stacked blocks into what's usually called a transformer. Inside each block, 4 smaller copies of attention run side by side before a small hidden layer, and both parts rescale their input to a standard spread and add their result back to what came in.</li>
+</ol>
+<pre class="fig">
+ the last model (8 blocks)
+
+ earlier characters
+        |
+  embedding, one list of 48 numbers per character
+        |
+  last 8 lists and the story position --> first layer
+        |
+  +-----v--------------------------+
+  |  attention over earlier rows   |
+  |  small hidden-layer network    |  x 8 blocks
+  +-----+--------------------------+
+        |
+  236 scores, one per symbol in the mixed text
+        |
+     softmax --> next-character probabilities
+</pre>
+<p>The mixed text of the later models has 236 different symbols, so they output 236 scores. Why the diagram has 8 recent lists and not 16 is explained under the measurements.</p>
+<p>Attention also needs to know how far apart two positions are. The early block models added a learned number for each distance to the score.</p>
+<p>The trimmed, 6-block and 8-block models below use RoPE instead. It rotates each pair of numbers in the A and B lists by an angle proportional to the position (faster for some pairs than others) before they're multiplied, so the score depends on the distance between the two.</p>
+
+<h2>The result</h2>
+<p>All scores are on the same text, the first 500,000 characters of a held-out set of TinyStories, text kept out of training. One step means one batch and one update of the parameters. Unless a row says otherwise it's one run. A seed is the number that fixes a run's random picks.</p>
+<p>The first group trained on 17 million characters of TinyStories. The table models, the added rows and the hidden layer trained for 8,000 steps of 8,192 characters, except the counts and the 8-character model.</p>
+<div class="tw"><table>
+  <thead><tr><th>Model, trained on 17M characters</th><th>Parameters</th><th>Nats per character</th></tr></thead>
+  <tbody>
+    <tr><td>count table, 1 earlier character</td><td>4,624</td><td>2.2904</td></tr>
+    <tr><td>learned table, 1 earlier character</td><td>4,624</td><td>2.2908</td></tr>
+    <tr><td>added rows, last character and position in the story</td><td>9,248</td><td>2.2646</td></tr>
+    <tr><td>added rows, last 2 characters and position</td><td>13,872</td><td>1.9652</td></tr>
+    <tr><td>added rows, last 3 characters and position</td><td>18,496</td><td>1.8658</td></tr>
+    <tr><td>added rows, last 4 characters and position</td><td>23,120</td><td>1.8276</td></tr>
+    <tr><td>count table, 2 earlier characters</td><td>314,432</td><td>1.6938</td></tr>
+    <tr><td>hidden layer, 2 earlier characters</td><td>52,548</td><td>1.6945</td></tr>
+    <tr><td>count table, 3 earlier characters</td><td>21,381,376</td><td>1.3025</td></tr>
+    <tr><td>learned table, 3 earlier characters</td><td>21,381,376</td><td>1.3047</td></tr>
+    <tr><td>hidden layer, 4 characters and position</td><td>104,772</td><td>1.1342</td></tr>
+    <tr><td>shared features, 4 characters and position</td><td>51,716</td><td>1.1513</td></tr>
+    <tr><td>shared features, 8 characters and position, 30,000 steps</td><td>76,292</td><td>1.0266</td></tr>
+  </tbody>
+</table></div>
+<p>From here on the training text is larger and mixed, so these rows aren't a clean comparison with the ones above. The mix of five sources is TinyStories, English Wikipedia, Python source code, news and classic books, 532 million characters in all.</p>
+<p>At 32 windows of 256 characters per step, a run of 40,000 steps reads about 328 million of them.</p>
+<p>The running memory in the table is a list of 256 numbers that gets updated as the text goes by. The extra attention is one more attention step, run on the raw character lists before the blocks. Recent characters are the lists handed one by one to the first layer.</p>
+<p>The trimmed design drops that memory and the extra attention and keeps 8 recent characters in place of 16. Unlike the 0.6413 row, it also marks distance with RoPE in place of a learned number per distance.</p>
+<p>The learning rate sets how big each update is, and with warmup it starts near zero and climbs over the first 500 steps.</p>
+<div class="tw"><table>
+  <thead><tr><th>Model</th><th>Training</th><th>Parameters</th><th>Nats per character</th></tr></thead>
+  <tbody>
+    <tr><td>16 recent characters and the average of earlier ones</td><td>265M, stories and Wikipedia, 60,000 steps</td><td>560,588</td><td>0.9785</td></tr>
+    <tr><td>4 blocks, attention and a running memory, warmup</td><td>532M, five sources, 40,000 steps</td><td>2,004,508</td><td>0.6413</td></tr>
+    <tr><td>4 blocks, trimmed design, 2 runs</td><td>same</td><td>1,769,036</td><td>0.6333</td></tr>
+    <tr><td>6 blocks, 2 runs</td><td>same</td><td>2,560,076</td><td>0.6107</td></tr>
+    <tr><td>8 blocks, learning rate 0.01, 2 runs</td><td>same</td><td>3,351,116</td><td>0.5949</td></tr>
+    <tr><td>8 blocks, learning rate 0.005, 2 runs</td><td>same</td><td>3,351,116</td><td>0.5741</td></tr>
+  </tbody>
+</table></div>
+<p>Where a row says 2 runs it shows their average, so the final 0.5741 stands for 0.5711 and 0.5771.</p>
+<h3>One sample per rung</h3>
+<p>Each model was given the words "Once upon a time, " and the same random seed. These are saved models that I ran again. Characters were drawn from the model's probabilities as they are, and only the first lines are shown.</p>
+<pre class="fig">
+count table, 1 character
+  Once upon a time, wa awishegr ber binn arisex'some goorupoy wang
+
+count table, 3 characters
+  Once upon a time, it always, ever find the rubble the whis in the time
+
+hidden layer, 4 characters
+  Once upon a time, there was a baby went she kids loud now worked to plane sun
+
+8 blocks
+  Once upon a time, there was a bear. He saw all his friends on the tree.
+  They all loved to mix treats. He packed flour, old macock and became friends.
+</pre>
+
+<h2>What the measurements showed</h2>
+<h3>A hidden layer recovers the count table</h3>
+<p>The count table for two earlier characters scores 1.6938 with 314,432 numbers. A hidden layer given the same two characters gets to 1.6945 with only 52,548, while added rows (which also get the story position) stop at 1.9652 because they can't represent a combination of two characters.</p>
+<h3>The table runs out of data</h3>
+<p>With three earlier characters the table has 21.4 million cells. In 302,494 of its 314,432 rows the three characters never occur in the training text, and all of its counts sit in just 52,937 cells.</p>
+<p>A hidden layer with 104,772 parameters, given four characters and the position, scored 1.1342 against the table's 1.3025. That gap includes the effect of the extra character and the position.</p>
+<h3>Warmup helped at no cost in parameters</h3>
+<p>On the 4-block model, warmup took the score from 0.6837 to 0.6413 with no extra parameters. Those two runs appear again in the last table, scored on a different set of positions, as 0.6659 and 0.6233.</p>
+<p>The score being lowered in training is called the loss. A parameter's gradient says which way and how strongly the loss changes when that parameter moves.</p>
+<p>The rule that turns gradients into updates here is Adam, which divides by the recent size of each gradient. On its first step, a parameter with a nonzero gradient therefore moves by almost exactly the learning rate, however small the gradient is.</p>
+<h3>Depth helped, and so did a smaller learning rate at 8 blocks</h3>
+<p>Going from 4 to 6 blocks gained 0.023 and from 6 to 8 gained 0.016.</p>
+<p>With 8 blocks, halving the learning rate from 0.01 to 0.005 gained another 0.021. Doubling it to 0.02 gave 0.8947 and unstable training. I only tried other rates at 8 blocks, so I can't say that depth is what called for a smaller one.</p>
+<p>A rate of 0.0025 scored 0.5691 in one run. That is 0.005 better than the 0.5741 average at 0.005, less than the 0.0074 between the two seeds of the trimmed 4-block model on the Mac. The Kaggle pairs behind the table's averages differ by 0.006 to 0.008.</p>
+<h3>What each part was worth</h3>
+<p>These runs take parts out of the attention model one at a time. A recent slot holds the list of one of the last characters, handed straight to the first layer. All these models use the learned number per distance. None uses RoPE.</p>
+<p>These runs score a slightly different set of positions (the last 64 of every window, over 400,000 characters), so they only compare with each other.</p>
+<div class="tw"><table>
+  <thead><tr><th>Model, one run each, 40,000 steps</th><th>Nats per character</th></tr></thead>
+  <tbody>
+    <tr><td>2 blocks, 16 recent slots, extra attention, memory</td><td>0.7393</td></tr>
+    <tr><td>2 blocks without the extra attention</td><td>0.7395</td></tr>
+    <tr><td>2 blocks without the running memory</td><td>0.7615</td></tr>
+    <tr><td>2 blocks with 1 recent slot</td><td>0.8367</td></tr>
+    <tr><td>2 blocks with 1 recent slot and no extra attention</td><td>0.8436</td></tr>
+    <tr><td>4 blocks</td><td>0.6659</td></tr>
+    <tr><td>4 blocks with warmup</td><td>0.6233</td></tr>
+  </tbody>
+</table></div>
+<p>Taking out the extra attention changed the score by 0.0002, while going down to a single recent slot cost about 0.1. </p>
+<p>Later, with 4 blocks and warmup, I dropped the memory and the extra attention and halved the slots to 8. Two seeds on the Mac gave 0.6314 and 0.6388.</p>
+<p>A version that kept the memory, the extra attention and 16 slots gave 0.6362 and 0.6382. Both of these use RoPE. I call that a tie, and the trimmed model has 1,769,036 parameters instead of 2,000,412.</p>
+<p>The 0.6333 in the results table is the same trimmed design run again on Kaggle.</p>
+
+<h2>What existed before</h2>
+<div class="tw"><table>
+  <thead><tr><th>Work</th><th>How it relates</th></tr></thead>
+  <tbody>
+    <tr><td><a href="https://ieeexplore.ieee.org/document/6773263">Prediction and Entropy of Printed English</a> (Shannon, 1951)</td><td>guessing the next letter from the ones before it, as a measure of text</td></tr>
+    <tr><td><a href="https://www.jmlr.org/papers/v3/bengio03a.html">A Neural Probabilistic Language Model</a> (Bengio et al., 2003)</td><td>shared features per word and a hidden layer in place of a count table</td></tr>
+    <tr><td><a href="https://arxiv.org/abs/1406.1078">Learning Phrase Representations using RNN Encoder-Decoder</a> (Cho et al., 2014)</td><td>a memory cell that learns how much to keep and how much to overwrite (GRU). My running memory started from it</td></tr>
+    <tr><td><a href="https://arxiv.org/abs/1412.6980">Adam</a> (Kingma and Ba, 2014)</td><td>the update rule used from the hidden layer on</td></tr>
+    <tr><td><a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a> (Vaswani et al., 2017)</td><td>attention and the block</td></tr>
+    <tr><td><a href="https://arxiv.org/abs/2104.09864">RoFormer</a> (Su et al., 2021)</td><td>the rotation that carries distance</td></tr>
+    <tr><td><a href="https://arxiv.org/abs/2305.07759">TinyStories</a> (Eldan and Li, 2023)</td><td>the stories and the finding that small models can produce fluent ones</td></tr>
+    <tr><td><a href="https://github.com/karpathy/makemore">makemore</a> (Karpathy)</td><td>a teaching repository that climbs a very similar ladder</td></tr>
+  </tbody>
+</table></div>
+<p>None of these parts are my invention, and there's probably related work I've missed.</p>
+
+<h2 id="path">The path</h2>
+<ol class="path">
+  <li><span class="when">Aug 10</span>The count table. I also worked through how several characters pack into one row number, by writing them as digits in base 68.</li>
+  <li><span class="when">Aug 13</span>The same table learned by gradient descent, with gradients written by hand in NumPy, a Python number library, and checked against small numerical nudges. Then tables for two and three characters.</li>
+  <li><span class="when">Aug 14</span>Position in the story, added rows, the hidden layer, then shared character features in PyTorch, a neural network library. The same day, the model that averages the past, and more training text.</li>
+  <li><span class="when">Aug 14 to 19</span>Memory and attention variants. One trainer grew a long list of switches, among them a memory that updates character by character, a parallel one, and attention blocks.</li>
+  <li><span class="when">Aug 19 to 20</span>2 and 4 blocks on the five-source mix, then warmup.</li>
+  <li><span class="when">Aug 21</span>Scripts ran overnight and into the morning. They re-scored the part-removal models, trained the trimmed design and repeated it with a second seed.</li>
+  <li><span class="when">Aug 21 to 22</span>Depth and learning rate on Kaggle. The character models closed at 8 blocks and 0.5741.</li>
+  <li><span class="when">Aug 22</span>The same day, the model moved from characters to word pieces, chunks of text that are often several characters long.<br><br>A 3,888,128-parameter model on 2,048 pieces scored 0.4685 nats per character on the same text, the average of two runs. That is where the next project begins. Two days later it got a cap of 40 million parameters.</li>
+</ol>
+
+<h2>Problems on the road</h2>
+<ul class="plain">
+  <li>The early rungs printed their scores to the screen and no log was kept. For this page I scored the saved models again on the CPU in December 2026. One of the two 8-block runs gave 0.5711, the same as its August record.</li>
+  <li>The learned one-character table was slow to match counting with Adam. All I have from that sweep is a note in the code, which puts the gap at 0.0385 with Adam and 0.0003 with plain gradient descent.</li>
+  <li>I've also lost the scores for the average-only model and the learned-weight average, so you'll find their code in the repository but no numbers here.</li>
+  <li>Comments in the code record that a hand-written loop for the memory cell ran at 0.44 seconds per step, against 0.08 for PyTorch's built-in version. Each step needs the result of the one before it, so they can't run side by side.</li>
+  <li>Half precision (16-bit numbers) inside the running memory, when computed for all positions at once, cost 0.057 nats per character, so that part stayed in 32-bit.</li>
+  <li>Code comments also record two silent failures. On the Mac's GPU, compiling the whole model (torch.compile, which turns it into faster GPU programs) made one gradient 32 times too large without any error.<br><br>Holding the number codes of all the training characters as 64-bit numbers took 5 GB and also corrupted results silently. The trainer now stops if the loss collapses to zero or stops being a number.</li>
+  <li>Long runs on the Mac leaked graphics resources, so training ran in chunks of 10,000 steps, each in a fresh process.</li>
+  <li>Kaggle had its own problems. The default GPU was too old for the PyTorch version, and at first a request for a GPU silently gave me a CPU. Later, two runs that loaded the data at once ran out of memory until I started them 240 seconds apart.</li>
+</ul>
+
+<h2>What it ran on</h2>
+<div class="tw"><table>
+  <thead><tr><th>What</th><th>Used for</th></tr></thead>
+  <tbody>
+    <tr><td>Mac, Apple M5 Pro, 64 GB</td><td>the NumPy rungs on the CPU, the PyTorch rungs on its GPU, and the December re-scoring on the CPU</td></tr>
+    <tr><td>Kaggle, 2 × T4 (free)</td><td>the depth and learning-rate runs. An 8-block run of 40,000 steps took 4,538 to 5,232 seconds.</td></tr>
+  </tbody>
+</table></div>
+
+<h2>What I learned</h2>
+<p>The learned table lands within 0.0003 of the counted one on the full held-out set, so I could trust the training loop before it had to do anything counting cannot.</p>
+<p>Adding rows kept improving with more characters, yet with 4 characters it was still behind the count table for 2. A hidden layer as a detector for two things at once made sense after that gap.</p>
+<p>I suggested giving each character a few features and reusing them at every distance, which is the embedding. The version I tested used 24. It had half the parameters of the NumPy hidden layer and scored 0.017 worse.</p>
+<p>Several ideas of mine turned out to be known parts under my own names. A list that keeps and updates information as the text goes by was a gated memory. A weighted average of the past with learned weights leads toward attention.</p>
+<p>When the memory was slow, I proposed computing importance at every position independently, so nothing has to wait.</p>
+<p>Attention took me the longest to understand. Warmup made sense once I saw that Adam's first step moves every parameter by the same amount.</p>
+
+<h2>What is real here</h2>
+<p>The table rows up to 1.0266, the 0.9785 row, the 0.6413 row and one 8-block run were scored again from saved models, by eval_ladder.py, and its log is in the repository.</p>
+<p>The 13 models trained on TinyStories alone, the table rows up to 1.0266, can be downloaded as <a href="https://huggingface.co/eyupcanakman/char-ladder-tinystories">weights</a> (the stored numbers each model uses). The averaging model and the attention models also saw other text and are not included.</p>
+<p>The other numbers come from the training logs of August and from a results table I kept then for the Kaggle runs, whose raw logs are gone.</p>
+<p>Most rungs are a single run with one seed. The count tables have no randomness. Two seeds of the same attention model differed by as much as 0.008, so I treat gaps of that size or smaller as noise.</p>
+<p>I also picked learning rates on the held-out text and never set aside a sealed test set, so read these as tuning scores. No row has a single attention layer on its own, so these tables don't show what attention alone gained.</p>
+<p>The rows with more training text mix two changes, a new design and more data. I never ran the experiment that would separate the two, and when I say why one design beat another, that's my own reading.</p>
+
+<h2>What is next</h2>
+<p>I stopped working on characters at this point. The blocks went on into the word-piece models, which have their own limit on parameters and much more text.</p>
+
+<h2>Credit</h2>
+<p>I directed the project, and the code and experiments were done with Claude Code.</p>
+<p>TinyStories is by Ronen Eldan and Yuanzhi Li, shared under <a href="https://cdla.dev/sharing-1-0/">CDLA-Sharing-1.0</a>. The mixed text also used <a href="https://mattmahoney.net/dc/textdata.html">enwik8</a> from Wikipedia, <a href="https://github.com/mhjabreel/CharCnn_Keras">AG News</a>, books from <a href="https://www.gutenberg.org/">Project Gutenberg</a> and Python files from installed packages. Because the sources carry different licences, the repository has the scripts that build the text and none of the text itself.</p>
+</main>
+
+<footer>© 2026 Eyüp Can Akman <a href="https://eyupcanakman.com/">eyupcanakman.com</a><a href="/">Lab</a><a href="https://github.com/eyupcanakman/ai-ml-lab">GitHub</a></footer>
+</body>
+</html>

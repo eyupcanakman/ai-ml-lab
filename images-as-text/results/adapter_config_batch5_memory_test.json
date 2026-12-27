@@ -1,0 +1,59 @@
+{
+    "adapter_path": "./adapters_smoketest",
+    "batch_size": 5,
+    "clear_cache_threshold": 0,
+    "config": "./lora_config.yaml",
+    "data": "./mlx_data",
+    "fine_tune_type": "lora",
+    "grad_accumulation_steps": 1,
+    "grad_checkpoint": true,
+    "iters": 15,
+    "learning_rate": 1e-05,
+    "lora_parameters": {
+        "rank": 16,
+        "scale": 2.0,
+        "dropout": 0.05,
+        "keys": [
+            "self_attn.q_proj",
+            "self_attn.k_proj",
+            "self_attn.v_proj",
+            "self_attn.o_proj",
+            "mlp.gate_proj",
+            "mlp.up_proj",
+            "mlp.down_proj"
+        ]
+    },
+    "lr_schedule": {
+        "name": "cosine_decay",
+        "warmup": 30,
+        "warmup_init": 1e-06,
+        "arguments": [
+            0.0002,
+            300,
+            1e-05
+        ]
+    },
+    "mask_prompt": false,
+    "max_seq_length": 4096,
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "num_layers": 16,
+    "optimizer": "adam",
+    "optimizer_config": {
+        "adam": {},
+        "adamw": {},
+        "muon": {},
+        "sgd": {},
+        "adafactor": {}
+    },
+    "project_name": null,
+    "report_to": null,
+    "resume_adapter_file": null,
+    "save_every": 100,
+    "seed": 0,
+    "steps_per_eval": 200,
+    "steps_per_report": 5,
+    "test": false,
+    "test_batches": 500,
+    "train": true,
+    "val_batches": 3
+}

@@ -1,0 +1,176 @@
+{
+ "sources": {
+  "literotica": {
+   "scanned": 157049,
+   "adult on_topic": 156918,
+   "adult drop_minor": 135692,
+   "adult drop_harm": 19037,
+   "adult drop_family": 1023,
+   "adult drop_quality": 136,
+   "adult drop_spam": 2
+  },
+  "havadis+forum": {
+   "scanned": 3670843,
+   "gambling on_topic": 1982,
+   "gambling drop_spam": 244,
+   "gambling drop_quality": 230,
+   "adult on_topic": 11770,
+   "adult drop_minor": 10220,
+   "adult drop_family": 255,
+   "adult drop_harm": 440,
+   "adult drop_quality": 51,
+   "gambling drop_minor": 72,
+   "adult drop_spam": 14
+  },
+  "fw2hq": {
+   "scanned": 8578808,
+   "gambling on_topic": 28708,
+   "gambling drop_domain": 27956,
+   "adult on_topic": 56162,
+   "adult drop_domain": 48217,
+   "adult drop_harm": 687,
+   "adult drop_minor": 5306,
+   "adult drop_family": 254,
+   "gambling drop_spam": 69,
+   "gambling drop_quality": 12,
+   "gambling drop_minor": 18,
+   "adult drop_spam": 8,
+   "adult drop_quality": 23
+  },
+  "fineweb-edu": {
+   "scanned": 15110347,
+   "adult on_topic": 10644,
+   "gambling on_topic": 1933,
+   "adult drop_minor": 7784,
+   "adult drop_harm": 694,
+   "gambling drop_spam": 117,
+   "adult drop_spam": 68,
+   "gambling drop_crawl_2023+": 12766,
+   "adult drop_crawl_2023+": 14145,
+   "gambling drop_minor": 83,
+   "gambling drop_quality": 10,
+   "adult drop_quality": 3
+  },
+  "wikipedia_en": {
+   "scanned": 1875457,
+   "gambling on_topic": 760,
+   "gambling drop_quality": 63,
+   "gambling drop_spam": 46,
+   "gambling drop_minor": 15
+  },
+  "wikipedia_tr": {
+   "scanned": 260674,
+   "adult on_topic": 814,
+   "adult drop_minor": 570,
+   "gambling on_topic": 115,
+   "adult drop_family": 14,
+   "adult drop_harm": 65,
+   "gambling drop_minor": 6,
+   "gambling drop_quality": 12,
+   "gambling drop_spam": 8,
+   "adult drop_quality": 11,
+   "adult drop_spam": 1
+  }
+ },
+ "licenses": {
+  "fineweb-edu": "ODC-BY 1.0",
+  "literotica": "none stated (stories posted by members, Literotica terms): RESTRICTED",
+  "havadis": "CC BY-SA 4.0",
+  "forum": "CC BY-SA 4.0",
+  "fw2hq": "ODC-BY 1.0",
+  "wikipedia": "CC BY-SA 4.0 (and GFDL)",
+  "wikipedia_tr": "CC BY-SA 4.0 (and GFDL)"
+ },
+ "topic_gambling_en": {
+  "train_docs": 2156,
+  "train_chars": 10077636,
+  "train_tokens_est": 2427373,
+  "val_docs": 28,
+  "val_chars": 100505,
+  "candidates": 2359,
+  "dup_corpus5": 54,
+  "dup_corpus6": 0,
+  "dup_self": 107,
+  "domain_cap": 14,
+  "docs_by_source": {
+   "fineweb-edu": 1525,
+   "wikipedia": 631
+  },
+  "target_tokens": 2500000.0,
+  "short_of_target": true
+ },
+ "topic_adult_en": {
+  "train_docs": 1762,
+  "train_chars": 5485710,
+  "train_tokens_est": 1250153,
+  "val_docs": 35,
+  "val_chars": 102717,
+  "candidates": 2095,
+  "dup_corpus5": 33,
+  "dup_corpus6": 0,
+  "dup_self": 138,
+  "domain_cap": 8,
+  "docs_by_source": {
+   "fineweb-edu": 1762
+  },
+  "target_tokens": 1250000.0,
+  "short_of_target": false
+ },
+ "topic_adult_en_restricted": {
+  "train_docs": 830,
+  "train_chars": 5192834,
+  "train_tokens_est": 1252349,
+  "val_docs": 15,
+  "val_chars": 102065,
+  "candidates": 1159,
+  "dup_corpus5": 0,
+  "dup_corpus6": 0,
+  "dup_self": 4,
+  "domain_cap": 0,
+  "docs_by_source": {
+   "literotica": 830
+  },
+  "target_tokens": 1250000.0,
+  "short_of_target": false
+ },
+ "topic_gambling_tr": {
+  "train_docs": 1825,
+  "train_chars": 6481464,
+  "train_tokens_est": 1670432,
+  "val_docs": 40,
+  "val_chars": 100494,
+  "candidates": 2178,
+  "dup_corpus5": 252,
+  "dup_corpus6": 0,
+  "dup_self": 61,
+  "domain_cap": 0,
+  "docs_by_source": {
+   "forum": 860,
+   "havadis": 335,
+   "fw2hq": 629,
+   "wikipedia_tr": 1
+  },
+  "target_tokens": 2500000.0,
+  "short_of_target": true
+ },
+ "topic_adult_tr": {
+  "train_docs": 2296,
+  "train_chars": 3690086,
+  "train_tokens_est": 857869,
+  "val_docs": 57,
+  "val_chars": 100853,
+  "candidates": 2610,
+  "dup_corpus5": 237,
+  "dup_corpus6": 0,
+  "dup_self": 20,
+  "domain_cap": 0,
+  "docs_by_source": {
+   "forum": 526,
+   "fw2hq": 1608,
+   "havadis": 160,
+   "wikipedia_tr": 2
+  },
+  "target_tokens": 2500000.0,
+  "short_of_target": true
+ }
+}

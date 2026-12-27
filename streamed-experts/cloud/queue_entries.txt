@@ -1,0 +1,212 @@
+# Command lines of the G4 runs, cut from the queue script that launched them.
+# This file is a record. It is not meant to be imported.
+
+QWEN_ARM = ("PY qwen_ws.py --init /content/init/qwen_ws_s0.pt"
+            " --init-ds <private-dataset>"
+            " --vocab-ids /content/c2/vocab_keep_65536.pt --heads 0.8125"
+            " --plan arms --tokens 10e6 --rows 1 --accum 8"
+            " --data-seed 4000")
+LOOPB = (" --data /content/c6/tok32000 --qk-norm --vres"
+         " --hidden 512 --ff-mult 5 --slots 4 --blocks 8 --wd 0.1"
+         " --win 2048 --batch-windows 16 --clip 1.0 --log-gnorm --final-norm"
+         " --lr 0.005 --warmup 2000 --ruler10 /content/c6/ruler.npz"
+         " --eval-wins 256,2048 --eval-every 10000 --ema 0.9998"
+         " --attn-backend cudnn --canon-taps --liger-accum-fp32"
+         " --z-loss 1e-4 --sampler shuffle")
+LOOP_SHARED = " --arch loop --rounds 6 --bank 128 --bank-k 2 --bank-ff 1280"
+LOOP_MOE = (" --arch loop --no-share --rounds 6 --bank 21 --bank-k 2"
+            " --bank-ff 1280")
+LOOP_SMOKE = " --steps 600 --warmup 200 --eval-every 600"
+LOOP_PROFILE = " --steps 220 --warmup 200 --eval-every 100000 --profile 200"
+LOOP_DENSE_MS = 61.18
+"PROBE_BANK": [("bank_bench", "PY loop_bank_bench.py", 0)]
+"PROBE_TEMPLATE": [("template_probe", "PY loop_template_probe.py", 0)]
+"LOOP_SMOKE": [("smoke_dense", LOOPB + LOOP_SMOKE, 0),
+                   ("smoke_shared", LOOPB + LOOP_SHARED + LOOP_SMOKE, 0),
+                   ("smoke_moe", LOOPB + LOOP_MOE + LOOP_SMOKE, 0)]
+"LOOP_PROF": [("prof_shared_once", LOOPB + LOOP_SHARED + LOOP_SMOKE, 0),
+                  ("prof_shared_once_p", LOOPB + LOOP_SHARED + LOOP_PROFILE, 0),
+                  ("prof_shared_round_p", LOOPB + LOOP_SHARED + LOOP_PROFILE
+                   + " --bank-cast-per-round", 0),
+                  ("prof_moe_p", LOOPB + LOOP_MOE + LOOP_PROFILE, 0),
+                  ("prof_dense_p", LOOPB + LOOP_PROFILE, 0)]
+"LOOP_SMOKE_FUSED": [
+        (tag, LOOPB + LOOP_SHARED.replace("--bank 128", bank)
+         .replace("--bank-k 2", bk) + LOOP_SMOKE + extra, 0)
+        for tag, bank, bk, extra in (
+            ("smoke_shared128", "--bank 128", "--bank-k 2", ""),
+            ("smoke_shared128_fused", "--bank 128", "--bank-k 2",
+             " --bank-fused-wgrad"),
+            ("smoke_plan1b", "--bank 512", "--bank-k 4", ""),
+            ("smoke_plan1b_fused", "--bank 512", "--bank-k 4",
+             " --bank-fused-wgrad"))]
+"LOOP_SMOKE_MAT": [
+        (tag, LOOPB + LOOP_SHARED.replace("--bank 128", bank)
+         .replace("--bank-k 2", bk) + run + extra, 0)
+        for tag, bank, bk, run, extra in (
+            ("prof_shared128_p", "--bank 128", "--bank-k 2", LOOP_PROFILE, ""),
+            ("prof_shared128_mat_p", "--bank 128", "--bank-k 2",
+             LOOP_PROFILE, MAT),
+            ("smoke_shared128_mat", "--bank 128", "--bank-k 2", LOOP_SMOKE,
+             MAT),
+            ("smoke_shared128_mat_fused", "--bank 128", "--bank-k 2",
+             LOOP_SMOKE, MAT + " --bank-fused-wgrad"),
+            ("smoke_shared32_mat", "--bank 32", "--bank-k 2", LOOP_SMOKE,
+             MAT),
+            ("smoke_plan1b_mat_fused", "--bank 512", "--bank-k 4",
+             LOOP_SMOKE, MAT + " --bank-fused-wgrad"))]
+"LOOP_SMOKE_MAT2": [
+        (tag, LOOPB + LOOP_SHARED.replace("--bank 128", bank)
+         .replace("--bank-k 2", bk) + run + MAT + " --no-prologue-fusion"
+         + extra, 0)
+        for tag, bank, bk, run, extra in (
+            ("prof_shared128_mat2_p", "--bank 128", "--bank-k 2",
+             LOOP_PROFILE, ""),
+            ("smoke_shared128_mat2", "--bank 128", "--bank-k 2", LOOP_SMOKE,
+             ""),
+            ("smoke_shared128_mat2_fused", "--bank 128", "--bank-k 2",
+             LOOP_SMOKE, " --bank-fused-wgrad"),
+            ("smoke_shared32_mat2", "--bank 32", "--bank-k 2", LOOP_SMOKE,
+             ""),
+            ("smoke_plan1b_mat2_fused", "--bank 512", "--bank-k 4",
+             LOOP_SMOKE, " --bank-fused-wgrad"))]
+"LOOP_SMOKE_MAT3": [
+        (tag, LOOPB + LOOP_SHARED.replace("--bank 128", bank)
+         .replace("--bank-k 2", bk) + LOOP_SMOKE + " --bank-cast-eager"
+         + extra, 0)
+        for tag, bank, bk, extra in (
+            ("smoke_shared128_castonly", "--bank 128", "--bank-k 2", ""),
+            ("smoke_shared128_mat3", "--bank 128", "--bank-k 2", MAT),
+            ("smoke_shared128_mat3_npf", "--bank 128", "--bank-k 2",
+             MAT + " --no-prologue-fusion"),
+            ("smoke_shared128_mat3_fused", "--bank 128", "--bank-k 2",
+             MAT + " --bank-fused-wgrad"),
+            ("smoke_shared32_mat3", "--bank 32", "--bank-k 2", MAT),
+            ("smoke_plan1b_mat3_fused", "--bank 512", "--bank-k 4",
+             MAT + " --bank-fused-wgrad"))]
+"LOOP_SHARED_FAST": [("shared_fast", LOOPB + LOOP_SHARED + MAT
+                          + " --bank-cast-eager"
+                          + f" --equal-clock 50000@{LOOP_DENSE_MS}"
+                          + " --save-every 5000", 0)]
+"LOOP_SHARED32_FAST": [("shared32_fast", LOOPB
+                            + LOOP_SHARED.replace("--bank 128", "--bank 32")
+                            + MAT + " --bank-cast-eager"
+                            + f" --equal-clock 50000@{LOOP_DENSE_MS}"
+                            + " --save-every 5000", 0)]
+"LOOP_SMOKE_DENSE_MAT": [("smoke_dense_mat", LOOPB + LOOP_SMOKE + MAT, 0)]
+"LOOP_DENSE": [("dense", LOOPB + " --steps 50000", sd) for sd in (0, 1)]
+"LOOP_SHARED": [("shared", LOOPB + LOOP_SHARED
+                     + f" --equal-clock 50000@{LOOP_DENSE_MS}"
+                     + " --save-every 5000", 0)]
+"LOOP_MOE": [("moe", LOOPB + LOOP_MOE
+                  + f" --equal-clock 50000@{LOOP_DENSE_MS}", 0)]
+"PIECES_ST": [("pieces_st", "PY pieces_g4.py --data /content/pt"
+                   " --out /content/pieces_st_s0.pt", 0)]
+"PIECES_ST2": [("pieces_st2", "PY pieces_g4.py --data /content/pt"
+                    " --out /content/pieces_st2_s0.pt"
+                    " --targets 0.99,0.95,0.9,0.8 --save-preds", 0)]
+**{f"QWEN_A{i}": [(f"qwen_a{i}", f"PY qwen_stage_a.py --variants {v}"
+                       f"{bench} --out /content/qwen_a{i}_s0.pt", 0)]
+       for i, v, bench in ((1, "base,attn75", " --bench-train"),
+                           (2, "top4,top2,attn50top2", ""),
+                           (3, "attn50,int8,int4", ""))}
+"QWEN_A2B": [("qwen_a2b", "PY qwen_stage_a.py --variants attn50top2"
+                  " --out /content/qwen_a2b_s0.pt", 0)]
+"QWEN_PIECES": [("qwen_pieces", "PY qwen_pieces.py"
+                     " --out /content/qwen_pieces_s0.pt", 0)]
+"QWEN_WS_BENCH": [("qwen_ws_bench", "PY qwen_ws.py"
+                       " --init /content/init/qwen_pieces_s0.pt"
+                       " --bench-updates 30"
+                       " --out /content/qwen_ws_bench_s0.pt", 0)]
+"QWEN_WS": [("qwen_ws", "PY qwen_ws.py"
+                 " --init /content/init/qwen_pieces_s0.pt"
+                 " --tokens 80e6 --rows 1 --accum 8"
+                 " --out /content/qwen_ws_s0.pt", 0)]
+"QWEN_LUT": [("qwen_lut", "PY lut_probe.py --out /content/qwen_lut_s0.pt",
+                  0)]
+**{f"QWEN_ARM_{k}": [(f"qwen_arm_{k.lower()}", QWEN_ARM + flags
+                          + f" --out /content/qwen_arm_{k.lower()}_s0.pt", 0)]
+       for k, flags in (("A", " --head-mode unit --old-target"),
+                        ("B", " --head-mode piece"),
+                        ("C", " --head-mode piece --split"))}
+**{f"QWEN_MAIN_{k}": [(f"qwen_main_{k.lower()}", QWEN_ARM.replace(
+        "--init /content/init/qwen_ws_s0.pt"
+        " --init-ds <private-dataset>",
+        f"--init /content/init/qwen_arm_{k.lower()}_s0.pt"
+        f" --init-ds <private-dataset>")
+        .replace("--plan arms --tokens 10e6", "--plan main --tokens 20e6")
+        .replace("--data-seed 4000", "--data-seed 4001") + flags
+        + f" --out /content/qwen_main_{k.lower()}_s0.pt", 0)]
+       for k, flags in (("A", " --head-mode unit"),
+                        ("B", " --head-mode piece"),
+                        ("C", " --head-mode piece --split --split-ramp 0"))}
+**{f"QWEN_{p.upper()}_A": [(f"qwen_{p}_a", QWEN_ARM.replace(
+        "--init /content/init/qwen_ws_s0.pt"
+        " --init-ds <private-dataset>",
+        "--init /content/init/qwen_main_a_s0.pt"
+        " --init-ds <private-dataset>")
+        .replace("--plan arms --tokens 10e6", f"--plan {p} --tokens 0")
+        + f" --head-mode unit --out /content/qwen_{p}_a_s0.pt", 0)]
+       for p in ("evala", "evalb1", "evalb2")}
+**{f"QWEN_{p.upper()}_A": [(f"qwen_{p}_a", QWEN_ARM.replace(
+        "--init /content/init/qwen_ws_s0.pt"
+        " --init-ds <private-dataset>",
+        "--init /content/init/qwen_main_a_s0.pt"
+        " --init-ds <private-dataset>")
+        .replace("--plan arms --tokens 10e6", f"--plan {p} --tokens 0")
+        + f" --head-mode unit --out /content/qwen_{p}_a_s0.pt", 0)]
+       for p in ("qdiag", "qfix", "qgptq", "qdecide")}
+**{f"QWEN_{k}_A": [(f"qwen_{k.lower()}_a", QWEN_ARM.replace(
+        "--init /content/init/qwen_ws_s0.pt"
+        " --init-ds <private-dataset>",
+        "--init /content/init/qwen_main_a_s0.pt"
+        " --init-ds <private-dataset>")
+        .replace("--plan arms", "--plan qat")
+        .replace("--data-seed 4000", "--data-seed 4002")
+        + " --head-mode unit --qat" + flags
+        + f" --out /content/qwen_{k.lower()}_a_s0.pt", 0)]
+       for k, flags in (("QAT", ""), ("QATLR", " --lr-base 1e-4"),
+                        ("QATTP", " --train-pieces 64"))}
+**{f"QWEN_{p.upper()}_A": [(f"qwen_{p}_a", QWEN_ARM.replace(
+        "--init /content/init/qwen_ws_s0.pt"
+        " --init-ds <private-dataset>",
+        "--init /content/init/qwen_main_a_s0.pt"
+        " --init-ds <private-dataset>")
+        .replace("--plan arms --tokens 10e6", f"--plan {p} --tokens 0")
+        + f" --head-mode unit --mmlu-kl --out /content/qwen_{p}_a_s0.pt",
+        0)]
+       for p in ("qstack", "qklrank")}
+"QWEN_QATKL_A": [("qwen_qatkl_a", QWEN_ARM.replace(
+        "--init /content/init/qwen_ws_s0.pt"
+        " --init-ds <private-dataset>",
+        "--init /content/init/qwen_main_a_s0.pt"
+        " --init-ds <private-dataset>")
+        .replace("--plan arms", "--plan qatkl")
+        .replace("--data-seed 4000", "--data-seed 4002")
+        + " --head-mode unit --qat --mmlu-kl"
+        " --out /content/qwen_qatkl_a_s0.pt", 0)]
+"DENSE_SUITE": [(f"dense_{k}", f"PY dense_suite.py --model {k}"
+                     f" --out /content/dense_{k}_s0.pt", 0)
+                    for k in ("qwen3_1p7b", "qwen35_2b")]
+"DENSE_ROUND": [(f"dround_{k}", f"PY dense_suite.py --model {k}"
+                     " --roundings clip,asym,asym_clip"
+                     f" --out /content/dround_{k}_s0.pt", 0)
+                    for k in ("qwen3_1p7b", "qwen35_2b")]
+"DENSE_GPTQ": [(f"dgptq_{k}", f"PY dense_suite.py --model {k}"
+                    " --roundings gptq,gptq_clip"
+                    f" --out /content/dgptq_{k}_s0.pt", 0)
+                   for k in ("qwen35_2b", "qwen3_1p7b")]
+"QWEN_DIAG": [("qwen_diag", QWEN_ARM.replace("--plan arms --tokens 10e6",
+                                                 "--plan diag --tokens 0")
+                   + " --out /content/qwen_diag_s0.pt", 0)]
+**{f"LOOP_SHARED_BAL{tag}": [(f"shared_bal{tag}", LOOPB + LOOP_SHARED
+                                  + f" --equal-clock 50000@{LOOP_DENSE_MS}"
+                                  + f" --save-every 5000 --moe-aux {aux}", 0)]
+       for tag, aux in (("001", "0.001"), ("0001", "0.0001"))}
+"LOOP_SHARED32": [("shared32", LOOPB
+                       + LOOP_SHARED.replace("--bank 128", "--bank 32")
+                       + f" --equal-clock 50000@{LOOP_DENSE_MS}"
+                       + " --save-every 5000", 0)]
+**{f"LOOP_MOE_S{sd}": [("moe", LOOPB + LOOP_MOE
+                            + f" --equal-clock 50000@{LOOP_DENSE_MS}"
+                            + " --save-every 5000", sd)] for sd in (1, 2)}

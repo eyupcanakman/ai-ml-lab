@@ -1,0 +1,50 @@
+
+== 1 environment
+  torch 2.11.0+cu130
+  GPU NVIDIA RTX PRO 6000 Blackwell Server Edition, capability 12.0, 95 GB, CUDA 13.0
+  pip install torchao: rc 0 
+  torchao 0.10.0
+
+== 2 raw matmul speed, TFLOPS (int8: TOPS), M x K x N
+  fp4: FAILED RuntimeError: Invalid scaling configuration.
+- For TensorWise scaling, a and b should be float8, scales should be float and singletons.
+- For RowWise scaling, a and b should be float8, scales should be float, scale_a should be (8192, 
+  bit model MLP    8192x192x768: bf16   127.8 (0.019 ms)  int8   145.2 (0.017 ms)  fp8   190.0 (0.013 ms)  fp4 -
+  fp4: FAILED RuntimeError: Invalid scaling configuration.
+- For TensorWise scaling, a and b should be float8, scales should be float and singletons.
+- For RowWise scaling, a and b should be float8, scales should be float, scale_a should be (32768,
+  token model MLP  32768x512x2048: bf16   328.1 (0.209 ms)  int8   321.2 (0.214 ms)  fp8   552.2 (0.124 ms)  fp4 -
+  fp4: FAILED RuntimeError: Invalid scaling configuration.
+- For TensorWise scaling, a and b should be float8, scales should be float and singletons.
+- For RowWise scaling, a and b should be float8, scales should be float, scale_a should be (8192, 
+  large            8192x8192x8192: bf16   393.5 (2.794 ms)  int8   724.0 (1.519 ms)  fp8   780.7 (1.408 ms)  fp4 -
+
+== 3 one layer, forward + backward, ms (vs bf16)
+  bit model MLP   : bf16 0.163 (1.00x)  ste 0.311 (1.91x)  ste+compile 0.293 (1.80x)  int8mm 0.299 (1.84x)  int8mm+compile 0.263 (1.62x)  ao_bitnet+compile 0.318 (1.96x)  ao_int8mp+compile 0.405 (2.49x)
+  token model MLP : bf16 1.368 (1.00x)  ste 1.587 (1.16x)  ste+compile 1.358 (0.99x)  int8mm 3.549 (2.59x)  int8mm+compile 1.628 (1.19x)  ao_bitnet+compile 1.522 (1.11x)  ao_int8mp+compile 2.030 (1.48x)
+
+== 4 multi-byte bit model training step (w192, 1,024 window, 4 ahead)
+/usr/local/lib/python3.13/dist-packages/torch/_dynamo/utils.py:3895: UserWarning: Mismatch dtype between input and weight: input dtype = c10::BFloat16, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at /pytorch/aten/src/ATen/native/layer_norm.cpp:344.)
+  return node.target(*args, **kwargs)  # type: ignore[operator]
+  float, batch 8 (today's run)                   10.35 ms/step      791k bytes/s
+  float, batch 8, trainer's CPU data path        11.22 ms/step      730k bytes/s
+  float, batch 8, CUDA graphs                     9.75 ms/step      840k bytes/s
+  float, batch 32                                25.46 ms/step     1287k bytes/s
+  float, batch 128                              108.40 ms/step     1209k bytes/s
+  ternary plain PyTorch, batch 8                 12.22 ms/step      670k bytes/s
+  ternary plain PyTorch, batch 32                26.15 ms/step     1253k bytes/s
+  ternary plain PyTorch, batch 128              110.55 ms/step     1186k bytes/s
+  ternary int8 forward, batch 8                  12.40 ms/step      661k bytes/s
+  ternary int8 forward, batch 32                 30.13 ms/step     1087k bytes/s
+  ternary int8 forward, batch 128               128.79 ms/step     1018k bytes/s
+  ternary torchao bitnet, batch 8                15.50 ms/step      529k bytes/s
+W1010 18:15:14.476000 5579 torch/_dynamo/convert_frame.py:1743] [1/8] torch._dynamo hit config.recompile_limit (8)
+W1010 18:15:14.476000 5579 torch/_dynamo/convert_frame.py:1743] [1/8]    function: 'forward' (/content/c2/build_token_model.py:580)
+W1010 18:15:14.476000 5579 torch/_dynamo/convert_frame.py:1743] [1/8]    last reason: 1/7: 196608*x.size()[0] < 5242880  # (_inductor/scheduler.py:326 in can_fuse)
+W1010 18:15:14.476000 5579 torch/_dynamo/convert_frame.py:1743] [1/8] To log all recompilation reasons, use TORCH_LOGS="recompiles".
+W1010 18:15:14.476000 5579 torch/_dynamo/convert_frame.py:1743] [1/8] To diagnose recompilation issues, see https://docs.pytorch.org/docs/main/user_guide/torch_compiler/compile/programming_model.recompilation.html
+  ternary torchao bitnet, batch 32               76.07 ms/step      431k bytes/s
+  ternary torchao bitnet, batch 128             366.18 ms/step      358k bytes/s
+  ternary plain PyTorch, batch 8, CUDA graphs    33.19 ms/step      247k bytes/s
+
+done: probe finished

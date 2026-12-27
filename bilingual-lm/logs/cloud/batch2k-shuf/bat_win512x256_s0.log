@@ -1,0 +1,24 @@
+/usr/local/lib/python3.13/dist-packages/torch/_dynamo/utils.py:3895: UserWarning: Mismatch dtype between input and weight: input dtype = c10::BFloat16, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at /pytorch/aten/src/ATen/native/layer_norm.cpp:344.)
+  return node.target(*args, **kwargs)  # type: ignore[operator]
+corpus /content/c3s/tok32000: 1,621,483,304 tokens, vocab 32000   E 448, H 448, 9 blocks x 4 heads, win 512, slots 4: 39,732,864 parameters
+ruler10: /content/c3s/ruler10.npz
+  adamw embed: 14,336,000 params, wd 0.0, betas (0.9, 0.999)
+  adamw matrix: 24,514,560 params, wd 0.1, betas (0.9, 0.999)
+  adamw adapter: 802,816 params, wd 0.0, betas (0.9, 0.999)
+  adamw scalar: 79,488 params, wd 0.0, betas (0.9, 0.999)
+step      0  lr  0.00003  train/tok 10.4023  val/char 2.2283  val/tok 10.3972
+ruler10 2.5564  stories:2.2050 books:2.4452 code:2.7177 dialogue:2.5053 math:3.0543 news:2.1508 qa:2.6541 turkish:2.8121 web:2.4439 wiki:2.5760
+step    187  lr  0.00495  train/tok 4.5942  val/char 0.7645  val/tok 3.5671
+ruler10 1.0836  stories:0.7796 books:1.1979 code:0.8805 dialogue:0.7630 math:1.1851 news:1.1169 qa:1.1359 turkish:1.3482 web:1.2141 wiki:1.2150
+step    374  lr  0.00347  train/tok 4.0759  val/char 0.6500  val/tok 3.0329
+ruler10 0.9616  stories:0.6670 books:1.1040 code:0.7579 dialogue:0.6513 math:1.0539 news:1.0071 qa:1.0156 turkish:1.1853 web:1.0969 wiki:1.0768
+step    561  lr  0.00113  train/tok 3.8376  val/char 0.5923  val/tok 2.7639
+ruler10 0.9006  stories:0.6133 books:1.0482 code:0.6964 dialogue:0.5910 math:0.9961 news:0.9514 qa:0.9598 turkish:1.0986 web:1.0397 wiki:1.0110
+step    748  lr  0.00000  train/tok 3.6782  val/char 0.5694  val/tok 2.6566
+ruler10 0.8779  stories:0.5913 books:1.0263 code:0.6748 dialogue:0.5680 math:0.9733 news:0.9307 qa:0.9394 turkish:1.0684 web:1.0175 wiki:0.9889
+step    750  lr  0.00000  train/tok 3.7459  val/char 0.5694  val/tok 2.6566
+ruler10 0.8779  stories:0.5913 books:1.0263 code:0.6748 dialogue:0.5680 math:0.9733 news:0.9307 qa:0.9394 turkish:1.0684 web:1.0175 wiki:0.9889
+750 steps in 182.4s
+steady 205.23 ms/step (0.639M tok/s)
+peak GPU 25.69 GB
+saved bat_win512x256_s0.pt

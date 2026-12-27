@@ -1,0 +1,103 @@
+/content/c2/build_token_model.py:102: DeprecationWarning: _compile flag on create_block_mask was originally added to work around a torch.compile limitation. That limitation has since been addressed. So, to compile create_block_mask, we suggest doing torch.compile(create_block_mask). This still works for now, but will be removed in the future.
+  self.block = _flex[1](mask_mod, B, None, T, T, device=doc.device,
+/usr/local/lib/python3.13/dist-packages/torch/_dynamo/utils.py:3895: UserWarning: Mismatch dtype between input and weight: input dtype = c10::BFloat16, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at /pytorch/aten/src/ATen/native/layer_norm.cpp:344.)
+  return node.target(*args, **kwargs)  # type: ignore[operator]
+/content/c2/build_token_model.py:102: DeprecationWarning: _compile flag on create_block_mask was originally added to work around a torch.compile limitation. That limitation has since been addressed. So, to compile create_block_mask, we suggest doing torch.compile(create_block_mask). This still works for now, but will be removed in the future.
+  self.block = _flex[1](mask_mod, B, None, T, T, device=doc.device,
+corpus /content/c3/tok32000: 1,621,483,304 tokens, vocab 32000   E 448, H 448, 9 blocks x 4 heads, win 2048, slots 4: 39,732,864 parameters
+ruler10: /content/c2/ruler10.npz
+  adamw embed: 14,336,000 params, wd 0.0, betas (0.9, 0.999)
+  adamw matrix: 24,514,560 params, wd 0.1, betas (0.9, 0.999)
+  adamw adapter: 802,816 params, wd 0.0, betas (0.9, 0.999)
+  adamw scalar: 79,488 params, wd 0.0, betas (0.9, 0.999)
+Traceback (most recent call last):
+  File "/content/c2/build_token_model.py", line 1254, in <module>
+    main()
+    ~~~~^^
+  File "/content/c2/build_token_model.py", line 1222, in main
+    vc, vt = evaluate(model, idv_t[:n_eval], lens_t, dev, T)
+             ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/c2/build_token_model.py", line 500, in evaluate
+    logits = model(x)[:, skip:]
+             ~~~~~^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/content/c2/build_token_model.py", line 397, in forward
+    h, v = b(h, v1, mask, lags)
+           ~^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/content/c2/build_token_model.py", line 303, in forward
+    a, v = self.attn(self.n1(x), v1, mask)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/c2/build_token_model.py", line 264, in attn
+    out = _flex[0](q, k, v, block_mask=mask.block)
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/eval_frame.py", line 1038, in compile_wrapper
+    raise e.remove_dynamo_frames() from None  # see TORCHDYNAMO_VERBOSE=1
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/compile_fx.py", line 1053, in _compile_fx_inner
+    raise InductorError(e, currentframe()).with_traceback(
+        e.__traceback__
+    ) from None
+  File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/compile_fx.py", line 1037, in _compile_fx_inner
+    mb_compiled_graph = fx_codegen_and_compile(
+        gm, example_inputs, inputs_to_check, **graph_kwargs
+    )
+  File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/compile_fx.py", line 1798, in fx_codegen_and_compile
+    return scheme.codegen_and_compile(gm, example_inputs, inputs_to_check, graph_kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/compile_fx.py", line 1570, in codegen_and_compile
+    compiled_module = graph.compile_to_module()
+  File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/graph.py", line 2499, in compile_to_module
+    return self._compile_to_module()
+           ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/graph.py", line 2509, in _compile_to_module
+    mod = self._compile_to_module_lines(wrapper_code)
+  File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/graph.py", line 2584, in _compile_to_module_lines
+    mod = PyCodeCache.load_by_key_path(
+        key,
+    ...<6 lines>...
+        },
+    )
+  File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/codecache.py", line 3764, in load_by_key_path
+    mod = _reload_python_module(key, path, set_sys_modules=in_toplevel)
+  File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/runtime/compile_tasks.py", line 35, in _reload_python_module
+    exec(code, mod.__dict__, mod.__dict__)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/torchinductor_root/f4/cf476yubn3dciespi5qg4cbhpoerlylasgk4vpdsq7pkrybx2zyp.py", line 581, in <module>
+    async_compile.wait(globals())
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/async_compile.py", line 699, in wait
+    self._wait_futures(scope)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/async_compile.py", line 719, in _wait_futures
+    kernel = result.result()
+  File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/codecache.py", line 4361, in result
+    return self.result_fn()
+           ~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/async_compile.py", line 453, in get_result
+    kernel.precompile(
+    ~~~~~~~~~~~~~~~~~^
+        warm_cache_only=False,
+        ^^^^^^^^^^^^^^^^^^^^^^
+        reload_kernel=reload_kernel_in_parent,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        static_triton_bundle_key=CompiledTritonKernels.key(source_code),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/runtime/triton_heuristics.py", line 503, in precompile
+    self._make_launchers()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/runtime/triton_heuristics.py", line 664, in _make_launchers
+    raise RuntimeError(f"No valid triton configs. {type(exc).__name__}: {exc}")
+torch._inductor.exc.InductorError: RuntimeError: No valid triton configs. OutOfMemoryError: out of resource: triton_tem_fused_flex_attention_0 Required: 107776 Hardware limit:101376 Reducing block sizes or `num_stages` may help.
+
+Set TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS="+dynamo"
+

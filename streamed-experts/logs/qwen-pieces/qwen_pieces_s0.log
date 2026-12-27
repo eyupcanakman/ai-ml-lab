@@ -1,0 +1,908 @@
+[   0.0 min] lm_eval None -> installing 0.4.13
+[   0.2 min] fla-core None -> installing 0.5.2
+[   0.2 min] flash-linear-attention None -> installing 0.5.2
+[   3.8 min] snapshot /root/.cache/huggingface/hub/models--Qwen--Qwen3.5-35B-A3B-Base/snapshots/0f0813072d2358973511097385626f21fcb6d422 (215 s)
+[   4.0 min] loaded Qwen3_5MoeForCausalLM in 9 s, experts implementation grouped_mm
+[   4.0 min] resume 1: 0.0M tokens done, update 0
+[   4.1 min] pieces: 1024 per layer, width 128; 406 KB each at 4-bit; student top-8; trainable 1.494B
+[   7.2 min] redoing failed benchmarks ['mmlu', 'gsm8k'] of update 0 (0M tokens)
+[   7.4 min] fq: compiled rounding, 4.15e-04 of weights one step apart from eager (ties)
+`pretrained` model kwarg is not of type `str`. Many other model arguments may be ignored. Please do not launch via accelerate or use `parallelize=True` if passing an existing model this way.
+Passed an already-initialized model through `pretrained`, assuming single-process call to evaluate() or custom distributed integration
+Combined length of context (3119) and continuation (1) exceeds model's maximum length (2048). Truncating 1073 tokens from the left.
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+Combined length of context (3090) and continuation (1) exceeds model's maximum length (2048). Truncating 1044 tokens from the left.
+Combined length of context (3076) and continuation (1) exceeds model's maximum length (2048). Truncating 1030 tokens from the left.
+Combined length of context (3045) and continuation (1) exceeds model's maximum length (2048). Truncating 999 tokens from the left.
+Combined length of context (3036) and continuation (1) exceeds model's maximum length (2048). Truncating 990 tokens from the left.
+Combined length of context (3032) and continuation (1) exceeds model's maximum length (2048). Truncating 986 tokens from the left.
+Combined length of context (3031) and continuation (1) exceeds model's maximum length (2048). Truncating 985 tokens from the left.
+Combined length of context (3028) and continuation (1) exceeds model's maximum length (2048). Truncating 982 tokens from the left.
+Combined length of context (3022) and continuation (1) exceeds model's maximum length (2048). Truncating 976 tokens from the left.
+Combined length of context (2999) and continuation (1) exceeds model's maximum length (2048). Truncating 953 tokens from the left.
+Combined length of context (2995) and continuation (1) exceeds model's maximum length (2048). Truncating 949 tokens from the left.
+Combined length of context (2991) and continuation (1) exceeds model's maximum length (2048). Truncating 945 tokens from the left.
+Combined length of context (2978) and continuation (1) exceeds model's maximum length (2048). Truncating 932 tokens from the left.
+Combined length of context (2976) and continuation (1) exceeds model's maximum length (2048). Truncating 930 tokens from the left.
+Combined length of context (2974) and continuation (1) exceeds model's maximum length (2048). Truncating 928 tokens from the left.
+Combined length of context (2970) and continuation (1) exceeds model's maximum length (2048). Truncating 924 tokens from the left.
+Combined length of context (2965) and continuation (1) exceeds model's maximum length (2048). Truncating 919 tokens from the left.
+Combined length of context (2959) and continuation (1) exceeds model's maximum length (2048). Truncating 913 tokens from the left.
+Combined length of context (2956) and continuation (1) exceeds model's maximum length (2048). Truncating 910 tokens from the left.
+Combined length of context (2954) and continuation (1) exceeds model's maximum length (2048). Truncating 908 tokens from the left.
+Combined length of context (2940) and continuation (1) exceeds model's maximum length (2048). Truncating 894 tokens from the left.
+Combined length of context (2935) and continuation (1) exceeds model's maximum length (2048). Truncating 889 tokens from the left.
+Combined length of context (2930) and continuation (1) exceeds model's maximum length (2048). Truncating 884 tokens from the left.
+Combined length of context (2918) and continuation (1) exceeds model's maximum length (2048). Truncating 872 tokens from the left.
+Combined length of context (2907) and continuation (1) exceeds model's maximum length (2048). Truncating 861 tokens from the left.
+Combined length of context (2901) and continuation (1) exceeds model's maximum length (2048). Truncating 855 tokens from the left.
+Combined length of context (2892) and continuation (1) exceeds model's maximum length (2048). Truncating 846 tokens from the left.
+Combined length of context (2891) and continuation (1) exceeds model's maximum length (2048). Truncating 845 tokens from the left.
+Combined length of context (2884) and continuation (1) exceeds model's maximum length (2048). Truncating 838 tokens from the left.
+Combined length of context (2878) and continuation (1) exceeds model's maximum length (2048). Truncating 832 tokens from the left.
+Combined length of context (2874) and continuation (1) exceeds model's maximum length (2048). Truncating 828 tokens from the left.
+Combined length of context (2870) and continuation (1) exceeds model's maximum length (2048). Truncating 824 tokens from the left.
+Combined length of context (2859) and continuation (1) exceeds model's maximum length (2048). Truncating 813 tokens from the left.
+Combined length of context (2854) and continuation (1) exceeds model's maximum length (2048). Truncating 808 tokens from the left.
+Combined length of context (2849) and continuation (1) exceeds model's maximum length (2048). Truncating 803 tokens from the left.
+Combined length of context (2847) and continuation (1) exceeds model's maximum length (2048). Truncating 801 tokens from the left.
+Combined length of context (2846) and continuation (1) exceeds model's maximum length (2048). Truncating 800 tokens from the left.
+Combined length of context (2839) and continuation (1) exceeds model's maximum length (2048). Truncating 793 tokens from the left.
+Combined length of context (2837) and continuation (1) exceeds model's maximum length (2048). Truncating 791 tokens from the left.
+Combined length of context (2826) and continuation (1) exceeds model's maximum length (2048). Truncating 780 tokens from the left.
+Combined length of context (2826) and continuation (1) exceeds model's maximum length (2048). Truncating 780 tokens from the left.
+Combined length of context (2824) and continuation (1) exceeds model's maximum length (2048). Truncating 778 tokens from the left.
+Combined length of context (2823) and continuation (1) exceeds model's maximum length (2048). Truncating 777 tokens from the left.
+Combined length of context (2820) and continuation (1) exceeds model's maximum length (2048). Truncating 774 tokens from the left.
+Combined length of context (2812) and continuation (1) exceeds model's maximum length (2048). Truncating 766 tokens from the left.
+Combined length of context (2809) and continuation (1) exceeds model's maximum length (2048). Truncating 763 tokens from the left.
+Combined length of context (2806) and continuation (1) exceeds model's maximum length (2048). Truncating 760 tokens from the left.
+Combined length of context (2801) and continuation (1) exceeds model's maximum length (2048). Truncating 755 tokens from the left.
+Combined length of context (2791) and continuation (1) exceeds model's maximum length (2048). Truncating 745 tokens from the left.
+Combined length of context (2790) and continuation (1) exceeds model's maximum length (2048). Truncating 744 tokens from the left.
+Combined length of context (2785) and continuation (1) exceeds model's maximum length (2048). Truncating 739 tokens from the left.
+Combined length of context (2782) and continuation (1) exceeds model's maximum length (2048). Truncating 736 tokens from the left.
+Combined length of context (2777) and continuation (1) exceeds model's maximum length (2048). Truncating 731 tokens from the left.
+Combined length of context (2772) and continuation (1) exceeds model's maximum length (2048). Truncating 726 tokens from the left.
+Combined length of context (2766) and continuation (1) exceeds model's maximum length (2048). Truncating 720 tokens from the left.
+Combined length of context (2761) and continuation (1) exceeds model's maximum length (2048). Truncating 715 tokens from the left.
+Combined length of context (2760) and continuation (1) exceeds model's maximum length (2048). Truncating 714 tokens from the left.
+Combined length of context (2754) and continuation (1) exceeds model's maximum length (2048). Truncating 708 tokens from the left.
+Combined length of context (2747) and continuation (1) exceeds model's maximum length (2048). Truncating 701 tokens from the left.
+Combined length of context (2746) and continuation (1) exceeds model's maximum length (2048). Truncating 700 tokens from the left.
+Combined length of context (2744) and continuation (1) exceeds model's maximum length (2048). Truncating 698 tokens from the left.
+Combined length of context (2741) and continuation (1) exceeds model's maximum length (2048). Truncating 695 tokens from the left.
+Combined length of context (2736) and continuation (1) exceeds model's maximum length (2048). Truncating 690 tokens from the left.
+Combined length of context (2732) and continuation (1) exceeds model's maximum length (2048). Truncating 686 tokens from the left.
+Combined length of context (2730) and continuation (1) exceeds model's maximum length (2048). Truncating 684 tokens from the left.
+Combined length of context (2725) and continuation (1) exceeds model's maximum length (2048). Truncating 679 tokens from the left.
+Combined length of context (2723) and continuation (1) exceeds model's maximum length (2048). Truncating 677 tokens from the left.
+Combined length of context (2720) and continuation (1) exceeds model's maximum length (2048). Truncating 674 tokens from the left.
+Combined length of context (2716) and continuation (1) exceeds model's maximum length (2048). Truncating 670 tokens from the left.
+Combined length of context (2715) and continuation (1) exceeds model's maximum length (2048). Truncating 669 tokens from the left.
+Combined length of context (2713) and continuation (1) exceeds model's maximum length (2048). Truncating 667 tokens from the left.
+Combined length of context (2711) and continuation (1) exceeds model's maximum length (2048). Truncating 665 tokens from the left.
+Combined length of context (2708) and continuation (1) exceeds model's maximum length (2048). Truncating 662 tokens from the left.
+Combined length of context (2697) and continuation (1) exceeds model's maximum length (2048). Truncating 651 tokens from the left.
+Combined length of context (2696) and continuation (1) exceeds model's maximum length (2048). Truncating 650 tokens from the left.
+Combined length of context (2693) and continuation (1) exceeds model's maximum length (2048). Truncating 647 tokens from the left.
+Combined length of context (2690) and continuation (1) exceeds model's maximum length (2048). Truncating 644 tokens from the left.
+Combined length of context (2679) and continuation (1) exceeds model's maximum length (2048). Truncating 633 tokens from the left.
+Combined length of context (2670) and continuation (1) exceeds model's maximum length (2048). Truncating 624 tokens from the left.
+Combined length of context (2647) and continuation (1) exceeds model's maximum length (2048). Truncating 601 tokens from the left.
+Combined length of context (2641) and continuation (1) exceeds model's maximum length (2048). Truncating 595 tokens from the left.
+Combined length of context (2626) and continuation (1) exceeds model's maximum length (2048). Truncating 580 tokens from the left.
+Combined length of context (2457) and continuation (1) exceeds model's maximum length (2048). Truncating 411 tokens from the left.
+Combined length of context (2404) and continuation (1) exceeds model's maximum length (2048). Truncating 358 tokens from the left.
+Combined length of context (2402) and continuation (1) exceeds model's maximum length (2048). Truncating 356 tokens from the left.
+Combined length of context (2394) and continuation (1) exceeds model's maximum length (2048). Truncating 348 tokens from the left.
+Combined length of context (2377) and continuation (1) exceeds model's maximum length (2048). Truncating 331 tokens from the left.
+Combined length of context (2368) and continuation (1) exceeds model's maximum length (2048). Truncating 322 tokens from the left.
+Combined length of context (2364) and continuation (1) exceeds model's maximum length (2048). Truncating 318 tokens from the left.
+Combined length of context (2356) and continuation (1) exceeds model's maximum length (2048). Truncating 310 tokens from the left.
+Combined length of context (2355) and continuation (1) exceeds model's maximum length (2048). Truncating 309 tokens from the left.
+Combined length of context (2352) and continuation (1) exceeds model's maximum length (2048). Truncating 306 tokens from the left.
+Combined length of context (2344) and continuation (1) exceeds model's maximum length (2048). Truncating 298 tokens from the left.
+Combined length of context (2338) and continuation (1) exceeds model's maximum length (2048). Truncating 292 tokens from the left.
+Combined length of context (2332) and continuation (1) exceeds model's maximum length (2048). Truncating 286 tokens from the left.
+Combined length of context (2330) and continuation (1) exceeds model's maximum length (2048). Truncating 284 tokens from the left.
+Combined length of context (2325) and continuation (1) exceeds model's maximum length (2048). Truncating 279 tokens from the left.
+Combined length of context (2323) and continuation (1) exceeds model's maximum length (2048). Truncating 277 tokens from the left.
+Combined length of context (2321) and continuation (1) exceeds model's maximum length (2048). Truncating 275 tokens from the left.
+Combined length of context (2316) and continuation (1) exceeds model's maximum length (2048). Truncating 270 tokens from the left.
+Combined length of context (2310) and continuation (1) exceeds model's maximum length (2048). Truncating 264 tokens from the left.
+Combined length of context (2303) and continuation (1) exceeds model's maximum length (2048). Truncating 257 tokens from the left.
+Combined length of context (2303) and continuation (1) exceeds model's maximum length (2048). Truncating 257 tokens from the left.
+Combined length of context (2299) and continuation (1) exceeds model's maximum length (2048). Truncating 253 tokens from the left.
+Combined length of context (2299) and continuation (1) exceeds model's maximum length (2048). Truncating 253 tokens from the left.
+Combined length of context (2296) and continuation (1) exceeds model's maximum length (2048). Truncating 250 tokens from the left.
+Combined length of context (2296) and continuation (1) exceeds model's maximum length (2048). Truncating 250 tokens from the left.
+Combined length of context (2294) and continuation (1) exceeds model's maximum length (2048). Truncating 248 tokens from the left.
+Combined length of context (2290) and continuation (1) exceeds model's maximum length (2048). Truncating 244 tokens from the left.
+Combined length of context (2290) and continuation (1) exceeds model's maximum length (2048). Truncating 244 tokens from the left.
+Combined length of context (2288) and continuation (1) exceeds model's maximum length (2048). Truncating 242 tokens from the left.
+Combined length of context (2286) and continuation (1) exceeds model's maximum length (2048). Truncating 240 tokens from the left.
+Combined length of context (2282) and continuation (1) exceeds model's maximum length (2048). Truncating 236 tokens from the left.
+Combined length of context (2282) and continuation (1) exceeds model's maximum length (2048). Truncating 236 tokens from the left.
+Combined length of context (2276) and continuation (1) exceeds model's maximum length (2048). Truncating 230 tokens from the left.
+Combined length of context (2272) and continuation (1) exceeds model's maximum length (2048). Truncating 226 tokens from the left.
+Combined length of context (2271) and continuation (1) exceeds model's maximum length (2048). Truncating 225 tokens from the left.
+Combined length of context (2270) and continuation (1) exceeds model's maximum length (2048). Truncating 224 tokens from the left.
+Combined length of context (2269) and continuation (1) exceeds model's maximum length (2048). Truncating 223 tokens from the left.
+Combined length of context (2268) and continuation (1) exceeds model's maximum length (2048). Truncating 222 tokens from the left.
+Combined length of context (2264) and continuation (1) exceeds model's maximum length (2048). Truncating 218 tokens from the left.
+Combined length of context (2264) and continuation (1) exceeds model's maximum length (2048). Truncating 218 tokens from the left.
+Combined length of context (2264) and continuation (1) exceeds model's maximum length (2048). Truncating 218 tokens from the left.
+Combined length of context (2262) and continuation (1) exceeds model's maximum length (2048). Truncating 216 tokens from the left.
+Combined length of context (2259) and continuation (1) exceeds model's maximum length (2048). Truncating 213 tokens from the left.
+Combined length of context (2258) and continuation (1) exceeds model's maximum length (2048). Truncating 212 tokens from the left.
+Combined length of context (2257) and continuation (1) exceeds model's maximum length (2048). Truncating 211 tokens from the left.
+Combined length of context (2255) and continuation (1) exceeds model's maximum length (2048). Truncating 209 tokens from the left.
+Combined length of context (2252) and continuation (1) exceeds model's maximum length (2048). Truncating 206 tokens from the left.
+Combined length of context (2250) and continuation (1) exceeds model's maximum length (2048). Truncating 204 tokens from the left.
+Combined length of context (2249) and continuation (1) exceeds model's maximum length (2048). Truncating 203 tokens from the left.
+Combined length of context (2247) and continuation (1) exceeds model's maximum length (2048). Truncating 201 tokens from the left.
+Combined length of context (2246) and continuation (1) exceeds model's maximum length (2048). Truncating 200 tokens from the left.
+Combined length of context (2245) and continuation (1) exceeds model's maximum length (2048). Truncating 199 tokens from the left.
+Combined length of context (2242) and continuation (1) exceeds model's maximum length (2048). Truncating 196 tokens from the left.
+Combined length of context (2241) and continuation (1) exceeds model's maximum length (2048). Truncating 195 tokens from the left.
+Combined length of context (2240) and continuation (1) exceeds model's maximum length (2048). Truncating 194 tokens from the left.
+Combined length of context (2240) and continuation (1) exceeds model's maximum length (2048). Truncating 194 tokens from the left.
+Combined length of context (2239) and continuation (1) exceeds model's maximum length (2048). Truncating 193 tokens from the left.
+Combined length of context (2236) and continuation (1) exceeds model's maximum length (2048). Truncating 190 tokens from the left.
+Combined length of context (2234) and continuation (1) exceeds model's maximum length (2048). Truncating 188 tokens from the left.
+Combined length of context (2233) and continuation (1) exceeds model's maximum length (2048). Truncating 187 tokens from the left.
+Combined length of context (2232) and continuation (1) exceeds model's maximum length (2048). Truncating 186 tokens from the left.
+Combined length of context (2231) and continuation (1) exceeds model's maximum length (2048). Truncating 185 tokens from the left.
+Combined length of context (2230) and continuation (1) exceeds model's maximum length (2048). Truncating 184 tokens from the left.
+Combined length of context (2229) and continuation (1) exceeds model's maximum length (2048). Truncating 183 tokens from the left.
+Combined length of context (2227) and continuation (1) exceeds model's maximum length (2048). Truncating 181 tokens from the left.
+Combined length of context (2223) and continuation (1) exceeds model's maximum length (2048). Truncating 177 tokens from the left.
+Combined length of context (2220) and continuation (1) exceeds model's maximum length (2048). Truncating 174 tokens from the left.
+Combined length of context (2219) and continuation (1) exceeds model's maximum length (2048). Truncating 173 tokens from the left.
+Combined length of context (2218) and continuation (1) exceeds model's maximum length (2048). Truncating 172 tokens from the left.
+Combined length of context (2218) and continuation (1) exceeds model's maximum length (2048). Truncating 172 tokens from the left.
+Combined length of context (2216) and continuation (1) exceeds model's maximum length (2048). Truncating 170 tokens from the left.
+Combined length of context (2215) and continuation (1) exceeds model's maximum length (2048). Truncating 169 tokens from the left.
+Combined length of context (2214) and continuation (1) exceeds model's maximum length (2048). Truncating 168 tokens from the left.
+Combined length of context (2211) and continuation (1) exceeds model's maximum length (2048). Truncating 165 tokens from the left.
+Combined length of context (2210) and continuation (1) exceeds model's maximum length (2048). Truncating 164 tokens from the left.
+Combined length of context (2206) and continuation (1) exceeds model's maximum length (2048). Truncating 160 tokens from the left.
+Combined length of context (2199) and continuation (1) exceeds model's maximum length (2048). Truncating 153 tokens from the left.
+Combined length of context (2197) and continuation (1) exceeds model's maximum length (2048). Truncating 151 tokens from the left.
+Combined length of context (2195) and continuation (1) exceeds model's maximum length (2048). Truncating 149 tokens from the left.
+Combined length of context (2193) and continuation (1) exceeds model's maximum length (2048). Truncating 147 tokens from the left.
+Combined length of context (2192) and continuation (1) exceeds model's maximum length (2048). Truncating 146 tokens from the left.
+Combined length of context (2187) and continuation (1) exceeds model's maximum length (2048). Truncating 141 tokens from the left.
+Combined length of context (2182) and continuation (1) exceeds model's maximum length (2048). Truncating 136 tokens from the left.
+Combined length of context (2180) and continuation (1) exceeds model's maximum length (2048). Truncating 134 tokens from the left.
+Combined length of context (2174) and continuation (1) exceeds model's maximum length (2048). Truncating 128 tokens from the left.
+Combined length of context (2171) and continuation (1) exceeds model's maximum length (2048). Truncating 125 tokens from the left.
+Combined length of context (2168) and continuation (1) exceeds model's maximum length (2048). Truncating 122 tokens from the left.
+Combined length of context (2166) and continuation (1) exceeds model's maximum length (2048). Truncating 120 tokens from the left.
+Combined length of context (2163) and continuation (1) exceeds model's maximum length (2048). Truncating 117 tokens from the left.
+Combined length of context (2161) and continuation (1) exceeds model's maximum length (2048). Truncating 115 tokens from the left.
+Combined length of context (2158) and continuation (1) exceeds model's maximum length (2048). Truncating 112 tokens from the left.
+Combined length of context (2157) and continuation (1) exceeds model's maximum length (2048). Truncating 111 tokens from the left.
+Combined length of context (2150) and continuation (1) exceeds model's maximum length (2048). Truncating 104 tokens from the left.
+Combined length of context (2145) and continuation (1) exceeds model's maximum length (2048). Truncating 99 tokens from the left.
+Combined length of context (2143) and continuation (1) exceeds model's maximum length (2048). Truncating 97 tokens from the left.
+Combined length of context (2142) and continuation (1) exceeds model's maximum length (2048). Truncating 96 tokens from the left.
+Combined length of context (2124) and continuation (1) exceeds model's maximum length (2048). Truncating 78 tokens from the left.
+Combined length of context (2123) and continuation (1) exceeds model's maximum length (2048). Truncating 77 tokens from the left.
+Combined length of context (2119) and continuation (1) exceeds model's maximum length (2048). Truncating 73 tokens from the left.
+Combined length of context (2117) and continuation (1) exceeds model's maximum length (2048). Truncating 71 tokens from the left.
+Combined length of context (2108) and continuation (1) exceeds model's maximum length (2048). Truncating 62 tokens from the left.
+Combined length of context (2098) and continuation (1) exceeds model's maximum length (2048). Truncating 52 tokens from the left.
+Combined length of context (2093) and continuation (1) exceeds model's maximum length (2048). Truncating 47 tokens from the left.
+Combined length of context (2081) and continuation (1) exceeds model's maximum length (2048). Truncating 35 tokens from the left.
+Combined length of context (2051) and continuation (1) exceeds model's maximum length (2048). Truncating 5 tokens from the left.
+fatal: not a git repository (or any of the parent directories): .git
+[  32.0 min]   mmlu           acc 0.5093 +- 0.0040  (1478 s)
+fatal: not a git repository (or any of the parent directories): .git
+[  66.6 min]   gsm8k          exact_match 0.1725 +- 0.0189  (2074 s)
+[  66.9 min] eval update 0 (0M tokens): held KL 0.6121, top-1 agree 0.6662; distinct pieces per doc per layer @128 248.3 @512 448.5 (7275 MB per doc @512 tokens, 4-bit); next-layer guess 0.686, next-token guess (layer 30) 0.011; mmlu acc 0.5093 +- 0.0040, gsm8k exact_match 0.1725 +- 0.0189
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+/content/c2/qwen_pieces.py:683: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  return float(kl), float(ce), float(mi)
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (328488 > 262144). Running this sequence through the model will result in indexing errors
+[  67.8 min] update 1/6104 tokens 0.02M kl 0.6427 ce 5.387 mi 0.047 lam 0.0000 gnorm 6.580 lr x0.020 scale 4.00-4.00 5 tok/s peak 88.0 GB; time: teacher 3 s, student 31 s (of which rounding 2 s), other 3604 s
+[  70.4 min] update 20/6104 tokens 0.33M kl 0.5471 ce 5.448 mi 0.028 lam 0.0001 gnorm 4.648 lr x0.210 scale 4.00-4.00 2004 tok/s peak 88.0 GB; time: teacher 45 s, student 108 s (of which rounding 24 s), other 3 s
+[  73.1 min] update 40/6104 tokens 0.66M kl 0.4129 ce 5.382 mi 0.029 lam 0.0002 gnorm 2.835 lr x0.410 scale 3.99-3.99 2018 tok/s peak 88.0 GB; time: teacher 47 s, student 112 s (of which rounding 25 s), other 3 s
+[  75.8 min] update 60/6104 tokens 0.98M kl 0.3038 ce 5.316 mi 0.035 lam 0.0003 gnorm 1.160 lr x0.610 scale 3.98-3.99 2029 tok/s peak 88.0 GB; time: teacher 47 s, student 111 s (of which rounding 24 s), other 3 s
+[  78.4 min] update 80/6104 tokens 1.31M kl 0.2595 ce 5.200 mi 0.042 lam 0.0004 gnorm 1.098 lr x0.810 scale 3.97-3.98 2066 tok/s peak 88.0 GB; time: teacher 47 s, student 109 s (of which rounding 22 s), other 3 s
+[  81.0 min] update 100/6104 tokens 1.64M kl 0.2633 ce 5.073 mi 0.056 lam 0.0005 gnorm 0.958 lr x1.000 scale 3.95-3.96 2090 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[  83.6 min] update 120/6104 tokens 1.97M kl 0.2820 ce 4.959 mi 0.066 lam 0.0006 gnorm 1.375 lr x1.000 scale 3.93-3.95 2110 tok/s peak 88.0 GB; time: teacher 47 s, student 105 s (of which rounding 20 s), other 3 s
+[  86.2 min] update 140/6104 tokens 2.29M kl 0.2639 ce 4.903 mi 0.078 lam 0.0008 gnorm 0.873 lr x1.000 scale 3.91-3.94 2112 tok/s peak 88.0 GB; time: teacher 47 s, student 105 s (of which rounding 20 s), other 3 s
+[  88.8 min] update 160/6104 tokens 2.62M kl 0.2656 ce 4.848 mi 0.084 lam 0.0009 gnorm 0.892 lr x1.000 scale 3.90-3.93 2113 tok/s peak 88.0 GB; time: teacher 47 s, student 105 s (of which rounding 20 s), other 3 s
+[  91.4 min] update 180/6104 tokens 2.95M kl 0.2594 ce 4.818 mi 0.099 lam 0.0010 gnorm 1.210 lr x1.000 scale 3.88-3.92 2111 tok/s peak 88.0 GB; time: teacher 47 s, student 105 s (of which rounding 20 s), other 3 s
+[  94.0 min] update 200/6104 tokens 3.28M kl 0.2571 ce 4.809 mi 0.091 lam 0.0011 gnorm 1.241 lr x0.999 scale 3.86-3.91 2112 tok/s peak 88.0 GB; time: teacher 47 s, student 105 s (of which rounding 20 s), other 3 s
+[  96.6 min] update 220/6104 tokens 3.60M kl 0.2763 ce 4.728 mi 0.113 lam 0.0012 gnorm 1.028 lr x0.999 scale 3.85-3.90 2112 tok/s peak 88.0 GB; time: teacher 47 s, student 105 s (of which rounding 20 s), other 3 s
+[  99.2 min] update 240/6104 tokens 3.93M kl 0.2582 ce 4.762 mi 0.106 lam 0.0013 gnorm 1.275 lr x0.999 scale 3.83-3.89 2108 tok/s peak 88.0 GB; time: teacher 47 s, student 105 s (of which rounding 20 s), other 3 s
+[ 101.7 min] update 260/6104 tokens 4.26M kl 0.2627 ce 4.701 mi 0.115 lam 0.0014 gnorm 0.870 lr x0.998 scale 3.81-3.88 2106 tok/s peak 88.0 GB; time: teacher 47 s, student 105 s (of which rounding 20 s), other 3 s
+[ 104.3 min] update 280/6104 tokens 4.59M kl 0.2556 ce 4.689 mi 0.096 lam 0.0015 gnorm 1.084 lr x0.998 scale 3.79-3.86 2113 tok/s peak 88.0 GB; time: teacher 47 s, student 105 s (of which rounding 19 s), other 3 s
+[ 106.9 min] update 300/6104 tokens 4.92M kl 0.2519 ce 4.700 mi 0.117 lam 0.0016 gnorm 1.554 lr x0.998 scale 3.77-3.85 2109 tok/s peak 88.0 GB; time: teacher 47 s, student 105 s (of which rounding 20 s), other 3 s
+[ 109.5 min] update 320/6104 tokens 5.24M kl 0.2640 ce 4.684 mi 0.114 lam 0.0017 gnorm 0.931 lr x0.997 scale 3.76-3.84 2108 tok/s peak 88.0 GB; time: teacher 47 s, student 105 s (of which rounding 20 s), other 3 s
+[ 112.1 min] update 340/6104 tokens 5.57M kl 0.2434 ce 4.707 mi 0.116 lam 0.0019 gnorm 0.960 lr x0.996 scale 3.74-3.84 2103 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 20 s), other 3 s
+[ 114.7 min] update 360/6104 tokens 5.90M kl 0.2627 ce 4.632 mi 0.130 lam 0.0020 gnorm 1.178 lr x0.996 scale 3.72-3.83 2098 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 20 s), other 3 s
+[ 117.3 min] update 380/6104 tokens 6.23M kl 0.2503 ce 4.630 mi 0.117 lam 0.0021 gnorm 1.112 lr x0.995 scale 3.71-3.81 2117 tok/s peak 88.0 GB; time: teacher 47 s, student 105 s (of which rounding 20 s), other 3 s
+[ 119.9 min] update 400/6104 tokens 6.55M kl 0.2528 ce 4.635 mi 0.125 lam 0.0022 gnorm 0.939 lr x0.994 scale 3.69-3.80 2103 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 20 s), other 3 s
+[ 122.5 min] update 420/6104 tokens 6.88M kl 0.2647 ce 4.571 mi 0.131 lam 0.0023 gnorm 1.150 lr x0.994 scale 3.67-3.78 2108 tok/s peak 88.0 GB; time: teacher 47 s, student 105 s (of which rounding 20 s), other 3 s
+[ 125.1 min] update 440/6104 tokens 7.21M kl 0.2852 ce 4.564 mi 0.116 lam 0.0024 gnorm 0.925 lr x0.993 scale 3.65-3.78 2115 tok/s peak 88.0 GB; time: teacher 47 s, student 105 s (of which rounding 20 s), other 3 s
+[ 127.7 min] update 460/6104 tokens 7.54M kl 0.2555 ce 4.589 mi 0.126 lam 0.0025 gnorm 0.968 lr x0.992 scale 3.64-3.77 2106 tok/s peak 88.0 GB; time: teacher 47 s, student 105 s (of which rounding 20 s), other 3 s
+[ 130.3 min] update 480/6104 tokens 7.86M kl 0.2479 ce 4.594 mi 0.130 lam 0.0026 gnorm 0.987 lr x0.991 scale 3.62-3.76 2101 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 20 s), other 3 s
+[ 132.9 min] update 500/6104 tokens 8.19M kl 0.2304 ce 4.598 mi 0.144 lam 0.0027 gnorm 0.803 lr x0.990 scale 3.60-3.75 2095 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 20 s), other 3 s
+[ 135.5 min] update 520/6104 tokens 8.52M kl 0.2554 ce 4.578 mi 0.136 lam 0.0028 gnorm 1.222 lr x0.989 scale 3.58-3.74 2106 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 20 s), other 3 s
+[ 138.1 min] update 540/6104 tokens 8.85M kl 0.2435 ce 4.586 mi 0.132 lam 0.0029 gnorm 0.964 lr x0.988 scale 3.57-3.74 2108 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 20 s), other 3 s
+[ 140.6 min] update 560/6104 tokens 9.18M kl 0.2616 ce 4.546 mi 0.133 lam 0.0031 gnorm 0.818 lr x0.987 scale 3.55-3.74 2111 tok/s peak 88.0 GB; time: teacher 47 s, student 105 s (of which rounding 20 s), other 3 s
+[ 143.2 min] update 580/6104 tokens 9.50M kl 0.2425 ce 4.547 mi 0.150 lam 0.0032 gnorm 1.089 lr x0.986 scale 3.53-3.73 2100 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 20 s), other 3 s
+[ 145.8 min] update 600/6104 tokens 9.83M kl 0.2382 ce 4.543 mi 0.142 lam 0.0033 gnorm 1.133 lr x0.985 scale 3.52-3.73 2105 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 20 s), other 3 s
+[ 148.4 min] update 620/6104 tokens 10.16M kl 0.2446 ce 4.520 mi 0.162 lam 0.0034 gnorm 0.982 lr x0.983 scale 3.50-3.72 2093 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 20 s), other 3 s
+[ 151.0 min] update 640/6104 tokens 10.49M kl 0.2413 ce 4.537 mi 0.152 lam 0.0035 gnorm 0.955 lr x0.982 scale 3.48-3.72 2104 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 20 s), other 3 s
+[ 153.7 min] update 660/6104 tokens 10.81M kl 0.2386 ce 4.561 mi 0.148 lam 0.0036 gnorm 0.737 lr x0.981 scale 3.47-3.71 2093 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 21 s), other 3 s
+[ 156.3 min] update 680/6104 tokens 11.14M kl 0.2423 ce 4.487 mi 0.155 lam 0.0037 gnorm 0.941 lr x0.979 scale 3.45-3.70 2101 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 20 s), other 3 s
+[ 159.2 min] update 700/6104 tokens 11.47M kl 0.2464 ce 4.517 mi 0.163 lam 0.0038 gnorm 1.112 lr x0.978 scale 3.43-3.69 1825 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 20 s), other 27 s
+[ 161.8 min] update 720/6104 tokens 11.80M kl 0.2558 ce 4.467 mi 0.157 lam 0.0039 gnorm 0.991 lr x0.977 scale 3.42-3.68 2099 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 20 s), other 3 s
+[ 164.5 min] update 740/6104 tokens 12.12M kl 0.2446 ce 4.486 mi 0.162 lam 0.0040 gnorm 1.152 lr x0.975 scale 3.40-3.67 2093 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 21 s), other 3 s
+[ 167.1 min] update 760/6104 tokens 12.45M kl 0.2380 ce 4.484 mi 0.150 lam 0.0041 gnorm 0.795 lr x0.973 scale 3.38-3.66 2105 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 20 s), other 3 s
+[ 169.7 min] update 780/6104 tokens 12.78M kl 0.2288 ce 4.490 mi 0.164 lam 0.0043 gnorm 0.786 lr x0.972 scale 3.37-3.65 2095 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 20 s), other 3 s
+[ 172.3 min] update 800/6104 tokens 13.11M kl 0.2382 ce 4.494 mi 0.162 lam 0.0044 gnorm 0.827 lr x0.970 scale 3.35-3.64 2100 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 20 s), other 3 s
+[ 174.9 min] update 820/6104 tokens 13.43M kl 0.2554 ce 4.462 mi 0.174 lam 0.0045 gnorm 0.792 lr x0.968 scale 3.34-3.64 2091 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 20 s), other 3 s
+[ 177.5 min] update 840/6104 tokens 13.76M kl 0.2337 ce 4.462 mi 0.165 lam 0.0046 gnorm 0.945 lr x0.967 scale 3.32-3.63 2098 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 21 s), other 3 s
+[ 180.1 min] update 860/6104 tokens 14.09M kl 0.2276 ce 4.472 mi 0.171 lam 0.0047 gnorm 0.892 lr x0.965 scale 3.30-3.61 2094 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 20 s), other 3 s
+[ 182.7 min] update 880/6104 tokens 14.42M kl 0.2420 ce 4.455 mi 0.173 lam 0.0048 gnorm 0.905 lr x0.963 scale 3.29-3.60 2098 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 20 s), other 3 s
+[ 185.3 min] update 900/6104 tokens 14.75M kl 0.2236 ce 4.463 mi 0.166 lam 0.0049 gnorm 0.729 lr x0.961 scale 3.27-3.58 2094 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 20 s), other 3 s
+[ 187.9 min] update 920/6104 tokens 15.07M kl 0.2363 ce 4.450 mi 0.181 lam 0.0050 gnorm 0.922 lr x0.959 scale 3.26-3.58 2083 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 190.5 min] update 940/6104 tokens 15.40M kl 0.2494 ce 4.421 mi 0.175 lam 0.0051 gnorm 0.903 lr x0.957 scale 3.25-3.58 2095 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 20 s), other 3 s
+[ 193.1 min] update 960/6104 tokens 15.73M kl 0.2325 ce 4.419 mi 0.179 lam 0.0052 gnorm 0.897 lr x0.955 scale 3.23-3.57 2095 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 21 s), other 3 s
+[ 195.7 min] update 980/6104 tokens 16.06M kl 0.2138 ce 4.451 mi 0.166 lam 0.0053 gnorm 0.940 lr x0.953 scale 3.22-3.56 2098 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 20 s), other 3 s
+[ 198.3 min] update 1000/6104 tokens 16.38M kl 0.2407 ce 4.418 mi 0.172 lam 0.0055 gnorm 0.904 lr x0.951 scale 3.20-3.55 2100 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 20 s), other 3 s
+[ 200.9 min] update 1020/6104 tokens 16.71M kl 0.2219 ce 4.435 mi 0.174 lam 0.0056 gnorm 0.906 lr x0.949 scale 3.19-3.54 2103 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 20 s), other 3 s
+[ 203.6 min] update 1040/6104 tokens 17.04M kl 0.2299 ce 4.417 mi 0.173 lam 0.0057 gnorm 0.838 lr x0.947 scale 3.17-3.53 2087 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 206.2 min] update 1060/6104 tokens 17.37M kl 0.2341 ce 4.441 mi 0.165 lam 0.0058 gnorm 0.928 lr x0.944 scale 3.16-3.52 2095 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 21 s), other 3 s
+[ 208.8 min] update 1080/6104 tokens 17.69M kl 0.2400 ce 4.431 mi 0.159 lam 0.0059 gnorm 1.219 lr x0.942 scale 3.14-3.51 2101 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 21 s), other 3 s
+[ 211.4 min] update 1100/6104 tokens 18.02M kl 0.2189 ce 4.408 mi 0.181 lam 0.0060 gnorm 0.949 lr x0.940 scale 3.13-3.50 2088 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 214.0 min] update 1120/6104 tokens 18.35M kl 0.2214 ce 4.402 mi 0.189 lam 0.0061 gnorm 0.927 lr x0.937 scale 3.12-3.49 2093 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 21 s), other 3 s
+[ 216.6 min] update 1140/6104 tokens 18.68M kl 0.2387 ce 4.377 mi 0.194 lam 0.0062 gnorm 0.800 lr x0.935 scale 3.11-3.48 2085 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 219.2 min] update 1160/6104 tokens 19.01M kl 0.2340 ce 4.366 mi 0.174 lam 0.0063 gnorm 0.863 lr x0.933 scale 3.10-3.47 2093 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 20 s), other 3 s
+[ 221.8 min] update 1180/6104 tokens 19.33M kl 0.2268 ce 4.407 mi 0.184 lam 0.0064 gnorm 1.214 lr x0.930 scale 3.09-3.46 2097 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 21 s), other 3 s
+[ 224.4 min] update 1200/6104 tokens 19.66M kl 0.2602 ce 4.365 mi 0.181 lam 0.0065 gnorm 0.834 lr x0.927 scale 3.07-3.46 2090 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 227.0 min] update 1220/6104 tokens 19.99M kl 0.2147 ce 4.405 mi 0.170 lam 0.0067 gnorm 0.921 lr x0.925 scale 3.06-3.45 2098 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 20 s), other 3 s
+[ 229.6 min] update 1240/6104 tokens 20.32M kl 0.2051 ce 4.368 mi 0.170 lam 0.0068 gnorm 0.852 lr x0.922 scale 3.04-3.43 2102 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 20 s), other 3 s
+[ 232.2 min] update 1260/6104 tokens 20.64M kl 0.2325 ce 4.376 mi 0.179 lam 0.0069 gnorm 1.169 lr x0.920 scale 3.03-3.42 2097 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 20 s), other 3 s
+[ 234.9 min] update 1280/6104 tokens 20.97M kl 0.2404 ce 4.356 mi 0.203 lam 0.0070 gnorm 0.988 lr x0.917 scale 3.02-3.41 2084 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 237.5 min] update 1300/6104 tokens 21.30M kl 0.2215 ce 4.386 mi 0.192 lam 0.0071 gnorm 0.787 lr x0.914 scale 3.01-3.41 2087 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 240.1 min] update 1320/6104 tokens 21.63M kl 0.2192 ce 4.359 mi 0.196 lam 0.0072 gnorm 1.019 lr x0.911 scale 3.01-3.40 2098 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 20 s), other 3 s
+[ 242.7 min] update 1340/6104 tokens 21.95M kl 0.2377 ce 4.341 mi 0.198 lam 0.0073 gnorm 1.209 lr x0.909 scale 2.99-3.39 2088 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 245.3 min] update 1360/6104 tokens 22.28M kl 0.2368 ce 4.338 mi 0.182 lam 0.0074 gnorm 0.949 lr x0.906 scale 2.98-3.38 2100 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 21 s), other 3 s
+[ 248.3 min] update 1380/6104 tokens 22.61M kl 0.2349 ce 4.349 mi 0.181 lam 0.0075 gnorm 0.748 lr x0.903 scale 2.97-3.38 1831 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 20 s), other 26 s
+[ 250.9 min] update 1400/6104 tokens 22.94M kl 0.2197 ce 4.338 mi 0.213 lam 0.0076 gnorm 0.915 lr x0.900 scale 2.96-3.38 2082 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 253.5 min] update 1420/6104 tokens 23.27M kl 0.2098 ce 4.383 mi 0.195 lam 0.0077 gnorm 0.988 lr x0.897 scale 2.94-3.37 2097 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 20 s), other 3 s
+[ 256.1 min] update 1440/6104 tokens 23.59M kl 0.2256 ce 4.329 mi 0.189 lam 0.0079 gnorm 1.086 lr x0.894 scale 2.93-3.36 2091 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 258.7 min] update 1460/6104 tokens 23.92M kl 0.2488 ce 4.332 mi 0.196 lam 0.0080 gnorm 0.933 lr x0.891 scale 2.92-3.35 2098 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 21 s), other 3 s
+[ 261.3 min] update 1480/6104 tokens 24.25M kl 0.2236 ce 4.333 mi 0.205 lam 0.0081 gnorm 0.709 lr x0.888 scale 2.91-3.34 2099 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 21 s), other 3 s
+[ 263.9 min] update 1500/6104 tokens 24.58M kl 0.2106 ce 4.372 mi 0.188 lam 0.0082 gnorm 0.920 lr x0.885 scale 2.90-3.33 2092 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 266.6 min] update 1520/6104 tokens 24.90M kl 0.2124 ce 4.343 mi 0.196 lam 0.0083 gnorm 0.947 lr x0.881 scale 2.89-3.32 2087 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 269.2 min] update 1540/6104 tokens 25.23M kl 0.2110 ce 4.373 mi 0.182 lam 0.0084 gnorm 1.041 lr x0.878 scale 2.88-3.31 2100 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 20 s), other 3 s
+[ 271.8 min] update 1560/6104 tokens 25.56M kl 0.2206 ce 4.337 mi 0.202 lam 0.0085 gnorm 0.899 lr x0.875 scale 2.87-3.30 2094 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 21 s), other 3 s
+[ 274.4 min] update 1580/6104 tokens 25.89M kl 0.2044 ce 4.376 mi 0.194 lam 0.0086 gnorm 0.860 lr x0.872 scale 2.86-3.29 2090 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 277.0 min] update 1600/6104 tokens 26.21M kl 0.2323 ce 4.313 mi 0.203 lam 0.0087 gnorm 0.965 lr x0.868 scale 2.84-3.28 2096 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 21 s), other 3 s
+[ 279.6 min] update 1620/6104 tokens 26.54M kl 0.2174 ce 4.336 mi 0.198 lam 0.0088 gnorm 1.381 lr x0.865 scale 2.83-3.27 2101 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 21 s), other 3 s
+[ 282.2 min] update 1640/6104 tokens 26.87M kl 0.2085 ce 4.328 mi 0.210 lam 0.0090 gnorm 0.913 lr x0.862 scale 2.82-3.27 2085 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 284.8 min] update 1660/6104 tokens 27.20M kl 0.2186 ce 4.312 mi 0.198 lam 0.0091 gnorm 0.857 lr x0.858 scale 2.81-3.27 2093 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 287.4 min] update 1680/6104 tokens 27.53M kl 0.2087 ce 4.312 mi 0.216 lam 0.0092 gnorm 0.685 lr x0.855 scale 2.80-3.26 2089 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 290.1 min] update 1700/6104 tokens 27.85M kl 0.1999 ce 4.320 mi 0.205 lam 0.0093 gnorm 0.744 lr x0.851 scale 2.79-3.26 2093 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 292.7 min] update 1720/6104 tokens 28.18M kl 0.2331 ce 4.301 mi 0.215 lam 0.0094 gnorm 0.985 lr x0.848 scale 2.78-3.25 2092 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 295.3 min] update 1740/6104 tokens 28.51M kl 0.2147 ce 4.313 mi 0.220 lam 0.0095 gnorm 0.726 lr x0.844 scale 2.77-3.24 2087 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 297.9 min] update 1760/6104 tokens 28.84M kl 0.2430 ce 4.295 mi 0.197 lam 0.0096 gnorm 0.780 lr x0.841 scale 2.75-3.23 2094 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 21 s), other 3 s
+[ 300.5 min] update 1780/6104 tokens 29.16M kl 0.2200 ce 4.334 mi 0.193 lam 0.0097 gnorm 0.892 lr x0.837 scale 2.74-3.23 2089 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 303.1 min] update 1800/6104 tokens 29.49M kl 0.2226 ce 4.299 mi 0.182 lam 0.0098 gnorm 0.786 lr x0.833 scale 2.73-3.22 2100 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 21 s), other 3 s
+[ 305.7 min] update 1820/6104 tokens 29.82M kl 0.2220 ce 4.285 mi 0.201 lam 0.0099 gnorm 0.877 lr x0.830 scale 2.72-3.22 2094 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 21 s), other 3 s
+[ 308.3 min] update 1840/6104 tokens 30.15M kl 0.2120 ce 4.295 mi 0.203 lam 0.0100 gnorm 0.900 lr x0.826 scale 2.71-3.21 2091 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 310.9 min] update 1860/6104 tokens 30.47M kl 0.2100 ce 4.296 mi 0.192 lam 0.0100 gnorm 0.793 lr x0.822 scale 2.70-3.20 2098 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 21 s), other 3 s
+[ 313.5 min] update 1880/6104 tokens 30.80M kl 0.2226 ce 4.276 mi 0.214 lam 0.0100 gnorm 0.844 lr x0.819 scale 2.69-3.19 2092 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 316.2 min] update 1900/6104 tokens 31.13M kl 0.2277 ce 4.281 mi 0.216 lam 0.0100 gnorm 0.905 lr x0.815 scale 2.68-3.18 2091 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 318.8 min] update 1920/6104 tokens 31.46M kl 0.2212 ce 4.303 mi 0.190 lam 0.0100 gnorm 0.859 lr x0.811 scale 2.67-3.18 2090 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 321.4 min] update 1940/6104 tokens 31.78M kl 0.2305 ce 4.259 mi 0.231 lam 0.0100 gnorm 0.789 lr x0.807 scale 2.66-3.17 2088 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 324.0 min] update 1960/6104 tokens 32.11M kl 0.2311 ce 4.291 mi 0.173 lam 0.0100 gnorm 0.958 lr x0.803 scale 2.65-3.16 2102 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 20 s), other 3 s
+[ 326.6 min] update 1980/6104 tokens 32.44M kl 0.2728 ce 4.290 mi 0.211 lam 0.0100 gnorm 1.610 lr x0.799 scale 2.64-3.15 2087 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 329.2 min] update 2000/6104 tokens 32.77M kl 0.2090 ce 4.280 mi 0.212 lam 0.0100 gnorm 0.898 lr x0.795 scale 2.63-3.14 2095 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 21 s), other 3 s
+[ 331.8 min] update 2020/6104 tokens 33.10M kl 0.2243 ce 4.293 mi 0.205 lam 0.0100 gnorm 0.819 lr x0.791 scale 2.62-3.13 2086 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 334.4 min] update 2040/6104 tokens 33.42M kl 0.2107 ce 4.284 mi 0.215 lam 0.0100 gnorm 0.720 lr x0.787 scale 2.61-3.12 2088 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 337.0 min] update 2060/6104 tokens 33.75M kl 0.2093 ce 4.275 mi 0.204 lam 0.0100 gnorm 0.800 lr x0.783 scale 2.60-3.11 2100 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 21 s), other 3 s
+[ 340.0 min] update 2080/6104 tokens 34.08M kl 0.2162 ce 4.272 mi 0.213 lam 0.0100 gnorm 0.862 lr x0.779 scale 2.59-3.10 1821 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 26 s
+[ 342.7 min] update 2100/6104 tokens 34.41M kl 0.2325 ce 4.302 mi 0.208 lam 0.0100 gnorm 0.807 lr x0.775 scale 2.58-3.10 2088 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 345.3 min] update 2120/6104 tokens 34.73M kl 0.2181 ce 4.257 mi 0.210 lam 0.0100 gnorm 0.951 lr x0.771 scale 2.58-3.09 2100 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 21 s), other 3 s
+[ 347.9 min] update 2140/6104 tokens 35.06M kl 0.2142 ce 4.278 mi 0.224 lam 0.0100 gnorm 0.776 lr x0.767 scale 2.57-3.10 2083 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 350.5 min] update 2160/6104 tokens 35.39M kl 0.2182 ce 4.269 mi 0.204 lam 0.0100 gnorm 0.765 lr x0.763 scale 2.55-3.09 2101 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 21 s), other 3 s
+[ 353.1 min] update 2180/6104 tokens 35.72M kl 0.2378 ce 4.237 mi 0.232 lam 0.0100 gnorm 0.964 lr x0.759 scale 2.54-3.09 2088 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 355.7 min] update 2200/6104 tokens 36.04M kl 0.2339 ce 4.256 mi 0.176 lam 0.0100 gnorm 0.904 lr x0.755 scale 2.53-3.08 2102 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 20 s), other 3 s
+[ 358.3 min] update 2220/6104 tokens 36.37M kl 0.2105 ce 4.252 mi 0.203 lam 0.0100 gnorm 0.792 lr x0.750 scale 2.52-3.08 2100 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 21 s), other 3 s
+[ 360.9 min] update 2240/6104 tokens 36.70M kl 0.2233 ce 4.244 mi 0.204 lam 0.0100 gnorm 0.899 lr x0.746 scale 2.51-3.07 2098 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 21 s), other 3 s
+[ 363.5 min] update 2260/6104 tokens 37.03M kl 0.2085 ce 4.255 mi 0.233 lam 0.0100 gnorm 0.790 lr x0.742 scale 2.50-3.07 2081 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 366.2 min] update 2280/6104 tokens 37.36M kl 0.2152 ce 4.243 mi 0.243 lam 0.0100 gnorm 1.042 lr x0.738 scale 2.49-3.07 2086 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 368.8 min] update 2300/6104 tokens 37.68M kl 0.2119 ce 4.239 mi 0.221 lam 0.0100 gnorm 0.943 lr x0.733 scale 2.48-3.07 2091 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 371.4 min] update 2320/6104 tokens 38.01M kl 0.2113 ce 4.281 mi 0.240 lam 0.0100 gnorm 1.015 lr x0.729 scale 2.48-3.06 2083 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 374.0 min] update 2340/6104 tokens 38.34M kl 0.2092 ce 4.240 mi 0.228 lam 0.0100 gnorm 0.839 lr x0.725 scale 2.47-3.06 2088 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 376.6 min] update 2360/6104 tokens 38.67M kl 0.2038 ce 4.282 mi 0.215 lam 0.0100 gnorm 0.802 lr x0.720 scale 2.46-3.06 2094 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 379.2 min] update 2380/6104 tokens 38.99M kl 0.2106 ce 4.253 mi 0.214 lam 0.0100 gnorm 0.705 lr x0.716 scale 2.45-3.06 2083 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 381.9 min] update 2400/6104 tokens 39.32M kl 0.2112 ce 4.239 mi 0.230 lam 0.0100 gnorm 0.703 lr x0.712 scale 2.45-3.05 2088 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 384.5 min] update 2420/6104 tokens 39.65M kl 0.2099 ce 4.255 mi 0.234 lam 0.0100 gnorm 0.807 lr x0.707 scale 2.44-3.05 2085 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 387.1 min] update 2440/6104 tokens 39.98M kl 0.2025 ce 4.268 mi 0.238 lam 0.0100 gnorm 1.249 lr x0.703 scale 2.43-3.05 2086 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 389.7 min] update 2460/6104 tokens 40.30M kl 0.2175 ce 4.246 mi 0.235 lam 0.0100 gnorm 0.816 lr x0.698 scale 2.42-3.04 2085 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 392.3 min] update 2480/6104 tokens 40.63M kl 0.2150 ce 4.242 mi 0.235 lam 0.0100 gnorm 0.799 lr x0.694 scale 2.41-3.03 2085 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 395.0 min] update 2500/6104 tokens 40.96M kl 0.2153 ce 4.238 mi 0.248 lam 0.0100 gnorm 0.808 lr x0.689 scale 2.40-3.02 2081 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 397.6 min] update 2520/6104 tokens 41.29M kl 0.2191 ce 4.261 mi 0.218 lam 0.0100 gnorm 0.895 lr x0.685 scale 2.40-3.01 2086 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 400.2 min] update 2540/6104 tokens 41.62M kl 0.1943 ce 4.242 mi 0.256 lam 0.0100 gnorm 0.956 lr x0.680 scale 2.39-3.00 2081 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 402.8 min] update 2560/6104 tokens 41.94M kl 0.2091 ce 4.207 mi 0.232 lam 0.0100 gnorm 0.868 lr x0.676 scale 2.38-3.00 2089 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 405.4 min] update 2580/6104 tokens 42.27M kl 0.2100 ce 4.220 mi 0.243 lam 0.0100 gnorm 0.772 lr x0.671 scale 2.38-3.00 2086 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 408.0 min] update 2600/6104 tokens 42.60M kl 0.2227 ce 4.217 mi 0.207 lam 0.0100 gnorm 1.137 lr x0.667 scale 2.36-2.99 2104 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 20 s), other 3 s
+[ 410.6 min] update 2620/6104 tokens 42.93M kl 0.2231 ce 4.200 mi 0.233 lam 0.0100 gnorm 0.915 lr x0.662 scale 2.36-2.98 2090 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 413.3 min] update 2640/6104 tokens 43.25M kl 0.2173 ce 4.241 mi 0.268 lam 0.0100 gnorm 0.613 lr x0.658 scale 2.35-2.98 2078 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 22 s), other 3 s
+[ 415.9 min] update 2660/6104 tokens 43.58M kl 0.2296 ce 4.197 mi 0.231 lam 0.0100 gnorm 0.762 lr x0.653 scale 2.34-2.97 2093 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 21 s), other 3 s
+[ 418.5 min] update 2680/6104 tokens 43.91M kl 0.2018 ce 4.211 mi 0.257 lam 0.0100 gnorm 0.838 lr x0.649 scale 2.34-2.97 2077 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 22 s), other 3 s
+[ 421.1 min] update 2700/6104 tokens 44.24M kl 0.2221 ce 4.229 mi 0.253 lam 0.0100 gnorm 0.871 lr x0.644 scale 2.33-2.97 2075 tok/s peak 88.0 GB; time: teacher 47 s, student 108 s (of which rounding 22 s), other 3 s
+[ 423.8 min] update 2720/6104 tokens 44.56M kl 0.2224 ce 4.242 mi 0.231 lam 0.0100 gnorm 0.824 lr x0.639 scale 2.32-2.96 2093 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 426.4 min] update 2740/6104 tokens 44.89M kl 0.2027 ce 4.211 mi 0.228 lam 0.0100 gnorm 0.827 lr x0.635 scale 2.32-2.96 2086 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 429.3 min] update 2760/6104 tokens 45.22M kl 0.1975 ce 4.223 mi 0.217 lam 0.0100 gnorm 0.846 lr x0.630 scale 2.31-2.96 1857 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 21 s), other 23 s
+[ 431.9 min] update 2780/6104 tokens 45.55M kl 0.1887 ce 4.227 mi 0.231 lam 0.0100 gnorm 0.681 lr x0.625 scale 2.30-2.96 2085 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 434.6 min] update 2800/6104 tokens 45.88M kl 0.2209 ce 4.198 mi 0.247 lam 0.0100 gnorm 0.890 lr x0.621 scale 2.29-2.95 2087 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 437.2 min] update 2820/6104 tokens 46.20M kl 0.2089 ce 4.238 mi 0.220 lam 0.0100 gnorm 0.875 lr x0.616 scale 2.29-2.94 2092 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 439.8 min] update 2840/6104 tokens 46.53M kl 0.1990 ce 4.205 mi 0.255 lam 0.0100 gnorm 0.769 lr x0.611 scale 2.28-2.94 2085 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 22 s), other 3 s
+[ 442.4 min] update 2860/6104 tokens 46.86M kl 0.1876 ce 4.227 mi 0.241 lam 0.0100 gnorm 0.731 lr x0.607 scale 2.28-2.93 2083 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 445.0 min] update 2880/6104 tokens 47.19M kl 0.1913 ce 4.211 mi 0.243 lam 0.0100 gnorm 0.977 lr x0.602 scale 2.27-2.93 2085 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 22 s), other 3 s
+[ 447.7 min] update 2900/6104 tokens 47.51M kl 0.1940 ce 4.187 mi 0.258 lam 0.0100 gnorm 0.720 lr x0.597 scale 2.26-2.93 2077 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 450.3 min] update 2920/6104 tokens 47.84M kl 0.2012 ce 4.190 mi 0.240 lam 0.0100 gnorm 0.717 lr x0.593 scale 2.26-2.93 2077 tok/s peak 88.0 GB; time: teacher 47 s, student 108 s (of which rounding 21 s), other 3 s
+[ 452.9 min] update 2940/6104 tokens 48.17M kl 0.2108 ce 4.190 mi 0.257 lam 0.0100 gnorm 0.707 lr x0.588 scale 2.25-2.92 2087 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 22 s), other 3 s
+[ 455.5 min] update 2960/6104 tokens 48.50M kl 0.2053 ce 4.217 mi 0.246 lam 0.0100 gnorm 0.922 lr x0.583 scale 2.25-2.92 2082 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 458.1 min] update 2980/6104 tokens 48.82M kl 0.2004 ce 4.223 mi 0.244 lam 0.0100 gnorm 1.313 lr x0.579 scale 2.24-2.92 2083 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 460.8 min] update 3000/6104 tokens 49.15M kl 0.2054 ce 4.200 mi 0.251 lam 0.0100 gnorm 0.743 lr x0.574 scale 2.23-2.91 2088 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 463.4 min] update 3020/6104 tokens 49.48M kl 0.1973 ce 4.213 mi 0.243 lam 0.0100 gnorm 0.985 lr x0.569 scale 2.23-2.91 2088 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 466.0 min] update 3040/6104 tokens 49.81M kl 0.1950 ce 4.212 mi 0.226 lam 0.0100 gnorm 0.818 lr x0.565 scale 2.22-2.90 2095 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 21 s), other 3 s
+[ 467.9 min] memory before benchmarks: allocated 64.7 GB; weights 64.7, buffers 0.0, optimizer 0.0, teacher copies 0.0
+`pretrained` model kwarg is not of type `str`. Many other model arguments may be ignored. Please do not launch via accelerate or use `parallelize=True` if passing an existing model this way.
+Passed an already-initialized model through `pretrained`, assuming single-process call to evaluate() or custom distributed integration
+Combined length of context (3119) and continuation (1) exceeds model's maximum length (2048). Truncating 1073 tokens from the left.
+Combined length of context (3090) and continuation (1) exceeds model's maximum length (2048). Truncating 1044 tokens from the left.
+Combined length of context (3076) and continuation (1) exceeds model's maximum length (2048). Truncating 1030 tokens from the left.
+Combined length of context (3045) and continuation (1) exceeds model's maximum length (2048). Truncating 999 tokens from the left.
+Combined length of context (3036) and continuation (1) exceeds model's maximum length (2048). Truncating 990 tokens from the left.
+Combined length of context (3032) and continuation (1) exceeds model's maximum length (2048). Truncating 986 tokens from the left.
+Combined length of context (3031) and continuation (1) exceeds model's maximum length (2048). Truncating 985 tokens from the left.
+Combined length of context (3028) and continuation (1) exceeds model's maximum length (2048). Truncating 982 tokens from the left.
+Combined length of context (3022) and continuation (1) exceeds model's maximum length (2048). Truncating 976 tokens from the left.
+Combined length of context (2999) and continuation (1) exceeds model's maximum length (2048). Truncating 953 tokens from the left.
+Combined length of context (2995) and continuation (1) exceeds model's maximum length (2048). Truncating 949 tokens from the left.
+Combined length of context (2991) and continuation (1) exceeds model's maximum length (2048). Truncating 945 tokens from the left.
+Combined length of context (2978) and continuation (1) exceeds model's maximum length (2048). Truncating 932 tokens from the left.
+Combined length of context (2976) and continuation (1) exceeds model's maximum length (2048). Truncating 930 tokens from the left.
+Combined length of context (2974) and continuation (1) exceeds model's maximum length (2048). Truncating 928 tokens from the left.
+Combined length of context (2970) and continuation (1) exceeds model's maximum length (2048). Truncating 924 tokens from the left.
+Combined length of context (2965) and continuation (1) exceeds model's maximum length (2048). Truncating 919 tokens from the left.
+Combined length of context (2959) and continuation (1) exceeds model's maximum length (2048). Truncating 913 tokens from the left.
+Combined length of context (2956) and continuation (1) exceeds model's maximum length (2048). Truncating 910 tokens from the left.
+Combined length of context (2954) and continuation (1) exceeds model's maximum length (2048). Truncating 908 tokens from the left.
+Combined length of context (2940) and continuation (1) exceeds model's maximum length (2048). Truncating 894 tokens from the left.
+Combined length of context (2935) and continuation (1) exceeds model's maximum length (2048). Truncating 889 tokens from the left.
+Combined length of context (2930) and continuation (1) exceeds model's maximum length (2048). Truncating 884 tokens from the left.
+Combined length of context (2918) and continuation (1) exceeds model's maximum length (2048). Truncating 872 tokens from the left.
+Combined length of context (2907) and continuation (1) exceeds model's maximum length (2048). Truncating 861 tokens from the left.
+Combined length of context (2901) and continuation (1) exceeds model's maximum length (2048). Truncating 855 tokens from the left.
+Combined length of context (2892) and continuation (1) exceeds model's maximum length (2048). Truncating 846 tokens from the left.
+Combined length of context (2891) and continuation (1) exceeds model's maximum length (2048). Truncating 845 tokens from the left.
+Combined length of context (2884) and continuation (1) exceeds model's maximum length (2048). Truncating 838 tokens from the left.
+Combined length of context (2878) and continuation (1) exceeds model's maximum length (2048). Truncating 832 tokens from the left.
+Combined length of context (2874) and continuation (1) exceeds model's maximum length (2048). Truncating 828 tokens from the left.
+Combined length of context (2870) and continuation (1) exceeds model's maximum length (2048). Truncating 824 tokens from the left.
+Combined length of context (2859) and continuation (1) exceeds model's maximum length (2048). Truncating 813 tokens from the left.
+Combined length of context (2854) and continuation (1) exceeds model's maximum length (2048). Truncating 808 tokens from the left.
+Combined length of context (2849) and continuation (1) exceeds model's maximum length (2048). Truncating 803 tokens from the left.
+Combined length of context (2847) and continuation (1) exceeds model's maximum length (2048). Truncating 801 tokens from the left.
+Combined length of context (2846) and continuation (1) exceeds model's maximum length (2048). Truncating 800 tokens from the left.
+Combined length of context (2839) and continuation (1) exceeds model's maximum length (2048). Truncating 793 tokens from the left.
+Combined length of context (2837) and continuation (1) exceeds model's maximum length (2048). Truncating 791 tokens from the left.
+Combined length of context (2826) and continuation (1) exceeds model's maximum length (2048). Truncating 780 tokens from the left.
+Combined length of context (2826) and continuation (1) exceeds model's maximum length (2048). Truncating 780 tokens from the left.
+Combined length of context (2824) and continuation (1) exceeds model's maximum length (2048). Truncating 778 tokens from the left.
+Combined length of context (2823) and continuation (1) exceeds model's maximum length (2048). Truncating 777 tokens from the left.
+Combined length of context (2820) and continuation (1) exceeds model's maximum length (2048). Truncating 774 tokens from the left.
+Combined length of context (2812) and continuation (1) exceeds model's maximum length (2048). Truncating 766 tokens from the left.
+Combined length of context (2809) and continuation (1) exceeds model's maximum length (2048). Truncating 763 tokens from the left.
+Combined length of context (2806) and continuation (1) exceeds model's maximum length (2048). Truncating 760 tokens from the left.
+Combined length of context (2801) and continuation (1) exceeds model's maximum length (2048). Truncating 755 tokens from the left.
+Combined length of context (2791) and continuation (1) exceeds model's maximum length (2048). Truncating 745 tokens from the left.
+Combined length of context (2790) and continuation (1) exceeds model's maximum length (2048). Truncating 744 tokens from the left.
+Combined length of context (2785) and continuation (1) exceeds model's maximum length (2048). Truncating 739 tokens from the left.
+Combined length of context (2782) and continuation (1) exceeds model's maximum length (2048). Truncating 736 tokens from the left.
+Combined length of context (2777) and continuation (1) exceeds model's maximum length (2048). Truncating 731 tokens from the left.
+Combined length of context (2772) and continuation (1) exceeds model's maximum length (2048). Truncating 726 tokens from the left.
+Combined length of context (2766) and continuation (1) exceeds model's maximum length (2048). Truncating 720 tokens from the left.
+Combined length of context (2761) and continuation (1) exceeds model's maximum length (2048). Truncating 715 tokens from the left.
+Combined length of context (2760) and continuation (1) exceeds model's maximum length (2048). Truncating 714 tokens from the left.
+Combined length of context (2754) and continuation (1) exceeds model's maximum length (2048). Truncating 708 tokens from the left.
+Combined length of context (2747) and continuation (1) exceeds model's maximum length (2048). Truncating 701 tokens from the left.
+Combined length of context (2746) and continuation (1) exceeds model's maximum length (2048). Truncating 700 tokens from the left.
+Combined length of context (2744) and continuation (1) exceeds model's maximum length (2048). Truncating 698 tokens from the left.
+Combined length of context (2741) and continuation (1) exceeds model's maximum length (2048). Truncating 695 tokens from the left.
+Combined length of context (2736) and continuation (1) exceeds model's maximum length (2048). Truncating 690 tokens from the left.
+Combined length of context (2732) and continuation (1) exceeds model's maximum length (2048). Truncating 686 tokens from the left.
+Combined length of context (2730) and continuation (1) exceeds model's maximum length (2048). Truncating 684 tokens from the left.
+Combined length of context (2725) and continuation (1) exceeds model's maximum length (2048). Truncating 679 tokens from the left.
+Combined length of context (2723) and continuation (1) exceeds model's maximum length (2048). Truncating 677 tokens from the left.
+Combined length of context (2720) and continuation (1) exceeds model's maximum length (2048). Truncating 674 tokens from the left.
+Combined length of context (2716) and continuation (1) exceeds model's maximum length (2048). Truncating 670 tokens from the left.
+Combined length of context (2715) and continuation (1) exceeds model's maximum length (2048). Truncating 669 tokens from the left.
+Combined length of context (2713) and continuation (1) exceeds model's maximum length (2048). Truncating 667 tokens from the left.
+Combined length of context (2711) and continuation (1) exceeds model's maximum length (2048). Truncating 665 tokens from the left.
+Combined length of context (2708) and continuation (1) exceeds model's maximum length (2048). Truncating 662 tokens from the left.
+Combined length of context (2697) and continuation (1) exceeds model's maximum length (2048). Truncating 651 tokens from the left.
+Combined length of context (2696) and continuation (1) exceeds model's maximum length (2048). Truncating 650 tokens from the left.
+Combined length of context (2693) and continuation (1) exceeds model's maximum length (2048). Truncating 647 tokens from the left.
+Combined length of context (2690) and continuation (1) exceeds model's maximum length (2048). Truncating 644 tokens from the left.
+Combined length of context (2679) and continuation (1) exceeds model's maximum length (2048). Truncating 633 tokens from the left.
+Combined length of context (2670) and continuation (1) exceeds model's maximum length (2048). Truncating 624 tokens from the left.
+Combined length of context (2647) and continuation (1) exceeds model's maximum length (2048). Truncating 601 tokens from the left.
+Combined length of context (2641) and continuation (1) exceeds model's maximum length (2048). Truncating 595 tokens from the left.
+Combined length of context (2626) and continuation (1) exceeds model's maximum length (2048). Truncating 580 tokens from the left.
+Combined length of context (2457) and continuation (1) exceeds model's maximum length (2048). Truncating 411 tokens from the left.
+Combined length of context (2404) and continuation (1) exceeds model's maximum length (2048). Truncating 358 tokens from the left.
+Combined length of context (2402) and continuation (1) exceeds model's maximum length (2048). Truncating 356 tokens from the left.
+Combined length of context (2394) and continuation (1) exceeds model's maximum length (2048). Truncating 348 tokens from the left.
+Combined length of context (2377) and continuation (1) exceeds model's maximum length (2048). Truncating 331 tokens from the left.
+Combined length of context (2368) and continuation (1) exceeds model's maximum length (2048). Truncating 322 tokens from the left.
+Combined length of context (2364) and continuation (1) exceeds model's maximum length (2048). Truncating 318 tokens from the left.
+Combined length of context (2356) and continuation (1) exceeds model's maximum length (2048). Truncating 310 tokens from the left.
+Combined length of context (2355) and continuation (1) exceeds model's maximum length (2048). Truncating 309 tokens from the left.
+Combined length of context (2352) and continuation (1) exceeds model's maximum length (2048). Truncating 306 tokens from the left.
+Combined length of context (2344) and continuation (1) exceeds model's maximum length (2048). Truncating 298 tokens from the left.
+Combined length of context (2338) and continuation (1) exceeds model's maximum length (2048). Truncating 292 tokens from the left.
+Combined length of context (2332) and continuation (1) exceeds model's maximum length (2048). Truncating 286 tokens from the left.
+Combined length of context (2330) and continuation (1) exceeds model's maximum length (2048). Truncating 284 tokens from the left.
+Combined length of context (2325) and continuation (1) exceeds model's maximum length (2048). Truncating 279 tokens from the left.
+Combined length of context (2323) and continuation (1) exceeds model's maximum length (2048). Truncating 277 tokens from the left.
+Combined length of context (2321) and continuation (1) exceeds model's maximum length (2048). Truncating 275 tokens from the left.
+Combined length of context (2316) and continuation (1) exceeds model's maximum length (2048). Truncating 270 tokens from the left.
+Combined length of context (2310) and continuation (1) exceeds model's maximum length (2048). Truncating 264 tokens from the left.
+Combined length of context (2303) and continuation (1) exceeds model's maximum length (2048). Truncating 257 tokens from the left.
+Combined length of context (2303) and continuation (1) exceeds model's maximum length (2048). Truncating 257 tokens from the left.
+Combined length of context (2299) and continuation (1) exceeds model's maximum length (2048). Truncating 253 tokens from the left.
+Combined length of context (2299) and continuation (1) exceeds model's maximum length (2048). Truncating 253 tokens from the left.
+Combined length of context (2296) and continuation (1) exceeds model's maximum length (2048). Truncating 250 tokens from the left.
+Combined length of context (2296) and continuation (1) exceeds model's maximum length (2048). Truncating 250 tokens from the left.
+Combined length of context (2294) and continuation (1) exceeds model's maximum length (2048). Truncating 248 tokens from the left.
+Combined length of context (2290) and continuation (1) exceeds model's maximum length (2048). Truncating 244 tokens from the left.
+Combined length of context (2290) and continuation (1) exceeds model's maximum length (2048). Truncating 244 tokens from the left.
+Combined length of context (2288) and continuation (1) exceeds model's maximum length (2048). Truncating 242 tokens from the left.
+Combined length of context (2286) and continuation (1) exceeds model's maximum length (2048). Truncating 240 tokens from the left.
+Combined length of context (2282) and continuation (1) exceeds model's maximum length (2048). Truncating 236 tokens from the left.
+Combined length of context (2282) and continuation (1) exceeds model's maximum length (2048). Truncating 236 tokens from the left.
+Combined length of context (2276) and continuation (1) exceeds model's maximum length (2048). Truncating 230 tokens from the left.
+Combined length of context (2272) and continuation (1) exceeds model's maximum length (2048). Truncating 226 tokens from the left.
+Combined length of context (2271) and continuation (1) exceeds model's maximum length (2048). Truncating 225 tokens from the left.
+Combined length of context (2270) and continuation (1) exceeds model's maximum length (2048). Truncating 224 tokens from the left.
+Combined length of context (2269) and continuation (1) exceeds model's maximum length (2048). Truncating 223 tokens from the left.
+Combined length of context (2268) and continuation (1) exceeds model's maximum length (2048). Truncating 222 tokens from the left.
+Combined length of context (2264) and continuation (1) exceeds model's maximum length (2048). Truncating 218 tokens from the left.
+Combined length of context (2264) and continuation (1) exceeds model's maximum length (2048). Truncating 218 tokens from the left.
+Combined length of context (2264) and continuation (1) exceeds model's maximum length (2048). Truncating 218 tokens from the left.
+Combined length of context (2262) and continuation (1) exceeds model's maximum length (2048). Truncating 216 tokens from the left.
+Combined length of context (2259) and continuation (1) exceeds model's maximum length (2048). Truncating 213 tokens from the left.
+Combined length of context (2258) and continuation (1) exceeds model's maximum length (2048). Truncating 212 tokens from the left.
+Combined length of context (2257) and continuation (1) exceeds model's maximum length (2048). Truncating 211 tokens from the left.
+Combined length of context (2255) and continuation (1) exceeds model's maximum length (2048). Truncating 209 tokens from the left.
+Combined length of context (2252) and continuation (1) exceeds model's maximum length (2048). Truncating 206 tokens from the left.
+Combined length of context (2250) and continuation (1) exceeds model's maximum length (2048). Truncating 204 tokens from the left.
+Combined length of context (2249) and continuation (1) exceeds model's maximum length (2048). Truncating 203 tokens from the left.
+Combined length of context (2247) and continuation (1) exceeds model's maximum length (2048). Truncating 201 tokens from the left.
+Combined length of context (2246) and continuation (1) exceeds model's maximum length (2048). Truncating 200 tokens from the left.
+Combined length of context (2245) and continuation (1) exceeds model's maximum length (2048). Truncating 199 tokens from the left.
+Combined length of context (2242) and continuation (1) exceeds model's maximum length (2048). Truncating 196 tokens from the left.
+Combined length of context (2241) and continuation (1) exceeds model's maximum length (2048). Truncating 195 tokens from the left.
+Combined length of context (2240) and continuation (1) exceeds model's maximum length (2048). Truncating 194 tokens from the left.
+Combined length of context (2240) and continuation (1) exceeds model's maximum length (2048). Truncating 194 tokens from the left.
+Combined length of context (2239) and continuation (1) exceeds model's maximum length (2048). Truncating 193 tokens from the left.
+Combined length of context (2236) and continuation (1) exceeds model's maximum length (2048). Truncating 190 tokens from the left.
+Combined length of context (2234) and continuation (1) exceeds model's maximum length (2048). Truncating 188 tokens from the left.
+Combined length of context (2233) and continuation (1) exceeds model's maximum length (2048). Truncating 187 tokens from the left.
+Combined length of context (2232) and continuation (1) exceeds model's maximum length (2048). Truncating 186 tokens from the left.
+Combined length of context (2231) and continuation (1) exceeds model's maximum length (2048). Truncating 185 tokens from the left.
+Combined length of context (2230) and continuation (1) exceeds model's maximum length (2048). Truncating 184 tokens from the left.
+Combined length of context (2229) and continuation (1) exceeds model's maximum length (2048). Truncating 183 tokens from the left.
+Combined length of context (2227) and continuation (1) exceeds model's maximum length (2048). Truncating 181 tokens from the left.
+Combined length of context (2223) and continuation (1) exceeds model's maximum length (2048). Truncating 177 tokens from the left.
+Combined length of context (2220) and continuation (1) exceeds model's maximum length (2048). Truncating 174 tokens from the left.
+Combined length of context (2219) and continuation (1) exceeds model's maximum length (2048). Truncating 173 tokens from the left.
+Combined length of context (2218) and continuation (1) exceeds model's maximum length (2048). Truncating 172 tokens from the left.
+Combined length of context (2218) and continuation (1) exceeds model's maximum length (2048). Truncating 172 tokens from the left.
+Combined length of context (2216) and continuation (1) exceeds model's maximum length (2048). Truncating 170 tokens from the left.
+Combined length of context (2215) and continuation (1) exceeds model's maximum length (2048). Truncating 169 tokens from the left.
+Combined length of context (2214) and continuation (1) exceeds model's maximum length (2048). Truncating 168 tokens from the left.
+Combined length of context (2211) and continuation (1) exceeds model's maximum length (2048). Truncating 165 tokens from the left.
+Combined length of context (2210) and continuation (1) exceeds model's maximum length (2048). Truncating 164 tokens from the left.
+Combined length of context (2206) and continuation (1) exceeds model's maximum length (2048). Truncating 160 tokens from the left.
+Combined length of context (2199) and continuation (1) exceeds model's maximum length (2048). Truncating 153 tokens from the left.
+Combined length of context (2197) and continuation (1) exceeds model's maximum length (2048). Truncating 151 tokens from the left.
+Combined length of context (2195) and continuation (1) exceeds model's maximum length (2048). Truncating 149 tokens from the left.
+Combined length of context (2193) and continuation (1) exceeds model's maximum length (2048). Truncating 147 tokens from the left.
+Combined length of context (2192) and continuation (1) exceeds model's maximum length (2048). Truncating 146 tokens from the left.
+Combined length of context (2187) and continuation (1) exceeds model's maximum length (2048). Truncating 141 tokens from the left.
+Combined length of context (2182) and continuation (1) exceeds model's maximum length (2048). Truncating 136 tokens from the left.
+Combined length of context (2180) and continuation (1) exceeds model's maximum length (2048). Truncating 134 tokens from the left.
+Combined length of context (2174) and continuation (1) exceeds model's maximum length (2048). Truncating 128 tokens from the left.
+Combined length of context (2171) and continuation (1) exceeds model's maximum length (2048). Truncating 125 tokens from the left.
+Combined length of context (2168) and continuation (1) exceeds model's maximum length (2048). Truncating 122 tokens from the left.
+Combined length of context (2166) and continuation (1) exceeds model's maximum length (2048). Truncating 120 tokens from the left.
+Combined length of context (2163) and continuation (1) exceeds model's maximum length (2048). Truncating 117 tokens from the left.
+Combined length of context (2161) and continuation (1) exceeds model's maximum length (2048). Truncating 115 tokens from the left.
+Combined length of context (2158) and continuation (1) exceeds model's maximum length (2048). Truncating 112 tokens from the left.
+Combined length of context (2157) and continuation (1) exceeds model's maximum length (2048). Truncating 111 tokens from the left.
+Combined length of context (2150) and continuation (1) exceeds model's maximum length (2048). Truncating 104 tokens from the left.
+Combined length of context (2145) and continuation (1) exceeds model's maximum length (2048). Truncating 99 tokens from the left.
+Combined length of context (2143) and continuation (1) exceeds model's maximum length (2048). Truncating 97 tokens from the left.
+Combined length of context (2142) and continuation (1) exceeds model's maximum length (2048). Truncating 96 tokens from the left.
+Combined length of context (2124) and continuation (1) exceeds model's maximum length (2048). Truncating 78 tokens from the left.
+Combined length of context (2123) and continuation (1) exceeds model's maximum length (2048). Truncating 77 tokens from the left.
+Combined length of context (2119) and continuation (1) exceeds model's maximum length (2048). Truncating 73 tokens from the left.
+Combined length of context (2117) and continuation (1) exceeds model's maximum length (2048). Truncating 71 tokens from the left.
+Combined length of context (2108) and continuation (1) exceeds model's maximum length (2048). Truncating 62 tokens from the left.
+Combined length of context (2098) and continuation (1) exceeds model's maximum length (2048). Truncating 52 tokens from the left.
+Combined length of context (2093) and continuation (1) exceeds model's maximum length (2048). Truncating 47 tokens from the left.
+Combined length of context (2081) and continuation (1) exceeds model's maximum length (2048). Truncating 35 tokens from the left.
+Combined length of context (2051) and continuation (1) exceeds model's maximum length (2048). Truncating 5 tokens from the left.
+fatal: not a git repository (or any of the parent directories): .git
+[ 489.4 min]   mmlu           acc 0.7673 +- 0.0033  (1288 s)
+fatal: not a git repository (or any of the parent directories): .git
+[ 523.2 min]   gsm8k          exact_match 0.7725 +- 0.0210  (2027 s)
+[ 526.6 min] eval update 3052 (50M tokens): held KL 0.1979, top-1 agree 0.8187; distinct pieces per doc per layer @128 209.0 @512 343.0 (5564 MB per doc @512 tokens, 4-bit); next-layer guess 0.804, next-token guess (layer 30) 0.014; mmlu acc 0.7673 +- 0.0033, gsm8k exact_match 0.7725 +- 0.0210
+[ 528.0 min] update 3060/6104 tokens 50.14M kl 0.2014 ce 4.216 mi 0.247 lam 0.0100 gnorm 0.887 lr x0.560 scale 2.21-2.89 88 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 23 s), other 3569 s
+[ 530.7 min] update 3080/6104 tokens 50.46M kl 0.2070 ce 4.200 mi 0.252 lam 0.0100 gnorm 1.191 lr x0.555 scale 2.21-2.89 2079 tok/s peak 88.0 GB; time: teacher 47 s, student 108 s (of which rounding 21 s), other 3 s
+[ 533.3 min] update 3100/6104 tokens 50.79M kl 0.1968 ce 4.205 mi 0.256 lam 0.0100 gnorm 0.759 lr x0.550 scale 2.20-2.89 2080 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 535.9 min] update 3120/6104 tokens 51.12M kl 0.2083 ce 4.209 mi 0.228 lam 0.0100 gnorm 0.855 lr x0.546 scale 2.20-2.89 2089 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 538.5 min] update 3140/6104 tokens 51.45M kl 0.1891 ce 4.194 mi 0.256 lam 0.0100 gnorm 0.824 lr x0.541 scale 2.19-2.88 2078 tok/s peak 88.0 GB; time: teacher 47 s, student 108 s (of which rounding 21 s), other 3 s
+[ 541.2 min] update 3160/6104 tokens 51.77M kl 0.1859 ce 4.215 mi 0.232 lam 0.0100 gnorm 0.719 lr x0.536 scale 2.18-2.88 2087 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 543.8 min] update 3180/6104 tokens 52.10M kl 0.1797 ce 4.250 mi 0.225 lam 0.0100 gnorm 0.796 lr x0.532 scale 2.18-2.88 2088 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 546.4 min] update 3200/6104 tokens 52.43M kl 0.1974 ce 4.182 mi 0.233 lam 0.0100 gnorm 0.819 lr x0.527 scale 2.17-2.88 2092 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 549.0 min] update 3220/6104 tokens 52.76M kl 0.2267 ce 4.184 mi 0.260 lam 0.0100 gnorm 0.694 lr x0.522 scale 2.17-2.87 2086 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 551.6 min] update 3240/6104 tokens 53.08M kl 0.1989 ce 4.176 mi 0.235 lam 0.0100 gnorm 0.686 lr x0.518 scale 2.16-2.87 2089 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 554.2 min] update 3260/6104 tokens 53.41M kl 0.1924 ce 4.214 mi 0.233 lam 0.0100 gnorm 0.570 lr x0.513 scale 2.16-2.87 2083 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 556.9 min] update 3280/6104 tokens 53.74M kl 0.1964 ce 4.177 mi 0.251 lam 0.0100 gnorm 0.696 lr x0.508 scale 2.15-2.86 2089 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 559.5 min] update 3300/6104 tokens 54.07M kl 0.2026 ce 4.192 mi 0.233 lam 0.0100 gnorm 0.766 lr x0.503 scale 2.15-2.86 2087 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 562.1 min] update 3320/6104 tokens 54.39M kl 0.1996 ce 4.179 mi 0.237 lam 0.0100 gnorm 0.907 lr x0.499 scale 2.14-2.86 2093 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 564.7 min] update 3340/6104 tokens 54.72M kl 0.2039 ce 4.191 mi 0.260 lam 0.0100 gnorm 0.840 lr x0.494 scale 2.14-2.86 2082 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 567.3 min] update 3360/6104 tokens 55.05M kl 0.2070 ce 4.202 mi 0.240 lam 0.0100 gnorm 0.666 lr x0.489 scale 2.14-2.86 2092 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 569.9 min] update 3380/6104 tokens 55.38M kl 0.1925 ce 4.178 mi 0.238 lam 0.0100 gnorm 0.777 lr x0.485 scale 2.13-2.86 2087 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 572.6 min] update 3400/6104 tokens 55.71M kl 0.2218 ce 4.166 mi 0.223 lam 0.0100 gnorm 0.826 lr x0.480 scale 2.13-2.85 2091 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 575.2 min] update 3420/6104 tokens 56.03M kl 0.1971 ce 4.204 mi 0.228 lam 0.0100 gnorm 0.985 lr x0.475 scale 2.12-2.85 2087 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 577.8 min] update 3440/6104 tokens 56.36M kl 0.2158 ce 4.176 mi 0.261 lam 0.0100 gnorm 0.707 lr x0.471 scale 2.12-2.85 2088 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 580.4 min] update 3460/6104 tokens 56.69M kl 0.1867 ce 4.168 mi 0.265 lam 0.0100 gnorm 0.867 lr x0.466 scale 2.12-2.85 2077 tok/s peak 88.0 GB; time: teacher 47 s, student 108 s (of which rounding 22 s), other 3 s
+[ 583.0 min] update 3480/6104 tokens 57.02M kl 0.2385 ce 4.195 mi 0.237 lam 0.0100 gnorm 0.678 lr x0.462 scale 2.11-2.85 2083 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 585.7 min] update 3500/6104 tokens 57.34M kl 0.2016 ce 4.179 mi 0.236 lam 0.0100 gnorm 0.812 lr x0.457 scale 2.11-2.85 2092 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 588.3 min] update 3520/6104 tokens 57.67M kl 0.2002 ce 4.203 mi 0.259 lam 0.0100 gnorm 0.695 lr x0.452 scale 2.11-2.85 2082 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 590.9 min] update 3540/6104 tokens 58.00M kl 0.2005 ce 4.165 mi 0.244 lam 0.0100 gnorm 0.718 lr x0.448 scale 2.11-2.84 2086 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 593.5 min] update 3560/6104 tokens 58.33M kl 0.2008 ce 4.170 mi 0.247 lam 0.0100 gnorm 0.660 lr x0.443 scale 2.10-2.84 2082 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 596.1 min] update 3580/6104 tokens 58.65M kl 0.2026 ce 4.154 mi 0.273 lam 0.0100 gnorm 0.705 lr x0.439 scale 2.10-2.84 2079 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 598.8 min] update 3600/6104 tokens 58.98M kl 0.1862 ce 4.190 mi 0.257 lam 0.0100 gnorm 0.793 lr x0.434 scale 2.10-2.83 2077 tok/s peak 88.0 GB; time: teacher 47 s, student 108 s (of which rounding 22 s), other 3 s
+[ 601.4 min] update 3620/6104 tokens 59.31M kl 0.1949 ce 4.161 mi 0.238 lam 0.0100 gnorm 0.785 lr x0.430 scale 2.09-2.84 2085 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 604.0 min] update 3640/6104 tokens 59.64M kl 0.2033 ce 4.160 mi 0.229 lam 0.0100 gnorm 1.057 lr x0.425 scale 2.09-2.83 2094 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 21 s), other 3 s
+[ 606.6 min] update 3660/6104 tokens 59.97M kl 0.2046 ce 4.198 mi 0.212 lam 0.0100 gnorm 1.079 lr x0.420 scale 2.09-2.83 2096 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 21 s), other 3 s
+[ 609.2 min] update 3680/6104 tokens 60.29M kl 0.1923 ce 4.166 mi 0.255 lam 0.0100 gnorm 0.765 lr x0.416 scale 2.09-2.83 2084 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 22 s), other 3 s
+[ 611.9 min] update 3700/6104 tokens 60.62M kl 0.2084 ce 4.203 mi 0.242 lam 0.0100 gnorm 1.104 lr x0.411 scale 2.08-2.82 2085 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 614.5 min] update 3720/6104 tokens 60.95M kl 0.2101 ce 4.148 mi 0.257 lam 0.0100 gnorm 0.864 lr x0.407 scale 2.08-2.82 2086 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 617.1 min] update 3740/6104 tokens 61.28M kl 0.2010 ce 4.177 mi 0.236 lam 0.0100 gnorm 0.707 lr x0.403 scale 2.07-2.82 2088 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 620.1 min] update 3760/6104 tokens 61.60M kl 0.1986 ce 4.200 mi 0.246 lam 0.0100 gnorm 2.190 lr x0.398 scale 2.07-2.82 1828 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 26 s
+[ 622.7 min] update 3780/6104 tokens 61.93M kl 0.2026 ce 4.212 mi 0.234 lam 0.0100 gnorm 0.904 lr x0.394 scale 2.07-2.82 2087 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 625.3 min] update 3800/6104 tokens 62.26M kl 0.2063 ce 4.177 mi 0.222 lam 0.0100 gnorm 0.869 lr x0.389 scale 2.06-2.81 2097 tok/s peak 88.0 GB; time: teacher 47 s, student 106 s (of which rounding 21 s), other 3 s
+[ 627.9 min] update 3820/6104 tokens 62.59M kl 0.2013 ce 4.158 mi 0.249 lam 0.0100 gnorm 0.831 lr x0.385 scale 2.06-2.81 2080 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 630.5 min] update 3840/6104 tokens 62.91M kl 0.1976 ce 4.182 mi 0.248 lam 0.0100 gnorm 0.828 lr x0.381 scale 2.06-2.81 2087 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 633.2 min] update 3860/6104 tokens 63.24M kl 0.1879 ce 4.171 mi 0.232 lam 0.0100 gnorm 0.778 lr x0.376 scale 2.05-2.81 2088 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 635.8 min] update 3880/6104 tokens 63.57M kl 0.1961 ce 4.152 mi 0.252 lam 0.0100 gnorm 0.925 lr x0.372 scale 2.05-2.81 2086 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 638.4 min] update 3900/6104 tokens 63.90M kl 0.2035 ce 4.186 mi 0.236 lam 0.0100 gnorm 0.735 lr x0.368 scale 2.05-2.81 2080 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 22 s), other 3 s
+[ 641.0 min] update 3920/6104 tokens 64.23M kl 0.1962 ce 4.148 mi 0.259 lam 0.0100 gnorm 0.763 lr x0.363 scale 2.05-2.80 2077 tok/s peak 88.0 GB; time: teacher 47 s, student 108 s (of which rounding 21 s), other 3 s
+[ 643.7 min] update 3940/6104 tokens 64.55M kl 0.1840 ce 4.167 mi 0.264 lam 0.0100 gnorm 0.740 lr x0.359 scale 2.04-2.80 2081 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 646.3 min] update 3960/6104 tokens 64.88M kl 0.1911 ce 4.205 mi 0.274 lam 0.0100 gnorm 1.524 lr x0.355 scale 2.04-2.80 2076 tok/s peak 88.0 GB; time: teacher 47 s, student 108 s (of which rounding 22 s), other 3 s
+[ 648.9 min] update 3980/6104 tokens 65.21M kl 0.1921 ce 4.151 mi 0.234 lam 0.0100 gnorm 0.809 lr x0.350 scale 2.04-2.80 2090 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 651.5 min] update 4000/6104 tokens 65.54M kl 0.1821 ce 4.193 mi 0.246 lam 0.0100 gnorm 0.730 lr x0.346 scale 2.04-2.80 2089 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 654.1 min] update 4020/6104 tokens 65.86M kl 0.1911 ce 4.142 mi 0.271 lam 0.0100 gnorm 0.889 lr x0.342 scale 2.03-2.79 2076 tok/s peak 88.0 GB; time: teacher 47 s, student 108 s (of which rounding 21 s), other 3 s
+[ 656.8 min] update 4040/6104 tokens 66.19M kl 0.2105 ce 4.160 mi 0.245 lam 0.0100 gnorm 0.994 lr x0.338 scale 2.03-2.79 2083 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 659.4 min] update 4060/6104 tokens 66.52M kl 0.2115 ce 4.152 mi 0.245 lam 0.0100 gnorm 0.767 lr x0.334 scale 2.02-2.79 2090 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 662.0 min] update 4080/6104 tokens 66.85M kl 0.1912 ce 4.165 mi 0.245 lam 0.0100 gnorm 0.687 lr x0.330 scale 2.02-2.79 2084 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 664.6 min] update 4100/6104 tokens 67.17M kl 0.1872 ce 4.203 mi 0.254 lam 0.0100 gnorm 0.837 lr x0.326 scale 2.02-2.79 2079 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 667.3 min] update 4120/6104 tokens 67.50M kl 0.1889 ce 4.153 mi 0.255 lam 0.0100 gnorm 0.893 lr x0.321 scale 2.02-2.79 2078 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 669.9 min] update 4140/6104 tokens 67.83M kl 0.2017 ce 4.196 mi 0.221 lam 0.0100 gnorm 1.534 lr x0.317 scale 2.01-2.78 2089 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 672.5 min] update 4160/6104 tokens 68.16M kl 0.1940 ce 4.141 mi 0.265 lam 0.0100 gnorm 0.904 lr x0.313 scale 2.01-2.78 2078 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 22 s), other 3 s
+[ 675.1 min] update 4180/6104 tokens 68.49M kl 0.2117 ce 4.189 mi 0.219 lam 0.0100 gnorm 0.670 lr x0.309 scale 2.01-2.78 2087 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 677.7 min] update 4200/6104 tokens 68.81M kl 0.1710 ce 4.178 mi 0.232 lam 0.0100 gnorm 0.663 lr x0.305 scale 2.01-2.78 2083 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 680.4 min] update 4220/6104 tokens 69.14M kl 0.1935 ce 4.213 mi 0.253 lam 0.0100 gnorm 0.586 lr x0.302 scale 2.01-2.78 2071 tok/s peak 88.0 GB; time: teacher 47 s, student 108 s (of which rounding 22 s), other 3 s
+[ 683.0 min] update 4240/6104 tokens 69.47M kl 0.1880 ce 4.186 mi 0.229 lam 0.0100 gnorm 0.801 lr x0.298 scale 2.01-2.78 2085 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 685.6 min] update 4260/6104 tokens 69.80M kl 0.1818 ce 4.142 mi 0.285 lam 0.0100 gnorm 0.670 lr x0.294 scale 2.00-2.78 2078 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 22 s), other 3 s
+[ 688.3 min] update 4280/6104 tokens 70.12M kl 0.1782 ce 4.165 mi 0.291 lam 0.0100 gnorm 0.634 lr x0.290 scale 2.00-2.78 2068 tok/s peak 88.0 GB; time: teacher 47 s, student 108 s (of which rounding 22 s), other 3 s
+[ 690.9 min] update 4300/6104 tokens 70.45M kl 0.1917 ce 4.136 mi 0.254 lam 0.0100 gnorm 0.841 lr x0.286 scale 2.00-2.78 2081 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 693.5 min] update 4320/6104 tokens 70.78M kl 0.1955 ce 4.172 mi 0.283 lam 0.0100 gnorm 0.815 lr x0.282 scale 2.00-2.78 2070 tok/s peak 88.0 GB; time: teacher 47 s, student 108 s (of which rounding 22 s), other 3 s
+[ 696.2 min] update 4340/6104 tokens 71.11M kl 0.1855 ce 4.148 mi 0.264 lam 0.0100 gnorm 0.849 lr x0.278 scale 1.99-2.78 2081 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 698.8 min] update 4360/6104 tokens 71.43M kl 0.1990 ce 4.153 mi 0.248 lam 0.0100 gnorm 0.958 lr x0.275 scale 1.99-2.78 2080 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 701.4 min] update 4380/6104 tokens 71.76M kl 0.1885 ce 4.160 mi 0.266 lam 0.0100 gnorm 0.733 lr x0.271 scale 1.99-2.78 2074 tok/s peak 88.0 GB; time: teacher 47 s, student 108 s (of which rounding 22 s), other 3 s
+[ 704.1 min] update 4400/6104 tokens 72.09M kl 0.2003 ce 4.171 mi 0.268 lam 0.0100 gnorm 0.677 lr x0.267 scale 1.98-2.77 2081 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 706.7 min] update 4420/6104 tokens 72.42M kl 0.2096 ce 4.181 mi 0.259 lam 0.0100 gnorm 0.825 lr x0.264 scale 1.98-2.77 2070 tok/s peak 88.0 GB; time: teacher 47 s, student 108 s (of which rounding 22 s), other 3 s
+[ 709.7 min] update 4440/6104 tokens 72.74M kl 0.2142 ce 4.186 mi 0.227 lam 0.0100 gnorm 0.595 lr x0.260 scale 1.98-2.77 1825 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 26 s
+[ 712.3 min] update 4460/6104 tokens 73.07M kl 0.2169 ce 4.166 mi 0.266 lam 0.0100 gnorm 0.752 lr x0.256 scale 1.98-2.77 2082 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 22 s), other 3 s
+[ 715.0 min] update 4480/6104 tokens 73.40M kl 0.1936 ce 4.176 mi 0.272 lam 0.0100 gnorm 0.757 lr x0.253 scale 1.98-2.77 2067 tok/s peak 88.0 GB; time: teacher 47 s, student 108 s (of which rounding 22 s), other 3 s
+[ 717.6 min] update 4500/6104 tokens 73.73M kl 0.1817 ce 4.162 mi 0.278 lam 0.0100 gnorm 0.703 lr x0.249 scale 1.98-2.77 2079 tok/s peak 88.0 GB; time: teacher 47 s, student 108 s (of which rounding 22 s), other 3 s
+[ 720.2 min] update 4520/6104 tokens 74.06M kl 0.1906 ce 4.155 mi 0.251 lam 0.0100 gnorm 0.688 lr x0.246 scale 1.97-2.77 2077 tok/s peak 88.0 GB; time: teacher 47 s, student 108 s (of which rounding 21 s), other 3 s
+[ 722.8 min] update 4540/6104 tokens 74.38M kl 0.2102 ce 4.153 mi 0.258 lam 0.0100 gnorm 0.703 lr x0.242 scale 1.97-2.77 2081 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 725.5 min] update 4560/6104 tokens 74.71M kl 0.1829 ce 4.141 mi 0.252 lam 0.0100 gnorm 0.800 lr x0.239 scale 1.97-2.77 2083 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 728.1 min] update 4580/6104 tokens 75.04M kl 0.1942 ce 4.159 mi 0.267 lam 0.0100 gnorm 0.739 lr x0.236 scale 1.97-2.77 2071 tok/s peak 88.0 GB; time: teacher 47 s, student 108 s (of which rounding 22 s), other 3 s
+[ 730.7 min] update 4600/6104 tokens 75.37M kl 0.1846 ce 4.142 mi 0.268 lam 0.0100 gnorm 0.957 lr x0.232 scale 1.97-2.76 2074 tok/s peak 88.0 GB; time: teacher 47 s, student 108 s (of which rounding 22 s), other 3 s
+[ 733.4 min] update 4620/6104 tokens 75.69M kl 0.1759 ce 4.156 mi 0.282 lam 0.0100 gnorm 0.642 lr x0.229 scale 1.97-2.76 2069 tok/s peak 88.0 GB; time: teacher 47 s, student 108 s (of which rounding 22 s), other 3 s
+[ 736.0 min] update 4640/6104 tokens 76.02M kl 0.1775 ce 4.163 mi 0.264 lam 0.0100 gnorm 0.733 lr x0.226 scale 1.96-2.76 2084 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 738.6 min] update 4660/6104 tokens 76.35M kl 0.1973 ce 4.160 mi 0.243 lam 0.0100 gnorm 0.766 lr x0.222 scale 1.96-2.76 2085 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 741.2 min] update 4680/6104 tokens 76.68M kl 0.2027 ce 4.148 mi 0.276 lam 0.0100 gnorm 0.709 lr x0.219 scale 1.96-2.76 2075 tok/s peak 88.0 GB; time: teacher 47 s, student 108 s (of which rounding 22 s), other 3 s
+[ 743.9 min] update 4700/6104 tokens 77.00M kl 0.1826 ce 4.158 mi 0.260 lam 0.0100 gnorm 0.821 lr x0.216 scale 1.96-2.76 2080 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 746.5 min] update 4720/6104 tokens 77.33M kl 0.1859 ce 4.158 mi 0.223 lam 0.0100 gnorm 0.704 lr x0.213 scale 1.96-2.76 2094 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 749.1 min] update 4740/6104 tokens 77.66M kl 0.1793 ce 4.131 mi 0.267 lam 0.0100 gnorm 0.600 lr x0.210 scale 1.95-2.76 2076 tok/s peak 88.0 GB; time: teacher 47 s, student 108 s (of which rounding 21 s), other 3 s
+[ 751.7 min] update 4760/6104 tokens 77.99M kl 0.1936 ce 4.132 mi 0.264 lam 0.0100 gnorm 0.824 lr x0.207 scale 1.95-2.76 2080 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 754.4 min] update 4780/6104 tokens 78.32M kl 0.1773 ce 4.138 mi 0.257 lam 0.0100 gnorm 0.585 lr x0.204 scale 1.95-2.76 2088 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 757.0 min] update 4800/6104 tokens 78.64M kl 0.1791 ce 4.140 mi 0.244 lam 0.0100 gnorm 0.658 lr x0.201 scale 1.95-2.76 2088 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 759.6 min] update 4820/6104 tokens 78.97M kl 0.2195 ce 4.194 mi 0.245 lam 0.0100 gnorm 0.732 lr x0.198 scale 1.95-2.76 2082 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 762.2 min] update 4840/6104 tokens 79.30M kl 0.1884 ce 4.147 mi 0.267 lam 0.0100 gnorm 0.777 lr x0.195 scale 1.95-2.76 2076 tok/s peak 88.0 GB; time: teacher 47 s, student 108 s (of which rounding 21 s), other 3 s
+[ 764.9 min] update 4860/6104 tokens 79.63M kl 0.1824 ce 4.155 mi 0.269 lam 0.0100 gnorm 0.699 lr x0.192 scale 1.94-2.76 2079 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 767.5 min] update 4880/6104 tokens 79.95M kl 0.1839 ce 4.170 mi 0.238 lam 0.0100 gnorm 0.577 lr x0.189 scale 1.94-2.76 2091 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 770.1 min] update 4900/6104 tokens 80.28M kl 0.1961 ce 4.163 mi 0.247 lam 0.0100 gnorm 0.728 lr x0.186 scale 1.94-2.75 2083 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 22 s), other 3 s
+[ 772.7 min] update 4920/6104 tokens 80.61M kl 0.1848 ce 4.162 mi 0.259 lam 0.0100 gnorm 0.726 lr x0.184 scale 1.94-2.75 2090 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 775.3 min] update 4940/6104 tokens 80.94M kl 0.1847 ce 4.130 mi 0.273 lam 0.0100 gnorm 0.834 lr x0.181 scale 1.94-2.75 2080 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 22 s), other 3 s
+[ 777.9 min] update 4960/6104 tokens 81.26M kl 0.1753 ce 4.169 mi 0.267 lam 0.0100 gnorm 0.831 lr x0.178 scale 1.94-2.75 2089 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 780.6 min] update 4980/6104 tokens 81.59M kl 0.1848 ce 4.132 mi 0.283 lam 0.0100 gnorm 0.800 lr x0.176 scale 1.93-2.75 2077 tok/s peak 88.0 GB; time: teacher 47 s, student 108 s (of which rounding 21 s), other 3 s
+[ 783.2 min] update 5000/6104 tokens 81.92M kl 0.1775 ce 4.161 mi 0.240 lam 0.0100 gnorm 0.623 lr x0.173 scale 1.93-2.75 2086 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 785.8 min] update 5020/6104 tokens 82.25M kl 0.1775 ce 4.141 mi 0.273 lam 0.0100 gnorm 0.843 lr x0.170 scale 1.93-2.75 2078 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 22 s), other 3 s
+[ 788.4 min] update 5040/6104 tokens 82.58M kl 0.1785 ce 4.158 mi 0.259 lam 0.0100 gnorm 0.852 lr x0.168 scale 1.93-2.75 2092 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 791.0 min] update 5060/6104 tokens 82.90M kl 0.1831 ce 4.141 mi 0.228 lam 0.0100 gnorm 0.913 lr x0.165 scale 1.93-2.75 2090 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 793.7 min] update 5080/6104 tokens 83.23M kl 0.1676 ce 4.197 mi 0.278 lam 0.0100 gnorm 0.713 lr x0.163 scale 1.93-2.75 2072 tok/s peak 88.0 GB; time: teacher 47 s, student 108 s (of which rounding 22 s), other 3 s
+[ 796.3 min] update 5100/6104 tokens 83.56M kl 0.1677 ce 4.182 mi 0.264 lam 0.0100 gnorm 0.813 lr x0.161 scale 1.93-2.75 2078 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 799.3 min] update 5120/6104 tokens 83.89M kl 0.1864 ce 4.158 mi 0.253 lam 0.0100 gnorm 0.750 lr x0.158 scale 1.93-2.75 1819 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 26 s
+[ 801.9 min] update 5140/6104 tokens 84.21M kl 0.1786 ce 4.114 mi 0.259 lam 0.0100 gnorm 0.988 lr x0.156 scale 1.92-2.75 2089 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 804.5 min] update 5160/6104 tokens 84.54M kl 0.1672 ce 4.166 mi 0.229 lam 0.0100 gnorm 0.868 lr x0.154 scale 1.92-2.75 2085 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 807.2 min] update 5180/6104 tokens 84.87M kl 0.1927 ce 4.133 mi 0.276 lam 0.0100 gnorm 0.672 lr x0.152 scale 1.92-2.75 2078 tok/s peak 88.0 GB; time: teacher 47 s, student 108 s (of which rounding 22 s), other 3 s
+[ 809.8 min] update 5200/6104 tokens 85.20M kl 0.1754 ce 4.150 mi 0.233 lam 0.0100 gnorm 0.764 lr x0.149 scale 1.92-2.75 2083 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 812.4 min] update 5220/6104 tokens 85.52M kl 0.1785 ce 4.154 mi 0.230 lam 0.0100 gnorm 0.933 lr x0.147 scale 1.92-2.74 2089 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 815.0 min] update 5240/6104 tokens 85.85M kl 0.1865 ce 4.146 mi 0.264 lam 0.0100 gnorm 0.808 lr x0.145 scale 1.92-2.74 2083 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 817.7 min] update 5260/6104 tokens 86.18M kl 0.1802 ce 4.130 mi 0.281 lam 0.0100 gnorm 0.731 lr x0.143 scale 1.92-2.74 2072 tok/s peak 88.0 GB; time: teacher 47 s, student 108 s (of which rounding 22 s), other 3 s
+[ 820.3 min] update 5280/6104 tokens 86.51M kl 0.1649 ce 4.163 mi 0.249 lam 0.0100 gnorm 0.735 lr x0.141 scale 1.92-2.74 2082 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 822.9 min] update 5300/6104 tokens 86.84M kl 0.1820 ce 4.166 mi 0.226 lam 0.0100 gnorm 0.779 lr x0.139 scale 1.92-2.74 2095 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 825.5 min] update 5320/6104 tokens 87.16M kl 0.1907 ce 4.112 mi 0.277 lam 0.0100 gnorm 0.735 lr x0.137 scale 1.92-2.74 2085 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 828.2 min] update 5340/6104 tokens 87.49M kl 0.1717 ce 4.166 mi 0.267 lam 0.0100 gnorm 0.844 lr x0.135 scale 1.91-2.74 2070 tok/s peak 88.0 GB; time: teacher 47 s, student 108 s (of which rounding 22 s), other 3 s
+[ 830.8 min] update 5360/6104 tokens 87.82M kl 0.1758 ce 4.149 mi 0.248 lam 0.0100 gnorm 0.715 lr x0.134 scale 1.91-2.74 2079 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 833.4 min] update 5380/6104 tokens 88.15M kl 0.2062 ce 4.145 mi 0.268 lam 0.0100 gnorm 0.696 lr x0.132 scale 1.91-2.74 2079 tok/s peak 88.0 GB; time: teacher 47 s, student 108 s (of which rounding 22 s), other 3 s
+[ 836.0 min] update 5400/6104 tokens 88.47M kl 0.1855 ce 4.137 mi 0.269 lam 0.0100 gnorm 0.691 lr x0.130 scale 1.91-2.74 2080 tok/s peak 88.0 GB; time: teacher 47 s, student 108 s (of which rounding 22 s), other 3 s
+[ 838.7 min] update 5420/6104 tokens 88.80M kl 0.1974 ce 4.157 mi 0.212 lam 0.0100 gnorm 1.014 lr x0.129 scale 1.91-2.74 2091 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 841.3 min] update 5440/6104 tokens 89.13M kl 0.1926 ce 4.158 mi 0.276 lam 0.0100 gnorm 0.748 lr x0.127 scale 1.91-2.74 2075 tok/s peak 88.0 GB; time: teacher 47 s, student 108 s (of which rounding 22 s), other 3 s
+[ 843.9 min] update 5460/6104 tokens 89.46M kl 0.1950 ce 4.161 mi 0.262 lam 0.0100 gnorm 0.887 lr x0.125 scale 1.91-2.74 2081 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 22 s), other 3 s
+[ 846.5 min] update 5480/6104 tokens 89.78M kl 0.1918 ce 4.121 mi 0.281 lam 0.0100 gnorm 0.874 lr x0.124 scale 1.91-2.74 2080 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 849.2 min] update 5500/6104 tokens 90.11M kl 0.1859 ce 4.144 mi 0.262 lam 0.0100 gnorm 0.764 lr x0.122 scale 1.91-2.74 2084 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 851.8 min] update 5520/6104 tokens 90.44M kl 0.1912 ce 4.147 mi 0.244 lam 0.0100 gnorm 0.704 lr x0.121 scale 1.91-2.73 2085 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 854.4 min] update 5540/6104 tokens 90.77M kl 0.2125 ce 4.150 mi 0.220 lam 0.0100 gnorm 1.145 lr x0.119 scale 1.90-2.73 2090 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 857.0 min] update 5560/6104 tokens 91.10M kl 0.1868 ce 4.121 mi 0.269 lam 0.0100 gnorm 0.606 lr x0.118 scale 1.90-2.73 2081 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 859.7 min] update 5580/6104 tokens 91.42M kl 0.1991 ce 4.149 mi 0.257 lam 0.0100 gnorm 0.818 lr x0.117 scale 1.90-2.73 2073 tok/s peak 88.0 GB; time: teacher 47 s, student 108 s (of which rounding 22 s), other 3 s
+[ 862.3 min] update 5600/6104 tokens 91.75M kl 0.1871 ce 4.145 mi 0.231 lam 0.0100 gnorm 0.725 lr x0.116 scale 1.90-2.73 2091 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 864.9 min] update 5620/6104 tokens 92.08M kl 0.1875 ce 4.141 mi 0.218 lam 0.0100 gnorm 0.750 lr x0.114 scale 1.90-2.73 2084 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 867.5 min] update 5640/6104 tokens 92.41M kl 0.1884 ce 4.146 mi 0.261 lam 0.0100 gnorm 0.919 lr x0.113 scale 1.90-2.73 2081 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 870.1 min] update 5660/6104 tokens 92.73M kl 0.1844 ce 4.151 mi 0.245 lam 0.0100 gnorm 0.994 lr x0.112 scale 1.90-2.73 2078 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 872.8 min] update 5680/6104 tokens 93.06M kl 0.1808 ce 4.152 mi 0.228 lam 0.0100 gnorm 0.615 lr x0.111 scale 1.90-2.73 2087 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 875.4 min] update 5700/6104 tokens 93.39M kl 0.1954 ce 4.177 mi 0.246 lam 0.0100 gnorm 0.663 lr x0.110 scale 1.90-2.73 2081 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 878.0 min] update 5720/6104 tokens 93.72M kl 0.1715 ce 4.153 mi 0.246 lam 0.0100 gnorm 0.750 lr x0.109 scale 1.90-2.73 2081 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 880.6 min] update 5740/6104 tokens 94.04M kl 0.1916 ce 4.106 mi 0.271 lam 0.0100 gnorm 0.681 lr x0.108 scale 1.90-2.73 2077 tok/s peak 88.0 GB; time: teacher 47 s, student 108 s (of which rounding 21 s), other 3 s
+[ 883.3 min] update 5760/6104 tokens 94.37M kl 0.1867 ce 4.114 mi 0.263 lam 0.0100 gnorm 0.863 lr x0.107 scale 1.90-2.73 2084 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 885.9 min] update 5780/6104 tokens 94.70M kl 0.1780 ce 4.157 mi 0.260 lam 0.0100 gnorm 0.707 lr x0.106 scale 1.90-2.73 2085 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 888.9 min] update 5800/6104 tokens 95.03M kl 0.1882 ce 4.114 mi 0.290 lam 0.0100 gnorm 0.718 lr x0.106 scale 1.89-2.73 1814 tok/s peak 88.0 GB; time: teacher 47 s, student 108 s (of which rounding 22 s), other 26 s
+[ 891.5 min] update 5820/6104 tokens 95.35M kl 0.1800 ce 4.154 mi 0.273 lam 0.0100 gnorm 0.920 lr x0.105 scale 1.89-2.73 2075 tok/s peak 88.0 GB; time: teacher 47 s, student 108 s (of which rounding 22 s), other 3 s
+[ 894.2 min] update 5840/6104 tokens 95.68M kl 0.1850 ce 4.151 mi 0.260 lam 0.0100 gnorm 0.704 lr x0.104 scale 1.89-2.73 2074 tok/s peak 88.0 GB; time: teacher 47 s, student 108 s (of which rounding 22 s), other 3 s
+[ 896.8 min] update 5860/6104 tokens 96.01M kl 0.1935 ce 4.153 mi 0.268 lam 0.0100 gnorm 0.938 lr x0.104 scale 1.89-2.73 2079 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 899.4 min] update 5880/6104 tokens 96.34M kl 0.1889 ce 4.159 mi 0.257 lam 0.0100 gnorm 0.662 lr x0.103 scale 1.89-2.73 2080 tok/s peak 88.0 GB; time: teacher 47 s, student 108 s (of which rounding 21 s), other 3 s
+[ 902.0 min] update 5900/6104 tokens 96.67M kl 0.1965 ce 4.165 mi 0.252 lam 0.0100 gnorm 0.731 lr x0.103 scale 1.89-2.73 2076 tok/s peak 88.0 GB; time: teacher 47 s, student 108 s (of which rounding 22 s), other 3 s
+[ 904.7 min] update 5920/6104 tokens 96.99M kl 0.1924 ce 4.134 mi 0.255 lam 0.0100 gnorm 0.813 lr x0.102 scale 1.89-2.73 2083 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 907.3 min] update 5940/6104 tokens 97.32M kl 0.1786 ce 4.144 mi 0.245 lam 0.0100 gnorm 0.765 lr x0.102 scale 1.89-2.73 2079 tok/s peak 88.0 GB; time: teacher 47 s, student 108 s (of which rounding 21 s), other 3 s
+[ 909.9 min] update 5960/6104 tokens 97.65M kl 0.2051 ce 4.131 mi 0.272 lam 0.0100 gnorm 1.141 lr x0.101 scale 1.89-2.73 2080 tok/s peak 88.0 GB; time: teacher 47 s, student 108 s (of which rounding 22 s), other 3 s
+[ 912.6 min] update 5980/6104 tokens 97.98M kl 0.1920 ce 4.144 mi 0.266 lam 0.0100 gnorm 0.787 lr x0.101 scale 1.89-2.73 2077 tok/s peak 88.0 GB; time: teacher 47 s, student 108 s (of which rounding 22 s), other 3 s
+[ 915.2 min] update 6000/6104 tokens 98.30M kl 0.1817 ce 4.134 mi 0.238 lam 0.0100 gnorm 0.816 lr x0.101 scale 1.89-2.73 2081 tok/s peak 88.0 GB; time: teacher 47 s, student 107 s (of which rounding 21 s), other 3 s
+[ 917.8 min] update 6020/6104 tokens 98.63M kl 0.1723 ce 4.129 mi 0.292 lam 0.0100 gnorm 0.649 lr x0.100 scale 1.89-2.72 2069 tok/s peak 88.0 GB; time: teacher 47 s, student 108 s (of which rounding 22 s), other 3 s
+[ 920.4 min] update 6040/6104 tokens 98.96M kl 0.1854 ce 4.155 mi 0.265 lam 0.0100 gnorm 0.823 lr x0.100 scale 1.89-2.72 2077 tok/s peak 88.0 GB; time: teacher 47 s, student 108 s (of which rounding 22 s), other 3 s
+[ 923.1 min] update 6060/6104 tokens 99.29M kl 0.1975 ce 4.135 mi 0.261 lam 0.0100 gnorm 0.652 lr x0.100 scale 1.89-2.72 2078 tok/s peak 88.0 GB; time: teacher 47 s, student 108 s (of which rounding 22 s), other 3 s
+[ 925.7 min] update 6080/6104 tokens 99.61M kl 0.2079 ce 4.129 mi 0.281 lam 0.0100 gnorm 0.682 lr x0.100 scale 1.88-2.72 2076 tok/s peak 88.0 GB; time: teacher 47 s, student 108 s (of which rounding 21 s), other 3 s
+[ 928.3 min] update 6100/6104 tokens 99.94M kl 0.1845 ce 4.171 mi 0.269 lam 0.0100 gnorm 0.778 lr x0.100 scale 1.88-2.72 2074 tok/s peak 88.0 GB; time: teacher 47 s, student 108 s (of which rounding 22 s), other 3 s
+[ 929.2 min] memory before benchmarks: allocated 64.7 GB; weights 64.7, buffers 0.0, optimizer 0.0, teacher copies 0.0
+`pretrained` model kwarg is not of type `str`. Many other model arguments may be ignored. Please do not launch via accelerate or use `parallelize=True` if passing an existing model this way.
+Passed an already-initialized model through `pretrained`, assuming single-process call to evaluate() or custom distributed integration
+Combined length of context (3119) and continuation (1) exceeds model's maximum length (2048). Truncating 1073 tokens from the left.
+Combined length of context (3090) and continuation (1) exceeds model's maximum length (2048). Truncating 1044 tokens from the left.
+Combined length of context (3076) and continuation (1) exceeds model's maximum length (2048). Truncating 1030 tokens from the left.
+Combined length of context (3045) and continuation (1) exceeds model's maximum length (2048). Truncating 999 tokens from the left.
+Combined length of context (3036) and continuation (1) exceeds model's maximum length (2048). Truncating 990 tokens from the left.
+Combined length of context (3032) and continuation (1) exceeds model's maximum length (2048). Truncating 986 tokens from the left.
+Combined length of context (3031) and continuation (1) exceeds model's maximum length (2048). Truncating 985 tokens from the left.
+Combined length of context (3028) and continuation (1) exceeds model's maximum length (2048). Truncating 982 tokens from the left.
+Combined length of context (3022) and continuation (1) exceeds model's maximum length (2048). Truncating 976 tokens from the left.
+Combined length of context (2999) and continuation (1) exceeds model's maximum length (2048). Truncating 953 tokens from the left.
+Combined length of context (2995) and continuation (1) exceeds model's maximum length (2048). Truncating 949 tokens from the left.
+Combined length of context (2991) and continuation (1) exceeds model's maximum length (2048). Truncating 945 tokens from the left.
+Combined length of context (2978) and continuation (1) exceeds model's maximum length (2048). Truncating 932 tokens from the left.
+Combined length of context (2976) and continuation (1) exceeds model's maximum length (2048). Truncating 930 tokens from the left.
+Combined length of context (2974) and continuation (1) exceeds model's maximum length (2048). Truncating 928 tokens from the left.
+Combined length of context (2970) and continuation (1) exceeds model's maximum length (2048). Truncating 924 tokens from the left.
+Combined length of context (2965) and continuation (1) exceeds model's maximum length (2048). Truncating 919 tokens from the left.
+Combined length of context (2959) and continuation (1) exceeds model's maximum length (2048). Truncating 913 tokens from the left.
+Combined length of context (2956) and continuation (1) exceeds model's maximum length (2048). Truncating 910 tokens from the left.
+Combined length of context (2954) and continuation (1) exceeds model's maximum length (2048). Truncating 908 tokens from the left.
+Combined length of context (2940) and continuation (1) exceeds model's maximum length (2048). Truncating 894 tokens from the left.
+Combined length of context (2935) and continuation (1) exceeds model's maximum length (2048). Truncating 889 tokens from the left.
+Combined length of context (2930) and continuation (1) exceeds model's maximum length (2048). Truncating 884 tokens from the left.
+Combined length of context (2918) and continuation (1) exceeds model's maximum length (2048). Truncating 872 tokens from the left.
+Combined length of context (2907) and continuation (1) exceeds model's maximum length (2048). Truncating 861 tokens from the left.
+Combined length of context (2901) and continuation (1) exceeds model's maximum length (2048). Truncating 855 tokens from the left.
+Combined length of context (2892) and continuation (1) exceeds model's maximum length (2048). Truncating 846 tokens from the left.
+Combined length of context (2891) and continuation (1) exceeds model's maximum length (2048). Truncating 845 tokens from the left.
+Combined length of context (2884) and continuation (1) exceeds model's maximum length (2048). Truncating 838 tokens from the left.
+Combined length of context (2878) and continuation (1) exceeds model's maximum length (2048). Truncating 832 tokens from the left.
+Combined length of context (2874) and continuation (1) exceeds model's maximum length (2048). Truncating 828 tokens from the left.
+Combined length of context (2870) and continuation (1) exceeds model's maximum length (2048). Truncating 824 tokens from the left.
+Combined length of context (2859) and continuation (1) exceeds model's maximum length (2048). Truncating 813 tokens from the left.
+Combined length of context (2854) and continuation (1) exceeds model's maximum length (2048). Truncating 808 tokens from the left.
+Combined length of context (2849) and continuation (1) exceeds model's maximum length (2048). Truncating 803 tokens from the left.
+Combined length of context (2847) and continuation (1) exceeds model's maximum length (2048). Truncating 801 tokens from the left.
+Combined length of context (2846) and continuation (1) exceeds model's maximum length (2048). Truncating 800 tokens from the left.
+Combined length of context (2839) and continuation (1) exceeds model's maximum length (2048). Truncating 793 tokens from the left.
+Combined length of context (2837) and continuation (1) exceeds model's maximum length (2048). Truncating 791 tokens from the left.
+Combined length of context (2826) and continuation (1) exceeds model's maximum length (2048). Truncating 780 tokens from the left.
+Combined length of context (2826) and continuation (1) exceeds model's maximum length (2048). Truncating 780 tokens from the left.
+Combined length of context (2824) and continuation (1) exceeds model's maximum length (2048). Truncating 778 tokens from the left.
+Combined length of context (2823) and continuation (1) exceeds model's maximum length (2048). Truncating 777 tokens from the left.
+Combined length of context (2820) and continuation (1) exceeds model's maximum length (2048). Truncating 774 tokens from the left.
+Combined length of context (2812) and continuation (1) exceeds model's maximum length (2048). Truncating 766 tokens from the left.
+Combined length of context (2809) and continuation (1) exceeds model's maximum length (2048). Truncating 763 tokens from the left.
+Combined length of context (2806) and continuation (1) exceeds model's maximum length (2048). Truncating 760 tokens from the left.
+Combined length of context (2801) and continuation (1) exceeds model's maximum length (2048). Truncating 755 tokens from the left.
+Combined length of context (2791) and continuation (1) exceeds model's maximum length (2048). Truncating 745 tokens from the left.
+Combined length of context (2790) and continuation (1) exceeds model's maximum length (2048). Truncating 744 tokens from the left.
+Combined length of context (2785) and continuation (1) exceeds model's maximum length (2048). Truncating 739 tokens from the left.
+Combined length of context (2782) and continuation (1) exceeds model's maximum length (2048). Truncating 736 tokens from the left.
+Combined length of context (2777) and continuation (1) exceeds model's maximum length (2048). Truncating 731 tokens from the left.
+Combined length of context (2772) and continuation (1) exceeds model's maximum length (2048). Truncating 726 tokens from the left.
+Combined length of context (2766) and continuation (1) exceeds model's maximum length (2048). Truncating 720 tokens from the left.
+Combined length of context (2761) and continuation (1) exceeds model's maximum length (2048). Truncating 715 tokens from the left.
+Combined length of context (2760) and continuation (1) exceeds model's maximum length (2048). Truncating 714 tokens from the left.
+Combined length of context (2754) and continuation (1) exceeds model's maximum length (2048). Truncating 708 tokens from the left.
+Combined length of context (2747) and continuation (1) exceeds model's maximum length (2048). Truncating 701 tokens from the left.
+Combined length of context (2746) and continuation (1) exceeds model's maximum length (2048). Truncating 700 tokens from the left.
+Combined length of context (2744) and continuation (1) exceeds model's maximum length (2048). Truncating 698 tokens from the left.
+Combined length of context (2741) and continuation (1) exceeds model's maximum length (2048). Truncating 695 tokens from the left.
+Combined length of context (2736) and continuation (1) exceeds model's maximum length (2048). Truncating 690 tokens from the left.
+Combined length of context (2732) and continuation (1) exceeds model's maximum length (2048). Truncating 686 tokens from the left.
+Combined length of context (2730) and continuation (1) exceeds model's maximum length (2048). Truncating 684 tokens from the left.
+Combined length of context (2725) and continuation (1) exceeds model's maximum length (2048). Truncating 679 tokens from the left.
+Combined length of context (2723) and continuation (1) exceeds model's maximum length (2048). Truncating 677 tokens from the left.
+Combined length of context (2720) and continuation (1) exceeds model's maximum length (2048). Truncating 674 tokens from the left.
+Combined length of context (2716) and continuation (1) exceeds model's maximum length (2048). Truncating 670 tokens from the left.
+Combined length of context (2715) and continuation (1) exceeds model's maximum length (2048). Truncating 669 tokens from the left.
+Combined length of context (2713) and continuation (1) exceeds model's maximum length (2048). Truncating 667 tokens from the left.
+Combined length of context (2711) and continuation (1) exceeds model's maximum length (2048). Truncating 665 tokens from the left.
+Combined length of context (2708) and continuation (1) exceeds model's maximum length (2048). Truncating 662 tokens from the left.
+Combined length of context (2697) and continuation (1) exceeds model's maximum length (2048). Truncating 651 tokens from the left.
+Combined length of context (2696) and continuation (1) exceeds model's maximum length (2048). Truncating 650 tokens from the left.
+Combined length of context (2693) and continuation (1) exceeds model's maximum length (2048). Truncating 647 tokens from the left.
+Combined length of context (2690) and continuation (1) exceeds model's maximum length (2048). Truncating 644 tokens from the left.
+Combined length of context (2679) and continuation (1) exceeds model's maximum length (2048). Truncating 633 tokens from the left.
+Combined length of context (2670) and continuation (1) exceeds model's maximum length (2048). Truncating 624 tokens from the left.
+Combined length of context (2647) and continuation (1) exceeds model's maximum length (2048). Truncating 601 tokens from the left.
+Combined length of context (2641) and continuation (1) exceeds model's maximum length (2048). Truncating 595 tokens from the left.
+Combined length of context (2626) and continuation (1) exceeds model's maximum length (2048). Truncating 580 tokens from the left.
+Combined length of context (2457) and continuation (1) exceeds model's maximum length (2048). Truncating 411 tokens from the left.
+Combined length of context (2404) and continuation (1) exceeds model's maximum length (2048). Truncating 358 tokens from the left.
+Combined length of context (2402) and continuation (1) exceeds model's maximum length (2048). Truncating 356 tokens from the left.
+Combined length of context (2394) and continuation (1) exceeds model's maximum length (2048). Truncating 348 tokens from the left.
+Combined length of context (2377) and continuation (1) exceeds model's maximum length (2048). Truncating 331 tokens from the left.
+Combined length of context (2368) and continuation (1) exceeds model's maximum length (2048). Truncating 322 tokens from the left.
+Combined length of context (2364) and continuation (1) exceeds model's maximum length (2048). Truncating 318 tokens from the left.
+Combined length of context (2356) and continuation (1) exceeds model's maximum length (2048). Truncating 310 tokens from the left.
+Combined length of context (2355) and continuation (1) exceeds model's maximum length (2048). Truncating 309 tokens from the left.
+Combined length of context (2352) and continuation (1) exceeds model's maximum length (2048). Truncating 306 tokens from the left.
+Combined length of context (2344) and continuation (1) exceeds model's maximum length (2048). Truncating 298 tokens from the left.
+Combined length of context (2338) and continuation (1) exceeds model's maximum length (2048). Truncating 292 tokens from the left.
+Combined length of context (2332) and continuation (1) exceeds model's maximum length (2048). Truncating 286 tokens from the left.
+Combined length of context (2330) and continuation (1) exceeds model's maximum length (2048). Truncating 284 tokens from the left.
+Combined length of context (2325) and continuation (1) exceeds model's maximum length (2048). Truncating 279 tokens from the left.
+Combined length of context (2323) and continuation (1) exceeds model's maximum length (2048). Truncating 277 tokens from the left.
+Combined length of context (2321) and continuation (1) exceeds model's maximum length (2048). Truncating 275 tokens from the left.
+Combined length of context (2316) and continuation (1) exceeds model's maximum length (2048). Truncating 270 tokens from the left.
+Combined length of context (2310) and continuation (1) exceeds model's maximum length (2048). Truncating 264 tokens from the left.
+Combined length of context (2303) and continuation (1) exceeds model's maximum length (2048). Truncating 257 tokens from the left.
+Combined length of context (2303) and continuation (1) exceeds model's maximum length (2048). Truncating 257 tokens from the left.
+Combined length of context (2299) and continuation (1) exceeds model's maximum length (2048). Truncating 253 tokens from the left.
+Combined length of context (2299) and continuation (1) exceeds model's maximum length (2048). Truncating 253 tokens from the left.
+Combined length of context (2296) and continuation (1) exceeds model's maximum length (2048). Truncating 250 tokens from the left.
+Combined length of context (2296) and continuation (1) exceeds model's maximum length (2048). Truncating 250 tokens from the left.
+Combined length of context (2294) and continuation (1) exceeds model's maximum length (2048). Truncating 248 tokens from the left.
+Combined length of context (2290) and continuation (1) exceeds model's maximum length (2048). Truncating 244 tokens from the left.
+Combined length of context (2290) and continuation (1) exceeds model's maximum length (2048). Truncating 244 tokens from the left.
+Combined length of context (2288) and continuation (1) exceeds model's maximum length (2048). Truncating 242 tokens from the left.
+Combined length of context (2286) and continuation (1) exceeds model's maximum length (2048). Truncating 240 tokens from the left.
+Combined length of context (2282) and continuation (1) exceeds model's maximum length (2048). Truncating 236 tokens from the left.
+Combined length of context (2282) and continuation (1) exceeds model's maximum length (2048). Truncating 236 tokens from the left.
+Combined length of context (2276) and continuation (1) exceeds model's maximum length (2048). Truncating 230 tokens from the left.
+Combined length of context (2272) and continuation (1) exceeds model's maximum length (2048). Truncating 226 tokens from the left.
+Combined length of context (2271) and continuation (1) exceeds model's maximum length (2048). Truncating 225 tokens from the left.
+Combined length of context (2270) and continuation (1) exceeds model's maximum length (2048). Truncating 224 tokens from the left.
+Combined length of context (2269) and continuation (1) exceeds model's maximum length (2048). Truncating 223 tokens from the left.
+Combined length of context (2268) and continuation (1) exceeds model's maximum length (2048). Truncating 222 tokens from the left.
+Combined length of context (2264) and continuation (1) exceeds model's maximum length (2048). Truncating 218 tokens from the left.
+Combined length of context (2264) and continuation (1) exceeds model's maximum length (2048). Truncating 218 tokens from the left.
+Combined length of context (2264) and continuation (1) exceeds model's maximum length (2048). Truncating 218 tokens from the left.
+Combined length of context (2262) and continuation (1) exceeds model's maximum length (2048). Truncating 216 tokens from the left.
+Combined length of context (2259) and continuation (1) exceeds model's maximum length (2048). Truncating 213 tokens from the left.
+Combined length of context (2258) and continuation (1) exceeds model's maximum length (2048). Truncating 212 tokens from the left.
+Combined length of context (2257) and continuation (1) exceeds model's maximum length (2048). Truncating 211 tokens from the left.
+Combined length of context (2255) and continuation (1) exceeds model's maximum length (2048). Truncating 209 tokens from the left.
+Combined length of context (2252) and continuation (1) exceeds model's maximum length (2048). Truncating 206 tokens from the left.
+Combined length of context (2250) and continuation (1) exceeds model's maximum length (2048). Truncating 204 tokens from the left.
+Combined length of context (2249) and continuation (1) exceeds model's maximum length (2048). Truncating 203 tokens from the left.
+Combined length of context (2247) and continuation (1) exceeds model's maximum length (2048). Truncating 201 tokens from the left.
+Combined length of context (2246) and continuation (1) exceeds model's maximum length (2048). Truncating 200 tokens from the left.
+Combined length of context (2245) and continuation (1) exceeds model's maximum length (2048). Truncating 199 tokens from the left.
+Combined length of context (2242) and continuation (1) exceeds model's maximum length (2048). Truncating 196 tokens from the left.
+Combined length of context (2241) and continuation (1) exceeds model's maximum length (2048). Truncating 195 tokens from the left.
+Combined length of context (2240) and continuation (1) exceeds model's maximum length (2048). Truncating 194 tokens from the left.
+Combined length of context (2240) and continuation (1) exceeds model's maximum length (2048). Truncating 194 tokens from the left.
+Combined length of context (2239) and continuation (1) exceeds model's maximum length (2048). Truncating 193 tokens from the left.
+Combined length of context (2236) and continuation (1) exceeds model's maximum length (2048). Truncating 190 tokens from the left.
+Combined length of context (2234) and continuation (1) exceeds model's maximum length (2048). Truncating 188 tokens from the left.
+Combined length of context (2233) and continuation (1) exceeds model's maximum length (2048). Truncating 187 tokens from the left.
+Combined length of context (2232) and continuation (1) exceeds model's maximum length (2048). Truncating 186 tokens from the left.
+Combined length of context (2231) and continuation (1) exceeds model's maximum length (2048). Truncating 185 tokens from the left.
+Combined length of context (2230) and continuation (1) exceeds model's maximum length (2048). Truncating 184 tokens from the left.
+Combined length of context (2229) and continuation (1) exceeds model's maximum length (2048). Truncating 183 tokens from the left.
+Combined length of context (2227) and continuation (1) exceeds model's maximum length (2048). Truncating 181 tokens from the left.
+Combined length of context (2223) and continuation (1) exceeds model's maximum length (2048). Truncating 177 tokens from the left.
+Combined length of context (2220) and continuation (1) exceeds model's maximum length (2048). Truncating 174 tokens from the left.
+Combined length of context (2219) and continuation (1) exceeds model's maximum length (2048). Truncating 173 tokens from the left.
+Combined length of context (2218) and continuation (1) exceeds model's maximum length (2048). Truncating 172 tokens from the left.
+Combined length of context (2218) and continuation (1) exceeds model's maximum length (2048). Truncating 172 tokens from the left.
+Combined length of context (2216) and continuation (1) exceeds model's maximum length (2048). Truncating 170 tokens from the left.
+Combined length of context (2215) and continuation (1) exceeds model's maximum length (2048). Truncating 169 tokens from the left.
+Combined length of context (2214) and continuation (1) exceeds model's maximum length (2048). Truncating 168 tokens from the left.
+Combined length of context (2211) and continuation (1) exceeds model's maximum length (2048). Truncating 165 tokens from the left.
+Combined length of context (2210) and continuation (1) exceeds model's maximum length (2048). Truncating 164 tokens from the left.
+Combined length of context (2206) and continuation (1) exceeds model's maximum length (2048). Truncating 160 tokens from the left.
+Combined length of context (2199) and continuation (1) exceeds model's maximum length (2048). Truncating 153 tokens from the left.
+Combined length of context (2197) and continuation (1) exceeds model's maximum length (2048). Truncating 151 tokens from the left.
+Combined length of context (2195) and continuation (1) exceeds model's maximum length (2048). Truncating 149 tokens from the left.
+Combined length of context (2193) and continuation (1) exceeds model's maximum length (2048). Truncating 147 tokens from the left.
+Combined length of context (2192) and continuation (1) exceeds model's maximum length (2048). Truncating 146 tokens from the left.
+Combined length of context (2187) and continuation (1) exceeds model's maximum length (2048). Truncating 141 tokens from the left.
+Combined length of context (2182) and continuation (1) exceeds model's maximum length (2048). Truncating 136 tokens from the left.
+Combined length of context (2180) and continuation (1) exceeds model's maximum length (2048). Truncating 134 tokens from the left.
+Combined length of context (2174) and continuation (1) exceeds model's maximum length (2048). Truncating 128 tokens from the left.
+Combined length of context (2171) and continuation (1) exceeds model's maximum length (2048). Truncating 125 tokens from the left.
+Combined length of context (2168) and continuation (1) exceeds model's maximum length (2048). Truncating 122 tokens from the left.
+Combined length of context (2166) and continuation (1) exceeds model's maximum length (2048). Truncating 120 tokens from the left.
+Combined length of context (2163) and continuation (1) exceeds model's maximum length (2048). Truncating 117 tokens from the left.
+Combined length of context (2161) and continuation (1) exceeds model's maximum length (2048). Truncating 115 tokens from the left.
+Combined length of context (2158) and continuation (1) exceeds model's maximum length (2048). Truncating 112 tokens from the left.
+Combined length of context (2157) and continuation (1) exceeds model's maximum length (2048). Truncating 111 tokens from the left.
+Combined length of context (2150) and continuation (1) exceeds model's maximum length (2048). Truncating 104 tokens from the left.
+Combined length of context (2145) and continuation (1) exceeds model's maximum length (2048). Truncating 99 tokens from the left.
+Combined length of context (2143) and continuation (1) exceeds model's maximum length (2048). Truncating 97 tokens from the left.
+Combined length of context (2142) and continuation (1) exceeds model's maximum length (2048). Truncating 96 tokens from the left.
+Combined length of context (2124) and continuation (1) exceeds model's maximum length (2048). Truncating 78 tokens from the left.
+Combined length of context (2123) and continuation (1) exceeds model's maximum length (2048). Truncating 77 tokens from the left.
+Combined length of context (2119) and continuation (1) exceeds model's maximum length (2048). Truncating 73 tokens from the left.
+Combined length of context (2117) and continuation (1) exceeds model's maximum length (2048). Truncating 71 tokens from the left.
+Combined length of context (2108) and continuation (1) exceeds model's maximum length (2048). Truncating 62 tokens from the left.
+Combined length of context (2098) and continuation (1) exceeds model's maximum length (2048). Truncating 52 tokens from the left.
+Combined length of context (2093) and continuation (1) exceeds model's maximum length (2048). Truncating 47 tokens from the left.
+Combined length of context (2081) and continuation (1) exceeds model's maximum length (2048). Truncating 35 tokens from the left.
+Combined length of context (2051) and continuation (1) exceeds model's maximum length (2048). Truncating 5 tokens from the left.
+fatal: not a git repository (or any of the parent directories): .git
+[ 950.7 min]   mmlu           acc 0.7714 +- 0.0033  (1290 s)
+fatal: not a git repository (or any of the parent directories): .git
+[ 982.8 min]   gsm8k          exact_match 0.8200 +- 0.0192  (1921 s)
+[ 986.6 min] eval update 6104 (100M tokens): held KL 0.1795, top-1 agree 0.8284; distinct pieces per doc per layer @128 210.0 @512 346.0 (5612 MB per doc @512 tokens, 4-bit); next-layer guess 0.802, next-token guess (layer 30) 0.014; mmlu acc 0.7714 +- 0.0033, gsm8k exact_match 0.8200 +- 0.0192
+{"evals": {"0": {"tag": "update 0 (0M tokens)", "held_kl": 0.6121222507208586, "held_top1_agree": 0.66619873046875, "distinct": {"128": 248.2703125, "512": 448.503125}, "doc_MB": {"128": 4026.984192, "512": 7274.792447999999}, "head_layer": 29, "next_layer_hit": 0.6858997941017151, "head_hit": 0.0110626220703125, "tasks": {"mmlu": {"sample_len": 14042, "acc,none": 0.5092579404643213, "acc_stderr,none": 0.004048761594637839, "n": null, "seconds": 1477.6}, "gsm8k": {"sample_len": 400, "exact_match,strict-match": 0.1225, "exact_match_stderr,strict-match": 0.016413649647072433, "exact_match,flexible-extract": 0.1725, "exact_match_stderr,flexible-extract": 0.018914379699014543, "n": 400, "seconds": 2074.1}}, "seconds": 299.6}, "3052": {"tag": "update 3052 (50M tokens)", "held_kl": 0.19785076286643744, "held_top1_agree": 0.8186798095703125, "distinct": {"128": 208.98125, "512": 343.033203125}, "doc_MB": {"128": 3389.709312, "512": 5564.05344}, "head_layer": 29, "next_layer_hit": 0.8036960959434509, "head_hit": 0.0142364501953125, "tasks": {"mmlu": {"sample_len": 14042, "acc,none": 0.7673408346389403, "acc_stderr,none": 0.003348633188952994, "n": null, "seconds": 1287.9}, "gsm8k": {"sample_len": 400, "exact_match,strict-match": 0.7725, "exact_match_stderr,strict-match": 0.020987151457875025, "exact_match,flexible-extract": 0.7725, "exact_match_stderr,flexible-extract": 0.020987151457875025, "n": 400, "seconds": 2026.7}}, "seconds": 3543.2}, "6104": {"tag": "update 6104 (100M tokens)", "held_kl": 0.17950396426022053, "held_top1_agree": 0.8284149169921875, "distinct": {"128": 210.034765625, "512": 345.988671875}, "doc_MB": {"128": 3406.7975039999997, "512": 5611.991615999999}, "head_layer": 29, "next_layer_hit": 0.8018118739128113, "head_hit": 0.014404296875, "tasks": {"mmlu": {"sample_len": 14042, "acc,none": 0.7714000854579119, "acc_stderr,none": 0.003333849096746765, "n": null, "seconds": 1290.2}, "gsm8k": {"sample_len": 400, "exact_match,strict-match": 0.8125, "exact_match_stderr,strict-match": 0.0195400591036577, "exact_match,flexible-extract": 0.82, "exact_match_stderr,flexible-extract": 0.01923342954415769, "n": 400, "seconds": 1920.7}}, "seconds": 3464.2}}, "args": {"tokens": 100000000.0, "rows": 2, "seq": 2048, "accum": 4, "eval_at": "0,0.5,1", "calib_rows": 64, "batch": 2, "tasks": true, "experts_dir": "/content/qp_experts", "part": "/content/qwen_pieces_s0.pt.part", "tiny": false, "held_t": 1024, "stop_after": null, "out": "/content/qwen_pieces_s0.pt"}, "split": {"within": 0.406882444024086, "within_index_order": 0.39533196184784175}, "checks": {"split_max_diff": 4.9453125, "step0_vs_top2_max_diff": 33.375, "best8_of_32_length_share": 0.5166137620806694}}
+[ 987.1 min] done: 100.0M tokens, 6104 updates
+done: qwen pieces

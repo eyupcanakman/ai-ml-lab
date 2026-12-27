@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CIFAR-10 from a 40% linear model in NumPy to a 93.1% ResNet trained in about 110 seconds on a laptop GPU</title>
+<meta name="description" content="How I went from a hand-written linear classifier to ResNets on CIFAR-10, then chased 90.2% in about 42 seconds of training epochs and 93.1% in about 110. Neither figure has a validation set behind it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Space+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/lab.css">
+</head>
+<body>
+<header>
+  <a class="me" href="/">Eyüp Can Akman · Lab</a>
+  <h1>CIFAR-10 from a 40% linear model in NumPy to a 93.1% ResNet trained in about 110 seconds on a laptop GPU</h1>
+  <p class="lede">CIFAR-10 is 60,000 color photos of 32 by 32 pixels in 10 classes, 50,000 to learn from and 10,000 to test on. Test accuracy is the share of test photos the model labels correctly.</p>
+  <p class="lede">My first classifier was a linear one written from scratch in NumPy, which got about 40% of the test photos right. I kept adding ideas until a much bigger network reached 95.8%. Then I tested how much of that I could keep when training had to be quick.</p>
+  <p class="lede">I stopped this project on August 10, 2026 to work on language models. The harder 100-class version, CIFAR-100, was still overfitting when I left it, doing far better on photos it had trained on than on new ones.</p>
+  <p class="meta">June 29 to August 10, 2026 · <a href="https://github.com/eyupcanakman/ai-ml-lab/tree/main/cifar">Code and logs</a> · <a href="https://huggingface.co/eyupcanakman/cifar-resnets">Weights</a> · <a href="#path">How it went</a></p>
+</header>
+
+<main>
+<h2>How the network reads a photo</h2>
+<p>A photo is 3,072 numbers, three color values for each of its 1,024 pixels. A linear model has one weight, a number that training can adjust, for every input number and class, plus one extra number per class.</p>
+<p>It multiplies, adds everything up and ends with 10 scores. Softmax raises e (about 2.718) to each score, adds up the results and divides each one by that total, so the scores become probabilities.</p>
+<p>During training the model sees a small batch of photos at a time, and every weight gets nudged so that the right class comes out more probable next time. I count training length in epochs, where an epoch is one full pass over the training photos in use.</p>
+<p>The network behind the headline is a small ResNet with 1.2 million weights. Its main operation is the convolution, where a small grid of weights (a filter) slides over the picture and makes a new grid showing where its pattern appears.</p>
+<pre class="fig">
+ photo 32 x 32 x 3
+      |
+ convolution, 32 filters
+      |
+ stage 1   1 block    32 channels   32 x 32
+ stage 2   2 blocks   64 channels   16 x 16
+ stage 3   2 blocks  128 channels    8 x 8
+      |
+ average each channel to one number   -> 128 numbers
+      |
+ one linear layer                     -> 10 scores
+
+ a block:   x --> conv, BatchNorm, ReLU, conv, BatchNorm --> (+ x) --> ReLU
+              \_______________________________________________/
+</pre>
+<p>In the figure, each filter's output grid is called a channel, and ReLU is the step that turns negative numbers into zero. BatchNorm takes each channel over the whole batch, subtracts its average, divides by its standard deviation, then applies a learned scale and shift. At test time it uses averages saved during training.</p>
+<p>The bottom line of the figure shows one block. Its <code>+ x</code>, called the residual connection, adds the block's input back onto its output, and that's where ResNet gets its name. Where a block changes the size or channel count, the input first passes through a 1 by 1 convolution and BatchNorm.</p>
+<p>The filters inside the blocks are 3 by 3, except in the last block, where they are 5 by 5.</p>
+
+<h2>The result</h2>
+<h3>The ladder, from linear model to ResNet</h3>
+<p>A hidden layer sits between the input and the scores. One set of weights turns the input into hidden values, ReLU is applied, and a second set turns those into scores. Edge strength is how much a pixel differs from the pixel to its right and the one below it.</p>
+<p>Two more words show up in the table. Dropout sets a random share of hidden values to zero while training, and weight decay shrinks every weight a little at each update. Both are regularizers, meaning they make training harder in the hope that the model holds up better on new photos.</p>
+<p>PyTorch is a library that runs this arithmetic on a GPU. ResNet-20 and ResNet-56 have 20 and 56 layers with weights. The convolution rows take raw pixels.</p>
+<div class="tw"><table>
+  <thead><tr><th>Model</th><th class="n">Weights</th><th class="n">Epochs</th><th class="n">Test photos</th><th class="n">Last epoch</th><th class="n">Best epoch</th></tr></thead>
+  <tbody>
+    <tr><td>Linear, raw pixels</td><td class="n">30,730</td><td class="n">20</td><td class="n">2,000</td><td class="n">0.395</td><td class="n">0.403</td></tr>
+    <tr><td>Linear, pixels plus edge strength</td><td class="n">61,450</td><td class="n">20</td><td class="n">2,000</td><td class="n">0.480</td><td class="n">0.484</td></tr>
+    <tr><td>One hidden layer of 1,024 values, same inputs</td><td class="n">6,302,730</td><td class="n">20</td><td class="n">2,000</td><td class="n">0.571</td><td class="n">0.571</td></tr>
+    <tr><td>One convolution layer, 32 filters</td><td class="n">722,006</td><td class="n">30</td><td class="n">2,000</td><td class="n">0.558</td><td class="n">0.558</td></tr>
+    <tr><td>Two convolution layers</td><td class="n">121,398</td><td class="n">30</td><td class="n">2,000</td><td class="n">0.514</td><td class="n">0.582</td></tr>
+    <tr><td>Add BatchNorm</td><td class="n">121,546</td><td class="n">25</td><td class="n">10,000</td><td class="n">0.701</td><td class="n">0.713</td></tr>
+    <tr><td>Add random flips and shifts</td><td class="n">121,546</td><td class="n">30</td><td class="n">10,000</td><td class="n">0.776</td><td class="n">0.778</td></tr>
+    <tr><td>Three convolution layers, wider</td><td class="n">620,842</td><td class="n">30</td><td class="n">10,000</td><td class="n">0.849</td><td class="n">0.849</td></tr>
+    <tr><td>Same network in PyTorch, more dropout and weight decay</td><td class="n">620,842</td><td class="n">60</td><td class="n">10,000</td><td class="n">0.874</td><td class="n">0.875</td></tr>
+    <tr><td>ResNet-20, 32 channels in stage 1</td><td class="n">1,084,586</td><td class="n">60</td><td class="n">10,000</td><td class="n">0.936</td><td class="n">0.937</td></tr>
+    <tr><td>ResNet-20, random squares erased</td><td class="n">1,084,586</td><td class="n">66</td><td class="n">10,000</td><td class="n">0.944</td><td class="n">0.944</td></tr>
+    <tr class="hi"><td>ResNet-56, twice as wide</td><td class="n">13,628,234</td><td class="n">70</td><td class="n">10,000</td><td class="n">0.958</td><td class="n">0.958</td></tr>
+  </tbody>
+</table></div>
+<p class="note">Each row is one run. The rows come from different days with different settings, so the gap between two rows includes other changes besides the one named. The best epoch is picked by its test score, which makes it a little optimistic.</p>
+<p class="note">I read these figures from saved terminal output, because the early scripts didn't save log files. The largest model trained for about 93 minutes, leaving out loading and testing. A later 75-epoch run of the same ResNet-20 reached 0.946.</p>
+
+<h3>What the linear model saw</h3>
+<p>A linear classifier has one weight per input number and class, so each class's weights can be drawn as a picture. These are from my first linear model on raw pixels. Frog is a green blob in the middle and ship has blue around the lower edge.</p>
+<p><img src="templates.png" alt="Ten noisy color pictures, one per class, showing the weights of the linear classifier" style="max-width:100%;height:auto"></p>
+
+<h3>Against the clock</h3>
+<div class="tw"><table>
+  <thead><tr><th>Target</th><th class="n">Weights</th><th class="n">Epochs</th><th class="n">Training time</th><th class="n">Seeds</th><th class="n">Test accuracy</th></tr></thead>
+  <tbody>
+    <tr><td>Past 90% as fast as possible</td><td class="n">677,122</td><td class="n">12</td><td class="n">40 to 44 s</td><td class="n">3</td><td class="n">0.9023 ± 0.0014</td></tr>
+    <tr class="hi"><td>Best model within two minutes</td><td class="n">1,202,346</td><td class="n">24</td><td class="n">109 to 113 s</td><td class="n">3</td><td class="n">0.9310 ± 0.0010</td></tr>
+    <tr><td>Same model, longer</td><td class="n">1,202,346</td><td class="n">125</td><td class="n">about 10 min</td><td class="n">2</td><td class="n">0.9446</td></tr>
+  </tbody>
+</table></div>
+<p class="note">A seed is the number that fixes a run's random start and photo order.</p>
+<p class="note">I repeated the first two rows with three seeds, and the ± figure is the standard deviation across them. The times add up the per-epoch times the script printed, without data loading or the final report. They come from the Apple GPU of a MacBook Pro.</p>
+<p class="note">The first row uses a narrower network, 24 channels in stage 1 instead of 32. The 125-epoch run keeps the same settings and spreads the same plan over more epochs, with 87 of them on shrunken photos.</p>
+<p class="note">Treat all three scores with some care, because they were tuned or picked using test photos.</p>
+<p>The main speedup came from training the early epochs on shrunken photos, from 8 by 8 up to 28 by 28, before the last few at full size. In the final epochs the first convolution and stage 1 stop updating, which saves work.</p>
+<p>At test time the model's scores for a photo and its mirror image are added together. This is called test-time augmentation. The two-minute model can also add a copy shifted 2 pixels diagonally, plus that copy's mirror.</p>
+<p>The script tries two copies and, for the two-minute model, four, and reports the highest score. The two-minute model also uses label smoothing, which asks for slightly less than full certainty on the right class. It helped by about 0.004 at 24 epochs and hurt at 12.</p>
+
+<h2>Problems on the road</h2>
+<ul class="plain">
+  <li>Single runs fooled me. Three settings looked like winners after one run and then fell apart on more seeds, which at 12 epochs spread by 0.002 to 0.004.</li>
+  <li>The two-minute search ran 43 settings once each, then repeated the best on new seeds. Its top two had scored 0.9345. Over three seeds they averaged 0.9313 and 0.9324, within noise of 0.9310.</li>
+  <li>The speed of the Mac's GPU was easy to measure wrong. Models left in memory slowed later tests, so two early speed comparisons of filter shapes were wrong. The GPU also raised its clock during a series of tests, which looked like a gain of 18%.</li>
+  <li>I tried <code>torch.compile</code>, which turns the model code into optimized code, hoping for a free speedup. In my first test on the Mac's GPU it processed photos 8 times slower.</li>
+  <li>I split the channels into 4 groups, each feeding only its own outputs, which cuts convolution arithmetic to a quarter. On this GPU the run was 17% slower.</li>
+  <li>Filters that learn where to look broke down at the normal learning rate and scored 0.730. What fixed them was a learning rate (the size of each weight update) ten times smaller for the part that chooses the positions, while every other network change got by with the normal one.</li>
+  <li>Each block starts with its second BatchNorm scale at zero, so at first it passes its input straight through. I tried freezing all scales, a trick from the fast training work. That shut every block's convolution path and the network scored 0.572.</li>
+  <li>I hoped that running three trainings side by side on the GPU would save a lot of time, but each setting finished only 2% sooner.</li>
+</ul>
+
+<h2 id="testset">The test photos also picked the settings</h2>
+<p>I never set aside a validation set, a third group of photos used only for choosing settings. Every setting was chosen by looking at the same 10,000 test photos, over more than 50 runs in the two-minute search alone. So read my scores as somewhat optimistic.</p>
+<p>The script also reports whichever number of test copies scored highest, per run. For the two-minute model, fixing it at two copies gives a mean of 0.9308, and at four 0.9296, against the 0.9310 above.</p>
+<p>That worried me enough to test the three two-minute models on CIFAR-10.1, 2,000 photos that <a href="https://arxiv.org/abs/1806.00451">Recht and co-authors</a> collected later to imitate the original test set. No setting here was tuned on them. The mean was 0.8530, a drop of 7.8 percentage points.</p>
+<p>Their paper reports drops of 4 to 10 points for a broad range of models and argues that overfitting to the test set is unlikely to be the cause.</p>
+<p>My drop falls inside that range, which doesn't rule out that my many runs inflated the CIFAR-10 score a little. With only 2,000 photos it's far too noisy for choosing between close settings, so I didn't use it for that.</p>
+
+<h2>What more data bought</h2>
+<p>I was already training on all of CIFAR-10, so more photos had to come from somewhere else. <a href="https://arxiv.org/abs/1810.03505">CINIC-10</a> adds photos from ImageNet, a much larger photo collection, shrunk to the same size and classes. It also contains the CIFAR-10 photos, spread over its own splits.</p>
+<p>So I kept only the 210,000 ImageNet ones by file name. The splits are its parts meant for training, validation and testing, and I took ImageNet photos from all three.</p>
+<p>I also trained on 50,000 photos for 125 epochs, so that run and the 260,000-photo run each saw about 6.2 million photos in total.</p>
+<div class="tw"><table>
+  <thead><tr><th>Training photos</th><th class="n">Epochs</th><th class="n">CIFAR-10</th><th class="n">CIFAR-10.1</th></tr></thead>
+  <tbody>
+    <tr><td>50,000</td><td class="n">24</td><td class="n">0.9310</td><td class="n">0.8530</td></tr>
+    <tr><td>260,000</td><td class="n">24</td><td class="n">0.9434</td><td class="n">0.8875</td></tr>
+    <tr><td>50,000</td><td class="n">125</td><td class="n">0.9446</td><td class="n">0.8698</td></tr>
+  </tbody>
+</table></div>
+<p class="note">Two seeds for the last two rows, three for the first.</p>
+<p>On CIFAR-10 the extra photos did no better than training longer on the original 50,000. On CIFAR-10.1 they beat the longer run by 1.8 percentage points. The longer run fitted its 50,000 training photos completely and still did worse on the new ones.</p>
+
+<h2>A hundred classes</h2>
+<p>CIFAR-100 has as many photos cut into 100 classes, so each class has 500 training photos instead of 5,000. I reused the two-minute settings without changes, and the model overfit.</p>
+<div class="tw"><table>
+  <thead><tr><th>Change</th><th class="n">Epochs</th><th class="n">Test accuracy</th></tr></thead>
+  <tbody>
+    <tr><td>Two-minute settings, three seeds</td><td class="n">24</td><td class="n">0.7207 ± 0.0031</td></tr>
+    <tr><td>Train longer</td><td class="n">125</td><td class="n">0.7334</td></tr>
+    <tr><td>Add mixup</td><td class="n">125</td><td class="n">0.7421</td></tr>
+    <tr><td>Add one random image change per photo</td><td class="n">125</td><td class="n">0.7599</td></tr>
+    <tr class="hi"><td>Same, twice as long</td><td class="n">250</td><td class="n">0.7632</td></tr>
+  </tbody>
+</table></div>
+<p class="note">Test scores on CIFAR-100 decided which later rows I kept, so those are optimistic too.</p>
+<p class="note">Only the first row has more than one seed. The last two rows add up 6 test copies and the rows above them 4. With 4 copies the last row scores 0.7623.</p>
+<p class="note">With mixup, two training photos are blended into one and their labels are mixed in the same proportion. The "random image change" is TrivialAugment, which picks one edit per photo, for example a rotation or a contrast change, at a random strength.</p>
+<p>Doubling the last run added 0.003, which is inside the noise, while training accuracy stayed between 0.97 and 0.99. Stronger image changes were next on my list, and I did not get to them.</p>
+
+<h2>Changes to the network</h2>
+<p>I kept a small ResNet-20, with 16 channels in stage 1, as a test bed for these. Each idea got 45 epochs and a single seed, and the unchanged version scores 0.915. Don't read much into gaps of a few thousandths, because a different seed can move the score that far.</p>
+<div class="tw"><table>
+  <thead><tr><th>Change</th><th class="n">Weights</th><th class="n">Test accuracy</th></tr></thead>
+  <tbody>
+    <tr><td>Plain filters</td><td class="n">272,474</td><td class="n">0.915</td></tr>
+    <tr><td>3 of the 9 cells in each filter forced to zero (still counted as weights)</td><td class="n">272,474</td><td class="n">0.906</td></tr>
+    <tr><td>Filters with a one-pixel gap between cells</td><td class="n">272,474</td><td class="n">0.895</td></tr>
+    <tr><td>Stage 3 filters that learn which positions to read</td><td class="n">329,606</td><td class="n">0.906</td></tr>
+    <tr><td>One block reused within each stage, 20 layers</td><td class="n">175,258</td><td class="n">0.903</td></tr>
+    <tr><td>Same, 56 layers deep</td><td class="n">175,258</td><td class="n">0.891</td></tr>
+    <tr><td>56 layers, shared filters, own BatchNorm at each repeat</td><td class="n">178,394</td><td class="n">0.909</td></tr>
+  </tbody>
+</table></div>
+<p>Reusing one block many times in a row adds depth without new weights. The trick is known from <a href="https://arxiv.org/abs/1909.11942">ALBERT</a>, a 2019 language model that shares weights across its layers.</p>
+<p>The first 56-layer version scored 0.891, below the 20-layer one. The numbers entering the block grew at each reuse, while a single BatchNorm had to fit them all.</p>
+<p>Giving each repeat its own BatchNorm added 3,136 weights and raised the deep version to 0.909. That is above the 20-layer reused one and still 0.006 below the plain network.</p>
+
+<h2>What existed before</h2>
+<p>I didn't invent any of the methods here. Most of what worked comes from the papers and code below.</p>
+<div class="tw"><table>
+  <thead><tr><th>Work</th><th>What I took from it</th></tr></thead>
+  <tbody>
+    <tr><td><a href="https://arxiv.org/abs/1512.03385">Deep Residual Learning</a> (He et al., 2015)</td><td>the ResNet. Their 20 and 110 layer CIFAR-10 models reach 91.25% and 93.57%</td></tr>
+    <tr><td><a href="https://arxiv.org/abs/1502.03167">Batch Normalization</a> (Ioffe and Szegedy, 2015)</td><td>the normalizing step in my networks from July 16</td></tr>
+    <tr><td><a href="https://arxiv.org/abs/1706.02677">Accurate, Large Minibatch SGD</a> (Goyal et al., 2017)</td><td>starting each block as if it were not there</td></tr>
+    <tr><td><a href="https://arxiv.org/abs/1708.04552">Cutout</a>, <a href="https://arxiv.org/abs/1710.09412">mixup</a>, <a href="https://arxiv.org/abs/1905.04899">CutMix</a>, <a href="https://arxiv.org/abs/2103.10158">TrivialAugment</a></td><td>ways to make new training photos from old ones. Cutout is the erased square. CutMix pastes a patch of one photo onto another</td></tr>
+    <tr><td><a href="https://arxiv.org/abs/1909.11942">ALBERT</a> (Lan et al., 2019)</td><td>weight reuse across layers</td></tr>
+    <tr><td><a href="https://arxiv.org/abs/1512.00567">Inception-v3</a> (Szegedy et al., 2015)</td><td>label smoothing</td></tr>
+    <tr><td><a href="https://github.com/KellerJordan/cifar10-airbench">airbench</a> and the fast CIFAR-10 work before it</td><td>the speed target and tricks to test, such as a preset first layer and alternating flips, neither of which moved my score. The airbench page reports a mean of 94.01% in 2.59 seconds and 96.00% in 27.3 seconds on an NVIDIA A100, a much larger GPU than mine</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="path">The path</h2>
+<ol class="path">
+  <li><span class="when">June 29</span>A linear classifier in NumPy, then the same thing in plain Python to see every loop.</li>
+  <li><span class="when">June 29 to 30</span>I added momentum (each update keeps part of the previous one) and trained on small batches. Then came hand-made inputs. Mixing each pixel with its neighbors would add nothing, because a linear model can already compute a weighted sum. I used edge strength instead. Accuracy went from 0.40 to 0.48.</li>
+  <li><span class="when">July 1</span>A hidden layer and ReLU reached 0.571. I then tried dropout, and it did not beat that figure.</li>
+  <li><span class="when">July 7 to 8</span>Convolutions written in NumPy, including the backward pass that works out how to change each weight. Two layers reached 0.582 at the best epoch and 0.514 at the last.</li>
+  <li><span class="when">July 16</span>BatchNorm (0.701), then flips and shifts of the training photos (0.776).</li>
+  <li><span class="when">July 18</span>On a new Mac, a third convolution layer reached 0.849, still in NumPy on the CPU.</li>
+  <li><span class="when">July 22</span>Port to PyTorch on the GPU. An epoch went from about 20 seconds to under 2, and the network reached 0.874.</li>
+  <li><span class="when">July 23 to 24</span>ResNets took me to 0.936, then 0.944, then 0.958. I also tried filter shapes and reusing blocks.</li>
+  <li><span class="when">July 27 to 30</span>I read about attention, the layer used in language models, then set myself a new target of 90% as fast as possible. Training the early epochs on smaller photos was the main win.</li>
+  <li><span class="when">August 6 to 8</span>I started repeating runs with new seeds and tuned the learning rate. That's how the 0.9023 in about 42 seconds settled. The two-minute search came next, and after it the tests on CIFAR-10.1 and CINIC-10.</li>
+  <li><span class="when">August 8 to 9</span>CIFAR-100.</li>
+  <li><span class="when">August 10</span>I stopped here and started on a language model from scratch.</li>
+</ol>
+
+<h2>What it ran on</h2>
+<div class="tw"><table>
+  <thead><tr><th>What</th><th>Used for</th></tr></thead>
+  <tbody>
+    <tr><td>An earlier Mac, CPU</td><td>the linear, hidden-layer and first convolution runs, to mid July</td></tr>
+    <tr><td>MacBook Pro, Apple M5 Pro, 18 CPU cores, 20 GPU cores, 64 GB</td><td>everything from July 18, with PyTorch on the Apple GPU from July 22, mostly in 16-bit arithmetic (bfloat16)</td></tr>
+    <tr><td>Python, NumPy, PyPy (a faster Python interpreter), PyTorch</td><td>the from-scratch code and then the GPU code</td></tr>
+  </tbody>
+</table></div>
+<p>All of it ran on my own machines, with no rented or cloud GPU.</p>
+
+<h2>What I learned</h2>
+<p>The number I watched most was the gap between training and test accuracy, because a training score that keeps rising while the test score stays put means the model is memorizing.</p>
+<p>Training accuracy can even sit below test accuracy when it is measured with dropout on, because testing uses every hidden value.</p>
+<p>My guess was that regularizers look bad when a run has too few epochs. Erasing a 16 by 16 square cost 0.011 at 20 epochs and only 0.002 at 40. With a wider network and 66 epochs it was part of a 0.944 run.</p>
+<p>Which changes help depends on how many epochs there are. Label smoothing, for one, helped at 24 epochs and hurt at 12, while mixup did nothing for CIFAR-100 until I gave it 125 epochs, where it gained about 0.009 on a single seed.</p>
+<p>Picking settings by test score can fit those particular photos, which is the reason I came to test on CIFAR-10.1 as a second set.</p>
+
+<h2>What is real here</h2>
+<p>Some numbers are better documented than others. Log files in the repository back the two-minute, CIFAR-10.1, CINIC-10 and CIFAR-100 results, but for the ladder, the speed runs and the network ideas all I have is terminal output that I saved while working and later collected into one table.</p>
+<p>The <a href="https://huggingface.co/eyupcanakman/cifar-resnets">published weights</a> are one two-minute CIFAR-10 model (0.9299) and three CIFAR-100 models (0.7632, 0.7599 and 0.7421). I scored them again on a CPU, and all four matched.</p>
+<p>Some speed and label smoothing effects that I quote aren't in any table and have no published file behind them. The explanation for why deep weight reuse failed rests on a measurement of the numbers entering the block that I did not save as a file.</p>
+<p>CIFAR-100 has the same weakness as CIFAR-10, since its settings and number of test copies were picked on its test photos. For CIFAR-10.1 the number of copies was the one picked on CIFAR-10.</p>
+
+<h2>What is next</h2>
+<p>Nothing more is planned. If I come back, I'll hold out a validation set before anything else and only then try stronger image changes on CIFAR-100.</p>
+
+<h2>Credit</h2>
+<p>The project was directed by Eyüp Can Akman, and the code and experiments were done with Claude Code.</p>
+<p>CIFAR-10 and CIFAR-100 are by <a href="https://www.cs.toronto.edu/~kriz/cifar.html">Alex Krizhevsky</a>, with Vinod Nair and Geoffrey Hinton. CIFAR-10.1 is by <a href="https://github.com/modestyachts/CIFAR-10.1">Recht, Roelofs, Schmidt and Shankar</a>. CINIC-10 is by <a href="https://github.com/BayesWatch/cinic-10">Darlow, Crowley, Antoniou and Storkey</a>.</p>
+</main>
+
+<footer>© 2026 Eyüp Can Akman <a href="https://eyupcanakman.com/">eyupcanakman.com</a><a href="/">Lab</a><a href="https://github.com/eyupcanakman/ai-ml-lab">GitHub</a></footer>
+</body>
+</html>

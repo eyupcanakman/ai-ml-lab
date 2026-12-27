@@ -1,0 +1,70 @@
+1518 items, 16 tasks (up to 100 each)
+models/c6_run/c6_cool_s1.pt: 8 blocks, swiglu ff5.0, nope_heads 1, win 2048, 52,125,696 params, data /content/c6/tok32000
+[answer_first/en] 'Question: What is 68 × 43? Give the answer first, then the working.\nAnswer:'
+  >>> ' 2124\n'
+  true '2924'  WRONG
+[caesar/en] "Question: Shift every letter of 'romantic' forward by 5 in the alphabet (abcdefghijklmnopqrstuvwxyz), wrapping around at the end.\nSolution:\n"
+  >>> 'r -> w\no -> t\nm -> r\na -> f\nc -> h\ni -> n\nn -> s\nc -> h\nAnswer: wtrfhnshh'
+  true 'wtrfsynh'  WRONG
+[count_letter/tr] "Soru: 'radyasyon' kelimesinde 'y' harfi kaç kez geçer?\nÇözüm:\n"
+  >>> "7. harf 'y': sayı 1.\nCevap: 1"
+  true '2'  WRONG
+[family/en] 'Question: Burak is a parent of Emre. Ece is a parent of Kerem. Burak is a parent of Grace. Ben is a parent of Burak. Ece is a parent of Ali. Ben is a parent of Ece. Who is the grandparent of Emre?\nSolution:\n'
+  >>> 'The parent of Emre is Burak.\nThe parent of Burak is Ben.\nAnswer: Ben'
+  true 'Ben'  OK
+[hanoi/tr] 'Soru: 4 diskli Hanoi kulesi 1 çubuğunda (1 numaralı disk en küçük; çubuklar 1, 2, 3). Hepsini 3 çubuğuna taşı; her seferde bir disk, büyük disk küçüğün üstüne konmaz. Hamleleri yaz.\nÇözüm:\n'
+  >>> 'a -> b\nd -> e\ni -> j\nğ -> h\nü -> v\nn -> o\nd -> e\ne -> f\nCevap: bejhvef'
+  true '15 hamle'  WRONG
+[knights_knaves/en] 'Question: Knights always tell the truth and knaves always lie. Selin says: "Ben and I are the same kind." Ben says: "Selin is a knave." What are they?\nSolution:\n'
+  >>> 'tement does not fit.\nSuppose Selin is a knave and Ben is a knight: both statements fit.\nSuppose Selin is a knave and Ben is a knave: a statement does not fit.\nAnswer: Selin is a knave, Ben is a knight'
+  true 'Selin is a knave, Ben is a knight'  OK
+[maze/tr] "Soru: Bu ızgarada S'den G'ye en kısa yol ('#' duvar; hamleler R, L, U, D):\n#.G..\n..#..\n#....\n.....\n.S...\nÇözüm:\n"
+  >>> 'R: satır 5, sütun 3\nU: satır 4, sütun 3\nU: satır 3, sütun 3\nU: satır 2, sütun 3\nU: satır 1, sütun 3\nCevap: R U U U U'
+  true 'U U U U R'  WRONG
+[msd_addition/en] 'Question: Add 61794 + 73265, writing the result starting from the leftmost digit.\nSolution:\n'
+  >>> ' + 1 = 10, digit 0, carry 1.\nPosition 4 from the right: 1 + 3 + 1 = 5, digit 5, carry 0.\nPosition 5 from the right: 6 + 7 + 0 = 13, digit 3, carry 1.\nNow from the left: 1, 3, 5, 0, 5, 9\nAnswer: 135059'
+  true '135059'  OK
+[number_words/en] 'Question: Write the number 34437 in words.\nSolution:\n'
+  >>> 'Thousands: 34 -> thirty-four thousand\nHundreds: 4 -> four hundred\nLast two digits: 37 -> thirty-seven\nAnswer: thirty-four thousand four hundred thirty-seven'
+  true 'thirty-four thousand four hundred thirty-seven'  OK
+[path_star/tr] 'Soru: Kenarlar (nereden -> nereye): 47->21, 74->47, 15->84, 81->59, 92->77, 65->90, 93->51, 94->49, 59->88, 77->74, 17->9, 51->94, 93->43, 93->81, 43->65, 93->92, 28->10, 88->17, 49->15, 90->28. 93 düğümünden 84 düğümüne giden yolu bul.\nÇözüm:\n'
+  >>> 'ümünden gelinir.\n88 düğümüne 59 düğümünden gelinir.\n59 düğümüne 81 düğümünden gelinir.\n81 düğümüne 93 düğümünden gelinir.\nBu zinciri tersten okuyunca yol çıkar.\nCevap: 93 -> 81 -> 59 -> 88 -> 15 -> 84'
+  true '93 -> 51 -> 94 -> 49 -> 15 -> 84'  WRONG
+[reverse_word/en] "Question: Reverse the letters of the word 'previous'.\nSolution:\n"
+  >>> 'Letters in order: p, r, e, v, i, v, e\nFrom last to first: e, v, i, v, e, r, p\nAnswer: evivep'
+  true 'suoiverp'  WRONG
+[sequence/tr] 'Soru: Sonraki iki sayı nedir: 2, 6, 18, 54, 162, ...?\nÇözüm:\n'
+  >>> 'Her sayı bir öncekinin 4 katı (6 / 2 = 4).\n162 × 4 = 648\n648 × 4 = 2592\nCevap: 648, 2592'
+  true '486, 1458'  WRONG
+[sort_numbers/tr] 'Soru: Bu sayıları küçükten büyüğe sırala: 83, 35, 74, 75, 41, 78, 85\nÇözüm:\n'
+  >>> ' Şimdiye kadar: 35, 41, 74, 75, 78\nKalanların en küçüğü: 85. Şimdiye kadar: 35, 41, 74, 75, 78, 85\nKalanların en küçüğü: 85. Şimdiye kadar: 35, 41, 74, 75, 78, 85, 85\nCevap: 35, 41, 74, 75, 78, 85, 85'
+  true '35, 41, 74, 75, 78, 83, 85'  WRONG
+[syllogism/tr] 'Soru: Bütün smovlar zorblardır. Bütün zorblar dakslardır. Buna göre bütün smovlar dakslar mıdır?\nÇözüm:\n'
+  >>> 'Her smov zorblar arasındadır.\nzorblar da dakslar arasındadır; öyleyse smovlar da.\nCevap: evet'
+  true 'evet'  OK
+[tr_suffixes/tr] "Soru: 'panel' kelimesinin çoğul, bulunma ve ayrılma hâllerini yaz.\nÇözüm:\n"
+  >>> "Son ünlü 'i': ince ünlü, ekler -ler, -de, -den olur.\nSon harf 'l' sert değil, d kalır.\nÇoğul: paneller\nBulunma: panelde\nAyrılma: panelden\nCevap: paneller"
+  true 'paneller, panelde, panelden'  WRONG
+[weekday/en] 'Question: Today is Thursday. What day of the week will it be in 192 days?\nSolution:\n'
+  >>> 'A week has 7 days: 192 = 7 × 27 + 6.\nSo we move 6 days forward from Thursday.\nAnswer: Friday'
+  true 'Sunday'  WRONG
+
+===== models/c6_run/c6_cool_s1.pt
+answer_first       9.0%  (n=100)
+caesar            29.0%  (n=100)
+count_letter      80.0%  (n=100)
+family            69.0%  (n=100)
+hanoi              0.0%  (n=18)
+knights_knaves    95.0%  (n=100)
+maze              61.0%  (n=100)
+msd_addition      95.0%  (n=100)
+number_words      86.0%  (n=100)
+path_star         69.0%  (n=100)
+reverse_word       9.0%  (n=100)
+sequence          24.0%  (n=100)
+sort_numbers      76.0%  (n=100)
+syllogism        100.0%  (n=100)
+tr_suffixes       35.0%  (n=100)
+weekday           14.0%  (n=100)
+MEAN over tasks 53.2%
+{"model": "models/c6_run/c6_cool_s1.pt", "answer_first": 0.09, "caesar": 0.29, "count_letter": 0.8, "family": 0.69, "hanoi": 0.0, "knights_knaves": 0.95, "maze": 0.61, "msd_addition": 0.95, "number_words": 0.86, "path_star": 0.69, "reverse_word": 0.09, "sequence": 0.24, "sort_numbers": 0.76, "syllogism": 1.0, "tr_suffixes": 0.35, "weekday": 0.14, "mean": 0.5319}

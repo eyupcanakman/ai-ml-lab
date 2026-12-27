@@ -1,0 +1,3 @@
+Trainable parameters: 7.124% (35.193M/494.033M)
+Starting training..., iters: 12000
+Iter 1: Val loss 1.608, Val took 12.485s

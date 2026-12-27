@@ -1,0 +1,11 @@
+byte model, 8-bit output head: window 256 bytes, width 128, 14 blocks, 3,546,504 params, 70 distinct bytes in the data
+outputs: 8 data bits + 0 parity questions over data bits []
+build_byte_bits.py:214: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at ~/work/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:219.)
+  train_t = torch.from_numpy(np.asarray(train, np.uint8))
+.venv/lib/python3.12/site-packages/torch/nn/functional.py:3006: UserWarning: Mismatch dtype between input and weight: input dtype = c10::BFloat16, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at ~/work/pytorch/pytorch/aten/src/ATen/native/layer_norm.cpp:349.)
+  return torch.rms_norm(input, normalized_shape, weight, eps)
+timing: 244.4 ms/step -> 131 steps
+step    131  lr 0.00000  train bit-loss/byte 2.1756  val nats/byte 2.1076  nats/char 2.1080  byte right 51.95% (data-bit threshold 51.94%)  output right 87.10%  unseen byte 4.24%
+done: 131 steps, 33s training, 32,222 bytes/s
+PROMPT: Jane was a persistent girl. She loved to watch the Earth from her bedroom window. Every day, she thought about the Earth and all 
+MOST LIKELY BYTE DECODING: 

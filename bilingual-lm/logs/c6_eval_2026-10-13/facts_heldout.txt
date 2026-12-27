@@ -1,0 +1,41 @@
+769 fact sentences x 10 choices (EN 390, TR 379)
+  [en] Karl-Markus Gauß was born in Salzburg.   (wrong e.g. Karl-Markus Gauß was born in South Korea.)
+  [tr] Karl-Markus Gauß, Salzburg'da doğdu.   (wrong e.g. Karl-Markus Gauß, Recife'de doğdu.)
+  [tr] Karl-Markus Gauß, Salzburg'da doğdu.   (wrong e.g. Karl-Markus Gauß, Recife'de doğdu.)
+  [tr] I. Mithridatis, Cius'ta doğdu.   (wrong e.g. I. Mithridatis, Cheltenham'da doğdu.)
+models/c5_4ep/final/c5_4ep_s0.pt: 8 blocks, swiglu ff4.0, nope_heads 1, win 2048, 51,355,072 params, data /content/c5/tok32000
+
+===== models/c5_4ep/final/c5_4ep_s0.pt
+author                   en  16.7% (n=30)  tr  16.7% (n=30)
+country of citizenship   en  53.3% (n=30)  tr  33.3% (n=30)
+director                 en  10.0% (n=30)  tr   6.7% (n=30)
+educated at              en  20.0% (n=30)  tr  23.3% (n=30)
+father                   en  50.0% (n=30)  tr  34.6% (n=26)
+founded by               en  13.3% (n=30)  tr  10.0% (n=30)
+headquarters location    en  40.0% (n=30)  tr  29.2% (n=24)
+member of sports team    en  16.7% (n=30)  tr  16.7% (n=30)
+mother                   en  20.0% (n=30)  tr  17.2% (n=29)
+performer                en  16.7% (n=30)  tr  10.0% (n=30)
+place of birth           en  23.3% (n=30)  tr  20.0% (n=30)
+place of death           en  33.3% (n=30)  tr  40.0% (n=30)
+spouse                   en  13.3% (n=30)  tr  16.7% (n=30)
+ALL accuracy 23.0% (EN 25.1%, TR 20.8%); chance 10%
+{"model": "models/c5_4ep/final/c5_4ep_s0.pt", "en": 0.2513, "en_n": 390, "tr": 0.2084, "tr_n": 379, "all": 0.2302}
+models/c6_run/c6_cool_s1.pt: 8 blocks, swiglu ff5.0, nope_heads 1, win 2048, 52,125,696 params, data /content/c6/tok32000
+
+===== models/c6_run/c6_cool_s1.pt
+author                   en  10.0% (n=30)  tr  23.3% (n=30)
+country of citizenship   en  70.0% (n=30)  tr  66.7% (n=30)
+director                 en  13.3% (n=30)  tr  10.0% (n=30)
+educated at              en  43.3% (n=30)  tr  33.3% (n=30)
+father                   en  60.0% (n=30)  tr  53.8% (n=26)
+founded by               en  16.7% (n=30)  tr  20.0% (n=30)
+headquarters location    en  46.7% (n=30)  tr  45.8% (n=24)
+member of sports team    en  30.0% (n=30)  tr  23.3% (n=30)
+mother                   en  26.7% (n=30)  tr  24.1% (n=29)
+performer                en  10.0% (n=30)  tr   6.7% (n=30)
+place of birth           en  36.7% (n=30)  tr  33.3% (n=30)
+place of death           en  46.7% (n=30)  tr  43.3% (n=30)
+spouse                   en  30.0% (n=30)  tr  40.0% (n=30)
+ALL accuracy 33.0% (EN 33.9%, TR 32.2%); chance 10%
+{"model": "models/c6_run/c6_cool_s1.pt", "en": 0.3385, "en_n": 390, "tr": 0.3219, "tr_n": 379, "all": 0.3303}

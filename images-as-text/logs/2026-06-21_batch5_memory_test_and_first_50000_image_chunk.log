@@ -1,0 +1,13 @@
+Trainable parameters: 1.187% (5.865M/494.033M)
+Starting training..., iters: 15
+Iter 1: Val loss 1.504, Val took 3.794s
+Iter 5: Train loss 1.677, Learning Rate 2.753e-05, It/sec 0.193, Tokens/sec 2506.356, Trained Tokens 65093, Peak mem 20.909 GB
+Iter 10: Train loss 1.302, Learning Rate 6.070e-05, It/sec 0.186, Tokens/sec 2632.187, Trained Tokens 135971, Peak mem 21.126 GB
+Iter 15: Val loss 1.163, Val took 3.662s
+Iter 15: Train loss 1.307, Learning Rate 9.387e-05, It/sec 0.186, Tokens/sec 2522.756, Trained Tokens 203754, Peak mem 21.126 GB
+Saved final weights to adapters_smoketest/adapters.safetensors.
+Loading fine-tuned weights from adapters/adapters.safetensors
+Trainable parameters: 1.781% (8.798M/494.033M)
+Starting training..., iters: 300
+Iter 1: Val loss 0.838, Val took 34.713s
+Iter 20: Train loss 0.867, Learning Rate 1.270e-04, It/sec 0.142, Tokens/sec 1935.994, Trained Tokens 273260, Peak mem 21.949 GB

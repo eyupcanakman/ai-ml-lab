@@ -1,0 +1,9984 @@
+{
+ "models": {
+  "4ep": {
+   "greedy": 0.9125,
+   "greedy_by": {
+    "+": 1.0,
+    "-": 0.9425287356321839,
+    "*": 0.9404761904761905,
+    "/": 0.5454545454545454,
+    "word": 1.0
+   },
+   "tf": {
+    "* mul": [
+     0.03316845623403273,
+     0.9931972789115646,
+     294
+    ],
+    "* mul@0": [
+     0.007711584230579147,
+     1.0,
+     91
+    ],
+    "* mul@1": [
+     0.0841787322364895,
+     0.9761904761904762,
+     84
+    ],
+    "* mul@2": [
+     0.026974634470446804,
+     1.0,
+     72
+    ],
+    "* mul@3": [
+     0.0008922069892147018,
+     1.0,
+     41
+    ],
+    "* mul@4": [
+     7.152546383319228e-07,
+     1.0,
+     6
+    ],
+    "* other": [
+     0.00029646988312696923,
+     1.0,
+     1093
+    ],
+    "+ add": [
+     6.1008208335705705e-05,
+     1.0,
+     248
+    ],
+    "+ add@0": [
+     2.8531899395028104e-05,
+     1.0,
+     190
+    ],
+    "+ add@1": [
+     0.00016739611693447715,
+     1.0,
+     58
+    ],
+    "+ other": [
+     0.0004537710357199997,
+     1.0,
+     3939
+    ],
+    "- other": [
+     9.059195661157464e-05,
+     1.0,
+     8876
+    ],
+    "- sub": [
+     0.03703364969381416,
+     0.9881266490765171,
+     758
+    ],
+    "- sub@0": [
+     0.03490516529801621,
+     0.99,
+     200
+    ],
+    "- sub@1": [
+     0.031293802008952785,
+     0.9896907216494846,
+     194
+    ],
+    "- sub@2": [
+     0.07646680306419389,
+     0.9754601226993865,
+     163
+    ],
+    "- sub@3": [
+     0.0197828616873496,
+     0.9920634920634921,
+     126
+    ],
+    "- sub@4": [
+     0.000836617953351985,
+     1.0,
+     75
+    ],
+    "/ other": [
+     0.018429261901524142,
+     0.993485342019544,
+     5526
+    ],
+    "/ quot": [
+     0.811331659925602,
+     0.7033492822966507,
+     418
+    ],
+    "/ quot@0": [
+     0.14699581867871633,
+     0.955,
+     200
+    ],
+    "/ quot@1": [
+     1.2128298774131252,
+     0.5671641791044776,
+     134
+    ],
+    "/ quot@2": [
+     1.9008957930562946,
+     0.26153846153846155,
+     65
+    ],
+    "/ quot@3": [
+     1.245265262691598,
+     0.5263157894736842,
+     19
+    ],
+    "/ rem": [
+     0.014028862450410207,
+     0.9927797833935018,
+     277
+    ],
+    "/ rem@0": [
+     0.01859590556544525,
+     0.99,
+     200
+    ],
+    "/ rem@1": [
+     0.0021664128009685362,
+     1.0,
+     77
+    ],
+    "word other": [
+     0.00012134623522099549,
+     1.0,
+     683
+    ],
+    "word word": [
+     0.005005806678853659,
+     1.0,
+     100
+    ],
+    "word word@0": [
+     0.009744518896006724,
+     1.0,
+     50
+    ],
+    "word word@1": [
+     0.00026709446170059437,
+     1.0,
+     50
+    ]
+   },
+   "ok_sub": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ok_quot": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    false,
+    false,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    true,
+    false,
+    true,
+    true,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    true,
+    true,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    true,
+    false,
+    false,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false
+   ]
+  },
+  "main": {
+   "greedy": 0.805,
+   "greedy_by": {
+    "+": 0.979381443298969,
+    "-": 0.8045977011494253,
+    "*": 0.75,
+    "/": 0.38181818181818183,
+    "word": 0.948051948051948
+   },
+   "tf": {
+    "* mul": [
+     0.1515399261010931,
+     0.9489795918367347,
+     294
+    ],
+    "* mul@0": [
+     0.1658786065953139,
+     0.9340659340659341,
+     91
+    ],
+    "* mul@1": [
+     0.22194442635233003,
+     0.9285714285714286,
+     84
+    ],
+    "* mul@2": [
+     0.1479485223053349,
+     0.9583333333333334,
+     72
+    ],
+    "* mul@3": [
+     0.003942667851914246,
+     1.0,
+     41
+    ],
+    "* mul@4": [
+     8.504533991526841e-05,
+     1.0,
+     6
+    ],
+    "* other": [
+     0.002877693541956364,
+     0.9990850869167429,
+     1093
+    ],
+    "+ add": [
+     0.0006478223096409244,
+     1.0,
+     248
+    ],
+    "+ add@0": [
+     0.0004920011695586511,
+     1.0,
+     190
+    ],
+    "+ add@1": [
+     0.0011582708719794059,
+     1.0,
+     58
+    ],
+    "+ other": [
+     0.0010547922464545373,
+     0.9997461284589998,
+     3939
+    ],
+    "- other": [
+     0.0018073219922919576,
+     0.9996620099143758,
+     8876
+    ],
+    "- sub": [
+     0.16379699765498,
+     0.9432717678100264,
+     758
+    ],
+    "- sub@0": [
+     0.12624856352938876,
+     0.965,
+     200
+    ],
+    "- sub@1": [
+     0.22731748067899296,
+     0.9278350515463918,
+     194
+    ],
+    "- sub@2": [
+     0.22804131115408605,
+     0.901840490797546,
+     163
+    ],
+    "- sub@3": [
+     0.13456559488882167,
+     0.9523809523809523,
+     126
+    ],
+    "- sub@4": [
+     0.009104287876865177,
+     1.0,
+     75
+    ],
+    "/ other": [
+     0.031238417573539026,
+     0.9898660875859573,
+     5526
+    ],
+    "/ quot": [
+     0.9900508465139256,
+     0.5980861244019139,
+     418
+    ],
+    "/ quot@0": [
+     0.3462212027399292,
+     0.835,
+     200
+    ],
+    "/ quot@1": [
+     1.474759576955672,
+     0.39552238805970147,
+     134
+    ],
+    "/ quot@2": [
+     1.7818594953538895,
+     0.3384615384615385,
+     65
+    ],
+    "/ quot@3": [
+     1.6399138307774832,
+     0.42105263157894735,
+     19
+    ],
+    "/ rem": [
+     0.1439484942377528,
+     0.9494584837545126,
+     277
+    ],
+    "/ rem@0": [
+     0.18998636227123253,
+     0.93,
+     200
+    ],
+    "/ rem@1": [
+     0.024369616228714502,
+     1.0,
+     77
+    ],
+    "word other": [
+     0.007339323570208763,
+     1.0,
+     683
+    ],
+    "word word": [
+     0.06639112510743615,
+     0.97,
+     100
+    ],
+    "word word@0": [
+     0.1302843401262993,
+     0.94,
+     50
+    ],
+    "word word@1": [
+     0.0024979100885730078,
+     1.0,
+     50
+    ]
+   },
+   "ok_sub": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ok_quot": [
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    false,
+    false,
+    false,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    false,
+    false,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    true,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    true,
+    true,
+    false,
+    true,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    true,
+    true,
+    true,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    true,
+    false,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    false,
+    true,
+    false,
+    false,
+    true,
+    false
+   ]
+  },
+  "cool": {
+   "greedy": 0.8725,
+   "greedy_by": {
+    "+": 1.0,
+    "-": 0.8275862068965517,
+    "*": 0.9285714285714286,
+    "/": 0.4727272727272727,
+    "word": 0.987012987012987
+   },
+   "tf": {
+    "* mul": [
+     0.028022782909387294,
+     0.9863945578231292,
+     294
+    ],
+    "* mul@0": [
+     0.018594425786563912,
+     1.0,
+     91
+    ],
+    "* mul@1": [
+     0.05492395702448471,
+     0.9642857142857143,
+     84
+    ],
+    "* mul@2": [
+     0.025772783282850733,
+     0.9861111111111112,
+     72
+    ],
+    "* mul@3": [
+     0.0018844692000613587,
+     1.0,
+     41
+    ],
+    "* mul@4": [
+     1.4900859677406212e-05,
+     1.0,
+     6
+    ],
+    "* other": [
+     0.001440549625584832,
+     0.9990850869167429,
+     1093
+    ],
+    "+ add": [
+     0.0002450296186198226,
+     1.0,
+     248
+    ],
+    "+ add@0": [
+     0.00017357736444222982,
+     1.0,
+     190
+    ],
+    "+ add@1": [
+     0.00047909734782228166,
+     1.0,
+     58
+    ],
+    "+ other": [
+     0.00011126670518040787,
+     1.0,
+     3939
+    ],
+    "- other": [
+     0.00010579313072116831,
+     1.0,
+     8876
+    ],
+    "- sub": [
+     0.0796728164665342,
+     0.9630606860158312,
+     758
+    ],
+    "- sub@0": [
+     0.08317056110756038,
+     0.955,
+     200
+    ],
+    "- sub@1": [
+     0.09194777227310151,
+     0.9690721649484536,
+     194
+    ],
+    "- sub@2": [
+     0.11078741233614016,
+     0.9447852760736196,
+     163
+    ],
+    "- sub@3": [
+     0.06065649537470649,
+     0.9682539682539683,
+     126
+    ],
+    "- sub@4": [
+     0.0029193094818037936,
+     1.0,
+     75
+    ],
+    "/ other": [
+     0.019729195413620133,
+     0.9933043792978646,
+     5526
+    ],
+    "/ quot": [
+     0.8105839282151196,
+     0.6842105263157895,
+     418
+    ],
+    "/ quot@0": [
+     0.22766381989802448,
+     0.895,
+     200
+    ],
+    "/ quot@1": [
+     1.1457902403177938,
+     0.5522388059701493,
+     134
+    ],
+    "/ quot@2": [
+     1.709611586824982,
+     0.36923076923076925,
+     65
+    ],
+    "/ quot@3": [
+     1.506877508847729,
+     0.47368421052631576,
+     19
+    ],
+    "/ rem": [
+     0.06728684889213764,
+     0.9747292418772563,
+     277
+    ],
+    "/ rem@0": [
+     0.09063895436134313,
+     0.965,
+     200
+    ],
+    "/ rem@1": [
+     0.006632029491603875,
+     1.0,
+     77
+    ],
+    "word other": [
+     0.00022193519500582774,
+     1.0,
+     683
+    ],
+    "word word": [
+     0.020917187687786054,
+     0.99,
+     100
+    ],
+    "word word@0": [
+     0.04145788404990526,
+     0.98,
+     50
+    ],
+    "word word@1": [
+     0.00037649132566684783,
+     1.0,
+     50
+    ]
+   },
+   "ok_sub": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    true,
+    true,
+    true,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "ok_quot": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    false,
+    false,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    false,
+    false,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    true,
+    false,
+    false,
+    true,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    true,
+    false,
+    true,
+    true,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    true,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    true,
+    false
+   ]
+  }
+ },
+ "transplants": {
+  "cool (none)": {
+   "- other": [
+    0.00010579314367952095,
+    1.0,
+    8876
+   ],
+   "- sub": [
+    0.0796728164665342,
+    0.9630606860158312,
+    758
+   ],
+   "- sub@0": [
+    0.08317056110756038,
+    0.955,
+    200
+   ],
+   "- sub@1": [
+    0.09194777227310151,
+    0.9690721649484536,
+    194
+   ],
+   "- sub@2": [
+    0.11078741233614016,
+    0.9447852760736196,
+    163
+   ],
+   "- sub@3": [
+    0.06065649537470649,
+    0.9682539682539683,
+    126
+   ],
+   "- sub@4": [
+    0.0029193094818037936,
+    1.0,
+    75
+   ],
+   "/ other": [
+    0.019729195413620133,
+    0.9933043792978646,
+    5526
+   ],
+   "/ quot": [
+    0.8105839282151196,
+    0.6842105263157895,
+    418
+   ],
+   "/ quot@0": [
+    0.22766381989802448,
+    0.895,
+    200
+   ],
+   "/ quot@1": [
+    1.1457902403177938,
+    0.5522388059701493,
+    134
+   ],
+   "/ quot@2": [
+    1.709611586824982,
+    0.36923076923076925,
+    65
+   ],
+   "/ quot@3": [
+    1.506877508847729,
+    0.47368421052631576,
+    19
+   ],
+   "/ rem": [
+    0.06728684889213764,
+    0.9747292418772563,
+    277
+   ],
+   "/ rem@0": [
+    0.09063895436134313,
+    0.965,
+    200
+   ],
+   "/ rem@1": [
+    0.006632029491603875,
+    1.0,
+    77
+   ]
+  },
+  "4ep (all)": {
+   "- other": [
+    9.059198347087135e-05,
+    1.0,
+    8876
+   ],
+   "- sub": [
+    0.03703364969381416,
+    0.9881266490765171,
+    758
+   ],
+   "- sub@0": [
+    0.03490516529801621,
+    0.99,
+    200
+   ],
+   "- sub@1": [
+    0.031293802008952785,
+    0.9896907216494846,
+    194
+   ],
+   "- sub@2": [
+    0.07646680306419389,
+    0.9754601226993865,
+    163
+   ],
+   "- sub@3": [
+    0.0197828616873496,
+    0.9920634920634921,
+    126
+   ],
+   "- sub@4": [
+    0.000836617953351985,
+    1.0,
+    75
+   ],
+   "/ other": [
+    0.018429261858389966,
+    0.993485342019544,
+    5526
+   ],
+   "/ quot": [
+    0.811331659925602,
+    0.7033492822966507,
+    418
+   ],
+   "/ quot@0": [
+    0.14699581867871633,
+    0.955,
+    200
+   ],
+   "/ quot@1": [
+    1.2128298774131252,
+    0.5671641791044776,
+    134
+   ],
+   "/ quot@2": [
+    1.9008957930562946,
+    0.26153846153846155,
+    65
+   ],
+   "/ quot@3": [
+    1.245265262691598,
+    0.5263157894736842,
+    19
+   ],
+   "/ rem": [
+    0.014028862450410207,
+    0.9927797833935018,
+    277
+   ],
+   "/ rem@0": [
+    0.01859590556544525,
+    0.99,
+    200
+   ],
+   "/ rem@1": [
+    0.0021664128009685362,
+    1.0,
+    77
+   ]
+  },
+  "emb+head+fnorm+fc1": {
+   "- other": [
+    15.820078625630398,
+    0.0013519603424966202,
+    8876
+   ],
+   "- sub": [
+    13.569471783877049,
+    0.0,
+    758
+   ],
+   "- sub@0": [
+    12.303961899280548,
+    0.0,
+    200
+   ],
+   "- sub@1": [
+    12.905822532693135,
+    0.0,
+    194
+   ],
+   "- sub@2": [
+    14.435524969744536,
+    0.0,
+    163
+   ],
+   "- sub@3": [
+    14.82718935466948,
+    0.0,
+    126
+   ],
+   "- sub@4": [
+    14.66561642964681,
+    0.0,
+    75
+   ],
+   "/ other": [
+    14.903768999892389,
+    0.0,
+    5526
+   ],
+   "/ quot": [
+    11.114306836607353,
+    0.0,
+    418
+   ],
+   "/ quot@0": [
+    9.689377222061157,
+    0.0,
+    200
+   ],
+   "/ quot@1": [
+    11.513308158561365,
+    0.0,
+    134
+   ],
+   "/ quot@2": [
+    13.693925402714656,
+    0.0,
+    65
+   ],
+   "/ quot@3": [
+    14.474545729787726,
+    0.0,
+    19
+   ],
+   "/ rem": [
+    11.66385953779255,
+    0.0,
+    277
+   ],
+   "/ rem@0": [
+    11.064104750156403,
+    0.0,
+    200
+   ],
+   "/ rem@1": [
+    13.221664181003323,
+    0.0,
+    77
+   ]
+  },
+  "block 0": {
+   "- other": [
+    9.233083937348322,
+    0.14567372690401081,
+    8876
+   ],
+   "- sub": [
+    7.4263634883004945,
+    0.0,
+    758
+   ],
+   "- sub@0": [
+    6.6063248777389525,
+    0.0,
+    200
+   ],
+   "- sub@1": [
+    7.148292194936693,
+    0.0,
+    194
+   ],
+   "- sub@2": [
+    7.493772595937998,
+    0.0,
+    163
+   ],
+   "- sub@3": [
+    8.324883307729449,
+    0.0,
+    126
+   ],
+   "- sub@4": [
+    8.676395104726156,
+    0.0,
+    75
+   ],
+   "/ other": [
+    7.410913632393239,
+    0.2252985884907709,
+    5526
+   ],
+   "/ quot": [
+    7.70163107773904,
+    0.009569377990430622,
+    418
+   ],
+   "/ quot@0": [
+    5.438130658268928,
+    0.015,
+    200
+   ],
+   "/ quot@1": [
+    8.57105542385756,
+    0.007462686567164179,
+    134
+   ],
+   "/ quot@2": [
+    12.364525501544659,
+    0.0,
+    65
+   ],
+   "/ quot@3": [
+    9.444214444411429,
+    0.0,
+    19
+   ],
+   "/ rem": [
+    5.771067942522923,
+    0.0,
+    277
+   ],
+   "/ rem@0": [
+    5.086955881714821,
+    0.0,
+    200
+   ],
+   "/ rem@1": [
+    7.547982386180332,
+    0.0,
+    77
+   ]
+  },
+  "block 1": {
+   "- other": [
+    0.27578734663334137,
+    0.9467102298332583,
+    8876
+   ],
+   "- sub": [
+    3.3183519656804275,
+    0.3469656992084433,
+    758
+   ],
+   "- sub@0": [
+    2.2667348472100093,
+    0.46,
+    200
+   ],
+   "- sub@1": [
+    3.4553856443470012,
+    0.4175257731958763,
+    194
+   ],
+   "- sub@2": [
+    3.2497649035235137,
+    0.31901840490797545,
+    163
+   ],
+   "- sub@3": [
+    3.979100883249697,
+    0.1984126984126984,
+    126
+   ],
+   "- sub@4": [
+    4.80720819968866,
+    0.17333333333333334,
+    75
+   ],
+   "/ other": [
+    0.3068095432668212,
+    0.9455302207745204,
+    5526
+   ],
+   "/ quot": [
+    2.9165853683315395,
+    0.11961722488038277,
+    418
+   ],
+   "/ quot@0": [
+    2.6839875780045985,
+    0.16,
+    200
+   ],
+   "/ quot@1": [
+    2.960287124363344,
+    0.07462686567164178,
+    134
+   ],
+   "/ quot@2": [
+    2.8624049260066107,
+    0.12307692307692308,
+    65
+   ],
+   "/ quot@3": [
+    5.242124921397159,
+    0.0,
+    19
+   ],
+   "/ rem": [
+    2.119791760633825,
+    0.555956678700361,
+    277
+   ],
+   "/ rem@0": [
+    2.8056733798583444,
+    0.42,
+    200
+   ],
+   "/ rem@1": [
+    0.3382810613493584,
+    0.9090909090909091,
+    77
+   ]
+  },
+  "block 2": {
+   "- other": [
+    1.2454206707096525,
+    0.6909643983776476,
+    8876
+   ],
+   "- sub": [
+    2.7246865808133203,
+    0.22955145118733508,
+    758
+   ],
+   "- sub@0": [
+    2.1742276528105138,
+    0.16,
+    200
+   ],
+   "- sub@1": [
+    2.471911327241315,
+    0.4072164948453608,
+    194
+   ],
+   "- sub@2": [
+    2.8545395781406047,
+    0.24539877300613497,
+    163
+   ],
+   "- sub@3": [
+    3.31053089926995,
+    0.16666666666666666,
+    126
+   ],
+   "- sub@4": [
+    3.5799900755286216,
+    0.02666666666666667,
+    75
+   ],
+   "/ other": [
+    1.6508109060938898,
+    0.5852334419109664,
+    5526
+   ],
+   "/ quot": [
+    2.887379979402825,
+    0.05502392344497608,
+    418
+   ],
+   "/ quot@0": [
+    2.7158436620235444,
+    0.09,
+    200
+   ],
+   "/ quot@1": [
+    3.025855045710037,
+    0.03731343283582089,
+    134
+   ],
+   "/ quot@2": [
+    3.0401992339354296,
+    0.0,
+    65
+   ],
+   "/ quot@3": [
+    3.1936090870907434,
+    0.0,
+    19
+   ],
+   "/ rem": [
+    2.6179217386869746,
+    0.15162454873646208,
+    277
+   ],
+   "/ rem@0": [
+    2.845312260389328,
+    0.075,
+    200
+   ],
+   "/ rem@1": [
+    2.0272970069925504,
+    0.35064935064935066,
+    77
+   ]
+  },
+  "block 3": {
+   "- other": [
+    0.1730794214346565,
+    0.9496394772420009,
+    8876
+   ],
+   "- sub": [
+    2.8975679365657565,
+    0.22823218997361477,
+    758
+   ],
+   "- sub@0": [
+    2.205353610571474,
+    0.35,
+    200
+   ],
+   "- sub@1": [
+    2.775637322287891,
+    0.25773195876288657,
+    194
+   ],
+   "- sub@2": [
+    3.1289583474763334,
+    0.1656441717791411,
+    163
+   ],
+   "- sub@3": [
+    3.206900337237924,
+    0.15873015873015872,
+    126
+   ],
+   "- sub@4": [
+    4.0362997353076935,
+    0.08,
+    75
+   ],
+   "/ other": [
+    1.1673272773893064,
+    0.7739775606225118,
+    5526
+   ],
+   "/ quot": [
+    3.275078236379407,
+    0.08373205741626795,
+    418
+   ],
+   "/ quot@0": [
+    2.6798264590650795,
+    0.125,
+    200
+   ],
+   "/ quot@1": [
+    3.023099232965441,
+    0.07462686567164178,
+    134
+   ],
+   "/ quot@2": [
+    4.859099342272832,
+    0.0,
+    65
+   ],
+   "/ quot@3": [
+    5.898981922551205,
+    0.0,
+    19
+   ],
+   "/ rem": [
+    2.8094800581889974,
+    0.33574007220216606,
+    277
+   ],
+   "/ rem@0": [
+    3.0360184254613705,
+    0.27,
+    200
+   ],
+   "/ rem@1": [
+    2.221068714624392,
+    0.5064935064935064,
+    77
+   ]
+  },
+  "block 4": {
+   "- other": [
+    0.34467075721301743,
+    0.8814781433077963,
+    8876
+   ],
+   "- sub": [
+    1.825642236388539,
+    0.43535620052770446,
+    758
+   ],
+   "- sub@0": [
+    0.9738792826464487,
+    0.655,
+    200
+   ],
+   "- sub@1": [
+    1.8193460102601111,
+    0.4690721649484536,
+    194
+   ],
+   "- sub@2": [
+    2.0119446892679833,
+    0.37423312883435583,
+    163
+   ],
+   "- sub@3": [
+    2.337003635331279,
+    0.2777777777777778,
+    126
+   ],
+   "- sub@4": [
+    2.8493118701378504,
+    0.16,
+    75
+   ],
+   "/ other": [
+    1.3273000045583947,
+    0.7390517553384003,
+    5526
+   ],
+   "/ quot": [
+    3.082108873274605,
+    0.21291866028708134,
+    418
+   ],
+   "/ quot@0": [
+    3.21305089881178,
+    0.305,
+    200
+   ],
+   "/ quot@1": [
+    2.457208661334728,
+    0.19402985074626866,
+    134
+   ],
+   "/ quot@2": [
+    3.840273143694951,
+    0.03076923076923077,
+    65
+   ],
+   "/ quot@3": [
+    3.517242858284398,
+    0.0,
+    19
+   ],
+   "/ rem": [
+    2.7686160267217232,
+    0.2924187725631769,
+    277
+   ],
+   "/ rem@0": [
+    3.057884447913966,
+    0.24,
+    200
+   ],
+   "/ rem@1": [
+    2.017269478170443,
+    0.42857142857142855,
+    77
+   ]
+  },
+  "block 5": {
+   "- other": [
+    0.6398941474886004,
+    0.8306669671022984,
+    8876
+   ],
+   "- sub": [
+    1.9904455526014373,
+    0.36807387862796836,
+    758
+   ],
+   "- sub@0": [
+    1.178894312530756,
+    0.615,
+    200
+   ],
+   "- sub@1": [
+    1.7875795131693257,
+    0.422680412371134,
+    194
+   ],
+   "- sub@2": [
+    2.3085341203637832,
+    0.27607361963190186,
+    163
+   ],
+   "- sub@3": [
+    2.5717642799995484,
+    0.1746031746031746,
+    126
+   ],
+   "- sub@4": [
+    3.0114010654886565,
+    0.09333333333333334,
+    75
+   ],
+   "/ other": [
+    1.0097631914277883,
+    0.7167933405718422,
+    5526
+   ],
+   "/ quot": [
+    1.6068850997612594,
+    0.40669856459330145,
+    418
+   ],
+   "/ quot@0": [
+    0.8474221027363091,
+    0.665,
+    200
+   ],
+   "/ quot@1": [
+    2.234101990932849,
+    0.20149253731343283,
+    134
+   ],
+   "/ quot@2": [
+    2.32070823265956,
+    0.15384615384615385,
+    65
+   ],
+   "/ quot@3": [
+    2.73567627605639,
+    0.0,
+    19
+   ],
+   "/ rem": [
+    1.7720521105998044,
+    0.3971119133574007,
+    277
+   ],
+   "/ rem@0": [
+    1.7372273407224565,
+    0.405,
+    200
+   ],
+   "/ rem@1": [
+    1.8625060583331756,
+    0.37662337662337664,
+    77
+   ]
+  },
+  "block 6": {
+   "- other": [
+    0.4776224963781308,
+    0.8760703019378098,
+    8876
+   ],
+   "- sub": [
+    2.271129565734905,
+    0.43271767810026385,
+    758
+   ],
+   "- sub@0": [
+    1.0079386364141885,
+    0.745,
+    200
+   ],
+   "- sub@1": [
+    2.0412926047230546,
+    0.4793814432989691,
+    194
+   ],
+   "- sub@2": [
+    2.777212917590627,
+    0.2822085889570552,
+    163
+   ],
+   "- sub@3": [
+    3.1512761177485076,
+    0.23809523809523808,
+    126
+   ],
+   "- sub@4": [
+    3.655616290991505,
+    0.13333333333333333,
+    75
+   ],
+   "/ other": [
+    0.3110495549758608,
+    0.9140427072023163,
+    5526
+   ],
+   "/ quot": [
+    1.6885978915533257,
+    0.4019138755980861,
+    418
+   ],
+   "/ quot@0": [
+    0.9009441218226857,
+    0.65,
+    200
+   ],
+   "/ quot@1": [
+    2.35865317907405,
+    0.1791044776119403,
+    134
+   ],
+   "/ quot@2": [
+    2.4484366453610935,
+    0.18461538461538463,
+    65
+   ],
+   "/ quot@3": [
+    2.6545887558083785,
+    0.10526315789473684,
+    19
+   ],
+   "/ rem": [
+    2.1091368657235083,
+    0.4151624548736462,
+    277
+   ],
+   "/ rem@0": [
+    2.0148709851196007,
+    0.43,
+    200
+   ],
+   "/ rem@1": [
+    2.35398330885054,
+    0.37662337662337664,
+    77
+   ]
+  },
+  "block 7": {
+   "- other": [
+    82.95920435638894,
+    0.011716989634970707,
+    8876
+   ],
+   "- sub": [
+    114.88728389890967,
+    0.0,
+    758
+   ],
+   "- sub@0": [
+    106.03499887466431,
+    0.0,
+    200
+   ],
+   "- sub@1": [
+    110.66073761772864,
+    0.0,
+    194
+   ],
+   "- sub@2": [
+    118.3100241210563,
+    0.0,
+    163
+   ],
+   "- sub@3": [
+    124.85061500186012,
+    0.0,
+    126
+   ],
+   "- sub@4": [
+    125.24889200846354,
+    0.0,
+    75
+   ],
+   "/ other": [
+    88.365897751959,
+    0.0,
+    5526
+   ],
+   "/ quot": [
+    114.7338795639111,
+    0.0,
+    418
+   ],
+   "/ quot@0": [
+    110.74344161987305,
+    0.0,
+    200
+   ],
+   "/ quot@1": [
+    117.71898577106533,
+    0.0,
+    134
+   ],
+   "/ quot@2": [
+    120.11924415001502,
+    0.0,
+    65
+   ],
+   "/ quot@3": [
+    117.26201950876336,
+    0.0,
+    19
+   ],
+   "/ rem": [
+    126.06450267475005,
+    0.0,
+    277
+   ],
+   "/ rem@0": [
+    126.99189052581787,
+    0.0,
+    200
+   ],
+   "/ rem@1": [
+    123.65570306158685,
+    0.0,
+    77
+   ]
+  },
+  "all attention": {
+   "- other": [
+    6.58521627837148,
+    0.135196034249662,
+    8876
+   ],
+   "- sub": [
+    5.663279139544903,
+    0.048812664907651716,
+    758
+   ],
+   "- sub@0": [
+    3.939281679689884,
+    0.09,
+    200
+   ],
+   "- sub@1": [
+    4.831341831877674,
+    0.04639175257731959,
+    194
+   ],
+   "- sub@2": [
+    5.409350485786613,
+    0.049079754601226995,
+    163
+   ],
+   "- sub@3": [
+    9.306200956068341,
+    0.015873015873015872,
+    126
+   ],
+   "- sub@4": [
+    6.844313157399496,
+    0.0,
+    75
+   ],
+   "/ other": [
+    5.746026831240509,
+    0.22366992399565688,
+    5526
+   ],
+   "/ quot": [
+    4.424860260703347,
+    0.16028708133971292,
+    418
+   ],
+   "/ quot@0": [
+    3.2646681940555573,
+    0.305,
+    200
+   ],
+   "/ quot@1": [
+    5.043983957660732,
+    0.04477611940298507,
+    134
+   ],
+   "/ quot@2": [
+    6.388798493605393,
+    0.0,
+    65
+   ],
+   "/ quot@3": [
+    5.552220934315732,
+    0.0,
+    19
+   ],
+   "/ rem": [
+    3.467119305572785,
+    0.148014440433213,
+    277
+   ],
+   "/ rem@0": [
+    2.535724772810936,
+    0.19,
+    200
+   ],
+   "/ rem@1": [
+    5.886325884174991,
+    0.03896103896103896,
+    77
+   ]
+  },
+  "all MLPs": {
+   "- other": [
+    103.3555917189754,
+    0.0,
+    8876
+   ],
+   "- sub": [
+    104.83995333950878,
+    0.0,
+    758
+   ],
+   "- sub@0": [
+    105.64180625915527,
+    0.0,
+    200
+   ],
+   "- sub@1": [
+    104.85769350504138,
+    0.0,
+    194
+   ],
+   "- sub@2": [
+    104.11377421186015,
+    0.0,
+    163
+   ],
+   "- sub@3": [
+    104.74951311141726,
+    0.0,
+    126
+   ],
+   "- sub@4": [
+    104.38595987955729,
+    0.0,
+    75
+   ],
+   "/ other": [
+    107.70694912424823,
+    0.0,
+    5526
+   ],
+   "/ quot": [
+    119.27191879418478,
+    0.0,
+    418
+   ],
+   "/ quot@0": [
+    122.99919944763184,
+    0.0,
+    200
+   ],
+   "/ quot@1": [
+    116.42865343236211,
+    0.0,
+    134
+   ],
+   "/ quot@2": [
+    116.06047234168419,
+    0.0,
+    65
+   ],
+   "/ quot@3": [
+    111.076416015625,
+    0.0,
+    19
+   ],
+   "/ rem": [
+    112.7212286993915,
+    0.0,
+    277
+   ],
+   "/ rem@0": [
+    114.93330814361572,
+    0.0,
+    200
+   ],
+   "/ rem@1": [
+    106.9755678053026,
+    0.0,
+    77
+   ]
+  },
+  "cool, new neurons off": {
+   "- other": [
+    1.1035057010391969,
+    0.7378323569175305,
+    8876
+   ],
+   "- sub": [
+    3.024140097038688,
+    0.3007915567282322,
+    758
+   ],
+   "- sub@0": [
+    1.9136791853886097,
+    0.48,
+    200
+   ],
+   "- sub@1": [
+    2.9811084472739915,
+    0.39690721649484534,
+    194
+   ],
+   "- sub@2": [
+    3.4068621165744752,
+    0.22699386503067484,
+    163
+   ],
+   "- sub@3": [
+    3.8549761781505945,
+    0.1349206349206349,
+    126
+   ],
+   "- sub@4": [
+    3.8690905901044608,
+    0.013333333333333334,
+    75
+   ],
+   "/ other": [
+    1.6138210958848285,
+    0.6044154904089758,
+    5526
+   ],
+   "/ quot": [
+    3.536499251767494,
+    0.06220095693779904,
+    418
+   ],
+   "/ quot@0": [
+    3.0565159422904253,
+    0.07,
+    200
+   ],
+   "/ quot@1": [
+    4.013633000761716,
+    0.05970149253731343,
+    134
+   ],
+   "/ quot@2": [
+    3.895074486732483,
+    0.06153846153846154,
+    65
+   ],
+   "/ quot@3": [
+    3.9972018442655863,
+    0.0,
+    19
+   ],
+   "/ rem": [
+    2.4640218180735403,
+    0.1371841155234657,
+    277
+   ],
+   "/ rem@0": [
+    2.6829083979129793,
+    0.045,
+    200
+   ],
+   "/ rem@1": [
+    1.8954852470620112,
+    0.37662337662337664,
+    77
+   ]
+  },
+  "blend 0.25 of 4ep": {
+   "- other": [
+    0.6580242684603466,
+    0.8550022532672374,
+    8876
+   ],
+   "- sub": [
+    1.1079398915550642,
+    0.7651715039577837,
+    758
+   ],
+   "- sub@0": [
+    0.6232177797459779,
+    0.82,
+    200
+   ],
+   "- sub@1": [
+    0.9089451938778816,
+    0.7783505154639175,
+    194
+   ],
+   "- sub@2": [
+    1.0795412274258007,
+    0.7730061349693251,
+    163
+   ],
+   "- sub@3": [
+    1.9737635714640234,
+    0.6746031746031746,
+    126
+   ],
+   "- sub@4": [
+    1.5224011221648168,
+    0.72,
+    75
+   ],
+   "/ other": [
+    1.0294760674637216,
+    0.7929786463988419,
+    5526
+   ],
+   "/ quot": [
+    2.038678297087635,
+    0.43779904306220097,
+    418
+   ],
+   "/ quot@0": [
+    2.031749372896663,
+    0.595,
+    200
+   ],
+   "/ quot@1": [
+    2.0635893553117057,
+    0.3208955223880597,
+    134
+   ],
+   "/ quot@2": [
+    1.9664853642909572,
+    0.26153846153846155,
+    65
+   ],
+   "/ quot@3": [
+    2.182901648032528,
+    0.21052631578947367,
+    19
+   ],
+   "/ rem": [
+    1.1082686992768498,
+    0.7689530685920578,
+    277
+   ],
+   "/ rem@0": [
+    1.3038353242152265,
+    0.72,
+    200
+   ],
+   "/ rem@1": [
+    0.6003034396966506,
+    0.8961038961038961,
+    77
+   ]
+  },
+  "blend 0.50 of 4ep": {
+   "- other": [
+    14.70486670711885,
+    0.1469130238846327,
+    8876
+   ],
+   "- sub": [
+    21.382138296791922,
+    0.013192612137203167,
+    758
+   ],
+   "- sub@0": [
+    15.117164721861482,
+    0.015,
+    200
+   ],
+   "- sub@1": [
+    21.272367039972618,
+    0.030927835051546393,
+    194
+   ],
+   "- sub@2": [
+    22.845958579857292,
+    0.006134969325153374,
+    163
+   ],
+   "- sub@3": [
+    25.460831857862928,
+    0.0,
+    126
+   ],
+   "- sub@4": [
+    28.339101549784342,
+    0.0,
+    75
+   ],
+   "/ other": [
+    17.64850360085574,
+    0.12685486789721317,
+    5526
+   ],
+   "/ quot": [
+    20.12126962705092,
+    0.0,
+    418
+   ],
+   "/ quot@0": [
+    19.3735415327549,
+    0.0,
+    200
+   ],
+   "/ quot@1": [
+    21.028185420961524,
+    0.0,
+    134
+   ],
+   "/ quot@2": [
+    19.202426059429463,
+    0.0,
+    65
+   ],
+   "/ quot@3": [
+    24.739360909712943,
+    0.0,
+    19
+   ],
+   "/ rem": [
+    23.2701171309509,
+    0.0036101083032490976,
+    277
+   ],
+   "/ rem@0": [
+    21.382859877347947,
+    0.0,
+    200
+   ],
+   "/ rem@1": [
+    28.172084023426105,
+    0.012987012987012988,
+    77
+   ]
+  },
+  "blend 0.75 of 4ep": {
+   "- other": [
+    29.294886619379657,
+    0.0638801261829653,
+    8876
+   ],
+   "- sub": [
+    32.35372214864615,
+    0.0,
+    758
+   ],
+   "- sub@0": [
+    24.8009847843647,
+    0.0,
+    200
+   ],
+   "- sub@1": [
+    36.16952019131061,
+    0.0,
+    194
+   ],
+   "- sub@2": [
+    32.77081383371646,
+    0.0,
+    163
+   ],
+   "- sub@3": [
+    33.49735991538517,
+    0.0,
+    126
+   ],
+   "- sub@4": [
+    39.79636680603027,
+    0.0,
+    75
+   ],
+   "/ other": [
+    31.435988722712697,
+    0.04379297864639884,
+    5526
+   ],
+   "/ quot": [
+    34.65958935107911,
+    0.0,
+    418
+   ],
+   "/ quot@0": [
+    20.70454497098923,
+    0.0,
+    200
+   ],
+   "/ quot@1": [
+    47.02329545946264,
+    0.0,
+    134
+   ],
+   "/ quot@2": [
+    48.929856637807994,
+    0.0,
+    65
+   ],
+   "/ quot@3": [
+    45.538793764616315,
+    0.0,
+    19
+   ],
+   "/ rem": [
+    35.37715404902985,
+    0.0,
+    277
+   ],
+   "/ rem@0": [
+    35.48016418457031,
+    0.0,
+    200
+   ],
+   "/ rem@1": [
+    35.109595255418256,
+    0.0,
+    77
+   ]
+  }
+ },
+ "weights": [
+  {
+   "tensor": "emb.weight",
+   "norm4": 6317.51953125,
+   "rel_main": 0.13014363192016248,
+   "rel_cool": 0.13940976891827972
+  },
+  {
+   "tensor": "lnorm.weight",
+   "norm4": 26.436033248901367,
+   "rel_main": 0.07069772068661867,
+   "rel_cool": 0.04590667037274997
+  },
+  {
+   "tensor": "fc1.weight",
+   "norm4": 1553.4830322265625,
+   "rel_main": 0.11400992744614566,
+   "rel_cool": 0.12086020160248208
+  },
+  {
+   "tensor": "blocks.0.Wqkv.weight",
+   "norm4": 12.389286041259766,
+   "rel_main": 1.616835146009101,
+   "rel_cool": 1.2948950928589
+  },
+  {
+   "tensor": "blocks.0.ff1.weight",
+   "norm4": 22.51618766784668,
+   "rel_main": 1.2584838229535076,
+   "rel_cool": 1.028163484065648
+  },
+  {
+   "tensor": "blocks.0.ffg.weight",
+   "norm4": 22.171234130859375,
+   "rel_main": 1.1442647834088315,
+   "rel_cool": 0.9329341458513132
+  },
+  {
+   "tensor": "blocks.0.ff2.weight",
+   "norm4": 22.191818237304688,
+   "rel_main": 1.2792855016251101,
+   "rel_cool": 1.0344241774577598
+  },
+  {
+   "tensor": "blocks.0.cv.weight",
+   "norm4": 28.37952995300293,
+   "rel_main": 0.16418400318246187,
+   "rel_cool": 0.14555856635172937
+  },
+  {
+   "tensor": "blocks.1.Wqkv.weight",
+   "norm4": 11.489863395690918,
+   "rel_main": 1.5222144431500844,
+   "rel_cool": 1.1296157576426618
+  },
+  {
+   "tensor": "blocks.1.ff1.weight",
+   "norm4": 21.362703323364258,
+   "rel_main": 1.382785267667773,
+   "rel_cool": 1.1248537415685724
+  },
+  {
+   "tensor": "blocks.1.ffg.weight",
+   "norm4": 21.121631622314453,
+   "rel_main": 1.2546700695279622,
+   "rel_cool": 1.0009165763786256
+  },
+  {
+   "tensor": "blocks.1.ff2.weight",
+   "norm4": 21.506498336791992,
+   "rel_main": 1.3331316589034428,
+   "rel_cool": 1.0663932798603426
+  },
+  {
+   "tensor": "blocks.1.cv.weight",
+   "norm4": 14.642074584960938,
+   "rel_main": 0.13546168133710162,
+   "rel_cool": 0.09920631702781313
+  },
+  {
+   "tensor": "blocks.2.Wqkv.weight",
+   "norm4": 11.55970287322998,
+   "rel_main": 1.5143691311118916,
+   "rel_cool": 1.1247344843884204
+  },
+  {
+   "tensor": "blocks.2.ff1.weight",
+   "norm4": 21.651309967041016,
+   "rel_main": 1.3437798913661094,
+   "rel_cool": 1.0797419940691653
+  },
+  {
+   "tensor": "blocks.2.ffg.weight",
+   "norm4": 19.262203216552734,
+   "rel_main": 1.358131178493747,
+   "rel_cool": 1.0549358536765534
+  },
+  {
+   "tensor": "blocks.2.ff2.weight",
+   "norm4": 20.6118221282959,
+   "rel_main": 1.3583531107253568,
+   "rel_cool": 1.0718383170325427
+  },
+  {
+   "tensor": "blocks.2.cv.weight",
+   "norm4": 14.767037391662598,
+   "rel_main": 0.08721394767275188,
+   "rel_cool": 0.07515448167347687
+  },
+  {
+   "tensor": "blocks.3.Wqkv.weight",
+   "norm4": 11.531424522399902,
+   "rel_main": 1.4984620283131023,
+   "rel_cool": 1.1199190345343761
+  },
+  {
+   "tensor": "blocks.3.ff1.weight",
+   "norm4": 21.128978729248047,
+   "rel_main": 1.361275882022122,
+   "rel_cool": 1.0942325416806964
+  },
+  {
+   "tensor": "blocks.3.ffg.weight",
+   "norm4": 19.309814453125,
+   "rel_main": 1.369641889136839,
+   "rel_cool": 1.0650491154400517
+  },
+  {
+   "tensor": "blocks.3.ff2.weight",
+   "norm4": 20.44881248474121,
+   "rel_main": 1.3639468907339167,
+   "rel_cool": 1.0803143940803652
+  },
+  {
+   "tensor": "blocks.3.cv.weight",
+   "norm4": 14.568517684936523,
+   "rel_main": 0.10851743018779934,
+   "rel_cool": 0.09132406505859639
+  },
+  {
+   "tensor": "blocks.4.Wqkv.weight",
+   "norm4": 11.869902610778809,
+   "rel_main": 1.4786456749470434,
+   "rel_cool": 1.1057832747291507
+  },
+  {
+   "tensor": "blocks.4.ff1.weight",
+   "norm4": 20.68023109436035,
+   "rel_main": 1.3847527442501875,
+   "rel_cool": 1.117081859297349
+  },
+  {
+   "tensor": "blocks.4.ffg.weight",
+   "norm4": 19.121883392333984,
+   "rel_main": 1.3867822786461632,
+   "rel_cool": 1.0856806938075327
+  },
+  {
+   "tensor": "blocks.4.ff2.weight",
+   "norm4": 20.51222801208496,
+   "rel_main": 1.3718004354531181,
+   "rel_cool": 1.0974585550079201
+  },
+  {
+   "tensor": "blocks.4.cv.weight",
+   "norm4": 13.652092933654785,
+   "rel_main": 0.06597144920276318,
+   "rel_cool": 0.050021390639371686
+  },
+  {
+   "tensor": "blocks.5.Wqkv.weight",
+   "norm4": 11.279428482055664,
+   "rel_main": 1.4854395807408227,
+   "rel_cool": 1.123064378476374
+  },
+  {
+   "tensor": "blocks.5.ff1.weight",
+   "norm4": 21.490140914916992,
+   "rel_main": 1.3255163320426344,
+   "rel_cool": 1.0808761995071812
+  },
+  {
+   "tensor": "blocks.5.ffg.weight",
+   "norm4": 18.70574188232422,
+   "rel_main": 1.3953304287994244,
+   "rel_cool": 1.0984090661591754
+  },
+  {
+   "tensor": "blocks.5.ff2.weight",
+   "norm4": 20.634859085083008,
+   "rel_main": 1.3203499636598384,
+   "rel_cool": 1.0546723705422758
+  },
+  {
+   "tensor": "blocks.5.cv.weight",
+   "norm4": 13.673820495605469,
+   "rel_main": 0.06408971780661792,
+   "rel_cool": 0.062098716072768664
+  },
+  {
+   "tensor": "blocks.6.Wqkv.weight",
+   "norm4": 11.369510650634766,
+   "rel_main": 1.5475518957043048,
+   "rel_cool": 1.1923951726736475
+  },
+  {
+   "tensor": "blocks.6.ff1.weight",
+   "norm4": 19.780075073242188,
+   "rel_main": 1.387588163914875,
+   "rel_cool": 1.116647040400152
+  },
+  {
+   "tensor": "blocks.6.ffg.weight",
+   "norm4": 18.42609214782715,
+   "rel_main": 1.5155363876223154,
+   "rel_cool": 1.1813865400821213
+  },
+  {
+   "tensor": "blocks.6.ff2.weight",
+   "norm4": 19.68240737915039,
+   "rel_main": 1.3588573782009352,
+   "rel_cool": 1.0765050754657557
+  },
+  {
+   "tensor": "blocks.6.cv.weight",
+   "norm4": 18.761844635009766,
+   "rel_main": 0.035821252189524644,
+   "rel_cool": 0.034872351221609886
+  },
+  {
+   "tensor": "blocks.7.Wqkv.weight",
+   "norm4": 11.97757625579834,
+   "rel_main": 1.5809778795943978,
+   "rel_cool": 1.2627373332115652
+  },
+  {
+   "tensor": "blocks.7.ff1.weight",
+   "norm4": 20.068012237548828,
+   "rel_main": 1.2960802431763476,
+   "rel_cool": 1.0413388195393434
+  },
+  {
+   "tensor": "blocks.7.ffg.weight",
+   "norm4": 19.1796875,
+   "rel_main": 1.38887971773167,
+   "rel_cool": 1.0990045427062118
+  },
+  {
+   "tensor": "blocks.7.ff2.weight",
+   "norm4": 19.444612503051758,
+   "rel_main": 1.4132010577780716,
+   "rel_cool": 1.1350021683096807
+  },
+  {
+   "tensor": "blocks.7.cv.weight",
+   "norm4": 13.992918014526367,
+   "rel_main": 0.13264014794067705,
+   "rel_cool": 0.13381022553681213
+  },
+  {
+   "tensor": "fc2.weight",
+   "norm4": 6317.51953125,
+   "rel_main": 0.13014363192016248,
+   "rel_cool": 0.13940976891827972
+  },
+  {
+   "tensor": "fnorm.weight",
+   "norm4": 13.48667049407959,
+   "rel_main": 0.14791444674047483,
+   "rel_cool": 0.14460291614949414
+  }
+ ],
+ "new_neuron_share_ff2": [
+  0.4380955398082733,
+  0.40936994552612305,
+  0.41117721796035767,
+  0.41431474685668945,
+  0.42044639587402344,
+  0.42640936374664307,
+  0.44415542483329773,
+  0.4500649869441986
+ ],
+ "digit_geometry": {
+  "4ep": {
+   "fourier_share_f1..f5": [
+    0.3922918140888214,
+    0.21972331404685974,
+    0.15997552871704102,
+    0.14241337776184082,
+    0.08559597283601761
+   ],
+   "line_r2": 0.24248205457889938,
+   "norms": [
+    29.444854736328125,
+    28.810941696166992,
+    28.673370361328125,
+    28.630016326904297,
+    28.588590621948242,
+    28.735445022583008,
+    28.70479965209961,
+    28.78231430053711,
+    28.8658390045166,
+    29.594932556152344
+   ]
+  },
+  "main": {
+   "fourier_share_f1..f5": [
+    0.37148618698120117,
+    0.23879697918891907,
+    0.15425367653369904,
+    0.14689770340919495,
+    0.08856548368930817
+   ],
+   "line_r2": 0.2230580427742181,
+   "norms": [
+    29.720230102539062,
+    29.21216583251953,
+    29.179658889770508,
+    29.2159481048584,
+    29.19911766052246,
+    29.36366844177246,
+    29.350723266601562,
+    29.331005096435547,
+    29.441020965576172,
+    29.98224449157715
+   ]
+  },
+  "cool": {
+   "fourier_share_f1..f5": [
+    0.37176987528800964,
+    0.23850740492343903,
+    0.15496426820755005,
+    0.14614742994308472,
+    0.08861099183559418
+   ],
+   "line_r2": 0.22313988145979896,
+   "norms": [
+    29.847612380981445,
+    29.32625389099121,
+    29.28595733642578,
+    29.299203872680664,
+    29.274547576904297,
+    29.46955108642578,
+    29.439077377319336,
+    29.424144744873047,
+    29.52071762084961,
+    30.07625389099121
+   ]
+  }
+ },
+ "digit_cos_4ep_cool": [
+  0.9957789182662964,
+  0.9967941045761108,
+  0.9960665702819824,
+  0.995726466178894,
+  0.9952636957168579,
+  0.995033860206604,
+  0.9943355321884155,
+  0.9939869046211243,
+  0.9942392110824585,
+  0.9949582815170288
+ ],
+ "all_rows_cos_4ep_cool_pct": [
+  0.9857478380203247,
+  0.9889931380748749,
+  0.9906703233718872,
+  0.9921143800020218,
+  0.9940241158008576
+ ],
+ "items": [
+  {
+   "q": {
+    "op": "*",
+    "lang": "en",
+    "q": "13 × 27",
+    "answer": "351"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "73644 - 2",
+    "answer": "73642"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "11 ÷ 6",
+    "answer": "1 remainder 5"
+   }
+  },
+  {
+   "q": {
+    "op": "+",
+    "lang": "tr",
+    "q": "5193 + 0",
+    "answer": "5193"
+   }
+  },
+  {
+   "q": {
+    "op": "+",
+    "lang": "en",
+    "q": "6 + 47903",
+    "answer": "47909"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "613 ÷ 7",
+    "answer": "87 kalan 4"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "825 - 73",
+    "answer": "752"
+   }
+  },
+  {
+   "q": {
+    "op": "word",
+    "lang": "en",
+    "q": "Emma has 54 stones. Lily gives Emma 14 more. How many stones does Emma have now?",
+    "answer": "68"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "60 ÷ 6",
+    "answer": "10 kalan 0"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "23167 - 19661",
+    "answer": "3506"
+   }
+  },
+  {
+   "q": {
+    "op": "+",
+    "lang": "en",
+    "q": "57 + 315",
+    "answer": "372"
+   }
+  },
+  {
+   "q": {
+    "op": "word",
+    "lang": "tr",
+    "q": "Zeynep'in 49 taşı var. Elif ona 14 taş daha verdi. Zeynep'in kaç taşı oldu?",
+    "answer": "63"
+   }
+  },
+  {
+   "q": {
+    "op": "*",
+    "lang": "en",
+    "q": "0 × 55",
+    "answer": "0"
+   }
+  },
+  {
+   "q": {
+    "op": "*",
+    "lang": "en",
+    "q": "31 × 22",
+    "answer": "682"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "2683 - 531",
+    "answer": "2152"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "5963 ÷ 4",
+    "answer": "1490 remainder 3"
+   }
+  },
+  {
+   "q": {
+    "op": "word",
+    "lang": "tr",
+    "q": "Ece'nin 44 elması var. Ayşe ona 17 elma daha verdi. Ece'nin kaç elması oldu?",
+    "answer": "61"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "70 - 37",
+    "answer": "33"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "38982 - 88",
+    "answer": "38894"
+   }
+  },
+  {
+   "q": {
+    "op": "*",
+    "lang": "tr",
+    "q": "37 × 9",
+    "answer": "333"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "80380 - 1",
+    "answer": "80379"
+   }
+  },
+  {
+   "q": {
+    "op": "+",
+    "lang": "en",
+    "q": "799 + 10",
+    "answer": "809"
+   }
+  },
+  {
+   "q": {
+    "op": "+",
+    "lang": "tr",
+    "q": "8882 + 16528",
+    "answer": "25410"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "9075 - 925",
+    "answer": "8150"
+   }
+  },
+  {
+   "q": {
+    "op": "*",
+    "lang": "en",
+    "q": "311 × 4",
+    "answer": "1244"
+   }
+  },
+  {
+   "q": {
+    "op": "*",
+    "lang": "tr",
+    "q": "2 × 40",
+    "answer": "80"
+   }
+  },
+  {
+   "q": {
+    "op": "*",
+    "lang": "tr",
+    "q": "93 × 19",
+    "answer": "1767"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "12 ÷ 55",
+    "answer": "0 remainder 12"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "90175 - 70",
+    "answer": "90105"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "975 - 94",
+    "answer": "881"
+   }
+  },
+  {
+   "q": {
+    "op": "+",
+    "lang": "tr",
+    "q": "962 + 4",
+    "answer": "966"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "316 - 12",
+    "answer": "304"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "329 ÷ 2",
+    "answer": "164 remainder 1"
+   }
+  },
+  {
+   "q": {
+    "op": "+",
+    "lang": "en",
+    "q": "505 + 9",
+    "answer": "514"
+   }
+  },
+  {
+   "q": {
+    "op": "+",
+    "lang": "tr",
+    "q": "90 + 181",
+    "answer": "271"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "190 ÷ 7",
+    "answer": "27 remainder 1"
+   }
+  },
+  {
+   "q": {
+    "op": "word",
+    "lang": "tr",
+    "q": "Ali'nin 17 kartı var. Zeynep ona 21 kart daha verdi. Ali'nin kaç kartı oldu?",
+    "answer": "38"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "3917 - 639",
+    "answer": "3278"
+   }
+  },
+  {
+   "q": {
+    "op": "+",
+    "lang": "en",
+    "q": "2 + 46424",
+    "answer": "46426"
+   }
+  },
+  {
+   "q": {
+    "op": "*",
+    "lang": "tr",
+    "q": "18 × 88",
+    "answer": "1584"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "3190 ÷ 9",
+    "answer": "354 kalan 4"
+   }
+  },
+  {
+   "q": {
+    "op": "+",
+    "lang": "tr",
+    "q": "17 + 97",
+    "answer": "114"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "99 - 0",
+    "answer": "99"
+   }
+  },
+  {
+   "q": {
+    "op": "+",
+    "lang": "en",
+    "q": "400 + 6898",
+    "answer": "7298"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "60518 - 52",
+    "answer": "60466"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "53 ÷ 62",
+    "answer": "0 remainder 53"
+   }
+  },
+  {
+   "q": {
+    "op": "+",
+    "lang": "en",
+    "q": "92 + 9700",
+    "answer": "9792"
+   }
+  },
+  {
+   "q": {
+    "op": "*",
+    "lang": "en",
+    "q": "80 × 7",
+    "answer": "560"
+   }
+  },
+  {
+   "q": {
+    "op": "*",
+    "lang": "en",
+    "q": "328 × 1",
+    "answer": "328"
+   }
+  },
+  {
+   "q": {
+    "op": "*",
+    "lang": "en",
+    "q": "72 × 33",
+    "answer": "2376"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "41988 - 23692",
+    "answer": "18296"
+   }
+  },
+  {
+   "q": {
+    "op": "word",
+    "lang": "tr",
+    "q": "Deniz'in 5 balonu var. Ali ona 6 balon daha verdi. Deniz'in kaç balonu oldu?",
+    "answer": "11"
+   }
+  },
+  {
+   "q": {
+    "op": "+",
+    "lang": "en",
+    "q": "927 + 4",
+    "answer": "931"
+   }
+  },
+  {
+   "q": {
+    "op": "*",
+    "lang": "en",
+    "q": "95 × 83",
+    "answer": "7885"
+   }
+  },
+  {
+   "q": {
+    "op": "*",
+    "lang": "tr",
+    "q": "82 × 3",
+    "answer": "246"
+   }
+  },
+  {
+   "q": {
+    "op": "+",
+    "lang": "en",
+    "q": "1 + 86",
+    "answer": "87"
+   }
+  },
+  {
+   "q": {
+    "op": "*",
+    "lang": "en",
+    "q": "246 × 61",
+    "answer": "15006"
+   }
+  },
+  {
+   "q": {
+    "op": "+",
+    "lang": "en",
+    "q": "622 + 55",
+    "answer": "677"
+   }
+  },
+  {
+   "q": {
+    "op": "*",
+    "lang": "en",
+    "q": "401 × 85",
+    "answer": "34085"
+   }
+  },
+  {
+   "q": {
+    "op": "word",
+    "lang": "en",
+    "q": "Lily has 45 apples. Max gives Lily 11 more. How many apples does Lily have now?",
+    "answer": "56"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "2834 ÷ 7",
+    "answer": "404 kalan 6"
+   }
+  },
+  {
+   "q": {
+    "op": "word",
+    "lang": "tr",
+    "q": "Mehmet'in 33 bilyesi var. Deniz ona 33 bilye daha verdi. Mehmet'in kaç bilyesi oldu?",
+    "answer": "66"
+   }
+  },
+  {
+   "q": {
+    "op": "+",
+    "lang": "en",
+    "q": "389 + 107",
+    "answer": "496"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "92 ÷ 2",
+    "answer": "46 remainder 0"
+   }
+  },
+  {
+   "q": {
+    "op": "+",
+    "lang": "tr",
+    "q": "82 + 99",
+    "answer": "181"
+   }
+  },
+  {
+   "q": {
+    "op": "+",
+    "lang": "tr",
+    "q": "294 + 243",
+    "answer": "537"
+   }
+  },
+  {
+   "q": {
+    "op": "*",
+    "lang": "tr",
+    "q": "49 × 28",
+    "answer": "1372"
+   }
+  },
+  {
+   "q": {
+    "op": "+",
+    "lang": "en",
+    "q": "62577 + 32630",
+    "answer": "95207"
+   }
+  },
+  {
+   "q": {
+    "op": "word",
+    "lang": "en",
+    "q": "Emma has 25 apples. Tom gives Emma 6 more. How many apples does Emma have now?",
+    "answer": "31"
+   }
+  },
+  {
+   "q": {
+    "op": "*",
+    "lang": "tr",
+    "q": "0 × 6",
+    "answer": "0"
+   }
+  },
+  {
+   "q": {
+    "op": "+",
+    "lang": "en",
+    "q": "82 + 39777",
+    "answer": "39859"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "61 ÷ 29",
+    "answer": "2 remainder 3"
+   }
+  },
+  {
+   "q": {
+    "op": "word",
+    "lang": "tr",
+    "q": "Zeynep'in 59 taşı var. Mehmet ona 26 taş daha verdi. Zeynep'in kaç taşı oldu?",
+    "answer": "85"
+   }
+  },
+  {
+   "q": {
+    "op": "*",
+    "lang": "en",
+    "q": "233 × 31",
+    "answer": "7223"
+   }
+  },
+  {
+   "q": {
+    "op": "word",
+    "lang": "en",
+    "q": "Ben has 30 books. Anna gives Ben 4 more. How many books does Ben have now?",
+    "answer": "34"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "243 ÷ 7",
+    "answer": "34 kalan 5"
+   }
+  },
+  {
+   "q": {
+    "op": "word",
+    "lang": "en",
+    "q": "Tom has 16 cards. Mia gives Tom 17 more. How many cards does Tom have now?",
+    "answer": "33"
+   }
+  },
+  {
+   "q": {
+    "op": "*",
+    "lang": "tr",
+    "q": "694 × 7",
+    "answer": "4858"
+   }
+  },
+  {
+   "q": {
+    "op": "word",
+    "lang": "en",
+    "q": "Max has 43 books. Sam gives Max 27 more. How many books does Max have now?",
+    "answer": "70"
+   }
+  },
+  {
+   "q": {
+    "op": "word",
+    "lang": "tr",
+    "q": "Ali'nin 45 elması var. Ece ona 3 elma daha verdi. Ali'nin kaç elması oldu?",
+    "answer": "48"
+   }
+  },
+  {
+   "q": {
+    "op": "word",
+    "lang": "tr",
+    "q": "Can'ın 38 kitabı var. Ece ona 35 kitap daha verdi. Can'ın kaç kitabı oldu?",
+    "answer": "73"
+   }
+  },
+  {
+   "q": {
+    "op": "*",
+    "lang": "en",
+    "q": "40 × 84",
+    "answer": "3360"
+   }
+  },
+  {
+   "q": {
+    "op": "*",
+    "lang": "en",
+    "q": "83 × 1",
+    "answer": "83"
+   }
+  },
+  {
+   "q": {
+    "op": "word",
+    "lang": "en",
+    "q": "Lily has 23 books. Tom gives Lily 37 more. How many books does Lily have now?",
+    "answer": "60"
+   }
+  },
+  {
+   "q": {
+    "op": "+",
+    "lang": "en",
+    "q": "85 + 90008",
+    "answer": "90093"
+   }
+  },
+  {
+   "q": {
+    "op": "+",
+    "lang": "en",
+    "q": "513 + 335",
+    "answer": "848"
+   }
+  },
+  {
+   "q": {
+    "op": "word",
+    "lang": "en",
+    "q": "Sam has 60 stones. Emma gives Sam 30 more. How many stones does Sam have now?",
+    "answer": "90"
+   }
+  },
+  {
+   "q": {
+    "op": "+",
+    "lang": "en",
+    "q": "8 + 69",
+    "answer": "77"
+   }
+  },
+  {
+   "q": {
+    "op": "word",
+    "lang": "tr",
+    "q": "Deniz'in 53 şekeri var. Ayşe ona 20 şeker daha verdi. Deniz'in kaç şekeri oldu?",
+    "answer": "73"
+   }
+  },
+  {
+   "q": {
+    "op": "*",
+    "lang": "tr",
+    "q": "877 × 1",
+    "answer": "877"
+   }
+  },
+  {
+   "q": {
+    "op": "*",
+    "lang": "tr",
+    "q": "512 × 8",
+    "answer": "4096"
+   }
+  },
+  {
+   "q": {
+    "op": "*",
+    "lang": "tr",
+    "q": "2 × 8",
+    "answer": "16"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "77710 - 22609",
+    "answer": "55101"
+   }
+  },
+  {
+   "q": {
+    "op": "+",
+    "lang": "en",
+    "q": "13 + 3702",
+    "answer": "3715"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "375 - 337",
+    "answer": "38"
+   }
+  },
+  {
+   "q": {
+    "op": "+",
+    "lang": "tr",
+    "q": "37880 + 23933",
+    "answer": "61813"
+   }
+  },
+  {
+   "q": {
+    "op": "*",
+    "lang": "en",
+    "q": "48 × 1",
+    "answer": "48"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "358 - 70",
+    "answer": "288"
+   }
+  },
+  {
+   "q": {
+    "op": "*",
+    "lang": "en",
+    "q": "1 × 3",
+    "answer": "3"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "42 - 0",
+    "answer": "42"
+   }
+  },
+  {
+   "q": {
+    "op": "+",
+    "lang": "tr",
+    "q": "46 + 5249",
+    "answer": "5295"
+   }
+  },
+  {
+   "q": {
+    "op": "+",
+    "lang": "en",
+    "q": "55176 + 6502",
+    "answer": "61678"
+   }
+  },
+  {
+   "q": {
+    "op": "word",
+    "lang": "en",
+    "q": "Lily has 28 books. Emma gives Lily 27 more. How many books does Lily have now?",
+    "answer": "55"
+   }
+  },
+  {
+   "q": {
+    "op": "+",
+    "lang": "en",
+    "q": "56185 + 0",
+    "answer": "56185"
+   }
+  },
+  {
+   "q": {
+    "op": "word",
+    "lang": "tr",
+    "q": "Elif'in 24 taşı var. Ece ona 27 taş daha verdi. Elif'in kaç taşı oldu?",
+    "answer": "51"
+   }
+  },
+  {
+   "q": {
+    "op": "+",
+    "lang": "en",
+    "q": "1756 + 30990",
+    "answer": "32746"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "1187 - 173",
+    "answer": "1014"
+   }
+  },
+  {
+   "q": {
+    "op": "word",
+    "lang": "en",
+    "q": "Max has 17 cards. Emma gives Max 8 more. How many cards does Max have now?",
+    "answer": "25"
+   }
+  },
+  {
+   "q": {
+    "op": "+",
+    "lang": "en",
+    "q": "2217 + 622",
+    "answer": "2839"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "33894 - 67",
+    "answer": "33827"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "60468 - 29",
+    "answer": "60439"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "48649 - 3",
+    "answer": "48646"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "57 - 35",
+    "answer": "22"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "1235 - 7",
+    "answer": "1228"
+   }
+  },
+  {
+   "q": {
+    "op": "word",
+    "lang": "en",
+    "q": "Anna has 50 books. Emma gives Anna 32 more. How many books does Anna have now?",
+    "answer": "82"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "792 ÷ 4",
+    "answer": "198 remainder 0"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "476 ÷ 9",
+    "answer": "52 kalan 8"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "599 - 90",
+    "answer": "509"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "80684 - 74914",
+    "answer": "5770"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "7561 ÷ 98",
+    "answer": "77 kalan 15"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "7112 - 2504",
+    "answer": "4608"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "39817 - 97",
+    "answer": "39720"
+   }
+  },
+  {
+   "q": {
+    "op": "word",
+    "lang": "en",
+    "q": "Mia has 36 apples. Lily gives Mia 39 more. How many apples does Mia have now?",
+    "answer": "75"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "53 ÷ 2",
+    "answer": "26 remainder 1"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "970 ÷ 87",
+    "answer": "11 kalan 13"
+   }
+  },
+  {
+   "q": {
+    "op": "+",
+    "lang": "tr",
+    "q": "21585 + 27",
+    "answer": "21612"
+   }
+  },
+  {
+   "q": {
+    "op": "+",
+    "lang": "en",
+    "q": "87952 + 197",
+    "answer": "88149"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "70769 - 72",
+    "answer": "70697"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "3666 ÷ 7",
+    "answer": "523 remainder 5"
+   }
+  },
+  {
+   "q": {
+    "op": "*",
+    "lang": "tr",
+    "q": "626 × 8",
+    "answer": "5008"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "76 ÷ 44",
+    "answer": "1 kalan 32"
+   }
+  },
+  {
+   "q": {
+    "op": "+",
+    "lang": "en",
+    "q": "4 + 20596",
+    "answer": "20600"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "29 ÷ 42",
+    "answer": "0 kalan 29"
+   }
+  },
+  {
+   "q": {
+    "op": "*",
+    "lang": "en",
+    "q": "356 × 40",
+    "answer": "14240"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "505 ÷ 16",
+    "answer": "31 kalan 9"
+   }
+  },
+  {
+   "q": {
+    "op": "*",
+    "lang": "en",
+    "q": "37 × 8",
+    "answer": "296"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "70194 - 14",
+    "answer": "70180"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "1009 ÷ 31",
+    "answer": "32 kalan 17"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "32 ÷ 86",
+    "answer": "0 remainder 32"
+   }
+  },
+  {
+   "q": {
+    "op": "+",
+    "lang": "tr",
+    "q": "5 + 260",
+    "answer": "265"
+   }
+  },
+  {
+   "q": {
+    "op": "+",
+    "lang": "en",
+    "q": "772 + 4788",
+    "answer": "5560"
+   }
+  },
+  {
+   "q": {
+    "op": "*",
+    "lang": "en",
+    "q": "15 × 4",
+    "answer": "60"
+   }
+  },
+  {
+   "q": {
+    "op": "word",
+    "lang": "en",
+    "q": "Sam has 10 books. Max gives Sam 1 more. How many books does Sam have now?",
+    "answer": "11"
+   }
+  },
+  {
+   "q": {
+    "op": "*",
+    "lang": "tr",
+    "q": "96 × 43",
+    "answer": "4128"
+   }
+  },
+  {
+   "q": {
+    "op": "+",
+    "lang": "en",
+    "q": "11367 + 980",
+    "answer": "12347"
+   }
+  },
+  {
+   "q": {
+    "op": "+",
+    "lang": "en",
+    "q": "21845 + 1",
+    "answer": "21846"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "312 ÷ 21",
+    "answer": "14 kalan 18"
+   }
+  },
+  {
+   "q": {
+    "op": "+",
+    "lang": "tr",
+    "q": "3946 + 27",
+    "answer": "3973"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "4014 - 525",
+    "answer": "3489"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "48 ÷ 27",
+    "answer": "1 kalan 21"
+   }
+  },
+  {
+   "q": {
+    "op": "+",
+    "lang": "en",
+    "q": "641 + 29563",
+    "answer": "30204"
+   }
+  },
+  {
+   "q": {
+    "op": "+",
+    "lang": "tr",
+    "q": "7 + 38",
+    "answer": "45"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "787 ÷ 2",
+    "answer": "393 kalan 1"
+   }
+  },
+  {
+   "q": {
+    "op": "+",
+    "lang": "en",
+    "q": "74 + 29",
+    "answer": "103"
+   }
+  },
+  {
+   "q": {
+    "op": "*",
+    "lang": "tr",
+    "q": "839 × 9",
+    "answer": "7551"
+   }
+  },
+  {
+   "q": {
+    "op": "+",
+    "lang": "en",
+    "q": "3 + 26780",
+    "answer": "26783"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "46612 - 27",
+    "answer": "46585"
+   }
+  },
+  {
+   "q": {
+    "op": "+",
+    "lang": "tr",
+    "q": "90 + 649",
+    "answer": "739"
+   }
+  },
+  {
+   "q": {
+    "op": "word",
+    "lang": "en",
+    "q": "Lily has 37 cards. Sam gives Lily 38 more. How many cards does Lily have now?",
+    "answer": "75"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "78322 - 27825",
+    "answer": "50497"
+   }
+  },
+  {
+   "q": {
+    "op": "word",
+    "lang": "tr",
+    "q": "Can'ın 16 balonu var. Ayşe ona 34 balon daha verdi. Can'ın kaç balonu oldu?",
+    "answer": "50"
+   }
+  },
+  {
+   "q": {
+    "op": "+",
+    "lang": "en",
+    "q": "11 + 189",
+    "answer": "200"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "38160 - 289",
+    "answer": "37871"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "7759 ÷ 6",
+    "answer": "1293 kalan 1"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "66 ÷ 2",
+    "answer": "33 remainder 0"
+   }
+  },
+  {
+   "q": {
+    "op": "word",
+    "lang": "en",
+    "q": "Mia has 43 pencils. Max gives Mia 2 more. How many pencils does Mia have now?",
+    "answer": "45"
+   }
+  },
+  {
+   "q": {
+    "op": "word",
+    "lang": "tr",
+    "q": "Mehmet'in 50 kartı var. Can ona 40 kart daha verdi. Mehmet'in kaç kartı oldu?",
+    "answer": "90"
+   }
+  },
+  {
+   "q": {
+    "op": "word",
+    "lang": "tr",
+    "q": "Ali'nin 46 balonu var. Can ona 9 balon daha verdi. Ali'nin kaç balonu oldu?",
+    "answer": "55"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "99923 - 42008",
+    "answer": "57915"
+   }
+  },
+  {
+   "q": {
+    "op": "word",
+    "lang": "tr",
+    "q": "Ali'nin 5 kalemi var. Ece ona 14 kalem daha verdi. Ali'nin kaç kalemi oldu?",
+    "answer": "19"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "72453 - 397",
+    "answer": "72056"
+   }
+  },
+  {
+   "q": {
+    "op": "+",
+    "lang": "tr",
+    "q": "1401 + 3",
+    "answer": "1404"
+   }
+  },
+  {
+   "q": {
+    "op": "*",
+    "lang": "en",
+    "q": "65 × 7",
+    "answer": "455"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "8 - 6",
+    "answer": "2"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "19737 - 2333",
+    "answer": "17404"
+   }
+  },
+  {
+   "q": {
+    "op": "word",
+    "lang": "tr",
+    "q": "Ayşe'nin 38 şekeri var. Ece ona 10 şeker daha verdi. Ayşe'nin kaç şekeri oldu?",
+    "answer": "48"
+   }
+  },
+  {
+   "q": {
+    "op": "+",
+    "lang": "en",
+    "q": "3 + 738",
+    "answer": "741"
+   }
+  },
+  {
+   "q": {
+    "op": "word",
+    "lang": "tr",
+    "q": "Deniz'in 56 bilyesi var. Ece ona 18 bilye daha verdi. Deniz'in kaç bilyesi oldu?",
+    "answer": "74"
+   }
+  },
+  {
+   "q": {
+    "op": "+",
+    "lang": "tr",
+    "q": "144 + 385",
+    "answer": "529"
+   }
+  },
+  {
+   "q": {
+    "op": "+",
+    "lang": "tr",
+    "q": "3299 + 7585",
+    "answer": "10884"
+   }
+  },
+  {
+   "q": {
+    "op": "word",
+    "lang": "tr",
+    "q": "Ali'nin 26 balonu var. Ayşe ona 30 balon daha verdi. Ali'nin kaç balonu oldu?",
+    "answer": "56"
+   }
+  },
+  {
+   "q": {
+    "op": "+",
+    "lang": "tr",
+    "q": "343 + 982",
+    "answer": "1325"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "4916 - 434",
+    "answer": "4482"
+   }
+  },
+  {
+   "q": {
+    "op": "*",
+    "lang": "en",
+    "q": "82 × 0",
+    "answer": "0"
+   }
+  },
+  {
+   "q": {
+    "op": "*",
+    "lang": "tr",
+    "q": "822 × 18",
+    "answer": "14796"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "5147 - 8",
+    "answer": "5139"
+   }
+  },
+  {
+   "q": {
+    "op": "+",
+    "lang": "tr",
+    "q": "2993 + 25645",
+    "answer": "28638"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "3843 ÷ 16",
+    "answer": "240 kalan 3"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "35601 - 64",
+    "answer": "35537"
+   }
+  },
+  {
+   "q": {
+    "op": "*",
+    "lang": "en",
+    "q": "77 × 22",
+    "answer": "1694"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "88183 - 99",
+    "answer": "88084"
+   }
+  },
+  {
+   "q": {
+    "op": "*",
+    "lang": "tr",
+    "q": "45 × 38",
+    "answer": "1710"
+   }
+  },
+  {
+   "q": {
+    "op": "*",
+    "lang": "en",
+    "q": "662 × 14",
+    "answer": "9268"
+   }
+  },
+  {
+   "q": {
+    "op": "*",
+    "lang": "en",
+    "q": "0 × 5",
+    "answer": "0"
+   }
+  },
+  {
+   "q": {
+    "op": "*",
+    "lang": "en",
+    "q": "52 × 8",
+    "answer": "416"
+   }
+  },
+  {
+   "q": {
+    "op": "word",
+    "lang": "en",
+    "q": "Ben has 35 stones. Max gives Ben 5 more. How many stones does Ben have now?",
+    "answer": "40"
+   }
+  },
+  {
+   "q": {
+    "op": "word",
+    "lang": "en",
+    "q": "Sam has 17 marbles. Mia gives Sam 2 more. How many marbles does Sam have now?",
+    "answer": "19"
+   }
+  },
+  {
+   "q": {
+    "op": "*",
+    "lang": "tr",
+    "q": "9 × 11",
+    "answer": "99"
+   }
+  },
+  {
+   "q": {
+    "op": "word",
+    "lang": "en",
+    "q": "Emma has 31 cards. Sam gives Emma 36 more. How many cards does Emma have now?",
+    "answer": "67"
+   }
+  },
+  {
+   "q": {
+    "op": "word",
+    "lang": "tr",
+    "q": "Can'ın 13 kalemi var. Zeynep ona 18 kalem daha verdi. Can'ın kaç kalemi oldu?",
+    "answer": "31"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "71 ÷ 3",
+    "answer": "23 remainder 2"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "1505 - 22",
+    "answer": "1483"
+   }
+  },
+  {
+   "q": {
+    "op": "*",
+    "lang": "tr",
+    "q": "5 × 75",
+    "answer": "375"
+   }
+  },
+  {
+   "q": {
+    "op": "*",
+    "lang": "tr",
+    "q": "5 × 8",
+    "answer": "40"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "549 ÷ 78",
+    "answer": "7 remainder 3"
+   }
+  },
+  {
+   "q": {
+    "op": "*",
+    "lang": "en",
+    "q": "94 × 66",
+    "answer": "6204"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "46556 - 8",
+    "answer": "46548"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "5710 ÷ 81",
+    "answer": "70 remainder 40"
+   }
+  },
+  {
+   "q": {
+    "op": "word",
+    "lang": "tr",
+    "q": "Elif'in 30 elması var. Deniz ona 13 elma daha verdi. Elif'in kaç elması oldu?",
+    "answer": "43"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "835 - 68",
+    "answer": "767"
+   }
+  },
+  {
+   "q": {
+    "op": "word",
+    "lang": "en",
+    "q": "Tom has 7 marbles. Lily gives Tom 11 more. How many marbles does Tom have now?",
+    "answer": "18"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "476 - 27",
+    "answer": "449"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "7236 - 0",
+    "answer": "7236"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "393 - 158",
+    "answer": "235"
+   }
+  },
+  {
+   "q": {
+    "op": "word",
+    "lang": "en",
+    "q": "Ben has 18 candies. Max gives Ben 29 more. How many candies does Ben have now?",
+    "answer": "47"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "295 ÷ 92",
+    "answer": "3 remainder 19"
+   }
+  },
+  {
+   "q": {
+    "op": "word",
+    "lang": "tr",
+    "q": "Elif'in 42 kalemi var. Zeynep ona 16 kalem daha verdi. Elif'in kaç kalemi oldu?",
+    "answer": "58"
+   }
+  },
+  {
+   "q": {
+    "op": "*",
+    "lang": "en",
+    "q": "653 × 4",
+    "answer": "2612"
+   }
+  },
+  {
+   "q": {
+    "op": "word",
+    "lang": "en",
+    "q": "Emma has 53 marbles. Tom gives Emma 11 more. How many marbles does Emma have now?",
+    "answer": "64"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "9097 ÷ 73",
+    "answer": "124 kalan 45"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "717 - 58",
+    "answer": "659"
+   }
+  },
+  {
+   "q": {
+    "op": "word",
+    "lang": "tr",
+    "q": "Can'ın 18 balonu var. Mehmet ona 14 balon daha verdi. Can'ın kaç balonu oldu?",
+    "answer": "32"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "50689 - 82",
+    "answer": "50607"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "779 - 8",
+    "answer": "771"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "999 - 66",
+    "answer": "933"
+   }
+  },
+  {
+   "q": {
+    "op": "*",
+    "lang": "tr",
+    "q": "222 × 3",
+    "answer": "666"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "507 - 37",
+    "answer": "470"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "23636 - 6",
+    "answer": "23630"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "6051 - 206",
+    "answer": "5845"
+   }
+  },
+  {
+   "q": {
+    "op": "word",
+    "lang": "en",
+    "q": "Emma has 8 pencils. Mia gives Emma 3 more. How many pencils does Emma have now?",
+    "answer": "11"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "54307 - 36204",
+    "answer": "18103"
+   }
+  },
+  {
+   "q": {
+    "op": "word",
+    "lang": "en",
+    "q": "Lily has 53 candies. Max gives Lily 23 more. How many candies does Lily have now?",
+    "answer": "76"
+   }
+  },
+  {
+   "q": {
+    "op": "*",
+    "lang": "en",
+    "q": "6 × 9",
+    "answer": "54"
+   }
+  },
+  {
+   "q": {
+    "op": "word",
+    "lang": "tr",
+    "q": "Ayşe'nin 25 şekeri var. Deniz ona 36 şeker daha verdi. Ayşe'nin kaç şekeri oldu?",
+    "answer": "61"
+   }
+  },
+  {
+   "q": {
+    "op": "*",
+    "lang": "en",
+    "q": "130 × 6",
+    "answer": "780"
+   }
+  },
+  {
+   "q": {
+    "op": "*",
+    "lang": "tr",
+    "q": "697 × 2",
+    "answer": "1394"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "290 ÷ 56",
+    "answer": "5 remainder 10"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "62136 - 99",
+    "answer": "62037"
+   }
+  },
+  {
+   "q": {
+    "op": "*",
+    "lang": "tr",
+    "q": "85 × 92",
+    "answer": "7820"
+   }
+  },
+  {
+   "q": {
+    "op": "word",
+    "lang": "tr",
+    "q": "Zeynep'in 4 kartı var. Ali ona 33 kart daha verdi. Zeynep'in kaç kartı oldu?",
+    "answer": "37"
+   }
+  },
+  {
+   "q": {
+    "op": "word",
+    "lang": "tr",
+    "q": "Mehmet'in 44 kartı var. Deniz ona 31 kart daha verdi. Mehmet'in kaç kartı oldu?",
+    "answer": "75"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "878 - 5",
+    "answer": "873"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "1203 ÷ 15",
+    "answer": "80 kalan 3"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "727 - 6",
+    "answer": "721"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "32631 - 1",
+    "answer": "32630"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "732 ÷ 6",
+    "answer": "122 kalan 0"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "4765 - 2",
+    "answer": "4763"
+   }
+  },
+  {
+   "q": {
+    "op": "word",
+    "lang": "en",
+    "q": "Mia has 30 cards. Tom gives Mia 29 more. How many cards does Mia have now?",
+    "answer": "59"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "63 ÷ 19",
+    "answer": "3 remainder 6"
+   }
+  },
+  {
+   "q": {
+    "op": "word",
+    "lang": "en",
+    "q": "Lily has 36 apples. Anna gives Lily 31 more. How many apples does Lily have now?",
+    "answer": "67"
+   }
+  },
+  {
+   "q": {
+    "op": "word",
+    "lang": "tr",
+    "q": "Mehmet'in 27 kartı var. Deniz ona 2 kart daha verdi. Mehmet'in kaç kartı oldu?",
+    "answer": "29"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "77750 - 970",
+    "answer": "76780"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "9856 - 407",
+    "answer": "9449"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "3243 - 88",
+    "answer": "3155"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "58 - 4",
+    "answer": "54"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "2173 ÷ 9",
+    "answer": "241 remainder 4"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "81995 - 29",
+    "answer": "81966"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "31 - 6",
+    "answer": "25"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "60604 - 5",
+    "answer": "60599"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "56 ÷ 6",
+    "answer": "9 remainder 2"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "3173 ÷ 97",
+    "answer": "32 kalan 69"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "517 - 8",
+    "answer": "509"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "11 ÷ 7",
+    "answer": "1 kalan 4"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "4975 ÷ 7",
+    "answer": "710 remainder 5"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "806 ÷ 2",
+    "answer": "403 kalan 0"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "871 - 348",
+    "answer": "523"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "63980 - 79",
+    "answer": "63901"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "84428 - 68",
+    "answer": "84360"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "88 ÷ 94",
+    "answer": "0 remainder 88"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "2585 - 4",
+    "answer": "2581"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "42 ÷ 56",
+    "answer": "0 remainder 42"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "9125 - 845",
+    "answer": "8280"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "572 - 3",
+    "answer": "569"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "21156 - 6545",
+    "answer": "14611"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "6292 - 444",
+    "answer": "5848"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "5261 ÷ 29",
+    "answer": "181 remainder 12"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "9779 ÷ 88",
+    "answer": "111 remainder 11"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "70 ÷ 95",
+    "answer": "0 remainder 70"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "57 - 1",
+    "answer": "56"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "7281 - 55",
+    "answer": "7226"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "278 ÷ 57",
+    "answer": "4 kalan 50"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "28 ÷ 86",
+    "answer": "0 remainder 28"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "11468 - 7959",
+    "answer": "3509"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "12 - 3",
+    "answer": "9"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "99484 - 97",
+    "answer": "99387"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "5502 ÷ 6",
+    "answer": "917 kalan 0"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "2563 - 726",
+    "answer": "1837"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "1016 - 802",
+    "answer": "214"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "6279 - 313",
+    "answer": "5966"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "2396 ÷ 2",
+    "answer": "1198 remainder 0"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "73 ÷ 13",
+    "answer": "5 remainder 8"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "8430 - 5",
+    "answer": "8425"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "95011 - 82087",
+    "answer": "12924"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "403 - 34",
+    "answer": "369"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "88 ÷ 83",
+    "answer": "1 remainder 5"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "62 - 9",
+    "answer": "53"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "37424 - 20",
+    "answer": "37404"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "901 - 43",
+    "answer": "858"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "772 - 23",
+    "answer": "749"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "7186 ÷ 19",
+    "answer": "378 kalan 4"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "42 ÷ 7",
+    "answer": "6 kalan 0"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "4563 - 712",
+    "answer": "3851"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "98 ÷ 72",
+    "answer": "1 remainder 26"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "61623 - 9",
+    "answer": "61614"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "41736 - 233",
+    "answer": "41503"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "642 - 2",
+    "answer": "640"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "5174 ÷ 2",
+    "answer": "2587 remainder 0"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "83 ÷ 9",
+    "answer": "9 kalan 2"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "87 ÷ 61",
+    "answer": "1 remainder 26"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "61 ÷ 46",
+    "answer": "1 remainder 15"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "5 - 3",
+    "answer": "2"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "25817 - 875",
+    "answer": "24942"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "397 ÷ 4",
+    "answer": "99 remainder 1"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "770 ÷ 13",
+    "answer": "59 remainder 3"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "22 ÷ 73",
+    "answer": "0 kalan 22"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "265 ÷ 61",
+    "answer": "4 kalan 21"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "32763 - 4127",
+    "answer": "28636"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "6617 - 410",
+    "answer": "6207"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "7055 - 896",
+    "answer": "6159"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "47703 - 68",
+    "answer": "47635"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "609 - 98",
+    "answer": "511"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "690 - 4",
+    "answer": "686"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "304 - 48",
+    "answer": "256"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "3519 - 4",
+    "answer": "3515"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "52518 - 7",
+    "answer": "52511"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "34 - 13",
+    "answer": "21"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "27 ÷ 91",
+    "answer": "0 kalan 27"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "75 - 3",
+    "answer": "72"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "71 - 6",
+    "answer": "65"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "5311 ÷ 9",
+    "answer": "590 kalan 1"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "96619 - 3",
+    "answer": "96616"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "5806 ÷ 69",
+    "answer": "84 remainder 10"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "5699 ÷ 28",
+    "answer": "203 kalan 15"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "89 ÷ 7",
+    "answer": "12 kalan 5"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "47 ÷ 79",
+    "answer": "0 remainder 47"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "580 ÷ 7",
+    "answer": "82 kalan 6"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "29240 - 6",
+    "answer": "29234"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "30 ÷ 22",
+    "answer": "1 remainder 8"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "4273 - 2",
+    "answer": "4271"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "855 - 8",
+    "answer": "847"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "1787 ÷ 9",
+    "answer": "198 kalan 5"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "9017 - 579",
+    "answer": "8438"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "682 ÷ 68",
+    "answer": "10 remainder 2"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "1974 ÷ 54",
+    "answer": "36 kalan 30"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "1276 ÷ 7",
+    "answer": "182 kalan 2"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "4073 ÷ 47",
+    "answer": "86 remainder 31"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "9078 ÷ 2",
+    "answer": "4539 remainder 0"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "33115 - 1119",
+    "answer": "31996"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "666 ÷ 19",
+    "answer": "35 remainder 1"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "9749 - 207",
+    "answer": "9542"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "11120 - 387",
+    "answer": "10733"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "7581 ÷ 6",
+    "answer": "1263 kalan 3"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "64780 - 2929",
+    "answer": "61851"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "41488 - 4352",
+    "answer": "37136"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "2507 ÷ 2",
+    "answer": "1253 kalan 1"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "28284 - 553",
+    "answer": "27731"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "46089 - 4831",
+    "answer": "41258"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "588 - 2",
+    "answer": "586"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "1110 ÷ 48",
+    "answer": "23 remainder 6"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "304 ÷ 3",
+    "answer": "101 kalan 1"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "20 ÷ 95",
+    "answer": "0 kalan 20"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "7241 ÷ 4",
+    "answer": "1810 remainder 1"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "97 ÷ 4",
+    "answer": "24 kalan 1"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "35491 - 0",
+    "answer": "35491"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "9047 ÷ 66",
+    "answer": "137 kalan 5"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "7260 ÷ 5",
+    "answer": "1452 kalan 0"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "339 ÷ 43",
+    "answer": "7 kalan 38"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "80944 - 74",
+    "answer": "80870"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "59717 - 101",
+    "answer": "59616"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "7378 - 71",
+    "answer": "7307"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "546 ÷ 35",
+    "answer": "15 kalan 21"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "91 ÷ 2",
+    "answer": "45 kalan 1"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "68388 - 662",
+    "answer": "67726"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "6539 - 76",
+    "answer": "6463"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "8488 ÷ 6",
+    "answer": "1414 remainder 4"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "144 - 79",
+    "answer": "65"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "40 ÷ 9",
+    "answer": "4 kalan 4"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "585 ÷ 99",
+    "answer": "5 remainder 90"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "349 - 117",
+    "answer": "232"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "47496 - 5265",
+    "answer": "42231"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "707 - 85",
+    "answer": "622"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "575 ÷ 9",
+    "answer": "63 kalan 8"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "869 ÷ 47",
+    "answer": "18 remainder 23"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "66449 - 38",
+    "answer": "66411"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "628 ÷ 37",
+    "answer": "16 remainder 36"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "13 ÷ 34",
+    "answer": "0 remainder 13"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "622 ÷ 9",
+    "answer": "69 kalan 1"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "77 - 23",
+    "answer": "54"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "8567 ÷ 35",
+    "answer": "244 remainder 27"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "16 ÷ 51",
+    "answer": "0 kalan 16"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "58879 - 9333",
+    "answer": "49546"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "1700 ÷ 9",
+    "answer": "188 remainder 8"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "77574 - 2877",
+    "answer": "74697"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "23 ÷ 2",
+    "answer": "11 remainder 1"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "119 - 108",
+    "answer": "11"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "3101 - 2",
+    "answer": "3099"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "375 ÷ 9",
+    "answer": "41 kalan 6"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "45571 - 2",
+    "answer": "45569"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "31 ÷ 80",
+    "answer": "0 remainder 31"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "947 - 4",
+    "answer": "943"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "4495 ÷ 99",
+    "answer": "45 remainder 40"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "4177 - 1",
+    "answer": "4176"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "8965 - 53",
+    "answer": "8912"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "1011 ÷ 9",
+    "answer": "112 kalan 3"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "60543 - 4709",
+    "answer": "55834"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "783 ÷ 60",
+    "answer": "13 remainder 3"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "7 - 4",
+    "answer": "3"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "50 - 36",
+    "answer": "14"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "19 ÷ 52",
+    "answer": "0 kalan 19"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "613 ÷ 52",
+    "answer": "11 kalan 41"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "70 ÷ 2",
+    "answer": "35 remainder 0"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "17986 - 68",
+    "answer": "17918"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "22119 - 60",
+    "answer": "22059"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "725 ÷ 2",
+    "answer": "362 kalan 1"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "31 - 5",
+    "answer": "26"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "341 ÷ 2",
+    "answer": "170 kalan 1"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "559 - 29",
+    "answer": "530"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "25021 - 480",
+    "answer": "24541"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "67538 - 110",
+    "answer": "67428"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "9021 ÷ 25",
+    "answer": "360 kalan 21"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "46 - 36",
+    "answer": "10"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "12395 - 521",
+    "answer": "11874"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "1430 ÷ 2",
+    "answer": "715 kalan 0"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "36827 - 338",
+    "answer": "36489"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "59 ÷ 6",
+    "answer": "9 remainder 5"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "3713 ÷ 92",
+    "answer": "40 remainder 33"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "40 - 10",
+    "answer": "30"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "733 ÷ 8",
+    "answer": "91 remainder 5"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "9369 - 7900",
+    "answer": "1469"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "7245 ÷ 7",
+    "answer": "1035 remainder 0"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "99 ÷ 2",
+    "answer": "49 remainder 1"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "5985 - 36",
+    "answer": "5949"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "817 ÷ 23",
+    "answer": "35 kalan 12"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "20 - 5",
+    "answer": "15"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "832 ÷ 99",
+    "answer": "8 kalan 40"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "9130 - 121",
+    "answer": "9009"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "1416 ÷ 5",
+    "answer": "283 remainder 1"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "4488 - 2015",
+    "answer": "2473"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "737 ÷ 95",
+    "answer": "7 remainder 72"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "17 - 6",
+    "answer": "11"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "66 ÷ 7",
+    "answer": "9 remainder 3"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "4690 - 2554",
+    "answer": "2136"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "3974 ÷ 79",
+    "answer": "50 kalan 24"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "516 ÷ 43",
+    "answer": "12 remainder 0"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "32081 - 717",
+    "answer": "31364"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "73 - 0",
+    "answer": "73"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "61 ÷ 4",
+    "answer": "15 remainder 1"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "94 ÷ 2",
+    "answer": "47 remainder 0"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "8088 ÷ 3",
+    "answer": "2696 kalan 0"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "99 ÷ 7",
+    "answer": "14 kalan 1"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "621 ÷ 64",
+    "answer": "9 remainder 45"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "3441 - 93",
+    "answer": "3348"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "70542 - 593",
+    "answer": "69949"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "13810 - 14",
+    "answer": "13796"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "74532 - 8303",
+    "answer": "66229"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "50 - 0",
+    "answer": "50"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "27 - 7",
+    "answer": "20"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "20297 - 1",
+    "answer": "20296"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "99 ÷ 77",
+    "answer": "1 remainder 22"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "204 ÷ 6",
+    "answer": "34 kalan 0"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "981 - 828",
+    "answer": "153"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "46 ÷ 6",
+    "answer": "7 remainder 4"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "19519 - 7884",
+    "answer": "11635"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "88 ÷ 37",
+    "answer": "2 remainder 14"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "54 ÷ 4",
+    "answer": "13 remainder 2"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "63348 - 30",
+    "answer": "63318"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "567 ÷ 5",
+    "answer": "113 remainder 2"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "67 ÷ 6",
+    "answer": "11 kalan 1"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "1350 - 191",
+    "answer": "1159"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "4391 ÷ 2",
+    "answer": "2195 kalan 1"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "65 - 14",
+    "answer": "51"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "84205 - 9",
+    "answer": "84196"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "938 - 26",
+    "answer": "912"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "29 - 27",
+    "answer": "2"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "33 - 1",
+    "answer": "32"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "61 - 4",
+    "answer": "57"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "590 ÷ 87",
+    "answer": "6 kalan 68"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "70 - 11",
+    "answer": "59"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "60 - 20",
+    "answer": "40"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "886 ÷ 69",
+    "answer": "12 remainder 58"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "5070 ÷ 7",
+    "answer": "724 kalan 2"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "465 - 89",
+    "answer": "376"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "70587 - 2",
+    "answer": "70585"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "7269 - 45",
+    "answer": "7224"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "316 ÷ 6",
+    "answer": "52 kalan 4"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "3163 ÷ 34",
+    "answer": "93 remainder 1"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "32 - 0",
+    "answer": "32"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "6944 - 31",
+    "answer": "6913"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "3824 - 1",
+    "answer": "3823"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "289 ÷ 29",
+    "answer": "9 remainder 28"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "68 ÷ 7",
+    "answer": "9 kalan 5"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "1248 - 7",
+    "answer": "1241"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "24 ÷ 2",
+    "answer": "12 kalan 0"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "886 ÷ 93",
+    "answer": "9 remainder 49"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "797 - 7",
+    "answer": "790"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "63 ÷ 2",
+    "answer": "31 remainder 1"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "625 - 60",
+    "answer": "565"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "977 - 511",
+    "answer": "466"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "en",
+    "q": "2428 - 9",
+    "answer": "2419"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "9 - 8",
+    "answer": "1"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "26 ÷ 72",
+    "answer": "0 kalan 26"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "7494 ÷ 2",
+    "answer": "3747 remainder 0"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "7876 - 0",
+    "answer": "7876"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "5566 - 18",
+    "answer": "5548"
+   }
+  },
+  {
+   "q": {
+    "op": "-",
+    "lang": "tr",
+    "q": "50 - 35",
+    "answer": "15"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "8085 ÷ 9",
+    "answer": "898 remainder 3"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "47 ÷ 64",
+    "answer": "0 remainder 47"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "84 ÷ 91",
+    "answer": "0 kalan 84"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "59 ÷ 3",
+    "answer": "19 remainder 2"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "9239 ÷ 7",
+    "answer": "1319 remainder 6"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "4941 ÷ 2",
+    "answer": "2470 kalan 1"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "6240 ÷ 59",
+    "answer": "105 kalan 45"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "77 ÷ 8",
+    "answer": "9 remainder 5"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "12 ÷ 31",
+    "answer": "0 remainder 12"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "727 ÷ 5",
+    "answer": "145 kalan 2"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "6115 ÷ 9",
+    "answer": "679 remainder 4"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "5199 ÷ 5",
+    "answer": "1039 kalan 4"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "5711 ÷ 57",
+    "answer": "100 kalan 11"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "4180 ÷ 5",
+    "answer": "836 remainder 0"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "9077 ÷ 93",
+    "answer": "97 kalan 56"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "6744 ÷ 6",
+    "answer": "1124 remainder 0"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "8037 ÷ 7",
+    "answer": "1148 remainder 1"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "19 ÷ 7",
+    "answer": "2 remainder 5"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "5976 ÷ 17",
+    "answer": "351 kalan 9"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "2568 ÷ 3",
+    "answer": "856 kalan 0"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "14 ÷ 58",
+    "answer": "0 remainder 14"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "4250 ÷ 28",
+    "answer": "151 remainder 22"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "843 ÷ 2",
+    "answer": "421 kalan 1"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "18 ÷ 57",
+    "answer": "0 remainder 18"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "37 ÷ 2",
+    "answer": "18 kalan 1"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "4933 ÷ 94",
+    "answer": "52 kalan 45"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "91 ÷ 53",
+    "answer": "1 remainder 38"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "66 ÷ 87",
+    "answer": "0 kalan 66"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "30 ÷ 3",
+    "answer": "10 kalan 0"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "73 ÷ 47",
+    "answer": "1 remainder 26"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "27 ÷ 62",
+    "answer": "0 remainder 27"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "845 ÷ 5",
+    "answer": "169 kalan 0"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "5967 ÷ 78",
+    "answer": "76 remainder 39"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "3249 ÷ 9",
+    "answer": "361 kalan 0"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "4658 ÷ 7",
+    "answer": "665 remainder 3"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "6975 ÷ 7",
+    "answer": "996 kalan 3"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "234 ÷ 66",
+    "answer": "3 kalan 36"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "55 ÷ 24",
+    "answer": "2 remainder 7"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "56 ÷ 2",
+    "answer": "28 kalan 0"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "971 ÷ 88",
+    "answer": "11 remainder 3"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "685 ÷ 7",
+    "answer": "97 kalan 6"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "4614 ÷ 72",
+    "answer": "64 kalan 6"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "tr",
+    "q": "267 ÷ 5",
+    "answer": "53 kalan 2"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "38 ÷ 55",
+    "answer": "0 remainder 38"
+   }
+  },
+  {
+   "q": {
+    "op": "/",
+    "lang": "en",
+    "q": "498 ÷ 9",
+    "answer": "55 remainder 3"
+   }
+  }
+ ]
+}

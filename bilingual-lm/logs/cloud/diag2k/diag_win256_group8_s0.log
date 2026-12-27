@@ -1,0 +1,22 @@
+/usr/local/lib/python3.13/dist-packages/torch/_dynamo/utils.py:3895: UserWarning: Mismatch dtype between input and weight: input dtype = c10::BFloat16, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at /pytorch/aten/src/ATen/native/layer_norm.cpp:344.)
+  return node.target(*args, **kwargs)  # type: ignore[operator]
+corpus /content/c3/tok32000: 1,621,483,304 tokens, vocab 32000   E 448, H 448, 9 blocks x 4 heads, win 256, slots 4: 39,732,864 parameters
+ruler10: /content/c2/ruler10.npz
+  adamw embed: 14,336,000 params, wd 0.0, betas (0.9, 0.999)
+  adamw matrix: 24,514,560 params, wd 0.1, betas (0.9, 0.999)
+  adamw adapter: 802,816 params, wd 0.0, betas (0.9, 0.999)
+  adamw scalar: 79,488 params, wd 0.0, betas (0.9, 0.999)
+step      0  lr  0.00001  train/tok 10.3969  val/char 2.2299  val/tok 10.4044
+ruler10 2.5581  stories:2.2069 books:2.4479 code:2.7200 dialogue:2.5071 math:3.0589 news:2.1514 qa:2.6561 turkish:2.8118 web:2.4435 wiki:2.5777
+step    750  lr  0.00488  train/tok 7.3028  val/char 1.3319  val/tok 6.2142
+ruler10 1.7050  stories:1.3142 books:1.6285 code:1.7172 dialogue:1.3878 math:2.0586 news:1.5316 qa:1.7300 turkish:2.1205 web:1.7131 wiki:1.8489
+step   1500  lr  0.00327  train/tok 5.9187  val/char 1.0944  val/tok 5.1060
+ruler10 1.4989  stories:1.0972 books:1.4617 code:1.4927 dialogue:1.1557 math:1.8346 news:1.3860 qa:1.5495 turkish:1.8211 web:1.5420 wiki:1.6481
+step   2250  lr  0.00103  train/tok 5.3258  val/char 0.9937  val/tok 4.6363
+ruler10 1.3617  stories:0.9993 books:1.3743 code:1.2737 dialogue:1.0314 math:1.5921 news:1.3060 qa:1.4107 turkish:1.6637 web:1.4459 wiki:1.5197
+step   3000  lr  0.00000  train/tok 5.6316  val/char 0.9618  val/tok 4.4876
+ruler10 1.3143  stories:0.9695 books:1.3528 code:1.1882 dialogue:0.9897 math:1.5030 news:1.2801 qa:1.3665 turkish:1.6124 web:1.4118 wiki:1.4685
+3000 steps in 182.7s
+steady 50.20 ms/step (0.653M tok/s)
+peak GPU 9.22 GB
+saved diag_win256_group8_s0.pt

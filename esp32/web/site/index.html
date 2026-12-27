@@ -36,11 +36,36 @@
       <span class="sub">A small model fetches a few tiny experts per token from a server bank. On TinyStories, with about 0.4M numbers on the device, it needed about 10% fewer bits per byte than dense models of the same per-token size. On FineWeb-Edu, with 1.2M on the device and 4.19M experts, the dense side got no tuning, and the last run is paused.</span>
       <span class="links"><a href="/experts/">Read how it went</a><a href="https://github.com/eyupcanakman/ai-ml-lab/tree/main/expert-tokens">Code and logs</a><a href="https://huggingface.co/eyupcanakman/expert-tokens-4m">Weights</a></span>
     </li>
-    <li class="soon"><span class="when">October 2026</span><span class="title">A streamed model that fetches a large MoE's experts on demand</span><span class="sub">Write-up in progress.</span></li>
-    <li class="soon"><span class="when">August to October 2026</span><span class="title">A 40M-parameter English and Turkish language model, from the corpus up</span><span class="sub">Write-up in progress.</span></li>
-    <li class="soon"><span class="when">August 2026</span><span class="title">A character-level language model, one rung at a time</span><span class="sub">Write-up in progress.</span></li>
-    <li class="soon"><span class="when">June to August 2026</span><span class="title">CIFAR-10 classifiers, from a linear model in NumPy to a 2-minute ResNet</span><span class="sub">Write-up in progress.</span></li>
-    <li class="soon"><span class="when">April to June 2026</span><span class="title">Teaching a small chat model to write images as text</span><span class="sub">Write-up in progress.</span></li>
+    <li>
+      <span class="when">October 2026</span>
+      <a class="title" href="/streamed-experts/">A 35B model fetched in pieces scored 0.50 on an MMLU sample with 1.14 GB per document, and a dense 1.7B model scored 0.55 on all of MMLU with 0.89 GB, an unfinished experiment</a>
+      <span class="sub">I tried to run a large language model by fetching from a server only the parts each text uses. On download size a small whole model still beats it, and the work is paused.</span>
+      <span class="links"><a href="/streamed-experts/">Read how it went</a><a href="https://github.com/eyupcanakman/ai-ml-lab/tree/main/streamed-experts">Code and logs</a><a href="https://huggingface.co/eyupcanakman/streamed-experts-qwen35">Weights</a></span>
+    </li>
+    <li>
+      <span class="when">August to October 2026</span>
+      <a class="title" href="/bilingual-lm/">A 52M-weight English and Turkish model trained from scratch has lower loss on new Turkish Wikipedia than Qwen2.5-0.5B, and higher loss than GPT-2 on English</a>
+      <span class="sub">An English and Turkish language model trained from scratch, with 52.1 million learned numbers. Its last run read 7.8 billion word pieces once, then 1.6 billion more while the learning rate fell to zero. On new Wikipedia articles its loss is 0.613 per character in Turkish and 0.834 in English. Its facts and arithmetic are weak.</span>
+      <span class="links"><a href="/bilingual-lm/">Read how it went</a><a href="https://github.com/eyupcanakman/ai-ml-lab/tree/main/bilingual-lm">Code and logs</a><a href="https://huggingface.co/eyupcanakman/bilingual-lm-52m">Weights</a></span>
+    </li>
+    <li>
+      <span class="when">August 2026</span>
+      <a class="title" href="/char-ladder/">A character model built one rung at a time, from a count table at 2.29 nats per character to an 8-block attention model at 0.57</a>
+      <span class="sub">A count table, a learned table, a hidden layer, an average of the past and stacked attention blocks, each built and measured on TinyStories text before the next one.</span>
+      <span class="links"><a href="/char-ladder/">Read how it went</a><a href="https://github.com/eyupcanakman/ai-ml-lab/tree/main/char-ladder">Code and logs</a><a href="https://huggingface.co/eyupcanakman/char-ladder-tinystories">Weights</a></span>
+    </li>
+    <li>
+      <span class="when">June to August 2026</span>
+      <a class="title" href="/cifar/">CIFAR-10 from a 40% linear model in NumPy to a 93.1% ResNet trained in about 110 seconds on a laptop GPU</a>
+      <span class="sub">How I went from a hand-written linear classifier to ResNets on CIFAR-10, then chased 90.2% in about 42 seconds of training epochs and 93.1% in about 110. Neither figure has a validation set behind it.</span>
+      <span class="links"><a href="/cifar/">Read how it went</a><a href="https://github.com/eyupcanakman/ai-ml-lab/tree/main/cifar">Code and logs</a><a href="https://huggingface.co/eyupcanakman/cifar-resnets">Weights</a></span>
+    </li>
+    <li>
+      <span class="when">April to June 2026</span>
+      <a class="title" href="/images-as-text/">A small chat model's loss on pictures written as text fell from 1.56 to 0.88, and its pictures stayed patches of color</a>
+      <span class="sub">My paused attempt at getting pictures out of Qwen 0.5B. A small trained add-on got its loss on unseen pictures on hex picture text well under a simple counting table, but I still can't tell which class any picture is meant to be.</span>
+      <span class="links"><a href="/images-as-text/">Read how it went</a><a href="https://github.com/eyupcanakman/ai-ml-lab/tree/main/images-as-text">Code and logs</a></span>
+    </li>
   </ul>
 </main>
 

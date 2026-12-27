@@ -1,0 +1,391 @@
+[   0.0 min] lm_eval None -> installing 0.4.13
+[   0.1 min] fla-core None -> installing 0.5.2
+[   0.1 min] flash-linear-attention None -> installing 0.5.2
+[   3.8 min] snapshot /root/.cache/huggingface/hub/models--Qwen--Qwen3.5-35B-A3B-Base/snapshots/0f0813072d2358973511097385626f21fcb6d422 (214 s)
+[   3.9 min] loaded Qwen3_5MoeForCausalLM in 9 s, experts implementation grouped_mm
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[   5.9 min] split into 16 pieces per expert; new experts copy the most used: layer 0 [55, 31, 152, 226, 120, 2, 110, 13]
+[   6.1 min] pieces: 4224 per layer (new 128), width 32, 104448 bytes at 4 bits; trainable 2.553B
+[   6.1 min] init: 490 tensors from /content/init/qwen_pieces_s0.pt
+[   6.2 min] memory after setup: 66.7 GiB on the GPU, optimizer states on the CPU (9.5 GiB)
+`pretrained` model kwarg is not of type `str`. Many other model arguments may be ignored. Please do not launch via accelerate or use `parallelize=True` if passing an existing model this way.
+Passed an already-initialized model through `pretrained`, assuming single-process call to evaluate() or custom distributed integration
+Combined length of context (3119) and continuation (1) exceeds model's maximum length (2048). Truncating 1073 tokens from the left.
+Combined length of context (3090) and continuation (1) exceeds model's maximum length (2048). Truncating 1044 tokens from the left.
+Combined length of context (3076) and continuation (1) exceeds model's maximum length (2048). Truncating 1030 tokens from the left.
+Combined length of context (3045) and continuation (1) exceeds model's maximum length (2048). Truncating 999 tokens from the left.
+Combined length of context (3036) and continuation (1) exceeds model's maximum length (2048). Truncating 990 tokens from the left.
+Combined length of context (3032) and continuation (1) exceeds model's maximum length (2048). Truncating 986 tokens from the left.
+Combined length of context (3031) and continuation (1) exceeds model's maximum length (2048). Truncating 985 tokens from the left.
+Combined length of context (3028) and continuation (1) exceeds model's maximum length (2048). Truncating 982 tokens from the left.
+Combined length of context (3022) and continuation (1) exceeds model's maximum length (2048). Truncating 976 tokens from the left.
+Combined length of context (2999) and continuation (1) exceeds model's maximum length (2048). Truncating 953 tokens from the left.
+Combined length of context (2995) and continuation (1) exceeds model's maximum length (2048). Truncating 949 tokens from the left.
+Combined length of context (2991) and continuation (1) exceeds model's maximum length (2048). Truncating 945 tokens from the left.
+Combined length of context (2978) and continuation (1) exceeds model's maximum length (2048). Truncating 932 tokens from the left.
+Combined length of context (2976) and continuation (1) exceeds model's maximum length (2048). Truncating 930 tokens from the left.
+Combined length of context (2974) and continuation (1) exceeds model's maximum length (2048). Truncating 928 tokens from the left.
+Combined length of context (2970) and continuation (1) exceeds model's maximum length (2048). Truncating 924 tokens from the left.
+Combined length of context (2965) and continuation (1) exceeds model's maximum length (2048). Truncating 919 tokens from the left.
+Combined length of context (2959) and continuation (1) exceeds model's maximum length (2048). Truncating 913 tokens from the left.
+Combined length of context (2956) and continuation (1) exceeds model's maximum length (2048). Truncating 910 tokens from the left.
+Combined length of context (2954) and continuation (1) exceeds model's maximum length (2048). Truncating 908 tokens from the left.
+Combined length of context (2940) and continuation (1) exceeds model's maximum length (2048). Truncating 894 tokens from the left.
+Combined length of context (2935) and continuation (1) exceeds model's maximum length (2048). Truncating 889 tokens from the left.
+Combined length of context (2930) and continuation (1) exceeds model's maximum length (2048). Truncating 884 tokens from the left.
+Combined length of context (2918) and continuation (1) exceeds model's maximum length (2048). Truncating 872 tokens from the left.
+Combined length of context (2907) and continuation (1) exceeds model's maximum length (2048). Truncating 861 tokens from the left.
+Combined length of context (2901) and continuation (1) exceeds model's maximum length (2048). Truncating 855 tokens from the left.
+Combined length of context (2892) and continuation (1) exceeds model's maximum length (2048). Truncating 846 tokens from the left.
+Combined length of context (2891) and continuation (1) exceeds model's maximum length (2048). Truncating 845 tokens from the left.
+Combined length of context (2884) and continuation (1) exceeds model's maximum length (2048). Truncating 838 tokens from the left.
+Combined length of context (2878) and continuation (1) exceeds model's maximum length (2048). Truncating 832 tokens from the left.
+Combined length of context (2874) and continuation (1) exceeds model's maximum length (2048). Truncating 828 tokens from the left.
+Combined length of context (2870) and continuation (1) exceeds model's maximum length (2048). Truncating 824 tokens from the left.
+Combined length of context (2859) and continuation (1) exceeds model's maximum length (2048). Truncating 813 tokens from the left.
+Combined length of context (2854) and continuation (1) exceeds model's maximum length (2048). Truncating 808 tokens from the left.
+Combined length of context (2849) and continuation (1) exceeds model's maximum length (2048). Truncating 803 tokens from the left.
+Combined length of context (2847) and continuation (1) exceeds model's maximum length (2048). Truncating 801 tokens from the left.
+Combined length of context (2846) and continuation (1) exceeds model's maximum length (2048). Truncating 800 tokens from the left.
+Combined length of context (2839) and continuation (1) exceeds model's maximum length (2048). Truncating 793 tokens from the left.
+Combined length of context (2837) and continuation (1) exceeds model's maximum length (2048). Truncating 791 tokens from the left.
+Combined length of context (2826) and continuation (1) exceeds model's maximum length (2048). Truncating 780 tokens from the left.
+Combined length of context (2826) and continuation (1) exceeds model's maximum length (2048). Truncating 780 tokens from the left.
+Combined length of context (2824) and continuation (1) exceeds model's maximum length (2048). Truncating 778 tokens from the left.
+Combined length of context (2823) and continuation (1) exceeds model's maximum length (2048). Truncating 777 tokens from the left.
+Combined length of context (2820) and continuation (1) exceeds model's maximum length (2048). Truncating 774 tokens from the left.
+Combined length of context (2812) and continuation (1) exceeds model's maximum length (2048). Truncating 766 tokens from the left.
+Combined length of context (2809) and continuation (1) exceeds model's maximum length (2048). Truncating 763 tokens from the left.
+Combined length of context (2806) and continuation (1) exceeds model's maximum length (2048). Truncating 760 tokens from the left.
+Combined length of context (2801) and continuation (1) exceeds model's maximum length (2048). Truncating 755 tokens from the left.
+Combined length of context (2791) and continuation (1) exceeds model's maximum length (2048). Truncating 745 tokens from the left.
+Combined length of context (2790) and continuation (1) exceeds model's maximum length (2048). Truncating 744 tokens from the left.
+Combined length of context (2785) and continuation (1) exceeds model's maximum length (2048). Truncating 739 tokens from the left.
+Combined length of context (2782) and continuation (1) exceeds model's maximum length (2048). Truncating 736 tokens from the left.
+Combined length of context (2777) and continuation (1) exceeds model's maximum length (2048). Truncating 731 tokens from the left.
+Combined length of context (2772) and continuation (1) exceeds model's maximum length (2048). Truncating 726 tokens from the left.
+Combined length of context (2766) and continuation (1) exceeds model's maximum length (2048). Truncating 720 tokens from the left.
+Combined length of context (2761) and continuation (1) exceeds model's maximum length (2048). Truncating 715 tokens from the left.
+Combined length of context (2760) and continuation (1) exceeds model's maximum length (2048). Truncating 714 tokens from the left.
+Combined length of context (2754) and continuation (1) exceeds model's maximum length (2048). Truncating 708 tokens from the left.
+Combined length of context (2747) and continuation (1) exceeds model's maximum length (2048). Truncating 701 tokens from the left.
+Combined length of context (2746) and continuation (1) exceeds model's maximum length (2048). Truncating 700 tokens from the left.
+Combined length of context (2744) and continuation (1) exceeds model's maximum length (2048). Truncating 698 tokens from the left.
+Combined length of context (2741) and continuation (1) exceeds model's maximum length (2048). Truncating 695 tokens from the left.
+Combined length of context (2736) and continuation (1) exceeds model's maximum length (2048). Truncating 690 tokens from the left.
+Combined length of context (2732) and continuation (1) exceeds model's maximum length (2048). Truncating 686 tokens from the left.
+Combined length of context (2730) and continuation (1) exceeds model's maximum length (2048). Truncating 684 tokens from the left.
+Combined length of context (2725) and continuation (1) exceeds model's maximum length (2048). Truncating 679 tokens from the left.
+Combined length of context (2723) and continuation (1) exceeds model's maximum length (2048). Truncating 677 tokens from the left.
+Combined length of context (2720) and continuation (1) exceeds model's maximum length (2048). Truncating 674 tokens from the left.
+Combined length of context (2716) and continuation (1) exceeds model's maximum length (2048). Truncating 670 tokens from the left.
+Combined length of context (2715) and continuation (1) exceeds model's maximum length (2048). Truncating 669 tokens from the left.
+Combined length of context (2713) and continuation (1) exceeds model's maximum length (2048). Truncating 667 tokens from the left.
+Combined length of context (2711) and continuation (1) exceeds model's maximum length (2048). Truncating 665 tokens from the left.
+Combined length of context (2708) and continuation (1) exceeds model's maximum length (2048). Truncating 662 tokens from the left.
+Combined length of context (2697) and continuation (1) exceeds model's maximum length (2048). Truncating 651 tokens from the left.
+Combined length of context (2696) and continuation (1) exceeds model's maximum length (2048). Truncating 650 tokens from the left.
+Combined length of context (2693) and continuation (1) exceeds model's maximum length (2048). Truncating 647 tokens from the left.
+Combined length of context (2690) and continuation (1) exceeds model's maximum length (2048). Truncating 644 tokens from the left.
+Combined length of context (2679) and continuation (1) exceeds model's maximum length (2048). Truncating 633 tokens from the left.
+Combined length of context (2670) and continuation (1) exceeds model's maximum length (2048). Truncating 624 tokens from the left.
+Combined length of context (2647) and continuation (1) exceeds model's maximum length (2048). Truncating 601 tokens from the left.
+Combined length of context (2641) and continuation (1) exceeds model's maximum length (2048). Truncating 595 tokens from the left.
+Combined length of context (2626) and continuation (1) exceeds model's maximum length (2048). Truncating 580 tokens from the left.
+Combined length of context (2457) and continuation (1) exceeds model's maximum length (2048). Truncating 411 tokens from the left.
+Combined length of context (2404) and continuation (1) exceeds model's maximum length (2048). Truncating 358 tokens from the left.
+Combined length of context (2402) and continuation (1) exceeds model's maximum length (2048). Truncating 356 tokens from the left.
+Combined length of context (2394) and continuation (1) exceeds model's maximum length (2048). Truncating 348 tokens from the left.
+Combined length of context (2377) and continuation (1) exceeds model's maximum length (2048). Truncating 331 tokens from the left.
+Combined length of context (2368) and continuation (1) exceeds model's maximum length (2048). Truncating 322 tokens from the left.
+Combined length of context (2364) and continuation (1) exceeds model's maximum length (2048). Truncating 318 tokens from the left.
+Combined length of context (2356) and continuation (1) exceeds model's maximum length (2048). Truncating 310 tokens from the left.
+Combined length of context (2355) and continuation (1) exceeds model's maximum length (2048). Truncating 309 tokens from the left.
+Combined length of context (2352) and continuation (1) exceeds model's maximum length (2048). Truncating 306 tokens from the left.
+Combined length of context (2344) and continuation (1) exceeds model's maximum length (2048). Truncating 298 tokens from the left.
+Combined length of context (2338) and continuation (1) exceeds model's maximum length (2048). Truncating 292 tokens from the left.
+Combined length of context (2332) and continuation (1) exceeds model's maximum length (2048). Truncating 286 tokens from the left.
+Combined length of context (2330) and continuation (1) exceeds model's maximum length (2048). Truncating 284 tokens from the left.
+Combined length of context (2325) and continuation (1) exceeds model's maximum length (2048). Truncating 279 tokens from the left.
+Combined length of context (2323) and continuation (1) exceeds model's maximum length (2048). Truncating 277 tokens from the left.
+Combined length of context (2321) and continuation (1) exceeds model's maximum length (2048). Truncating 275 tokens from the left.
+Combined length of context (2316) and continuation (1) exceeds model's maximum length (2048). Truncating 270 tokens from the left.
+Combined length of context (2310) and continuation (1) exceeds model's maximum length (2048). Truncating 264 tokens from the left.
+Combined length of context (2303) and continuation (1) exceeds model's maximum length (2048). Truncating 257 tokens from the left.
+Combined length of context (2303) and continuation (1) exceeds model's maximum length (2048). Truncating 257 tokens from the left.
+Combined length of context (2299) and continuation (1) exceeds model's maximum length (2048). Truncating 253 tokens from the left.
+Combined length of context (2299) and continuation (1) exceeds model's maximum length (2048). Truncating 253 tokens from the left.
+Combined length of context (2296) and continuation (1) exceeds model's maximum length (2048). Truncating 250 tokens from the left.
+Combined length of context (2296) and continuation (1) exceeds model's maximum length (2048). Truncating 250 tokens from the left.
+Combined length of context (2294) and continuation (1) exceeds model's maximum length (2048). Truncating 248 tokens from the left.
+Combined length of context (2290) and continuation (1) exceeds model's maximum length (2048). Truncating 244 tokens from the left.
+Combined length of context (2290) and continuation (1) exceeds model's maximum length (2048). Truncating 244 tokens from the left.
+Combined length of context (2288) and continuation (1) exceeds model's maximum length (2048). Truncating 242 tokens from the left.
+Combined length of context (2286) and continuation (1) exceeds model's maximum length (2048). Truncating 240 tokens from the left.
+Combined length of context (2282) and continuation (1) exceeds model's maximum length (2048). Truncating 236 tokens from the left.
+Combined length of context (2282) and continuation (1) exceeds model's maximum length (2048). Truncating 236 tokens from the left.
+Combined length of context (2276) and continuation (1) exceeds model's maximum length (2048). Truncating 230 tokens from the left.
+Combined length of context (2272) and continuation (1) exceeds model's maximum length (2048). Truncating 226 tokens from the left.
+Combined length of context (2271) and continuation (1) exceeds model's maximum length (2048). Truncating 225 tokens from the left.
+Combined length of context (2270) and continuation (1) exceeds model's maximum length (2048). Truncating 224 tokens from the left.
+Combined length of context (2269) and continuation (1) exceeds model's maximum length (2048). Truncating 223 tokens from the left.
+Combined length of context (2268) and continuation (1) exceeds model's maximum length (2048). Truncating 222 tokens from the left.
+Combined length of context (2264) and continuation (1) exceeds model's maximum length (2048). Truncating 218 tokens from the left.
+Combined length of context (2264) and continuation (1) exceeds model's maximum length (2048). Truncating 218 tokens from the left.
+Combined length of context (2264) and continuation (1) exceeds model's maximum length (2048). Truncating 218 tokens from the left.
+Combined length of context (2262) and continuation (1) exceeds model's maximum length (2048). Truncating 216 tokens from the left.
+Combined length of context (2259) and continuation (1) exceeds model's maximum length (2048). Truncating 213 tokens from the left.
+Combined length of context (2258) and continuation (1) exceeds model's maximum length (2048). Truncating 212 tokens from the left.
+Combined length of context (2257) and continuation (1) exceeds model's maximum length (2048). Truncating 211 tokens from the left.
+Combined length of context (2255) and continuation (1) exceeds model's maximum length (2048). Truncating 209 tokens from the left.
+Combined length of context (2252) and continuation (1) exceeds model's maximum length (2048). Truncating 206 tokens from the left.
+Combined length of context (2250) and continuation (1) exceeds model's maximum length (2048). Truncating 204 tokens from the left.
+Combined length of context (2249) and continuation (1) exceeds model's maximum length (2048). Truncating 203 tokens from the left.
+Combined length of context (2247) and continuation (1) exceeds model's maximum length (2048). Truncating 201 tokens from the left.
+Combined length of context (2246) and continuation (1) exceeds model's maximum length (2048). Truncating 200 tokens from the left.
+Combined length of context (2245) and continuation (1) exceeds model's maximum length (2048). Truncating 199 tokens from the left.
+Combined length of context (2242) and continuation (1) exceeds model's maximum length (2048). Truncating 196 tokens from the left.
+Combined length of context (2241) and continuation (1) exceeds model's maximum length (2048). Truncating 195 tokens from the left.
+Combined length of context (2240) and continuation (1) exceeds model's maximum length (2048). Truncating 194 tokens from the left.
+Combined length of context (2240) and continuation (1) exceeds model's maximum length (2048). Truncating 194 tokens from the left.
+Combined length of context (2239) and continuation (1) exceeds model's maximum length (2048). Truncating 193 tokens from the left.
+Combined length of context (2236) and continuation (1) exceeds model's maximum length (2048). Truncating 190 tokens from the left.
+Combined length of context (2234) and continuation (1) exceeds model's maximum length (2048). Truncating 188 tokens from the left.
+Combined length of context (2233) and continuation (1) exceeds model's maximum length (2048). Truncating 187 tokens from the left.
+Combined length of context (2232) and continuation (1) exceeds model's maximum length (2048). Truncating 186 tokens from the left.
+Combined length of context (2231) and continuation (1) exceeds model's maximum length (2048). Truncating 185 tokens from the left.
+Combined length of context (2230) and continuation (1) exceeds model's maximum length (2048). Truncating 184 tokens from the left.
+Combined length of context (2229) and continuation (1) exceeds model's maximum length (2048). Truncating 183 tokens from the left.
+Combined length of context (2227) and continuation (1) exceeds model's maximum length (2048). Truncating 181 tokens from the left.
+Combined length of context (2223) and continuation (1) exceeds model's maximum length (2048). Truncating 177 tokens from the left.
+Combined length of context (2220) and continuation (1) exceeds model's maximum length (2048). Truncating 174 tokens from the left.
+Combined length of context (2219) and continuation (1) exceeds model's maximum length (2048). Truncating 173 tokens from the left.
+Combined length of context (2218) and continuation (1) exceeds model's maximum length (2048). Truncating 172 tokens from the left.
+Combined length of context (2218) and continuation (1) exceeds model's maximum length (2048). Truncating 172 tokens from the left.
+Combined length of context (2216) and continuation (1) exceeds model's maximum length (2048). Truncating 170 tokens from the left.
+Combined length of context (2215) and continuation (1) exceeds model's maximum length (2048). Truncating 169 tokens from the left.
+Combined length of context (2214) and continuation (1) exceeds model's maximum length (2048). Truncating 168 tokens from the left.
+Combined length of context (2211) and continuation (1) exceeds model's maximum length (2048). Truncating 165 tokens from the left.
+Combined length of context (2210) and continuation (1) exceeds model's maximum length (2048). Truncating 164 tokens from the left.
+Combined length of context (2206) and continuation (1) exceeds model's maximum length (2048). Truncating 160 tokens from the left.
+Combined length of context (2199) and continuation (1) exceeds model's maximum length (2048). Truncating 153 tokens from the left.
+Combined length of context (2197) and continuation (1) exceeds model's maximum length (2048). Truncating 151 tokens from the left.
+Combined length of context (2195) and continuation (1) exceeds model's maximum length (2048). Truncating 149 tokens from the left.
+Combined length of context (2193) and continuation (1) exceeds model's maximum length (2048). Truncating 147 tokens from the left.
+Combined length of context (2192) and continuation (1) exceeds model's maximum length (2048). Truncating 146 tokens from the left.
+Combined length of context (2187) and continuation (1) exceeds model's maximum length (2048). Truncating 141 tokens from the left.
+Combined length of context (2182) and continuation (1) exceeds model's maximum length (2048). Truncating 136 tokens from the left.
+Combined length of context (2180) and continuation (1) exceeds model's maximum length (2048). Truncating 134 tokens from the left.
+Combined length of context (2174) and continuation (1) exceeds model's maximum length (2048). Truncating 128 tokens from the left.
+Combined length of context (2171) and continuation (1) exceeds model's maximum length (2048). Truncating 125 tokens from the left.
+Combined length of context (2168) and continuation (1) exceeds model's maximum length (2048). Truncating 122 tokens from the left.
+Combined length of context (2166) and continuation (1) exceeds model's maximum length (2048). Truncating 120 tokens from the left.
+Combined length of context (2163) and continuation (1) exceeds model's maximum length (2048). Truncating 117 tokens from the left.
+Combined length of context (2161) and continuation (1) exceeds model's maximum length (2048). Truncating 115 tokens from the left.
+Combined length of context (2158) and continuation (1) exceeds model's maximum length (2048). Truncating 112 tokens from the left.
+Combined length of context (2157) and continuation (1) exceeds model's maximum length (2048). Truncating 111 tokens from the left.
+Combined length of context (2150) and continuation (1) exceeds model's maximum length (2048). Truncating 104 tokens from the left.
+Combined length of context (2145) and continuation (1) exceeds model's maximum length (2048). Truncating 99 tokens from the left.
+Combined length of context (2143) and continuation (1) exceeds model's maximum length (2048). Truncating 97 tokens from the left.
+Combined length of context (2142) and continuation (1) exceeds model's maximum length (2048). Truncating 96 tokens from the left.
+Combined length of context (2124) and continuation (1) exceeds model's maximum length (2048). Truncating 78 tokens from the left.
+Combined length of context (2123) and continuation (1) exceeds model's maximum length (2048). Truncating 77 tokens from the left.
+Combined length of context (2119) and continuation (1) exceeds model's maximum length (2048). Truncating 73 tokens from the left.
+Combined length of context (2117) and continuation (1) exceeds model's maximum length (2048). Truncating 71 tokens from the left.
+Combined length of context (2108) and continuation (1) exceeds model's maximum length (2048). Truncating 62 tokens from the left.
+Combined length of context (2098) and continuation (1) exceeds model's maximum length (2048). Truncating 52 tokens from the left.
+Combined length of context (2093) and continuation (1) exceeds model's maximum length (2048). Truncating 47 tokens from the left.
+Combined length of context (2081) and continuation (1) exceeds model's maximum length (2048). Truncating 35 tokens from the left.
+Combined length of context (2051) and continuation (1) exceeds model's maximum length (2048). Truncating 5 tokens from the left.
+fatal: not a git repository (or any of the parent directories): .git
+[  52.2 min]   mmlu           acc 0.4016 +- 0.0041  (2532 s)
+[  52.5 min] eval update 0 (0M tokens) [free]: held KL 1.1259, top-1 0.5830; pieces/layer/doc 1444.8; MB per doc pieces 6036.2, headers 26.8, heads 652.0, embedding_rows 0.4, total 6715.5; mmlu acc 0.4016 +- 0.0041
+`pretrained` model kwarg is not of type `str`. Many other model arguments may be ignored. Please do not launch via accelerate or use `parallelize=True` if passing an existing model this way.
+Passed an already-initialized model through `pretrained`, assuming single-process call to evaluate() or custom distributed integration
+fatal: not a git repository (or any of the parent directories): .git
+[  95.2 min]   mmlu           acc 0.2357 +- 0.0036  (2522 s)
+[  95.5 min] eval update 0 (0M tokens) [target]: held KL 3.8646, top-1 0.2333; pieces/layer/doc 93.5; MB per doc pieces 390.5, headers 1.7, heads 326.0, embedding_rows 0.4, total 718.7; mmlu acc 0.2357 +- 0.0036
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+[  96.3 min] fq: compiled rounding, 4.88e-04 of weights one step apart from eager (ties)
+/content/c2/qwen_ws.py:748: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  return float(kl), float(ce1), float(ce2), float(cov)
+[  97.0 min] update 1/4273 tokens 0.02M kl 3.2229 ce1 2.048 ce2 2.550 cover 1.132 lam 0.0000 gnorm 21.522 lr x0.020 new-down norm 0.058 3 tok/s peak 89.0 GB
+[ 102.0 min] update 20/4273 tokens 0.33M kl 2.9404 ce1 1.799 ce2 2.479 cover 1.501 lam 0.0003 gnorm 9.111 lr x0.210 new-down norm 3.919 1036 tok/s peak 89.2 GB
+[ 107.1 min] update 40/4273 tokens 0.66M kl 2.1235 ce1 1.599 ce2 2.504 cover 1.644 lam 0.0006 gnorm 6.258 lr x0.410 new-down norm 12.580 1053 tok/s peak 89.2 GB
+[ 112.3 min] update 60/4273 tokens 0.98M kl 1.7591 ce1 1.463 ce2 2.530 cover 1.668 lam 0.0009 gnorm 3.682 lr x0.610 new-down norm 25.450 1055 tok/s peak 89.1 GB
+Traceback (most recent call last):
+  File "/content/c2/qwen_ws.py", line 1251, in <module>
+    main()
+    ~~~~^^
+  File "/content/c2/qwen_ws.py", line 1194, in main
+    r = train_step(model, swap, x, docs, accum, lam, rng)
+  File "/content/c2/qwen_ws.py", line 741, in train_step
+    (loss / accum).backward()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_tensor.py", line 631, in backward
+    torch.autograd.backward(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        self, gradient, retain_graph, create_graph, inputs=inputs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/torch/autograd/__init__.py", line 381, in backward
+    _engine_run_backward(
+    ~~~~~~~~~~~~~~~~~~~~^
+        tensors,
+        ^^^^^^^^
+    ...<5 lines>...
+        accumulate_grad=True,
+        ^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/torch/autograd/graph.py", line 869, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        t_outputs, *args, **kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )  # Calls into the C++ engine to run the backward pass
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/checkpoint.py", line 1177, in unpack_hook
+    frame.check_recomputed_tensors_match(gid)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/checkpoint.py", line 921, in check_recomputed_tensors_match
+    raise CheckpointError(
+    ...<4 lines>...
+    )
+torch.utils.checkpoint.CheckpointError: torch.utils.checkpoint: Recomputed values for the following tensors have different metadata than during the forward pass.
+tensor at position 107:
+saved metadata: {'shape': torch.Size([13912]), 'dtype': torch.int64, 'device': device(type='cuda', index=0)}
+recomputed metadata: {'shape': torch.Size([14042]), 'dtype': torch.int64, 'device': device(type='cuda', index=0)}
+tensor at position 108:
+saved metadata: {'shape': torch.Size([13912]), 'dtype': torch.int64, 'device': device(type='cuda', index=0)}
+recomputed metadata: {'shape': torch.Size([14042]), 'dtype': torch.int64, 'device': device(type='cuda', index=0)}
+tensor at position 109:
+saved metadata: {'shape': torch.Size([75, 2048, 64]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}
+recomputed metadata: {'shape': torch.Size([76, 2048, 64]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}
+tensor at position 110:
+saved metadata: {'shape': torch.Size([75, 256, 2048]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}
+recomputed metadata: {'shape': torch.Size([76, 256, 2048]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}
+tensor at position 111:
+saved metadata: {'shape': torch.Size([75, 256, 32]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}
+recomputed metadata: {'shape': torch.Size([76, 256, 32]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}
+tensor at position 112:
+saved metadata: {'shape': torch.Size([75, 256, 32]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}
+recomputed metadata: {'shape': torch.Size([76, 256, 32]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}
+tensor at position 113:
+saved metadata: {'shape': torch.Size([75, 256, 32]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}
+recomputed metadata: {'shape': torch.Size([76, 256, 32]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}
+tensor at position 114:
+saved metadata: {'shape': torch.Size([75, 32, 2048]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}
+recomputed metadata: {'shape': torch.Size([76, 32, 2048]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}
+tensor at position 115:
+saved metadata: {'shape': torch.Size([75, 256, 32]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}
+recomputed metadata: {'shape': torch.Size([76, 256, 32]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}
+tensor at position 116:
+saved metadata: {'shape': torch.Size([13912]), 'dtype': torch.int64, 'device': device(type='cuda', index=0)}
+recomputed metadata: {'shape': torch.Size([14042]), 'dtype': torch.int64, 'device': device(type='cuda', index=0)}
+tensor at position 117:
+saved metadata: {'shape': torch.Size([9059]), 'dtype': torch.int64, 'device': device(type='cuda', index=0)}
+recomputed metadata: {'shape': torch.Size([8919]), 'dtype': torch.int64, 'device': device(type='cuda', index=0)}
+tensor at position 118:
+saved metadata: {'shape': torch.Size([9059]), 'dtype': torch.int64, 'device': device(type='cuda', index=0)}
+recomputed metadata: {'shape': torch.Size([8919]), 'dtype': torch.int64, 'device': device(type='cuda', index=0)}
+tensor at position 119:
+saved metadata: {'shape': torch.Size([94, 2048, 64]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}
+recomputed metadata: {'shape': torch.Size([93, 2048, 64]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}
+tensor at position 120:
+saved metadata: {'shape': torch.Size([94, 128, 2048]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}
+recomputed metadata: {'shape': torch.Size([93, 128, 2048]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}
+tensor at position 121:
+saved metadata: {'shape': torch.Size([94, 128, 32]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}
+recomputed metadata: {'shape': torch.Size([93, 128, 32]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}
+tensor at position 122:
+saved metadata: {'shape': torch.Size([94, 128, 32]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}
+recomputed metadata: {'shape': torch.Size([93, 128, 32]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}
+tensor at position 123:
+saved metadata: {'shape': torch.Size([94, 128, 32]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}
+recomputed metadata: {'shape': torch.Size([93, 128, 32]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}
+tensor at position 124:
+saved metadata: {'shape': torch.Size([94, 32, 2048]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}
+recomputed metadata: {'shape': torch.Size([93, 32, 2048]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}
+tensor at position 125:
+saved metadata: {'shape': torch.Size([94, 128, 32]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}
+recomputed metadata: {'shape': torch.Size([93, 128, 32]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}
+tensor at position 126:
+saved metadata: {'shape': torch.Size([9059]), 'dtype': torch.int64, 'device': device(type='cuda', index=0)}
+recomputed metadata: {'shape': torch.Size([8919]), 'dtype': torch.int64, 'device': device(type='cuda', index=0)}
+tensor at position 127:
+saved metadata: {'shape': torch.Size([2183]), 'dtype': torch.int64, 'device': device(type='cuda', index=0)}
+recomputed metadata: {'shape': torch.Size([2221]), 'dtype': torch.int64, 'device': device(type='cuda', index=0)}
+tensor at position 128:
+saved metadata: {'shape': torch.Size([2183]), 'dtype': torch.int64, 'device': device(type='cuda', index=0)}
+recomputed metadata: {'shape': torch.Size([2221]), 'dtype': torch.int64, 'device': device(type='cuda', index=0)}
+tensor at position 129:
+saved metadata: {'shape': torch.Size([48, 2048, 64]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}
+recomputed metadata: {'shape': torch.Size([49, 2048, 64]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}
+tensor at position 130:
+saved metadata: {'shape': torch.Size([48, 64, 2048]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}
+recomputed metadata: {'shape': torch.Size([49, 64, 2048]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}
+tensor at position 131:
+saved metadata: {'shape': torch.Size([48, 64, 32]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}
+recomputed metadata: {'shape': torch.Size([49, 64, 32]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}
+tensor at position 132:
+saved metadata: {'shape': torch.Size([48, 64, 32]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}
+recomputed metadata: {'shape': torch.Size([49, 64, 32]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}
+tensor at position 133:
+saved metadata: {'shape': torch.Size([48, 64, 32]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}
+recomputed metadata: {'shape': torch.Size([49, 64, 32]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}
+tensor at position 134:
+saved metadata: {'shape': torch.Size([48, 32, 2048]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}
+recomputed metadata: {'shape': torch.Size([49, 32, 2048]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}
+tensor at position 135:
+saved metadata: {'shape': torch.Size([48, 64, 32]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}
+recomputed metadata: {'shape': torch.Size([49, 64, 32]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}
+tensor at position 136:
+saved metadata: {'shape': torch.Size([2183]), 'dtype': torch.int64, 'device': device(type='cuda', index=0)}
+recomputed metadata: {'shape': torch.Size([2221]), 'dtype': torch.int64, 'device': device(type='cuda', index=0)}
+tensor at position 137:
+saved metadata: {'shape': torch.Size([947]), 'dtype': torch.int64, 'device': device(type='cuda', index=0)}
+recomputed metadata: {'shape': torch.Size([917]), 'dtype': torch.int64, 'device': device(type='cuda', index=0)}
+tensor at position 138:
+saved metadata: {'shape': torch.Size([947]), 'dtype': torch.int64, 'device': device(type='cuda', index=0)}
+recomputed metadata: {'shape': torch.Size([917]), 'dtype': torch.int64, 'device': device(type='cuda', index=0)}
+tensor at position 139:
+saved metadata: {'shape': torch.Size([40, 2048, 64]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}
+recomputed metadata: {'shape': torch.Size([39, 2048, 64]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}
+tensor at position 140:
+saved metadata: {'shape': torch.Size([40, 32, 2048]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}
+recomputed metadata: {'shape': torch.Size([39, 32, 2048]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}
+tensor at position 141:
+saved metadata: {'shape': torch.Size([40, 32, 32]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}
+recomputed metadata: {'shape': torch.Size([39, 32, 32]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}
+tensor at position 142:
+saved metadata: {'shape': torch.Size([40, 32, 32]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}
+recomputed metadata: {'shape': torch.Size([39, 32, 32]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}
+tensor at position 143:
+saved metadata: {'shape': torch.Size([40, 32, 32]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}
+recomputed metadata: {'shape': torch.Size([39, 32, 32]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}
+tensor at position 144:
+saved metadata: {'shape': torch.Size([40, 32, 2048]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}
+recomputed metadata: {'shape': torch.Size([39, 32, 2048]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}
+tensor at position 145:
+saved metadata: {'shape': torch.Size([40, 32, 32]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}
+recomputed metadata: {'shape': torch.Size([39, 32, 32]), 'dtype': torch.bfloat16, 'device': device(type='cuda', index=0)}
+tensor at position 146:
+saved metadata: {'shape': torch.Size([947]), 'dtype': torch.int64, 'device': device(type='cuda', index=0)}
+recomputed metadata: {'shape': torch.Size([917]), 'dtype': torch.int64, 'device': device(type='cuda', index=0)}
+tensor at position 147:
+saved metadata: {'shape': torch.Size([300]), 'dtype': torch.int64, 'device': device(type='cuda', index=0)}
+recomputed metadata: {'shape': torch.Size([302]), 'dtype': torch.int64, 'device': device(type='cuda', index=0)}
+tensor at position 148:
+saved metadata: {'shape': torch.Size([300]), 'dtype': torch.int64, 'device': device(type='cuda', index=0)}
+recomputed metadata: {'shape': torch.Size([302]), 'dtype': torch.int64, 'device': device(type='cuda', index=0)}
+tensor at position 156:
+saved metadata: {'shape': torch.Size([300]), 'dtype': torch.int64, 'device': device(type='cuda', index=0)}
+recomputed metadata: {'shape': torch.Size([302]), 'dtype': torch.int64, 'device': device(type='cuda', index=0)}
+.
+Tip: To see a more detailed error message, either pass `debug=True` to
+`torch.utils.checkpoint.checkpoint(...)` or wrap the code block
+with `with torch.utils.checkpoint.set_checkpoint_debug_enabled(True):` to
+enable checkpoint‑debug mode globally.

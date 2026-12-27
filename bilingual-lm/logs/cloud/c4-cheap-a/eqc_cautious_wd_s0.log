@@ -1,0 +1,25 @@
+/usr/local/lib/python3.13/dist-packages/torch/_dynamo/utils.py:3895: UserWarning: Mismatch dtype between input and weight: input dtype = c10::BFloat16, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at /pytorch/aten/src/ATen/native/layer_norm.cpp:344.)
+  return node.target(*args, **kwargs)  # type: ignore[operator]
+corpus /content/c4/tok32000: 4,254,574,348 tokens, vocab 32000   E 512, H 512, 8 blocks x 4 heads, win 256, slots 4: 45,825,024 parameters
+ruler10: /content/c4/ruler.npz
+  adamw embed: 16,384,000 params, wd 0.0, betas (0.9, 0.999)
+  adamw matrix: 28,311,552 params, wd 0.0 (cautious 0.1), betas (0.9, 0.999)
+  adamw adapter: 1,048,576 params, wd 0.0, betas (0.9, 0.999)
+  adamw scalar: 80,896 params, wd 0.0, betas (0.9, 0.999)
+step      0  lr  0.00001  train/tok 10.4106  val/char 2.8806  val/tok 10.4140
+ruler10@256 2.5843  code:3.4283 en_books:2.8674 en_dialogue:2.4493 en_news:2.4159 en_qa:3.3733 en_simplestories:2.2221 en_textbooks:2.1032 en_tinystories:2.3136 en_web:2.4534 en_wiki:2.7583 math:3.1505 tr_evrimagaci:2.2069 tr_finepdfs:2.7395 tr_forum:2.6185 tr_fw2hq:2.3984 tr_news:2.5050 tr_stories:2.1844 tr_synthetic:2.4838 tr_wiki:2.4297 p2_arith:5.6057 p2_translate:2.4817
+equal clock: 52.30 ms/step over steps 100-400 -> 9710 steps (ref 9794 @ 51.85 ms)
+step   2427  lr  0.00448  train/tok 3.9384  val/char 0.9545  val/tok 3.4510
+ruler10@256 0.9392  code:0.7855 en_books:1.0039 en_dialogue:0.6592 en_news:1.0185 en_qa:0.9547 en_simplestories:0.6653 en_textbooks:0.7367 en_tinystories:0.6267 en_web:0.9523 en_wiki:1.0388 math:0.9461 tr_evrimagaci:1.0155 tr_finepdfs:1.1635 tr_forum:1.0847 tr_fw2hq:1.1124 tr_news:1.2074 tr_stories:0.7326 tr_synthetic:1.1021 tr_wiki:1.0384 p2_arith:1.3322 p2_translate:1.0953
+step   4854  lr  0.00271  train/tok 3.6933  val/char 0.8860  val/tok 3.2030
+ruler10@256 0.8732  code:0.7195 en_books:0.9379 en_dialogue:0.5977 en_news:0.9605 en_qa:0.8838 en_simplestories:0.6110 en_textbooks:0.6744 en_tinystories:0.5773 en_web:0.8944 en_wiki:0.9782 math:0.8800 tr_evrimagaci:0.9479 tr_finepdfs:1.0979 tr_forum:1.0068 tr_fw2hq:1.0395 tr_news:1.1371 tr_stories:0.6620 tr_synthetic:1.0146 tr_wiki:0.9709 p2_arith:1.2459 p2_translate:1.0391
+step   7281  lr  0.00081  train/tok 3.4077  val/char 0.8367  val/tok 3.0250
+ruler10@256 0.8203  code:0.6664 en_books:0.8888 en_dialogue:0.5488 en_news:0.9139 en_qa:0.8284 en_simplestories:0.5622 en_textbooks:0.6215 en_tinystories:0.5346 en_web:0.8498 en_wiki:0.9291 math:0.8259 tr_evrimagaci:0.8951 tr_finepdfs:1.0459 tr_forum:0.9472 tr_fw2hq:0.9841 tr_news:1.0803 tr_stories:0.5975 tr_synthetic:0.9491 tr_wiki:0.9173 p2_arith:1.1729 p2_translate:0.9941
+step   9708  lr  0.00000  train/tok 3.4123  val/char 0.8189  val/tok 2.9604
+ruler10@256 0.7991  code:0.6466 en_books:0.8699 en_dialogue:0.5274 en_news:0.8949 en_qa:0.8057 en_simplestories:0.5421 en_textbooks:0.6013 en_tinystories:0.5165 en_web:0.8315 en_wiki:0.9112 math:0.8032 tr_evrimagaci:0.8754 tr_finepdfs:1.0249 tr_forum:0.9234 tr_fw2hq:0.9604 tr_news:1.0582 tr_stories:0.5713 tr_synthetic:0.9230 tr_wiki:0.8962 p2_arith:1.1544 p2_translate:0.9750
+step   9710  lr  0.00000  train/tok 3.4203  val/char 0.8189  val/tok 2.9604
+ruler10@256 0.7991  code:0.6466 en_books:0.8699 en_dialogue:0.5274 en_news:0.8949 en_qa:0.8057 en_simplestories:0.5421 en_textbooks:0.6013 en_tinystories:0.5165 en_web:0.8315 en_wiki:0.9112 math:0.8032 tr_evrimagaci:0.8754 tr_finepdfs:1.0249 tr_forum:0.9234 tr_fw2hq:0.9604 tr_news:1.0582 tr_stories:0.5713 tr_synthetic:0.9230 tr_wiki:0.8962 p2_arith:1.1544 p2_translate:0.9750
+9710 steps in 567.0s
+steady 52.60 ms/step (0.623M tok/s)
+peak GPU 14.31 GB
+saved eqc_cautious_wd_s0.pt

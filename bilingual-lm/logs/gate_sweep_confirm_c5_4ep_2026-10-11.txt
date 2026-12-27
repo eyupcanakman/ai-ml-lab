@@ -1,0 +1,11 @@
+models/c5_4ep/final/c5_4ep_s0.pt: 8 blocks, swiglu ff4.0, nope_heads 1, win 2048, 51,355,072 params, data /content/c5/tok32000
+components at length 160 (mps, median of 40): trunk + head A 6.51 ms, one branch + its head 1.22 ms (19%)
+
+=== temperature 0.8 (sampled check), 48 prompts x 128 tokens
+heads  gate  tok/pass  branches/pass  priced ms/tok  speed-up  measured ms/tok  same as 1 head
+    1  0.00     1.000           0.00           6.51     1.00x +-0.00             7.26   exact by rule
+    3  0.00     2.050           2.00           4.37     1.49x +-0.02             5.13   exact by rule
+    3  0.20     1.876           1.50           4.45     1.46x +-0.02             5.36   exact by rule
+    4  0.00     2.240           3.00           4.54     1.43x +-0.01             5.69   exact by rule
+    4  0.20     1.991           1.75           4.35     1.50x +-0.01             5.39   exact by rule
+    4  0.40     1.921           1.55           4.37     1.49x +-0.00             5.45   exact by rule

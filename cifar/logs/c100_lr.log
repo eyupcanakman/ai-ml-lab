@@ -1,0 +1,19 @@
+screening 4 configs on CIFAR-100, ~2.2 min each that fits
+
+[ 1/4] lr 0.30                est 106.1s  acc 0.7133  gap +0.193
+[ 2/4] lr 0.35                est 105.2s  acc 0.7185  gap +0.176
+[ 3/4] lr 0.45                est 104.2s  acc 0.7194  gap +0.179
+[ 4/4] lr 0.50                est 104.7s  acc 0.7213  gap +0.185
+
+========================================================================================
+    acc  vs ref     gap     est    params  group   config                 verdict
+========================================================================================
+ 0.7213 +0.0041  +0.185  104.7s   1213956  lr      lr 0.50                noise, ignore
+ 0.7194 +0.0022  +0.179  104.2s   1213956  lr      lr 0.45                noise, ignore
+ 0.7185 +0.0013  +0.176  105.2s   1213956  lr      lr 0.35                noise, ignore
+ 0.7133 -0.0039  +0.193  106.1s   1213956  lr      lr 0.30                noise, ignore
+
+Baseline: champion on CIFAR-100, seed 0 = 0.7172 (2-seed mean 0.7199 +/- 0.0037), gap +0.184.
+CIFAR-100 seed noise is ~4x CIFAR-10's, so |d| < 0.01 is not evidence.
+Watch the GAP column: a regularizer that shrinks the gap WITHOUT raising acc
+is removing train fit and test fit together, which is what happened on CIFAR-10.

@@ -1,0 +1,36 @@
+models/c5_4ep/final/c5_4ep_s0.pt: 8 blocks, swiglu ff4.0, nope_heads 1, win 2048, 51,355,072 params, data /content/c5/tok32000
+components at length 160 (mps, median of 40): trunk + head A 6.73 ms, one branch + its head 1.62 ms (24%)
+
+=== temperature 0.0 (greedy check), 16 prompts x 128 tokens
+heads  gate  tok/pass  branches/pass  priced ms/tok  speed-up  measured ms/tok  same as 1 head
+    1  0.00     1.000           0.00           6.73     1.00x             7.53        16/16
+    2  0.00     1.809           1.00           4.61     1.46x             4.91        16/16
+    3  0.00     2.418           2.00           4.12     1.63x             4.30        16/16
+    3  0.10     2.395           1.93           4.11     1.64x             4.25        16/16
+    3  0.20     2.365           1.83           4.10     1.64x             4.31        16/16
+    3  0.30     2.333           1.74           4.09     1.64x             4.47        16/16
+    3  0.40     2.309           1.68           4.09     1.65x             4.24        16/16
+    3  0.60     2.238           1.56           4.13     1.63x             4.25        16/16
+    4  0.00     2.930           3.00           3.95     1.70x             3.69        16/16
+    4  0.10     2.885           2.78           3.89     1.73x             3.85        16/16
+    4  0.20     2.840           2.49           3.79     1.78x             3.68        16/16
+    4  0.30     2.756           2.32           3.80     1.77x             3.91        16/16
+    4  0.40     2.713           2.20           3.80     1.77x             3.91        16/16
+    4  0.60     2.586           1.97           3.84     1.75x             3.80        16/16
+
+=== temperature 0.8 (sampled check), 16 prompts x 128 tokens
+heads  gate  tok/pass  branches/pass  priced ms/tok  speed-up  measured ms/tok  same as 1 head
+    1  0.00     1.000           0.00           6.73     1.00x             6.78   exact by rule
+    2  0.00     1.616           1.00           5.16     1.30x             5.70   exact by rule
+    3  0.00     2.024           2.00           4.92     1.37x             5.29   exact by rule
+    3  0.10     1.858           1.60           5.01     1.34x             5.53   exact by rule
+    3  0.20     1.893           1.49           4.83     1.39x             5.26   exact by rule
+    3  0.30     1.801           1.42           5.01     1.34x             5.39   exact by rule
+    3  0.40     1.830           1.38           4.89     1.38x             5.25   exact by rule
+    3  0.60     1.804           1.27           4.87     1.38x             5.16   exact by rule
+    4  0.00     2.188           3.00           5.29     1.27x             5.41   exact by rule
+    4  0.10     2.014           1.93           4.89     1.38x             5.26   exact by rule
+    4  0.20     2.016           1.75           4.74     1.42x             5.14   exact by rule
+    4  0.30     1.882           1.55           4.91     1.37x             5.38   exact by rule
+    4  0.40     1.919           1.52           4.78     1.41x             5.58   exact by rule
+    4  0.60     1.803           1.35           4.94     1.36x             6.10   exact by rule

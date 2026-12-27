@@ -1,0 +1,12 @@
+models/c4_long_final/c4_long_512x8_fnorm_s0.pt: 8 blocks, swiglu ff4.0, nope_heads 1, win 2048, 45,826,048 params, data /content/c4/tok32000
+{"model": "OURS c4_long_512x8_fnorm_s0", "win": 256, "params": 45826048, "stories": 0.4824, "books": 0.8787, "code": 0.6267, "dialogue": 0.4868, "math": 0.8159, "news": 0.8138, "qa": 0.8801, "turkish": 0.8124, "web": 0.8199, "wiki": 0.8306, "freshen": 0.8407, "freshtr": 0.6254}
+models/c5_mtp3/c5_mtp3_200k_presplit.pt: 8 blocks, swiglu ff4.0, nope_heads 1, win 2048, 51,355,072 params, data /content/c5/tok32000
+{"model": "OURS c5_mtp3_200k_presplit", "win": 256, "params": 45826048, "stories": 0.5325, "books": 0.9275, "code": 0.6359, "dialogue": 0.5149, "math": 0.826, "news": 0.8152, "qa": 0.8709, "turkish": 0.8301, "web": 0.8424, "wiki": 0.853, "freshen": 0.8576, "freshtr": 0.6308}
+models/c5_splitin/c5_splitin_s0.pt: 8 blocks, swiglu ff4.0, nope_heads 1, win 2048, 51,355,072 params, data /content/c5/tok32000
+{"model": "OURS c5_splitin_s0", "win": 256, "params": 45826048, "stories": 0.5346, "books": 0.9277, "code": 0.6375, "dialogue": 0.5133, "math": 0.8262, "news": 0.816, "qa": 0.8707, "turkish": 0.8304, "web": 0.8431, "wiki": 0.8536, "freshen": 0.8581, "freshtr": 0.6315}
+models/c5_mtp3/c5_mtp3_200k_presplit.pt: 8 blocks, swiglu ff4.0, nope_heads 1, win 2048, 51,355,072 params, data /content/c5/tok32000
+{"model": "OURS c5_mtp3_200k_presplit", "win": 1024, "params": 45826048, "stories": 0.5269, "books": 0.9143, "code": 0.5636, "dialogue": 0.5112, "math": 0.7713, "news": 0.798, "qa": 0.8568, "turkish": 0.8079, "web": 0.8194, "wiki": 0.8212, "freshen": 0.8195, "freshtr": 0.576}
+models/c5_splitin/c5_splitin_s0.pt: 8 blocks, swiglu ff4.0, nope_heads 1, win 2048, 51,355,072 params, data /content/c5/tok32000
+{"model": "OURS c5_splitin_s0", "win": 1024, "params": 45826048, "stories": 0.5292, "books": 0.9149, "code": 0.5651, "dialogue": 0.5106, "math": 0.7715, "news": 0.7988, "qa": 0.8579, "turkish": 0.8084, "web": 0.8201, "wiki": 0.822, "freshen": 0.82, "freshtr": 0.5767}
+models/c4_long_final/c4_long_512x8_fnorm_s0.pt: 8 blocks, swiglu ff4.0, nope_heads 1, win 2048, 45,826,048 params, data /content/c4/tok32000
+{"model": "OURS c4_long_512x8_fnorm_s0", "win": 1024, "params": 45826048, "stories": 0.4833, "books": 0.8664, "code": 0.5566, "dialogue": 0.485, "math": 0.7635, "news": 0.797, "qa": 0.8689, "turkish": 0.7943, "web": 0.7998, "wiki": 0.801, "freshen": 0.8053, "freshtr": 0.5716}

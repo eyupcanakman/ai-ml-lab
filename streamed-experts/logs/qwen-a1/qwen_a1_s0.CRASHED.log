@@ -1,0 +1,42 @@
+[   0.0 min] lm_eval None -> installing 0.4.13
+[   0.1 min] flash-linear-attention None -> installing 0.5.2
+[   0.1 min] env {'torch': '2.11.0+cu130', 'transformers': '5.18.0', 'lm_eval': '0.4.13', 'gpu': 'NVIDIA RTX PRO 6000 Blackwell Server Edition', 'disk_free_GB': 204.1, 'fla': '0.5.2', 'fla_import': "ModuleNotFoundError: No module named 'fla.ops'"}
+[   3.7 min] snapshot /root/.cache/huggingface/hub/models--Qwen--Qwen3.5-35B-A3B-Base/snapshots/0f0813072d2358973511097385626f21fcb6d422 (214 s)
+[   3.8 min] loaded Qwen3_5MoeForCausalLM in 7 s, experts implementation grouped_mm
+[   3.8 min] model 34.66B weights; routed expert 6.29 MB bf16, 3.19 MB int8, 1.62 MB int4
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[   4.0 min] head scores from 65536 tokens (9 s)
+[   4.0 min] bench: trainable 1.431B weights (attention + routers + shared experts)
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+[   4.2 min] bench: {'B': 1, 'T': 2048, 's_per_step': 1.664, 'tokens_per_s': 1230.4, 'peak_GB': 78.1}
+[   4.5 min] bench: {'B': 2, 'T': 2048, 's_per_step': 2.664, 'tokens_per_s': 1537.4, 'peak_GB': 84.78}
+[   4.5 min] bench: {'B': 4, 'T': 2048, 'error': 'OOM CUDA out of memory. Tried to allocate 1.89 GiB. GPU 0 has a total capacity of 94.97 GiB of which 393.88 MiB is free. Inc'}
+Traceback (most recent call last):
+  File "/content/c2/qwen_stage_a.py", line 529, in <module>
+    main()
+    ~~~~^^
+  File "/content/c2/qwen_stage_a.py", line 495, in main
+    result["bench"] = bench_train(model, tok, imp, batches, a, dev)
+                      ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/c2/qwen_stage_a.py", line 421, in bench_train
+    model(x)
+    ~~~~~^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/utils/generic.py", line 939, in wrapper
+    output = func(self, *args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py", line 1925, in forward
+    logits = self.lm_head(hidden_states[:, slice_indices, :])
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 7.58 GiB. GPU 0 has a total capacity of 94.97 GiB of which 6.22 GiB is free. Including non-PyTorch memory, this process has 88.74 GiB memory in use. Of the allocated memory 85.70 GiB is allocated by PyTorch, and 2.40 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)

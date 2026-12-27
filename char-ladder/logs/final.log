@@ -1,0 +1,44 @@
+[06:59:30] === PHASE I: 40k FULL STACK = CONS + --clip 1.0  (never trained before)
+[06:59:30] CHAIN FULL chunk 1/4 (global step 0)
+corpus merged5_data/char: 531,828,444 chars   mode attend, E 48, H 256, win 256, mem 256/stride 8, heads 1: 2,000,412 parameters
+step      0  lr  0.00002  train 5.4777  val 5.4180  ppl 225.43  |g| med 3.395 max 3.395 clipped 100%  gpu 1.55/2.14 GiB
+step   2500  lr  0.00994  train 1.3137  val 0.8993  ppl 2.46  |g| med 0.355 max 9.316 clipped 5%  gpu 1.56/3.16 GiB
+step   5000  lr  0.00968  train 1.1827  val 0.8546  ppl 2.35  |g| med 0.400 max 0.706 clipped 0%  gpu 1.57/3.18 GiB
+step   7500  lr  0.00924  train 1.1371  val 0.8205  ppl 2.27  |g| med 0.490 max 2.987 clipped 1%  gpu 1.57/3.18 GiB
+step  10000  lr  0.00864  train 1.1922  val 0.7964  ppl 2.22  |g| med 0.547 max 7.843 clipped 3%  gpu 1.57/3.16 GiB
+10000 steps in 615.1s
+saved models/N_FULL_c1.pt
+[07:10:35] CHAIN FULL chunk 2/4 (global step 10000)
+warm start from models/N_FULL_c1.pt: 75 tensors copied, 0 grown (none), 0 fresh (none)
+corpus merged5_data/char: 531,828,444 chars   mode attend, E 48, H 256, win 256, mem 256/stride 8, heads 1: 2,000,412 parameters
+optimiser state resumed
+step      0  lr  0.00864  train 1.2108  val 0.7973  ppl 2.22  |g| med 0.611 max 0.611 clipped 0%  gpu 1.54/3.13 GiB
+step   2500  lr  0.00789  train 1.1864  val 0.7793  ppl 2.18  |g| med 0.540 max 2.250 clipped 0%  gpu 1.56/2.14 GiB
+step   5000  lr  0.00703  train 1.0848  val 0.7586  ppl 2.14  |g| med 0.528 max 1.005 clipped 0%  gpu 1.56/3.14 GiB
+step   7500  lr  0.00608  train 1.0515  val 0.7386  ppl 2.09  |g| med 0.521 max 1.722 clipped 0%  gpu 1.56/3.17 GiB
+step  10000  lr  0.00510  train 1.0929  val 0.7236  ppl 2.06  |g| med 0.504 max 1.696 clipped 0%  gpu 1.57/3.15 GiB
+10000 steps in 615.9s
+saved models/N_FULL_c2.pt
+[07:21:41] CHAIN FULL chunk 3/4 (global step 20000)
+warm start from models/N_FULL_c2.pt: 75 tensors copied, 0 grown (none), 0 fresh (none)
+corpus merged5_data/char: 531,828,444 chars   mode attend, E 48, H 256, win 256, mem 256/stride 8, heads 1: 2,000,412 parameters
+optimiser state resumed
+step      0  lr  0.00510  train 1.1128  val 0.7257  ppl 2.07  |g| med 0.476 max 0.476 clipped 0%  gpu 1.54/3.13 GiB
+step   2500  lr  0.00411  train 1.0948  val 0.7109  ppl 2.04  |g| med 0.484 max 1.985 clipped 0%  gpu 1.56/2.14 GiB
+step   5000  lr  0.00316  train 1.0174  val 0.6957  ppl 2.01  |g| med 0.463 max 6.967 clipped 0%  gpu 1.56/3.14 GiB
+step   7500  lr  0.00227  train 0.9707  val 0.6802  ppl 1.97  |g| med 0.449 max 2.514 clipped 0%  gpu 1.56/2.14 GiB
+step  10000  lr  0.00150  train 1.0208  val 0.6694  ppl 1.95  |g| med 0.435 max 4.902 clipped 1%  gpu 1.57/3.18 GiB
+10000 steps in 616.5s
+saved models/N_FULL_c3.pt
+[07:32:48] CHAIN FULL chunk 4/4 (global step 30000)
+warm start from models/N_FULL_c3.pt: 75 tensors copied, 0 grown (none), 0 fresh (none)
+corpus merged5_data/char: 531,828,444 chars   mode attend, E 48, H 256, win 256, mem 256/stride 8, heads 1: 2,000,412 parameters
+optimiser state resumed
+step      0  lr  0.00150  train 1.0332  val 0.6694  ppl 1.95  |g| med 0.412 max 0.412 clipped 0%  gpu 1.54/3.13 GiB
+step   2500  lr  0.00086  train 1.0291  val 0.6600  ppl 1.93  |g| med 0.426 max 8.047 clipped 3%  gpu 1.56/2.14 GiB
+step   5000  lr  0.00039  train 0.9547  val 0.6507  ppl 1.92  |g| med 0.402 max 3.587 clipped 2%  gpu 1.56/3.14 GiB
+step   7500  lr  0.00010  train 0.9258  val 0.6459  ppl 1.91  |g| med 0.390 max 11.779 clipped 2%  gpu 1.56/3.14 GiB
+step  10000  lr  0.00000  train 0.9777  val 0.6449  ppl 1.91  |g| med 0.380 max 9.385 clipped 1%  gpu 1.57/3.15 GiB
+10000 steps in 614.8s
+saved models/N_FULL_c4.pt
+[07:43:53] === PHASE I COMPLETE ===

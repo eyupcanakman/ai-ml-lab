@@ -1,0 +1,25 @@
+# LoRA fine-tuning configuration for image generation experiment
+# Model: Qwen2.5-0.5B-Instruct
+# Task: Learn to output 32x32 RGB images as pixel token sequences
+
+# LoRA settings
+lora_parameters:
+  rank: 16                    # 8.8M trainable params — right-sized for the task
+  scale: 2.0                  # alpha = scale * rank = 32
+  dropout: 0.05               # small dropout to prevent overfitting
+  keys:                       # now adapts attention AND the MLP feed-forward,
+    - "self_attn.q_proj"      #   where ~2/3 of the model's knowledge lives
+    - "self_attn.k_proj"
+    - "self_attn.v_proj"
+    - "self_attn.o_proj"
+    - "mlp.gate_proj"
+    - "mlp.up_proj"
+    - "mlp.down_proj"
+
+# Learning-rate schedule: linear warmup, then cosine decay to a small floor.
+# arguments = [peak_lr, decay_steps, end_lr].  Keep decay_steps == --iters.
+lr_schedule:
+  name: cosine_decay
+  warmup: 30                  # short warmup
+  warmup_init: 1.0e-6
+  arguments: [2.0e-4, 300, 1.0e-5]   # peak, decay_steps, floor

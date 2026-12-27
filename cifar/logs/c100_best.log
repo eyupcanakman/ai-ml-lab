@@ -1,0 +1,137 @@
+Loading data as grids...
+  50000 train, 10000 test images ((3, 32, 32) NCHW)  100 classes, 500/class
+  ResNet-12: stem32 -> 1x[32] -> 2x[64] -> 2x[128k3/5] -> avgpool -> 100   1213956 weights   groups=1   dropout=0.0   wd=0.0005   batchnorm=on   augment=flip+shift2+mixup0.2   device=mps   batch=256   amp=bf16   sched=cosine
+
+epoch  1  lr 0.4000  loss 4.015                                  (2.2s)  [8x8]
+epoch  2  lr 0.3999  loss 3.650                                  (1.7s)  [8x8]
+epoch  3  lr 0.3997  loss 3.531                                  (1.7s)  [8x8]
+epoch  4  lr 0.3994  loss 3.412                                  (1.7s)  [8x8]
+epoch  5  lr 0.3990  loss 3.372                                  (1.8s)  [8x8]
+epoch  6  lr 0.3984  loss 3.296                                  (1.8s)  [8x8]
+epoch  7  lr 0.3977  loss 3.329                                  (1.7s)  [8x8]
+epoch  8  lr 0.3969  loss 3.283                                  (1.8s)  [8x8]
+epoch  9  lr 0.3960  loss 3.225                                  (1.8s)  [8x8]
+epoch 10  lr 0.3949  loss 3.203  train 0.024  test 0.027  gap -0.003  (2.3s)  [8x8]
+epoch 11  lr 0.3937  loss 3.091                                  (2.2s)  [16x16]
+epoch 12  lr 0.3924  loss 2.896                                  (2.1s)  [16x16]
+epoch 13  lr 0.3910  loss 2.790                                  (2.1s)  [16x16]
+epoch 14  lr 0.3894  loss 2.759                                  (2.1s)  [16x16]
+epoch 15  lr 0.3877  loss 2.663                                  (2.1s)  [16x16]
+epoch 16  lr 0.3860  loss 2.656                                  (2.1s)  [16x16]
+epoch 17  lr 0.3840  loss 2.598                                  (2.1s)  [16x16]
+epoch 18  lr 0.3820  loss 2.621                                  (2.1s)  [16x16]
+epoch 19  lr 0.3799  loss 2.620                                  (2.2s)  [16x16]
+epoch 20  lr 0.3776  loss 2.623  train 0.132  test 0.120  gap +0.012  (2.7s)  [16x16]
+epoch 21  lr 0.3753  loss 2.573                                  (3.4s)  [20x20]
+epoch 22  lr 0.3728  loss 2.490                                  (3.4s)  [20x20]
+epoch 23  lr 0.3702  loss 2.452                                  (3.4s)  [20x20]
+epoch 24  lr 0.3675  loss 2.480                                  (3.3s)  [20x20]
+epoch 25  lr 0.3647  loss 2.478                                  (3.3s)  [20x20]
+epoch 26  lr 0.3618  loss 2.436                                  (3.3s)  [20x20]
+epoch 27  lr 0.3588  loss 2.475                                  (3.3s)  [20x20]
+epoch 28  lr 0.3557  loss 2.399                                  (3.3s)  [20x20]
+epoch 29  lr 0.3525  loss 2.438                                  (3.3s)  [20x20]
+epoch 30  lr 0.3492  loss 2.319  train 0.305  test 0.289  gap +0.016  (3.9s)  [20x20]
+epoch 31  lr 0.3458  loss 2.377                                  (4.6s)  [24x24]
+epoch 32  lr 0.3423  loss 2.253                                  (4.5s)  [24x24]
+epoch 33  lr 0.3387  loss 2.271                                  (4.5s)  [24x24]
+epoch 34  lr 0.3351  loss 2.302                                  (4.5s)  [24x24]
+epoch 35  lr 0.3313  loss 2.277                                  (4.5s)  [24x24]
+epoch 36  lr 0.3275  loss 2.266                                  (4.5s)  [24x24]
+epoch 37  lr 0.3236  loss 2.363                                  (4.5s)  [24x24]
+epoch 38  lr 0.3196  loss 2.220                                  (4.6s)  [24x24]
+epoch 39  lr 0.3155  loss 2.251                                  (4.5s)  [24x24]
+epoch 40  lr 0.3114  loss 2.218  train 0.368  test 0.332  gap +0.036  (5.1s)  [24x24]
+epoch 41  lr 0.3072  loss 2.189                                  (4.5s)  [24x24]
+epoch 42  lr 0.3029  loss 2.163                                  (4.5s)  [24x24]
+epoch 43  lr 0.2985  loss 2.214                                  (4.5s)  [24x24]
+epoch 44  lr 0.2941  loss 2.196                                  (4.5s)  [24x24]
+epoch 45  lr 0.2897  loss 2.214                                  (4.5s)  [24x24]
+epoch 46  lr 0.2852  loss 2.188                                  (4.5s)  [24x24]
+epoch 47  lr 0.2806  loss 2.175                                  (4.5s)  [24x24]
+epoch 48  lr 0.2760  loss 2.102                                  (4.5s)  [24x24]
+epoch 49  lr 0.2713  loss 2.214                                  (4.5s)  [24x24]
+epoch 50  lr 0.2666  loss 2.183  train 0.430  test 0.415  gap +0.015  (5.1s)  [24x24]
+epoch 51  lr 0.2618  loss 2.105                                  (4.5s)  [24x24]
+epoch 52  lr 0.2570  loss 2.094                                  (4.5s)  [24x24]
+epoch 53  lr 0.2522  loss 2.093                                  (4.5s)  [24x24]
+epoch 54  lr 0.2473  loss 2.173                                  (4.5s)  [24x24]
+epoch 55  lr 0.2424  loss 2.137                                  (4.5s)  [24x24]
+epoch 56  lr 0.2375  loss 2.112                                  (4.5s)  [24x24]
+epoch 57  lr 0.2325  loss 2.058                                  (4.5s)  [24x24]
+epoch 58  lr 0.2276  loss 2.101                                  (4.5s)  [24x24]
+epoch 59  lr 0.2226  loss 2.136                                  (4.5s)  [24x24]
+epoch 60  lr 0.2176  loss 2.047  train 0.424  test 0.373  gap +0.051  (5.1s)  [24x24]
+epoch 61  lr 0.2126  loss 2.016                                  (4.5s)  [24x24]
+epoch 62  lr 0.2075  loss 2.027                                  (4.5s)  [24x24]
+epoch 63  lr 0.2025  loss 2.068                                  (4.5s)  [24x24]
+epoch 64  lr 0.1975  loss 2.020                                  (4.5s)  [24x24]
+epoch 65  lr 0.1925  loss 2.024                                  (4.5s)  [24x24]
+epoch 66  lr 0.1874  loss 2.041                                  (4.5s)  [24x24]
+epoch 67  lr 0.1824  loss 1.969                                  (4.6s)  [24x24]
+epoch 68  lr 0.1774  loss 1.980                                  (4.6s)  [24x24]
+epoch 69  lr 0.1724  loss 2.037                                  (4.7s)  [24x24]
+epoch 70  lr 0.1675  loss 1.949  train 0.364  test 0.341  gap +0.023  (5.1s)  [24x24]
+epoch 71  lr 0.1625  loss 1.972                                  (4.6s)  [24x24]
+epoch 72  lr 0.1576  loss 1.944                                  (4.6s)  [24x24]
+epoch 73  lr 0.1527  loss 1.878                                  (4.6s)  [24x24]
+epoch 74  lr 0.1478  loss 1.872                                  (4.6s)  [24x24]
+epoch 75  lr 0.1430  loss 1.977                                  (4.6s)  [24x24]
+epoch 76  lr 0.1382  loss 1.873                                  (4.6s)  [24x24]
+epoch 77  lr 0.1334  loss 1.941                                  (4.6s)  [24x24]
+epoch 78  lr 0.1287  loss 1.828                                  (6.4s)  [28x28]
+epoch 79  lr 0.1240  loss 1.902                                  (6.2s)  [28x28]
+epoch 80  lr 0.1194  loss 1.839  train 0.664  test 0.571  gap +0.093  (6.9s)  [28x28]
+epoch 81  lr 0.1148  loss 1.874                                  (6.3s)  [28x28]
+epoch 82  lr 0.1103  loss 1.798                                  (6.2s)  [28x28]
+epoch 83  lr 0.1059  loss 1.772                                  (6.2s)  [28x28]
+epoch 84  lr 0.1015  loss 1.726                                  (6.2s)  [28x28]
+epoch 85  lr 0.0971  loss 1.704                                  (6.3s)  [28x28]
+epoch 86  lr 0.0928  loss 1.725                                  (6.2s)  [28x28]
+epoch 87  lr 0.0886  loss 1.722                                  (6.3s)  [28x28]
+epoch 88  lr 0.0845  loss 1.678                                  (7.5s)
+epoch 89  lr 0.0804  loss 1.663                                  (7.5s)
+epoch 90  lr 0.0764  loss 1.662  train 0.664  test 0.549  gap +0.115  (8.1s)
+epoch 91  lr 0.0725  loss 1.582                                  (7.5s)
+epoch 92  lr 0.0687  loss 1.584                                  (7.5s)
+epoch 93  lr 0.0649  loss 1.618                                  (7.5s)
+epoch 94  lr 0.0613  loss 1.570                                  (7.4s)
+epoch 95  lr 0.0577  loss 1.605                                  (7.5s)
+epoch 96  lr 0.0542  loss 1.562                                  (7.5s)
+epoch 97  lr 0.0508  loss 1.693                                  (7.7s)
+epoch 98  lr 0.0475  loss 1.539                                  (7.7s)
+epoch 99  lr 0.0443  loss 1.556                                  (7.8s)
+  frozen through stage1: 19488 of 1213956 weights
+epoch 100  lr 0.0412  loss 1.564  train 0.926  test 0.696  gap +0.231  (6.3s)
+epoch 101  lr 0.0382  loss 1.434                                  (5.5s)
+epoch 102  lr 0.0353  loss 1.439                                  (5.5s)
+epoch 103  lr 0.0325  loss 1.457                                  (5.5s)
+epoch 104  lr 0.0298  loss 1.436                                  (5.5s)
+epoch 105  lr 0.0272  loss 1.444                                  (5.6s)
+epoch 106  lr 0.0247  loss 1.332                                  (5.5s)
+epoch 107  lr 0.0224  loss 1.425                                  (5.6s)
+epoch 108  lr 0.0201  loss 1.316                                  (5.6s)
+epoch 109  lr 0.0180  loss 1.298                                  (5.5s)
+epoch 110  lr 0.0160  loss 1.330  train 0.981  test 0.706  gap +0.274  (6.1s)
+epoch 111  lr 0.0140  loss 1.264                                  (5.6s)
+epoch 112  lr 0.0123  loss 1.341                                  (5.6s)
+epoch 113  lr 0.0106  loss 1.289                                  (5.5s)
+epoch 114  lr 0.0090  loss 1.275                                  (5.6s)
+epoch 115  lr 0.0076  loss 1.248                                  (5.6s)
+epoch 116  lr 0.0063  loss 1.229                                  (5.6s)
+epoch 117  lr 0.0051  loss 1.295                                  (5.5s)
+epoch 118  lr 0.0040  loss 1.236                                  (5.5s)
+epoch 119  lr 0.0031  loss 1.243                                  (5.6s)
+epoch 120  lr 0.0023  loss 1.255  train 0.991  test 0.718  gap +0.272  (6.1s)
+epoch 121  lr 0.0016  loss 1.266                                  (5.6s)
+epoch 122  lr 0.0010  loss 1.206                                  (5.5s)
+epoch 123  lr 0.0006  loss 1.329                                  (5.5s)
+epoch 124  lr 0.0003  loss 1.146                                  (5.5s)
+epoch 125  lr 0.0001  loss 1.255  train 0.993  test 0.720  gap +0.273  (6.1s)
+
+final test accuracy:
+  plain                       0.7195
+  + TTA 2 views               0.7331  (+0.0136)
+  + TTA 4 views               0.7421  (+0.0226)
+
+Saved model to cifar100_best.pt  (weights from: + TTA 4 views)

@@ -1,0 +1,83 @@
+corpus /content/c6/tok32000: 7,781,225,276 tokens, vocab 32000   E 512, H 512, 8 blocks x 4 heads, win 2048, slots 4: 276,682,878 parameters
+arch loop: prelude + 6 rounds (own core + bank each, top-2 of 21 experts, MLP 1280) + coda (the block count above does not apply)
+bank dispatch: grouped_mm (grouped_mm max rel diff vs per-expert: out 0.0e+00, grad x 0.0e+00, grad w 0.0e+00); bf16 bank weights cast once per forward
+/usr/local/lib/python3.13/dist-packages/torch/nn/functional.py:2954: UserWarning: Mismatch dtype between input and weight: input dtype = c10::BFloat16, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at /pytorch/aten/src/ATen/native/layer_norm.cpp:344.)
+  return torch.rms_norm(input, normalized_shape, weight, eps)
+bank dispatch check: one bank, same picks: max |diff| 4.88e-03 (max |y| 0.511); whole model: identical picks by round 100.0% 99.4% 99.4% 99.4% 98.8% 98.6%, logit gap mean 0.0084 max 0.666
+ruler10: /content/c6/ruler.npz
+  adamw embed: 16,384,000 params, wd 0.0, betas (0.9, 0.999)
+  adamw matrix: 258,800,640 params, wd 0.1, betas (0.9, 0.999)
+  adamw adapter: 1,048,576 params, wd 0.0, betas (0.9, 0.999)
+  adamw scalar: 448,638 params, wd 0.0, betas (0.9, 0.999)
+  adamw final_norm: 1,024 params, own group, wd 0.0
+sampler shuffle: 3,799,425 windows of 2048 per pass = 7,781,222,400 tokens (100.00% of train), 237,464.06 steps per pass at 16 windows/step; plain stream starts at pass 0
+WARNING sampler shuffle: plain steps 0..220 = 0.0009 passes: pass 0 is cut after 3,536 of 3,799,425 windows (3,795,889 unseen this run)
+ENV torch 2.11.0+cu130, GPU NVIDIA RTX PRO 6000 Blackwell Server Edition, capability (12, 0)
+ENV liger 0.8.4, accum_dtype option: True
+/content/c2/build_token_model.py:1334: UserWarning: Memory efficient kernel not used because: (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:986.)
+  o = F.scaled_dot_product_attention(qq, kk, vv, is_causal=True)
+/content/c2/build_token_model.py:1334: UserWarning: Memory Efficient attention has been runtime disabled. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:552.)
+  o = F.scaled_dot_product_attention(qq, kk, vv, is_causal=True)
+/content/c2/build_token_model.py:1334: UserWarning: Flash attention kernel not used because: (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:988.)
+  o = F.scaled_dot_product_attention(qq, kk, vv, is_causal=True)
+/content/c2/build_token_model.py:1334: UserWarning: Flash attention requires q,k,v to have the same last dimension and to be less than or equal to 256. Got Query.size(-1): 32, Key.size(-1): 32, Value.size(-1): 128 instead. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:180.)
+  o = F.scaled_dot_product_attention(qq, kk, vv, is_causal=True)
+/content/c2/build_token_model.py:1334: UserWarning: cuDNN attention kernel not used because: (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:990.)
+  o = F.scaled_dot_product_attention(qq, kk, vv, is_causal=True)
+/content/c2/build_token_model.py:1334: UserWarning: cuDNN attention has been runtime disabled. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:706.)
+  o = F.scaled_dot_product_attention(qq, kk, vv, is_causal=True)
+ENV attention backends for A/B rows 32 wide, C rows 128 wide: EFFICIENT_ATTENTION: ok (reference); FLASH_ATTENTION: NO (No available kernel. Aborting execution.); CUDNN_ATTENTION: ok (max rel diff vs efficient: out 9.6e-04, grads A 4.0e-03 B 3.2e-03 C 1.5e-03); MATH: ok (max rel diff vs efficient: out 1.9e-03, grads A 3.6e-03 B 2.6e-03 C 5.8e-03)
+step      0  lr  0.00003  train/tok 10.4960  val/char 2.6715  val/tok 10.4736  |g| med 0.670 max 0.670
+diag final-norm gain |g| 22.627 (mean |g| 1.000), mean |bias| 0.000; head A log Z mean 10.48, max logit mean 1.9; z-loss term 0.0110 (inside train/tok)
+bank balance 1.0035 (x0.01 in the loss); per bank max/min share, under 0.1%: 0.0593/0.03215, 0 | 0.0614/0.03667, 0 | 0.0617/0.03307, 0 | 0.0625/0.03976, 0 | 0.0639/0.03908, 0 | 0.0619/0.03810, 0
+ruler10@256 2.5440  code:3.3654 en_books:2.5242 en_dclm:2.7753 en_dialogue:2.4811 en_news:2.5178 en_pdfs:2.5132 en_phrase:2.3518 en_qa:3.3203 en_se:2.2992 en_simplestories:2.2215 en_textbooks:2.1681 en_tinystories:2.3608 en_web:2.5231 en_wiki:2.7916 math:3.1902 tr_akademik:2.1216 tr_bilge:2.0920 tr_cosmos:2.3469 tr_court:2.9368 tr_popsci:2.2348 tr_finepdfs:2.7578 tr_forum:2.4554 tr_fw2hq:2.3875 tr_news:2.4667 tr_ozenli:2.4014 tr_stories:2.2211 tr_synthetic:2.5037 tr_wiki:2.9021 p2_arith:5.6329 p2_c6_facts_kelm:3.1021 p2_c6_facts_tr_wiki:2.7363 p2_c6_facts_wikidata_en:2.8859 p2_c6_facts_wikidata_tr:2.7319 p2_c6_par_nllb:2.6219 p2_c6_par_opensubs_restricted:3.0146 p2_c6_par_ted_restricted:2.4107 p2_c6_par_wikimedia:2.8750 p2_c6_prose_tr_akademik:1.8758 p2_c6_prose_tr_finepdfs:2.6898 p2_c6_prose_tr_fw2hq:2.3125 p2_c6_prose_tr_ozenli:2.3266 p2_c6_topic_adult_en_restricted:2.5605 p2_c6_topic_adult_en:2.4084 p2_c6_topic_adult_tr:2.4584 p2_c6_topic_gambling_en:2.5138 p2_c6_topic_gambling_tr:2.5906 p2_translate:2.4964
+ruler10@2048 2.5449  code:3.3751 en_books:2.5243 en_dclm:2.7752 en_dialogue:2.4840 en_news:2.5179 en_pdfs:2.5230 en_phrase:2.3513 en_qa:3.3189 en_se:2.3000 en_simplestories:2.2216 en_textbooks:2.1699 en_tinystories:2.3601 en_web:2.5219 en_wiki:2.7909 math:3.1980 tr_akademik:2.1236 tr_bilge:2.0945 tr_cosmos:2.3449 tr_court:2.9357 tr_popsci:2.2360 tr_finepdfs:2.7588 tr_forum:2.4562 tr_fw2hq:2.3826 tr_news:2.4683 tr_ozenli:2.3944 tr_stories:2.2213 tr_synthetic:2.5056 tr_wiki:2.9022 p2_arith:5.6348 p2_c6_facts_kelm:3.1037 p2_c6_facts_tr_wiki:2.7353 p2_c6_facts_wikidata_en:2.8857 p2_c6_facts_wikidata_tr:2.7330 p2_c6_par_nllb:2.6215 p2_c6_par_opensubs_restricted:3.0131 p2_c6_par_ted_restricted:2.4121 p2_c6_par_wikimedia:2.8756 p2_c6_prose_tr_akademik:1.8737 p2_c6_prose_tr_finepdfs:2.6899 p2_c6_prose_tr_fw2hq:2.3113 p2_c6_prose_tr_ozenli:2.3229 p2_c6_topic_adult_en_restricted:2.5624 p2_c6_topic_adult_en:2.4030 p2_c6_topic_adult_tr:2.4566 p2_c6_topic_gambling_en:2.5138 p2_c6_topic_gambling_tr:2.5700 p2_translate:2.4963
+/usr/local/lib/python3.13/dist-packages/torch/profiler/profiler.py:224: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.
+  _warn_once(
+PROFILE: GPU kernel time per step 109.67 ms (over 10 steps)
+  matmul                              43.31 ms   39.5%
+  attention                           22.39 ms   20.4%
+  fused element-wise (compiled)       22.38 ms   20.4%
+  optimizer/EMA/clip                  15.19 ms   13.8%
+  other                                3.63 ms    3.3%
+  copies/casts                         1.46 ms    1.3%
+  loss (Liger)                         1.30 ms    1.2%
+PROFILE top kernels (ms/step, group, name):
+    17.583  attention            fmha_cutlassB_bf16_aligned_64x64_k128_seqaligned_sm80(PyTorchMemEffAttention::AttentionBackwardKernel<cutlass:
+     5.385  optimizer/EMA/clip   Optimizer.step#AdamW.step
+     5.341  optimizer/EMA/clip   void at::native::(anonymous namespace)::multi_tensor_apply_kernel<at::native::(anonymous namespace)::FusedOpti
+     4.797  matmul               void cutlass::Kernel2<cutlass_80_tensorop_s16816gemm_bf16_256x128_32x3_nt_align8>(cutlass_80_tensorop_s16816ge
+     4.796  matmul               void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_128x256_32x3_tn_align8>(cutlass_80_tensoro
+     4.571  fused element-wise (compiled) triton_poi_fused_index_put_mul_new_zeros_silu_silu_backward_24
+     4.290  matmul               void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_256x128_32x3_tn_align8>(cutlass_80_tensoro
+     4.058  matmul               void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_128x128_32x5_nn_align8>(cutlass_80_tensoro
+     3.636  matmul               void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_256x128_32x3_nn_align8>(cutlass_80_tensoro
+     3.610  attention            fmha_cutlassF_bf16_aligned_64x128_rf_sm80(PyTorchMemEffAttention::AttentionKernel<cutlass::bfloat16_t, cutlass
+     3.389  matmul               void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_128x128_32x5_nt_align8>(cutlass_80_tensoro
+     3.335  fused element-wise (compiled) triton_poi_fused__to_copy_add_index_mul_silu_32
+     3.085  matmul               void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_128x128_32x4_tn_align8>(cutlass_80_tensoro
+     2.754  matmul               void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_128x128_32x4_nn_align8>(cutlass_80_tensoro
+     2.291  matmul               void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_128x64_32x6_nt_align8>(cutlass_80_tensorop
+     2.229  optimizer/EMA/clip   void at::native::(anonymous namespace)::multi_tensor_apply_kernel<at::native::(anonymous namespace)::TensorLis
+     2.219  fused element-wise (compiled) triton_poi_fused__to_copy_add_constant_pad_nd_div_expand_index_put_index_select_mul_new_zeros_sum_transpose_un
+     2.046  matmul               triton_poi_fused__grouped_mm__to_copy_transpose_31
+     1.469  optimizer/EMA/clip   void at::native::(anonymous namespace)::multi_tensor_apply_kernel<at::native::(anonymous namespace)::TensorLis
+     1.463  matmul               void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_128x256_32x3_nt_align8>(cutlass_80_tensoro
+     1.303  loss (Liger)         liger_cross_entropy_kernel
+     1.097  matmul               void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_64x64_64x6_nt_align8>(cutlass_80_tensorop_
+     1.088  other                void at::native::(anonymous namespace)::conv_depthwise2d_forward_kernel_generic<c10::BFloat16, int>(torch::hea
+     1.030  fused element-wise (compiled) triton_poi_fused_mul_silu_silu_backward_view_4
+     1.017  fused element-wise (compiled) triton_poi_fused__to_copy_add_index_put_new_zeros_26
+ENV compiler graph breaks: 0 []
+step    220  lr  0.00000  train/tok 5.9167  val/char 1.5662  val/tok 6.1403  |g| med 0.402 max 1.529
+diag final-norm gain |g| 21.844 (mean |g| 0.964), mean |bias| 0.026; head A log Z mean 11.71, max logit mean 8.9; z-loss term 0.0137 (inside train/tok)
+bank balance 1.1487 (x0.01 in the loss); per bank max/min share, under 0.1%: 0.0985/0.00301, 0 | 0.0972/0.00740, 0 | 0.0826/0.01385, 0 | 0.0813/0.01189, 0 | 0.0917/0.01334, 0 | 0.1071/0.00912, 0
+ruler10@256 1.4856  code:1.6397 en_books:1.4847 en_dclm:1.5847 en_dialogue:1.2209 en_news:1.5001 en_pdfs:1.4072 en_phrase:1.2794 en_qa:1.7933 en_se:1.2839 en_simplestories:1.1390 en_textbooks:1.2540 en_tinystories:1.1896 en_web:1.4445 en_wiki:1.5813 math:1.6470 tr_akademik:1.3612 tr_bilge:1.3143 tr_cosmos:1.5618 tr_court:1.6321 tr_popsci:1.4586 tr_finepdfs:1.6293 tr_forum:1.6507 tr_fw2hq:1.5677 tr_news:1.6412 tr_ozenli:1.6169 tr_stories:1.3886 tr_synthetic:1.6331 tr_wiki:1.6924 p2_arith:0.7521 p2_c6_facts_kelm:1.6023 p2_c6_facts_tr_wiki:1.7042 p2_c6_facts_wikidata_en:1.6062 p2_c6_facts_wikidata_tr:1.5519 p2_c6_par_nllb:1.3110 p2_c6_par_opensubs_restricted:1.5928 p2_c6_par_ted_restricted:1.3973 p2_c6_par_wikimedia:1.6149 p2_c6_prose_tr_akademik:1.1787 p2_c6_prose_tr_finepdfs:1.5844 p2_c6_prose_tr_fw2hq:1.4977 p2_c6_prose_tr_ozenli:1.5856 p2_c6_topic_adult_en_restricted:1.4414 p2_c6_topic_adult_en:1.3966 p2_c6_topic_adult_tr:1.6147 p2_c6_topic_gambling_en:1.4310 p2_c6_topic_gambling_tr:1.7227 p2_translate:1.4017
+ruler10@2048 1.4852  code:1.6430 en_books:1.4838 en_dclm:1.5833 en_dialogue:1.2216 en_news:1.4989 en_pdfs:1.4105 en_phrase:1.2775 en_qa:1.7919 en_se:1.2845 en_simplestories:1.1380 en_textbooks:1.2535 en_tinystories:1.1880 en_web:1.4432 en_wiki:1.5793 math:1.6518 tr_akademik:1.3625 tr_bilge:1.3158 tr_cosmos:1.5598 tr_court:1.6284 tr_popsci:1.4579 tr_finepdfs:1.6281 tr_forum:1.6511 tr_fw2hq:1.5629 tr_news:1.6429 tr_ozenli:1.6132 tr_stories:1.3881 tr_synthetic:1.6340 tr_wiki:1.6912 p2_arith:0.7524 p2_c6_facts_kelm:1.6045 p2_c6_facts_tr_wiki:1.7048 p2_c6_facts_wikidata_en:1.6061 p2_c6_facts_wikidata_tr:1.5531 p2_c6_par_nllb:1.3093 p2_c6_par_opensubs_restricted:1.5908 p2_c6_par_ted_restricted:1.3966 p2_c6_par_wikimedia:1.6144 p2_c6_prose_tr_akademik:1.1776 p2_c6_prose_tr_finepdfs:1.5823 p2_c6_prose_tr_fw2hq:1.4951 p2_c6_prose_tr_ozenli:1.5808 p2_c6_topic_adult_en_restricted:1.4385 p2_c6_topic_adult_en:1.3949 p2_c6_topic_adult_tr:1.6225 p2_c6_topic_gambling_en:1.4304 p2_c6_topic_gambling_tr:1.7163 p2_translate:1.3999
+ema ruler10@256 1.4758  code:1.6334 en_books:1.4729 en_dclm:1.5731 en_dialogue:1.2147 en_news:1.4882 en_pdfs:1.3943 en_phrase:1.2700 en_qa:1.7714 en_se:1.2767 en_simplestories:1.1339 en_textbooks:1.2440 en_tinystories:1.1797 en_web:1.4363 en_wiki:1.5681 math:1.6299 tr_akademik:1.3542 tr_bilge:1.3080 tr_cosmos:1.5570 tr_court:1.6052 tr_popsci:1.4522 tr_finepdfs:1.6181 tr_forum:1.6364 tr_fw2hq:1.5627 tr_news:1.6290 tr_ozenli:1.6159 tr_stories:1.3897 tr_synthetic:1.6251 tr_wiki:1.6832 p2_arith:0.7574 p2_c6_facts_kelm:1.5931 p2_c6_facts_tr_wiki:1.6896 p2_c6_facts_wikidata_en:1.6025 p2_c6_facts_wikidata_tr:1.5467 p2_c6_par_nllb:1.2962 p2_c6_par_opensubs_restricted:1.5813 p2_c6_par_ted_restricted:1.3896 p2_c6_par_wikimedia:1.5985 p2_c6_prose_tr_akademik:1.1696 p2_c6_prose_tr_finepdfs:1.5684 p2_c6_prose_tr_fw2hq:1.4919 p2_c6_prose_tr_ozenli:1.5752 p2_c6_topic_adult_en_restricted:1.4279 p2_c6_topic_adult_en:1.3879 p2_c6_topic_adult_tr:1.6088 p2_c6_topic_gambling_en:1.4222 p2_c6_topic_gambling_tr:1.7118 p2_translate:1.3878
+ema ruler10@2048 1.4756  code:1.6369 en_books:1.4723 en_dclm:1.5722 en_dialogue:1.2159 en_news:1.4873 en_pdfs:1.3979 en_phrase:1.2684 en_qa:1.7698 en_se:1.2776 en_simplestories:1.1334 en_textbooks:1.2437 en_tinystories:1.1784 en_web:1.4355 en_wiki:1.5664 math:1.6347 tr_akademik:1.3555 tr_bilge:1.3096 tr_cosmos:1.5554 tr_court:1.6022 tr_popsci:1.4515 tr_finepdfs:1.6169 tr_forum:1.6365 tr_fw2hq:1.5579 tr_news:1.6309 tr_ozenli:1.6122 tr_stories:1.3896 tr_synthetic:1.6260 tr_wiki:1.6823 p2_arith:0.7573 p2_c6_facts_kelm:1.5954 p2_c6_facts_tr_wiki:1.6904 p2_c6_facts_wikidata_en:1.6019 p2_c6_facts_wikidata_tr:1.5478 p2_c6_par_nllb:1.2947 p2_c6_par_opensubs_restricted:1.5794 p2_c6_par_ted_restricted:1.3889 p2_c6_par_wikimedia:1.5980 p2_c6_prose_tr_akademik:1.1686 p2_c6_prose_tr_finepdfs:1.5670 p2_c6_prose_tr_fw2hq:1.4895 p2_c6_prose_tr_ozenli:1.5703 p2_c6_topic_adult_en_restricted:1.4254 p2_c6_topic_adult_en:1.3863 p2_c6_topic_adult_tr:1.6163 p2_c6_topic_gambling_en:1.4220 p2_c6_topic_gambling_tr:1.7053 p2_translate:1.3863
+220 steps in 147.4s
+steady 215.96 ms/step (0.152M tok/s)
+peak GPU 27.89 GB
+saved prof_moe_p_s0.ema.pt
+saved prof_moe_p_s0.pt

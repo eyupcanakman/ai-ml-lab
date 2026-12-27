@@ -1,0 +1,162 @@
+{
+ "target": {
+  "layers": 40,
+  "pieces_total": 163448,
+  "bank_MB": 17071.816704,
+  "pieces_per_doc": 3812.65625,
+  "doc_MB": 398.22432,
+  "used_by_any_fit_doc": 47129,
+  "cache": {
+   "128": {
+    "pieces": 1225,
+    "hit_share": 0.13577312405229294,
+    "MB_left_per_doc": 344.15616
+   },
+   "256": {
+    "pieces": 2450,
+    "hit_share": 0.20194254333838776,
+    "MB_left_per_doc": 317.805888
+   },
+   "512": {
+    "pieces": 4901,
+    "hit_share": 0.2981353223228556,
+    "MB_left_per_doc": 279.499584
+   },
+   "1024": {
+    "pieces": 9803,
+    "hit_share": 0.4299413958444326,
+    "MB_left_per_doc": 227.0112
+   },
+   "2048": {
+    "pieces": 19607,
+    "hit_share": 0.5901315519855743,
+    "MB_left_per_doc": 163.219584
+   },
+   "4096": {
+    "pieces": 39215,
+    "hit_share": 0.7800008196385394,
+    "MB_left_per_doc": 87.609024
+   }
+  }
+ },
+ "heads100": {
+  "layers": 40,
+  "pieces_total": 164165,
+  "bank_MB": 17146.70592,
+  "pieces_per_doc": 3831.0,
+  "doc_MB": 400.140288,
+  "used_by_any_fit_doc": 58353,
+  "cache": {
+   "128": {
+    "pieces": 1225,
+    "hit_share": 0.08961433046202036,
+    "MB_left_per_doc": 364.281984
+   },
+   "256": {
+    "pieces": 2450,
+    "hit_share": 0.13767619420516836,
+    "MB_left_per_doc": 345.050496
+   },
+   "512": {
+    "pieces": 4901,
+    "hit_share": 0.21268924562777342,
+    "MB_left_per_doc": 315.034752
+   },
+   "1024": {
+    "pieces": 9803,
+    "hit_share": 0.3165948838423388,
+    "MB_left_per_doc": 273.45792
+   },
+   "2048": {
+    "pieces": 19607,
+    "hit_share": 0.4564490341947272,
+    "MB_left_per_doc": 217.49664
+   },
+   "4096": {
+    "pieces": 39215,
+    "hit_share": 0.6268353563038371,
+    "MB_left_per_doc": 149.318208
+   }
+  }
+ },
+ "w256": {
+  "layers": 40,
+  "pieces_total": 164112,
+  "bank_MB": 17141.170176,
+  "pieces_per_doc": 13781.84375,
+  "doc_MB": 1439.486016,
+  "used_by_any_fit_doc": 81703,
+  "cache": {
+   "128": {
+    "pieces": 1225,
+    "hit_share": 0.07998294858044665,
+    "MB_left_per_doc": 1324.35168
+   },
+   "256": {
+    "pieces": 2450,
+    "hit_share": 0.1372934045925459,
+    "MB_left_per_doc": 1241.85408
+   },
+   "512": {
+    "pieces": 4901,
+    "hit_share": 0.2284232652107959,
+    "MB_left_per_doc": 1110.67392
+   },
+   "1024": {
+    "pieces": 9803,
+    "hit_share": 0.36387774676374485,
+    "MB_left_per_doc": 915.689088
+   },
+   "2048": {
+    "pieces": 19607,
+    "hit_share": 0.5561801192238883,
+    "MB_left_per_doc": 638.872512
+   },
+   "4096": {
+    "pieces": 39215,
+    "hit_share": 0.7775469991088819,
+    "MB_left_per_doc": 320.217984
+   }
+  }
+ },
+ "free": {
+  "layers": 40,
+  "pieces_total": 164956,
+  "bank_MB": 17229.324288,
+  "pieces_per_doc": 58629.78125,
+  "doc_MB": 6123.763392,
+  "used_by_any_fit_doc": 158437,
+  "cache": {
+   "128": {
+    "pieces": 1225,
+    "hit_share": 0.020061796665836955,
+    "MB_left_per_doc": 6000.909696
+   },
+   "256": {
+    "pieces": 2450,
+    "hit_share": 0.040113466225835524,
+    "MB_left_per_doc": 5878.118016
+   },
+   "512": {
+    "pieces": 4901,
+    "hit_share": 0.08015710872194326,
+    "MB_left_per_doc": 5632.900224
+   },
+   "1024": {
+    "pieces": 9803,
+    "hit_share": 0.15760548313490425,
+    "MB_left_per_doc": 5158.624704
+   },
+   "2048": {
+    "pieces": 19607,
+    "hit_share": 0.30197483893904176,
+    "MB_left_per_doc": 4274.540928
+   },
+   "4096": {
+    "pieces": 39215,
+    "hit_share": 0.529751571433673,
+    "MB_left_per_doc": 2879.690112
+   }
+  }
+ }
+}

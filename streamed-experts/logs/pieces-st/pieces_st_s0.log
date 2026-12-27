@@ -1,0 +1,108 @@
+[   0.0 min] transformers 5.18.0 -> installing 4.53.3
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+gradio 6.29.0 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.
+diffusers 0.40.0 requires huggingface-hub<2.0,>=1.23.0, but you have huggingface-hub 0.36.2 which is incompatible.
+You are using a model of type smallthinker to instantiate a model of type . This is not supported for all configurations of models and can yield errors.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1792083224.900598    8431 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1792083224.932342    8431 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI AVX512_BF16 AVX_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1792083225.986334    8431 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1792083225.986619    8431 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+[   0.7 min] GPU NVIDIA RTX PRO 6000 Blackwell Server Edition
+[   0.7 min] model: 32 blocks, width 1536, 32 experts x 768 columns, top-4; pieces (8, 16, 64, 768)
+[   0.7 min] patch check {'max_logit_diff': 0.0, 'identical': True, 'oracle_identical': True}
+[   0.7 min] books     4.23 chars/tok, test loss 3.3802, gate>0 24.4%, needed P8 96.3% P16 93.5% P64 77.5% P768 24.4%
+[   0.7 min] code      4.22 chars/tok, test loss 1.8650, gate>0 24.5%, needed P8 96.1% P16 92.6% P64 75.7% P768 24.5%
+[   0.7 min] dialogue  3.95 chars/tok, test loss 1.7198, gate>0 24.2%, needed P8 96.1% P16 93.0% P64 76.5% P768 24.2%
+[   0.7 min] freshen   4.04 chars/tok, test loss 2.8383, gate>0 23.7%, needed P8 96.0% P16 93.1% P64 76.4% P768 23.7%
+[   0.7 min] freshtr   3.33 chars/tok, test loss 2.5811, gate>0 23.1%, needed P8 97.0% P16 93.8% P64 75.8% P768 23.1%
+[   0.7 min] math      3.74 chars/tok, test loss 1.7876, gate>0 25.0%, needed P8 95.9% P16 92.9% P64 77.0% P768 25.0%
+[   0.7 min] news      4.64 chars/tok, test loss 2.9177, gate>0 24.3%, needed P8 96.0% P16 93.0% P64 76.6% P768 24.3%
+[   0.8 min] qa        4.31 chars/tok, test loss 3.1824, gate>0 25.6%, needed P8 96.1% P16 93.1% P64 77.5% P768 25.6%
+[   0.8 min] stories   4.37 chars/tok, test loss 2.0701, gate>0 24.7%, needed P8 96.1% P16 93.1% P64 77.2% P768 24.7%
+[   0.8 min] turkish   2.82 chars/tok, test loss 3.6003, gate>0 23.5%, needed P8 97.7% P16 95.2% P64 77.9% P768 23.5%
+[   0.8 min] web       4.00 chars/tok, test loss 2.9910, gate>0 24.6%, needed P8 96.0% P16 93.0% P64 77.1% P768 24.6%
+[   0.8 min] wiki      4.10 chars/tok, test loss 2.6241, gate>0 24.2%, needed P8 96.1% P16 93.3% P64 77.2% P768 24.2%
+[   0.8 min] recording: 147,456 tokens in 5.0 s
+[   0.8 min] reserve for calibration + test 4.2 min; training until 65.8 min
+Token indices sequence length is longer than the specified maximum sequence length for this model (261667 > 131072). Running this sequence through the model will result in indexing errors
+[   0.9 min] training text: 92,555,493 chars -> 24,531,456 tokens
+[   0.9 min] train step 0 tokens 8,192 x8=0.7006 x16=0.7009 x64=0.7004 x768=0.7003 u8=0.7001 u16=0.7009 u64=0.7006 u768=0.7001
+[   1.4 min] train step 50 tokens 417,792 x8=0.0439 x16=0.0924 x64=0.2933 x768=0.3752 u8=0.0423 u16=0.0912 u64=0.2926 u768=0.3768
+[   1.8 min] train step 100 tokens 827,392 x8=0.0363 x16=0.0795 x64=0.2647 x768=0.3425 u8=0.0338 u16=0.0770 u64=0.2614 u768=0.3408
+[   2.3 min] train step 150 tokens 1,236,992 x8=0.0286 x16=0.0689 x64=0.2493 x768=0.3012 u8=0.0258 u16=0.0658 u64=0.2448 u768=0.2970
+[   2.8 min] train step 200 tokens 1,646,592 x8=0.0300 x16=0.0691 x64=0.2413 x768=0.2976 u8=0.0270 u16=0.0657 u64=0.2363 u768=0.2914
+[   3.2 min] train step 250 tokens 2,056,192 x8=0.0282 x16=0.0652 x64=0.2315 x768=0.2854 u8=0.0252 u16=0.0616 u64=0.2264 u768=0.2783
+[   3.7 min] train step 300 tokens 2,465,792 x8=0.0271 x16=0.0636 x64=0.2290 x768=0.2663 u8=0.0239 u16=0.0599 u64=0.2237 u768=0.2589
+[   4.1 min] train step 350 tokens 2,875,392 x8=0.0293 x16=0.0665 x64=0.2287 x768=0.2636 u8=0.0260 u16=0.0627 u64=0.2232 u768=0.2554
+[   4.6 min] train step 400 tokens 3,284,992 x8=0.0284 x16=0.0660 x64=0.2269 x768=0.2491 u8=0.0250 u16=0.0622 u64=0.2215 u768=0.2408
+[   5.0 min] train step 450 tokens 3,694,592 x8=0.0293 x16=0.0653 x64=0.2249 x768=0.2565 u8=0.0255 u16=0.0612 u64=0.2192 u768=0.2476
+[   5.5 min] train step 500 tokens 4,104,192 x8=0.0281 x16=0.0630 x64=0.2225 x768=0.2606 u8=0.0244 u16=0.0590 u64=0.2168 u768=0.2513
+[   5.9 min] train step 550 tokens 4,513,792 x8=0.0269 x16=0.0623 x64=0.2207 x768=0.2482 u8=0.0233 u16=0.0584 u64=0.2151 u768=0.2393
+[   6.4 min] train step 600 tokens 4,923,392 x8=0.0265 x16=0.0618 x64=0.2182 x768=0.2395 u8=0.0230 u16=0.0580 u64=0.2128 u768=0.2304
+[   6.8 min] train step 650 tokens 5,332,992 x8=0.0265 x16=0.0610 x64=0.2140 x768=0.2337 u8=0.0230 u16=0.0572 u64=0.2087 u768=0.2249
+[   7.3 min] train step 700 tokens 5,742,592 x8=0.0263 x16=0.0607 x64=0.2174 x768=0.2384 u8=0.0228 u16=0.0568 u64=0.2119 u768=0.2293
+[   7.7 min] train step 750 tokens 6,152,192 x8=0.0257 x16=0.0601 x64=0.2140 x768=0.2306 u8=0.0223 u16=0.0564 u64=0.2087 u768=0.2217
+[   8.2 min] train step 800 tokens 6,561,792 x8=0.0274 x16=0.0612 x64=0.2141 x768=0.2405 u8=0.0234 u16=0.0571 u64=0.2085 u768=0.2311
+[   8.6 min] train step 850 tokens 6,971,392 x8=0.0273 x16=0.0612 x64=0.2133 x768=0.2412 u8=0.0234 u16=0.0571 u64=0.2077 u768=0.2318
+[   9.1 min] train step 900 tokens 7,380,992 x8=0.0246 x16=0.0579 x64=0.2100 x768=0.2248 u8=0.0211 u16=0.0541 u64=0.2048 u768=0.2158
+[   9.5 min] train step 950 tokens 7,790,592 x8=0.0256 x16=0.0593 x64=0.2121 x768=0.2280 u8=0.0219 u16=0.0555 u64=0.2068 u768=0.2189
+[  10.0 min] train step 1000 tokens 8,200,192 x8=0.0259 x16=0.0590 x64=0.2106 x768=0.2309 u8=0.0222 u16=0.0551 u64=0.2052 u768=0.2216
+[  10.4 min] train step 1050 tokens 8,609,792 x8=0.0242 x16=0.0574 x64=0.2100 x768=0.2196 u8=0.0206 u16=0.0536 u64=0.2047 u768=0.2110
+[  10.9 min] train step 1100 tokens 9,019,392 x8=0.0250 x16=0.0582 x64=0.2072 x768=0.2162 u8=0.0212 u16=0.0542 u64=0.2019 u768=0.2076
+[  11.3 min] train step 1150 tokens 9,428,992 x8=0.0252 x16=0.0580 x64=0.2076 x768=0.2272 u8=0.0216 u16=0.0542 u64=0.2022 u768=0.2180
+[  11.8 min] train step 1200 tokens 9,838,592 x8=0.0254 x16=0.0581 x64=0.2072 x768=0.2227 u8=0.0215 u16=0.0541 u64=0.2018 u768=0.2137
+[  12.2 min] train step 1250 tokens 10,248,192 x8=0.0226 x16=0.0563 x64=0.2081 x768=0.2045 u8=0.0193 u16=0.0527 u64=0.2031 u768=0.1964
+[  12.7 min] train step 1300 tokens 10,657,792 x8=0.0224 x16=0.0550 x64=0.2072 x768=0.2074 u8=0.0191 u16=0.0515 u64=0.2022 u768=0.1993
+[  13.1 min] train step 1350 tokens 11,067,392 x8=0.0269 x16=0.0597 x64=0.2084 x768=0.2317 u8=0.0229 u16=0.0558 u64=0.2030 u768=0.2225
+[  13.6 min] train step 1400 tokens 11,476,992 x8=0.0233 x16=0.0563 x64=0.2060 x768=0.2054 u8=0.0198 u16=0.0525 u64=0.2009 u768=0.1971
+[  14.0 min] train step 1450 tokens 11,886,592 x8=0.0249 x16=0.0577 x64=0.2085 x768=0.2228 u8=0.0212 u16=0.0538 u64=0.2032 u768=0.2139
+[  14.5 min] train step 1500 tokens 12,296,192 x8=0.0256 x16=0.0587 x64=0.2080 x768=0.2210 u8=0.0216 u16=0.0546 u64=0.2026 u768=0.2122
+[  14.9 min] train step 1550 tokens 12,705,792 x8=0.0290 x16=0.0630 x64=0.2127 x768=0.2348 u8=0.0251 u16=0.0590 u64=0.2071 u768=0.2251
+[  15.4 min] train step 1600 tokens 13,115,392 x8=0.0266 x16=0.0606 x64=0.2114 x768=0.2184 u8=0.0225 u16=0.0564 u64=0.2059 u768=0.2096
+[  15.8 min] train step 1650 tokens 13,524,992 x8=0.0257 x16=0.0586 x64=0.2101 x768=0.2271 u8=0.0219 u16=0.0548 u64=0.2045 u768=0.2177
+[  16.3 min] train step 1700 tokens 13,934,592 x8=0.0272 x16=0.0607 x64=0.2134 x768=0.2332 u8=0.0233 u16=0.0568 u64=0.2077 u768=0.2238
+[  16.7 min] train step 1750 tokens 14,344,192 x8=0.0248 x16=0.0580 x64=0.2082 x768=0.2183 u8=0.0209 u16=0.0540 u64=0.2028 u768=0.2095
+[  17.2 min] train step 1800 tokens 14,753,792 x8=0.0255 x16=0.0579 x64=0.2094 x768=0.2256 u8=0.0214 u16=0.0538 u64=0.2038 u768=0.2164
+[  17.6 min] train step 1850 tokens 15,163,392 x8=0.0271 x16=0.0614 x64=0.2122 x768=0.2203 u8=0.0233 u16=0.0575 u64=0.2069 u768=0.2114
+[  18.1 min] train step 1900 tokens 15,572,992 x8=0.0269 x16=0.0611 x64=0.2107 x768=0.2194 u8=0.0229 u16=0.0571 u64=0.2053 u768=0.2105
+[  18.5 min] train step 1950 tokens 15,982,592 x8=0.0255 x16=0.0582 x64=0.2089 x768=0.2210 u8=0.0214 u16=0.0542 u64=0.2034 u768=0.2120
+[  19.0 min] train step 2000 tokens 16,392,192 x8=0.0247 x16=0.0571 x64=0.2055 x768=0.2174 u8=0.0208 u16=0.0531 u64=0.2003 u768=0.2087
+[  19.4 min] train step 2050 tokens 16,801,792 x8=0.0275 x16=0.0623 x64=0.2150 x768=0.2215 u8=0.0234 u16=0.0581 u64=0.2095 u768=0.2124
+[  19.9 min] train step 2100 tokens 17,211,392 x8=0.0255 x16=0.0582 x64=0.2101 x768=0.2288 u8=0.0216 u16=0.0542 u64=0.2046 u768=0.2197
+[  20.3 min] train step 2150 tokens 17,620,992 x8=0.0243 x16=0.0566 x64=0.2083 x768=0.2144 u8=0.0205 u16=0.0528 u64=0.2029 u768=0.2060
+[  20.8 min] train step 2200 tokens 18,030,592 x8=0.0239 x16=0.0563 x64=0.2066 x768=0.2189 u8=0.0200 u16=0.0523 u64=0.2012 u768=0.2100
+[  21.2 min] train step 2250 tokens 18,440,192 x8=0.0225 x16=0.0543 x64=0.2024 x768=0.2037 u8=0.0186 u16=0.0503 u64=0.1973 u768=0.1957
+[  21.7 min] train step 2300 tokens 18,849,792 x8=0.0238 x16=0.0564 x64=0.2044 x768=0.2097 u8=0.0201 u16=0.0525 u64=0.1991 u768=0.2010
+[  22.1 min] train step 2350 tokens 19,259,392 x8=0.0256 x16=0.0585 x64=0.2056 x768=0.2112 u8=0.0215 u16=0.0544 u64=0.2002 u768=0.2025
+[  22.6 min] train step 2400 tokens 19,668,992 x8=0.0236 x16=0.0551 x64=0.2069 x768=0.2307 u8=0.0197 u16=0.0510 u64=0.2014 u768=0.2217
+[  22.9 min] trained on 20,004,864 tokens in 1321 s
+[  23.0 min] thresholds {'x8': {0.99: 1.0509999990000018, 0.999: -1.3260000010000006, 0.9999: -3.2290000009999993}, 'x16': {0.99: 0.043999999000004036, 0.999: -1.8560000010000017, 0.9999: -3.5320000009999966}, 'x64': {0.99: -1.5650000009999978, 0.999: -3.186000001, 0.9999: -4.641000000999998}, 'x768': {0.99: -3.592000000999999, 0.999: -5.3600000009999995, 0.9999: -6.998000000999998}, 'u8': {0.99: 1.269999999000003, 0.999: -1.1640000010000016, 0.9999: -3.295000001000002}, 'u16': {0.99: 0.1179999990000021, 0.999: -1.855000000999997, 0.9999: -3.703000000999996}, 'u64': {0.99: -1.5490000009999996, 0.999: -3.226000000999999, 0.9999: -4.821000000999998}, 'u768': {0.99: -3.5390000010000016, 0.999: -5.293000000999999, 0.9999: -6.9110000010000014}}
+[  23.1 min] A P8   recall target 0.99: bytes 95.7% of whole, recall 0.98975, median loss change -0.0005 (Turkish +0.0018)
+[  23.2 min] A P8   recall target 0.999: bytes 97.4% of whole, recall 0.99896, median loss change +0.0001 (Turkish +0.0018)
+[  23.3 min] A P8   recall target 0.9999: bytes 98.4% of whole, recall 0.99989, median loss change +0.0004 (Turkish +0.0004)
+[  23.4 min] A P16  recall target 0.99: bytes 94.0% of whole, recall 0.98971, median loss change -0.0003 (Turkish -0.0003)
+[  23.5 min] A P16  recall target 0.999: bytes 96.5% of whole, recall 0.99895, median loss change +0.0008 (Turkish +0.0017)
+[  23.6 min] A P16  recall target 0.9999: bytes 97.7% of whole, recall 0.99989, median loss change +0.0003 (Turkish +0.0005)
+[  23.7 min] A P64  recall target 0.99: bytes 87.8% of whole, recall 0.98971, median loss change +0.0023 (Turkish +0.0058)
+[  23.8 min] A P64  recall target 0.999: bytes 93.7% of whole, recall 0.99897, median loss change -0.0003 (Turkish +0.0028)
+[  23.9 min] A P64  recall target 0.9999: bytes 96.2% of whole, recall 0.99989, median loss change +0.0002 (Turkish +0.0009)
+[  24.0 min] A P768 recall target 0.99: bytes 55.4% of whole, recall 0.98961, median loss change +0.0040 (Turkish +0.0071)
+[  24.1 min] A P768 recall target 0.999: bytes 72.0% of whole, recall 0.99894, median loss change -0.0000 (Turkish +0.0013)
+[  24.2 min] A P768 recall target 0.9999: bytes 83.2% of whole, recall 0.99989, median loss change +0.0009 (Turkish +0.0014)
+[  24.3 min] B P8   recall target 0.99: bytes 95.6% of whole, recall 0.98981, median loss change +0.0004 (Turkish +0.0019)
+[  24.4 min] B P8   recall target 0.999: bytes 97.2% of whole, recall 0.99897, median loss change +0.0003 (Turkish +0.0012)
+[  24.5 min] B P8   recall target 0.9999: bytes 97.9% of whole, recall 0.99989, median loss change -0.0003 (Turkish +0.0001)
+[  24.6 min] B P16  recall target 0.99: bytes 93.9% of whole, recall 0.98977, median loss change +0.0001 (Turkish +0.0004)
+[  24.7 min] B P16  recall target 0.999: bytes 96.2% of whole, recall 0.99896, median loss change -0.0005 (Turkish +0.0000)
+[  24.8 min] B P16  recall target 0.9999: bytes 97.2% of whole, recall 0.99989, median loss change +0.0002 (Turkish +0.0005)
+[  24.9 min] B P64  recall target 0.99: bytes 87.5% of whole, recall 0.98979, median loss change +0.0003 (Turkish -0.0013)
+[  25.0 min] B P64  recall target 0.999: bytes 93.3% of whole, recall 0.99898, median loss change +0.0001 (Turkish +0.0000)
+[  25.1 min] B P64  recall target 0.9999: bytes 95.7% of whole, recall 0.99990, median loss change +0.0001 (Turkish +0.0002)
+[  25.2 min] B P768 recall target 0.99: bytes 53.6% of whole, recall 0.98963, median loss change +0.0027 (Turkish -0.0003)
+[  25.3 min] B P768 recall target 0.999: bytes 69.4% of whole, recall 0.99895, median loss change +0.0008 (Turkish +0.0025)
+[  25.4 min] B P768 recall target 0.9999: bytes 80.3% of whole, recall 0.99989, median loss change +0.0003 (Turkish +0.0010)
+{"patch_check": {"max_logit_diff": 0.0, "identical": true, "oracle_identical": true}, "success": null, "minutes": 25.36549371878306}
+done: /content/pieces_st_s0.pt success=None minutes=25.4

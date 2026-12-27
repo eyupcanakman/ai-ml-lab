@@ -1,0 +1,4 @@
+screening 35 configs on CIFAR-100, ~2.2 min each that fits
+
+[ 1/35] lr 0.30                est 105.1s  acc 0.7133  gap +0.193
+[ 2/35] lr 0.35                est 106.0s  acc 0.7185  gap +0.176

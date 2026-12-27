@@ -1,0 +1,32 @@
+Four more epochs on corpus5 (C5_4EP), final result, 2026-10-11.
+Start: the corpus5 200k model + 20k steps at peak lr 0.0003 (c5_200k_lr3e4_s1). 830,848 steps, peak lr 0.0003,
+phase 2 (half of each batch) from 664,678, split-input StochasTok from 805,923. G4, 104 ms/step.
+Session ran 2026-10-10 01:35 -> 2026-10-11 01:40 (died at Colab's ~24 h limit, log lost with the VM;
+its evals are in the heartbeat record below); a later session resumed from gstep 802,001 and finished 02:37:50.
+Final weights: Kaggle <private-dataset>, models/c5_4ep/final/ (raw; EMA identical at the end, lr ~0).
+
+Fresh text (score_ours_ref.py), nats/char:
+                                  window 256                          window 1024
+model                             fresh EN  fresh TR  EN9     TR card   fresh EN  fresh TR  EN9     TR card
+corpus4 long model                0.8407    0.6254    0.7372  0.8124    0.8053    0.5716    0.7135  0.7943
+corpus5 1 epoch (200k presplit)   0.8576    0.6308    0.7576  0.8301    0.8195    0.5760    0.7314  0.8079
+4-epoch start (200k + low lr)     0.8570    0.6325    0.7556  -         -         -         -       -
+4-epoch final                     0.8449    0.6232    0.7449  0.8168    0.8073    0.5700    0.7188  0.7949
+(798k, before the split phase)    0.8442    0.6225    0.7437  0.8160
+
+Trajectory @256 fresh EN / TR: 98k 0.8774/0.6520, 202k 0.8735/0.6496, 290k 0.8730/0.6461, 406k 0.8648/0.6461,
+506k 0.8606/0.6370, 604k 0.8521/0.6266, 698k 0.8487/0.6258, 798k 0.8442/0.6225, final 0.8449/0.6232.
+
+Public references (same text; ctx1 = our window 256, ctx4 = 1024), fresh EN / TR:
+  gpt2 (124M)          0.8021 / 1.6965   ctx4 0.7674 / 1.6014
+  pythia-70m           0.8673 / 1.3282   ctx4 0.8329 / 1.1969
+  SmolLM2-135M         0.7233 / 1.1969   ctx4 0.6812 / 1.0559
+  Qwen2.5-0.5B         0.6802 / 0.8225   ctx4 0.6358 / 0.7394
+Ours (45.8M without the extra heads): between pythia-70m and gpt2 on English, far ahead of every reference on Turkish.
+
+corpus5 cards @256: start 0.6996 -> final 0.6879; validation (head A) 0.6956 -> 0.6831.
+Heads B/C/D val/char at the end: 0.8162 / 0.8409 / 0.8520 (start 0.8232 / 0.8453 / 0.8548).
+Phase 2 restored corpus4's tasks: arithmetic 0.94 -> 0.18, translation 0.85 -> 0.62 (they had decayed).
+Split-input phase: reading split input 0.7403 -> 0.7264, plain text cost ~0.001.
+Gradient spikes above 10 (losses never reacted): 10.1 @500k, 10.9 @590k, 15.7 @650k, 10.2 @670k, 20.0 @690k,
+12.2 @700k, 16.2 @720k. Final-norm gain grew 3.78 -> ~13.5 (no weight decay on it).

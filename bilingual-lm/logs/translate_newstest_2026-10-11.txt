@@ -1,0 +1,37 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+models/c5_4ep/final/c5_4ep_s0.pt: 8 blocks, swiglu ff4.0, nope_heads 1, win 2048, 51,355,072 params, data /content/c5/tok32000
+models/c5_4ep/final/c5_4ep_s0.pt  en->tr: chrF 31.62 (400 sentences)
+   SRC They put them on a slot where no one was ever going to watch them.
+   OUT Onlar hiç kimseyi izlemeye gitmediler.
+   REF Bunları kimsenin hiçbir zaman izlemeyeceği boşluklara koyuyorlar.
+   SRC He stated, "The ball is in your court now."
+   OUT O da söyledi, "Bulut şimdi sizin mahkemede olacak.
+   REF "Artık top sizde" ifadelerini kullandı.
+   SRC "I just wanted you to make sure you were aware because it's such an unusual high visibility event," the commander of HMX-1 emailed his superior, the M
+   OUT HMX-1'in Aviasyon Komutanı Aviasyon Komutanı Aviasyon Komutanı Aviasyon Komutanı HMX-1'in Aviasyon Komutanı Aviasyon Komutanı Aviasyon Komutanı HMX-1'
+   REF HMX-1'in komutanı, üstü olan Deniz Piyadesi Havacılık Komutan Vekili'ne organizasyondan bir gün önce, "Sadece farkında olduğunuzdan emin olmak istedim
+models/c5_4ep/final/c5_4ep_s0.pt  tr->en: chrF 32.26 (400 sentences)
+   SRC Bunları kimsenin hiçbir zaman izlemeyeceği boşluklara koyuyorlar.
+   OUT They don't want to go into any space without any permission of anyone to them.
+   REF They put them on a slot where no one was ever going to watch them.
+   SRC "Artık top sizde" ifadelerini kullandı.
+   OUT He said that the top of the squad will be "for you" and that he will be "for you".
+   REF He stated, "The ball is in your court now."
+   SRC HMX-1'in komutanı, üstü olan Deniz Piyadesi Havacılık Komutan Vekili'ne organizasyondan bir gün önce, "Sadece farkında olduğunuzdan emin olmak istedim
+   OUT The commanding officer of the HMX-1, who was the commanding officer of the Marine Corps Commandant Commandant of the Air Force, sent a e-mail to the A
+   REF "I just wanted you to make sure you were aware because it's such an unusual high visibility event," the commander of HMX-1 emailed his superior, the M
+{"model": "models/c5_4ep/final/c5_4ep_s0.pt", "en->tr": 31.62, "tr->en": 32.26}
+models/c4_long_final/c4_long_512x8_fnorm_s0.pt: 8 blocks, swiglu ff4.0, nope_heads 1, win 2048, 45,826,048 params, data /content/c4/tok32000
+Traceback (most recent call last):
+  File "eval_translate.py", line 118, in <module>
+    main()
+  File "eval_translate.py", line 101, in main
+    out = decode(m, prompt, a.max_new, 4, 0, 0, a.device,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "spec_decode.py", line 177, in decode
+    drafts, qs = cache.draft(seq, p, heads - 1, temp, gen, gate)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "kv_cache.py", line 168, in draft
+    s = self.bn[k]
+        ~~~~~~~^^^
+IndexError: list index out of range

@@ -1,0 +1,30 @@
+results/loop_d1/ckpt/shared32_s0.pt: 8 blocks, swiglu ff5.0, nope_heads 1, win 2048, 89,543,648 params, data /content/c6/tok32000
+results/loop_d1/ckpt/shared32_s0.pt: shared bank, 6 rounds, top-2 of 32
+code            loss 1.447  repeat 0.48  per token 7.2  per window 32.0  cover90 21.0  round top16 overlap 0.27  restrict 16:+0.745 32:+0.433 64:+0.160
+math            loss 2.802  repeat 0.47  per token 7.3  per window 32.0  cover90 23.0  round top16 overlap 0.15  restrict 16:+1.150 32:+0.770 64:+0.412
+p2_arith        loss 0.360  repeat 0.51  per token 6.9  per window 32.0  cover90 17.0  round top16 overlap 0.35  restrict 16:+1.295 32:+0.482 64:+0.112
+en_wiki         loss 3.145  repeat 0.51  per token 6.9  per window 32.0  cover90 23.0  round top16 overlap 0.17  restrict 16:+1.942 32:+1.497 64:+0.531
+en_news         loss 3.233  repeat 0.51  per token 6.9  per window 32.0  cover90 22.0  round top16 overlap 0.10  restrict 16:+1.842 32:+1.147 64:+0.471
+en_dialogue     loss 2.018  repeat 0.53  per token 6.7  per window 32.0  cover90 22.0  round top16 overlap 0.20  restrict 16:+2.367 32:+0.982 64:+0.272
+en_tinystories  loss 2.230  repeat 0.53  per token 6.7  per window 32.0  cover90 20.0  round top16 overlap 0.23  restrict 16:+1.969 32:+0.960 64:+0.201
+en_qa           loss 2.287  repeat 0.47  per token 7.3  per window 32.0  cover90 22.0  round top16 overlap 0.25  restrict 16:+1.598 32:+1.164 64:+0.305
+tr_wiki         loss 3.798  repeat 0.46  per token 7.4  per window 32.0  cover90 22.0  round top16 overlap 0.15  restrict 16:+1.682 32:+0.818 64:+0.234
+tr_news         loss 4.019  repeat 0.48  per token 7.2  per window 32.0  cover90 21.0  round top16 overlap 0.22  restrict 16:+1.271 32:+0.447 64:+0.159
+tr_forum        loss 3.230  repeat 0.46  per token 7.4  per window 32.0  cover90 22.0  round top16 overlap 0.17  restrict 16:+1.438 32:+0.573 64:+0.187
+p2_c6_par_nllb  loss 2.493  repeat 0.49  per token 7.1  per window 32.0  cover90 26.0  round top16 overlap 0.15  restrict 16:+2.963 32:+1.411 64:+0.560
+code            pooled restrict 16:+1.161 32:+0.552 64:+0.252
+math            pooled restrict 16:+1.378 32:+0.996 64:+0.433
+p2_arith        pooled restrict 16:+1.645 32:+0.437 64:+0.157
+en_wiki         pooled restrict 16:+2.903 32:+2.249 64:+1.087
+en_news         pooled restrict 16:+3.057 32:+2.299 64:+0.934
+en_dialogue     pooled restrict 16:+3.804 32:+2.685 64:+0.866
+en_tinystories  pooled restrict 16:+3.428 32:+2.572 64:+0.820
+en_qa           pooled restrict 16:+1.583 32:+1.047 64:+0.342
+tr_wiki         pooled restrict 16:+2.801 32:+1.520 64:+0.874
+tr_news         pooled restrict 16:+2.946 32:+1.722 64:+1.124
+tr_forum        pooled restrict 16:+2.841 32:+1.606 64:+0.939
+p2_c6_par_nllb  pooled restrict 16:+3.594 32:+2.233 64:+0.788
+domain top-16 overlap 0.15 (chance 0.12); dead experts per bank [0]
+restriction median top 16: +1.640 (0/12 within +0.05)  top 32: +0.889 (0/12 within +0.05)  top 64: +0.253 (0/12 within +0.05)
+pooled set median top 16: +2.872 (0/12 within +0.05)  top 32: +1.664 (0/12 within +0.05)  top 64: +0.843 (0/12 within +0.05)
+wrote results/loop_d1/usage_shared32_s0.json

@@ -1,0 +1,487 @@
+[   0.0 min] lm_eval None -> installing 0.4.13
+[   0.2 min] fla-core None -> installing 0.5.2
+[   0.2 min] flash-linear-attention None -> installing 0.5.2
+[   3.9 min] snapshot /root/.cache/huggingface/hub/models--Qwen--Qwen3.5-35B-A3B-Base/snapshots/0f0813072d2358973511097385626f21fcb6d422 (217 s)
+[   4.0 min] loaded Qwen3_5MoeForCausalLM in 10 s, experts implementation grouped_mm
+[   4.7 min] resume 2: 5.8M tokens, update 357
+[   4.9 min] pieces: 4224 per layer (new 128), width 32, 104448 bytes at 4 bits; trainable 2.553B
+[   4.9 min] memory after setup: 66.7 GiB on the GPU, optimizer states on the CPU (9.5 GiB)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+[   8.5 min] fq: compiled rounding, 4.58e-04 of weights one step apart from eager (ties)
+/content/c2/qwen_ws.py:779: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  return float(kl), float(ce1), float(ce2), float(cov)
+[   9.6 min] update 360/4883 tokens 5.90M kl 1.1575 ce1 1.520 ce2 2.408 cover 1.524 lam 0.0049 gnorm 2.519 lr x0.993 new-down norm 113.893 504 tok/s peak 88.3 GB
+[  14.4 min] update 380/4883 tokens 6.23M kl 1.2474 ce1 1.587 ce2 2.435 cover 1.426 lam 0.0052 gnorm 2.672 lr x0.992 new-down norm 115.324 1133 tok/s peak 88.5 GB
+[  19.2 min] update 400/4883 tokens 6.55M kl 1.1923 ce1 1.561 ce2 2.431 cover 1.446 lam 0.0054 gnorm 2.843 lr x0.991 new-down norm 116.628 1133 tok/s peak 88.6 GB
+[  24.1 min] update 420/4883 tokens 6.88M kl 1.1712 ce1 1.563 ce2 2.442 cover 1.450 lam 0.0057 gnorm 2.920 lr x0.990 new-down norm 117.912 1116 tok/s peak 88.6 GB
+[  28.8 min] update 440/4883 tokens 7.21M kl 1.1761 ce1 1.459 ce2 2.417 cover 1.526 lam 0.0060 gnorm 2.855 lr x0.989 new-down norm 118.942 1162 tok/s peak 88.3 GB
+[  33.6 min] update 460/4883 tokens 7.54M kl 1.1436 ce1 1.587 ce2 2.445 cover 1.390 lam 0.0063 gnorm 3.038 lr x0.987 new-down norm 119.954 1136 tok/s peak 88.4 GB
+[  38.5 min] update 480/4883 tokens 7.86M kl 1.1808 ce1 1.621 ce2 2.457 cover 1.358 lam 0.0065 gnorm 2.402 lr x0.986 new-down norm 121.013 1123 tok/s peak 88.3 GB
+[  43.2 min] update 500/4883 tokens 8.19M kl 1.1306 ce1 1.505 ce2 2.429 cover 1.463 lam 0.0068 gnorm 2.691 lr x0.985 new-down norm 121.912 1146 tok/s peak 88.2 GB
+[  48.0 min] update 520/4883 tokens 8.52M kl 1.1418 ce1 1.539 ce2 2.449 cover 1.402 lam 0.0071 gnorm 2.544 lr x0.983 new-down norm 122.748 1145 tok/s peak 88.2 GB
+[  52.7 min] update 540/4883 tokens 8.85M kl 1.1737 ce1 1.516 ce2 2.442 cover 1.424 lam 0.0074 gnorm 2.346 lr x0.981 new-down norm 123.428 1153 tok/s peak 88.3 GB
+[  57.5 min] update 560/4883 tokens 9.18M kl 1.1760 ce1 1.525 ce2 2.446 cover 1.392 lam 0.0076 gnorm 2.667 lr x0.980 new-down norm 124.151 1151 tok/s peak 88.3 GB
+[  62.3 min] update 580/4883 tokens 9.50M kl 1.1025 ce1 1.632 ce2 2.465 cover 1.329 lam 0.0079 gnorm 3.052 lr x0.978 new-down norm 124.866 1140 tok/s peak 88.1 GB
+[  66.9 min] update 600/4883 tokens 9.83M kl 1.1369 ce1 1.506 ce2 2.459 cover 1.370 lam 0.0082 gnorm 2.531 lr x0.976 new-down norm 125.442 1175 tok/s peak 87.9 GB
+[  71.6 min] update 620/4883 tokens 10.16M kl 1.1634 ce1 1.492 ce2 2.443 cover 1.425 lam 0.0085 gnorm 2.740 lr x0.974 new-down norm 125.994 1167 tok/s peak 88.1 GB
+[  76.3 min] update 640/4883 tokens 10.49M kl 1.1920 ce1 1.478 ce2 2.439 cover 1.428 lam 0.0087 gnorm 2.414 lr x0.972 new-down norm 126.613 1165 tok/s peak 88.2 GB
+[  81.1 min] update 660/4883 tokens 10.81M kl 1.1283 ce1 1.615 ce2 2.473 cover 1.292 lam 0.0090 gnorm 2.924 lr x0.970 new-down norm 127.186 1138 tok/s peak 88.1 GB
+[  85.8 min] update 680/4883 tokens 11.14M kl 1.1866 ce1 1.486 ce2 2.441 cover 1.427 lam 0.0093 gnorm 2.666 lr x0.968 new-down norm 127.683 1172 tok/s peak 88.1 GB
+[  90.5 min] update 700/4883 tokens 11.47M kl 1.1327 ce1 1.569 ce2 2.462 cover 1.313 lam 0.0095 gnorm 2.953 lr x0.966 new-down norm 128.183 1154 tok/s peak 87.9 GB
+[  95.2 min] update 720/4883 tokens 11.80M kl 1.1485 ce1 1.525 ce2 2.465 cover 1.327 lam 0.0098 gnorm 2.300 lr x0.963 new-down norm 128.638 1161 tok/s peak 88.0 GB
+[ 100.7 min] update 740/4883 tokens 12.12M kl 1.0947 ce1 1.677 ce2 2.493 cover 1.212 lam 0.0101 gnorm 2.960 lr x0.961 new-down norm 129.115 1001 tok/s peak 87.9 GB
+[ 105.5 min] update 760/4883 tokens 12.45M kl 1.1211 ce1 1.653 ce2 2.484 cover 1.238 lam 0.0104 gnorm 2.462 lr x0.958 new-down norm 129.608 1133 tok/s peak 88.0 GB
+[ 110.2 min] update 780/4883 tokens 12.78M kl 1.1548 ce1 1.566 ce2 2.470 cover 1.317 lam 0.0106 gnorm 2.644 lr x0.956 new-down norm 130.052 1152 tok/s peak 88.1 GB
+[ 114.9 min] update 800/4883 tokens 13.11M kl 1.1907 ce1 1.505 ce2 2.459 cover 1.368 lam 0.0109 gnorm 3.358 lr x0.953 new-down norm 130.491 1170 tok/s peak 87.9 GB
+[ 119.5 min] update 820/4883 tokens 13.43M kl 1.0267 ce1 1.540 ce2 2.455 cover 1.276 lam 0.0112 gnorm 2.400 lr x0.951 new-down norm 130.858 1171 tok/s peak 87.7 GB
+[ 124.2 min] update 840/4883 tokens 13.76M kl 1.1171 ce1 1.566 ce2 2.472 cover 1.287 lam 0.0115 gnorm 2.382 lr x0.948 new-down norm 131.268 1160 tok/s peak 87.9 GB
+[ 128.9 min] update 860/4883 tokens 14.09M kl 1.1118 ce1 1.509 ce2 2.468 cover 1.320 lam 0.0117 gnorm 3.299 lr x0.945 new-down norm 131.658 1167 tok/s peak 87.9 GB
+[ 133.5 min] update 880/4883 tokens 14.42M kl 1.1341 ce1 1.407 ce2 2.436 cover 1.379 lam 0.0120 gnorm 2.697 lr x0.942 new-down norm 131.990 1188 tok/s peak 87.9 GB
+[ 138.2 min] update 900/4883 tokens 14.75M kl 1.0890 ce1 1.543 ce2 2.456 cover 1.304 lam 0.0123 gnorm 3.123 lr x0.939 new-down norm 132.343 1167 tok/s peak 87.8 GB
+[ 142.9 min] update 920/4883 tokens 15.07M kl 1.1480 ce1 1.493 ce2 2.447 cover 1.371 lam 0.0125 gnorm 2.676 lr x0.936 new-down norm 132.696 1170 tok/s peak 87.9 GB
+[ 147.5 min] update 940/4883 tokens 15.40M kl 1.1198 ce1 1.464 ce2 2.456 cover 1.341 lam 0.0128 gnorm 2.565 lr x0.933 new-down norm 133.054 1177 tok/s peak 88.0 GB
+[ 152.1 min] update 960/4883 tokens 15.73M kl 1.0871 ce1 1.449 ce2 2.443 cover 1.344 lam 0.0131 gnorm 2.344 lr x0.930 new-down norm 133.372 1185 tok/s peak 87.8 GB
+[ 156.8 min] update 980/4883 tokens 16.06M kl 1.1117 ce1 1.494 ce2 2.470 cover 1.279 lam 0.0134 gnorm 2.821 lr x0.927 new-down norm 133.679 1177 tok/s peak 87.9 GB
+[ 161.5 min] update 1000/4883 tokens 16.38M kl 1.0467 ce1 1.569 ce2 2.483 cover 1.229 lam 0.0136 gnorm 2.469 lr x0.924 new-down norm 134.022 1160 tok/s peak 88.1 GB
+[ 166.1 min] update 1020/4883 tokens 16.71M kl 1.1063 ce1 1.564 ce2 2.482 cover 1.212 lam 0.0139 gnorm 2.418 lr x0.920 new-down norm 134.326 1169 tok/s peak 87.8 GB
+[ 170.9 min] update 1040/4883 tokens 17.04M kl 1.1012 ce1 1.632 ce2 2.496 cover 1.150 lam 0.0142 gnorm 2.462 lr x0.917 new-down norm 134.630 1153 tok/s peak 87.9 GB
+[ 175.7 min] update 1060/4883 tokens 17.37M kl 1.0426 ce1 1.633 ce2 2.506 cover 1.117 lam 0.0145 gnorm 2.450 lr x0.913 new-down norm 134.960 1143 tok/s peak 87.8 GB
+[ 180.3 min] update 1080/4883 tokens 17.69M kl 1.0915 ce1 1.466 ce2 2.465 cover 1.267 lam 0.0147 gnorm 2.749 lr x0.910 new-down norm 135.248 1181 tok/s peak 87.8 GB
+[ 185.0 min] update 1100/4883 tokens 18.02M kl 1.1079 ce1 1.486 ce2 2.476 cover 1.244 lam 0.0150 gnorm 2.340 lr x0.906 new-down norm 135.526 1169 tok/s peak 87.7 GB
+[ 190.3 min] update 1120/4883 tokens 18.35M kl 1.0857 ce1 1.453 ce2 2.455 cover 1.275 lam 0.0153 gnorm 2.265 lr x0.903 new-down norm 135.778 1028 tok/s peak 87.8 GB
+[ 194.9 min] update 1140/4883 tokens 18.68M kl 1.1419 ce1 1.443 ce2 2.453 cover 1.304 lam 0.0156 gnorm 2.297 lr x0.899 new-down norm 136.034 1186 tok/s peak 87.7 GB
+[ 199.5 min] update 1160/4883 tokens 19.01M kl 1.0510 ce1 1.526 ce2 2.486 cover 1.170 lam 0.0158 gnorm 2.278 lr x0.895 new-down norm 136.286 1169 tok/s peak 87.8 GB
+[ 204.2 min] update 1180/4883 tokens 19.33M kl 0.9916 ce1 1.607 ce2 2.502 cover 1.118 lam 0.0161 gnorm 2.080 lr x0.891 new-down norm 136.551 1167 tok/s peak 87.7 GB
+[ 208.9 min] update 1200/4883 tokens 19.66M kl 1.0776 ce1 1.491 ce2 2.475 cover 1.209 lam 0.0164 gnorm 2.572 lr x0.888 new-down norm 136.803 1177 tok/s peak 87.7 GB
+[ 213.6 min] update 1220/4883 tokens 19.99M kl 1.0567 ce1 1.614 ce2 2.492 cover 1.127 lam 0.0166 gnorm 2.722 lr x0.884 new-down norm 137.052 1159 tok/s peak 87.7 GB
+[ 218.2 min] update 1240/4883 tokens 20.32M kl 1.0948 ce1 1.488 ce2 2.481 cover 1.216 lam 0.0169 gnorm 2.366 lr x0.880 new-down norm 137.296 1179 tok/s peak 87.7 GB
+[ 222.9 min] update 1260/4883 tokens 20.64M kl 1.0361 ce1 1.612 ce2 2.510 cover 1.080 lam 0.0172 gnorm 2.398 lr x0.876 new-down norm 137.545 1158 tok/s peak 87.8 GB
+[ 227.6 min] update 1280/4883 tokens 20.97M kl 1.0715 ce1 1.488 ce2 2.479 cover 1.167 lam 0.0175 gnorm 2.078 lr x0.871 new-down norm 137.760 1179 tok/s peak 87.5 GB
+[ 232.2 min] update 1300/4883 tokens 21.30M kl 1.0442 ce1 1.477 ce2 2.475 cover 1.173 lam 0.0177 gnorm 2.249 lr x0.867 new-down norm 137.971 1178 tok/s peak 87.7 GB
+[ 236.8 min] update 1320/4883 tokens 21.63M kl 1.0285 ce1 1.496 ce2 2.480 cover 1.166 lam 0.0180 gnorm 1.949 lr x0.863 new-down norm 138.171 1183 tok/s peak 87.8 GB
+[ 241.5 min] update 1340/4883 tokens 21.95M kl 0.9357 ce1 1.601 ce2 2.494 cover 1.053 lam 0.0183 gnorm 2.677 lr x0.859 new-down norm 138.370 1172 tok/s peak 87.7 GB
+[ 246.0 min] update 1360/4883 tokens 22.28M kl 1.0392 ce1 1.392 ce2 2.461 cover 1.240 lam 0.0186 gnorm 2.140 lr x0.854 new-down norm 138.568 1194 tok/s peak 87.6 GB
+[ 250.7 min] update 1380/4883 tokens 22.61M kl 1.0275 ce1 1.511 ce2 2.487 cover 1.133 lam 0.0188 gnorm 2.176 lr x0.850 new-down norm 138.748 1183 tok/s peak 87.7 GB
+[ 255.3 min] update 1400/4883 tokens 22.94M kl 1.0411 ce1 1.476 ce2 2.476 cover 1.186 lam 0.0191 gnorm 2.007 lr x0.846 new-down norm 138.947 1177 tok/s peak 87.7 GB
+[ 259.9 min] update 1420/4883 tokens 23.27M kl 0.9790 ce1 1.515 ce2 2.503 cover 1.083 lam 0.0194 gnorm 2.399 lr x0.841 new-down norm 139.157 1183 tok/s peak 87.7 GB
+[ 264.5 min] update 1440/4883 tokens 23.59M kl 1.0487 ce1 1.474 ce2 2.482 cover 1.110 lam 0.0196 gnorm 2.358 lr x0.837 new-down norm 139.351 1184 tok/s peak 87.6 GB
+[ 269.2 min] update 1460/4883 tokens 23.92M kl 1.0027 ce1 1.598 ce2 2.506 cover 1.051 lam 0.0199 gnorm 1.885 lr x0.832 new-down norm 139.551 1162 tok/s peak 87.8 GB
+[ 273.9 min] update 1480/4883 tokens 24.25M kl 1.0092 ce1 1.532 ce2 2.503 cover 1.086 lam 0.0200 gnorm 2.170 lr x0.827 new-down norm 139.743 1174 tok/s peak 87.7 GB
+[ 278.5 min] update 1500/4883 tokens 24.58M kl 1.0165 ce1 1.444 ce2 2.485 cover 1.114 lam 0.0200 gnorm 2.685 lr x0.823 new-down norm 139.926 1185 tok/s peak 87.6 GB
+[ 283.8 min] update 1520/4883 tokens 24.90M kl 1.0231 ce1 1.445 ce2 2.477 cover 1.121 lam 0.0200 gnorm 2.371 lr x0.818 new-down norm 140.097 1027 tok/s peak 87.8 GB
+[ 288.4 min] update 1540/4883 tokens 25.23M kl 1.0020 ce1 1.430 ce2 2.473 cover 1.119 lam 0.0200 gnorm 2.402 lr x0.813 new-down norm 140.258 1193 tok/s peak 87.7 GB
+[ 293.0 min] update 1560/4883 tokens 25.56M kl 0.9701 ce1 1.554 ce2 2.505 cover 1.027 lam 0.0200 gnorm 2.704 lr x0.808 new-down norm 140.424 1175 tok/s peak 87.7 GB
+[ 297.7 min] update 1580/4883 tokens 25.89M kl 1.0349 ce1 1.549 ce2 2.513 cover 1.034 lam 0.0200 gnorm 2.230 lr x0.804 new-down norm 140.602 1174 tok/s peak 87.8 GB
+[ 302.3 min] update 1600/4883 tokens 26.21M kl 1.0508 ce1 1.457 ce2 2.489 cover 1.094 lam 0.0200 gnorm 2.240 lr x0.799 new-down norm 140.756 1186 tok/s peak 87.6 GB
+[ 306.9 min] update 1620/4883 tokens 26.54M kl 0.9835 ce1 1.422 ce2 2.482 cover 1.097 lam 0.0200 gnorm 2.545 lr x0.794 new-down norm 140.918 1187 tok/s peak 87.6 GB
+[ 311.5 min] update 1640/4883 tokens 26.87M kl 1.0262 ce1 1.484 ce2 2.483 cover 1.091 lam 0.0200 gnorm 2.058 lr x0.789 new-down norm 141.087 1184 tok/s peak 87.6 GB
+[ 316.1 min] update 1660/4883 tokens 27.20M kl 1.0520 ce1 1.437 ce2 2.479 cover 1.151 lam 0.0200 gnorm 2.214 lr x0.784 new-down norm 141.245 1193 tok/s peak 87.8 GB
+[ 320.7 min] update 1680/4883 tokens 27.53M kl 0.9737 ce1 1.575 ce2 2.519 cover 1.002 lam 0.0200 gnorm 2.725 lr x0.779 new-down norm 141.406 1177 tok/s peak 87.9 GB
+[ 325.3 min] update 1700/4883 tokens 27.85M kl 0.9665 ce1 1.550 ce2 2.503 cover 1.019 lam 0.0200 gnorm 2.369 lr x0.774 new-down norm 141.560 1181 tok/s peak 87.8 GB
+[ 329.9 min] update 1720/4883 tokens 28.18M kl 1.0102 ce1 1.399 ce2 2.473 cover 1.113 lam 0.0200 gnorm 2.383 lr x0.768 new-down norm 141.686 1203 tok/s peak 87.6 GB
+[ 334.5 min] update 1740/4883 tokens 28.51M kl 1.0168 ce1 1.471 ce2 2.483 cover 1.085 lam 0.0200 gnorm 2.629 lr x0.763 new-down norm 141.807 1195 tok/s peak 87.7 GB
+[ 339.0 min] update 1760/4883 tokens 28.84M kl 1.0853 ce1 1.452 ce2 2.484 cover 1.089 lam 0.0200 gnorm 2.607 lr x0.758 new-down norm 141.934 1200 tok/s peak 87.5 GB
+[ 343.6 min] update 1780/4883 tokens 29.16M kl 0.9862 ce1 1.536 ce2 2.510 cover 0.997 lam 0.0200 gnorm 2.056 lr x0.753 new-down norm 142.070 1178 tok/s peak 87.7 GB
+[ 348.2 min] update 1800/4883 tokens 29.49M kl 0.9849 ce1 1.421 ce2 2.481 cover 1.068 lam 0.0200 gnorm 2.014 lr x0.747 new-down norm 142.200 1193 tok/s peak 87.5 GB
+[ 352.8 min] update 1820/4883 tokens 29.82M kl 0.9934 ce1 1.458 ce2 2.479 cover 1.069 lam 0.0200 gnorm 1.940 lr x0.742 new-down norm 142.330 1187 tok/s peak 87.7 GB
+[ 357.5 min] update 1840/4883 tokens 30.15M kl 0.9272 ce1 1.559 ce2 2.512 cover 0.963 lam 0.0200 gnorm 2.124 lr x0.737 new-down norm 142.458 1177 tok/s peak 87.6 GB
+[ 362.0 min] update 1860/4883 tokens 30.47M kl 1.0071 ce1 1.413 ce2 2.474 cover 1.097 lam 0.0200 gnorm 2.240 lr x0.731 new-down norm 142.570 1196 tok/s peak 87.6 GB
+[ 366.7 min] update 1880/4883 tokens 30.80M kl 1.0008 ce1 1.493 ce2 2.499 cover 1.009 lam 0.0200 gnorm 2.504 lr x0.726 new-down norm 142.682 1179 tok/s peak 87.8 GB
+[ 371.9 min] update 1900/4883 tokens 31.13M kl 0.9641 ce1 1.458 ce2 2.484 cover 1.044 lam 0.0200 gnorm 2.197 lr x0.720 new-down norm 142.791 1043 tok/s peak 87.3 GB
+[ 376.5 min] update 1920/4883 tokens 31.46M kl 1.0061 ce1 1.484 ce2 2.492 cover 1.021 lam 0.0200 gnorm 2.688 lr x0.715 new-down norm 142.904 1189 tok/s peak 87.6 GB
+[ 381.1 min] update 1940/4883 tokens 31.78M kl 1.0133 ce1 1.508 ce2 2.507 cover 1.031 lam 0.0200 gnorm 2.153 lr x0.709 new-down norm 143.023 1186 tok/s peak 87.4 GB
+[ 385.7 min] update 1960/4883 tokens 32.11M kl 0.9630 ce1 1.500 ce2 2.511 cover 0.987 lam 0.0200 gnorm 2.166 lr x0.704 new-down norm 143.129 1186 tok/s peak 87.3 GB
+[ 390.3 min] update 1980/4883 tokens 32.44M kl 0.9972 ce1 1.527 ce2 2.513 cover 0.984 lam 0.0200 gnorm 2.403 lr x0.698 new-down norm 143.237 1183 tok/s peak 87.6 GB
+[ 394.9 min] update 2000/4883 tokens 32.77M kl 0.9974 ce1 1.444 ce2 2.496 cover 1.057 lam 0.0200 gnorm 2.292 lr x0.693 new-down norm 143.337 1191 tok/s peak 87.6 GB
+[ 399.5 min] update 2020/4883 tokens 33.10M kl 0.9278 ce1 1.512 ce2 2.503 cover 0.975 lam 0.0200 gnorm 2.432 lr x0.687 new-down norm 143.437 1194 tok/s peak 87.6 GB
+[ 404.0 min] update 2040/4883 tokens 33.42M kl 0.9873 ce1 1.423 ce2 2.490 cover 1.032 lam 0.0200 gnorm 2.441 lr x0.682 new-down norm 143.527 1200 tok/s peak 87.5 GB
+[ 408.6 min] update 2060/4883 tokens 33.75M kl 1.0159 ce1 1.475 ce2 2.498 cover 1.044 lam 0.0200 gnorm 2.303 lr x0.676 new-down norm 143.632 1183 tok/s peak 87.6 GB
+[ 413.3 min] update 2080/4883 tokens 34.08M kl 0.9498 ce1 1.523 ce2 2.513 cover 0.987 lam 0.0200 gnorm 2.151 lr x0.670 new-down norm 143.735 1186 tok/s peak 87.8 GB
+[ 417.8 min] update 2100/4883 tokens 34.41M kl 0.9717 ce1 1.449 ce2 2.500 cover 1.013 lam 0.0200 gnorm 1.965 lr x0.664 new-down norm 143.828 1196 tok/s peak 87.6 GB
+[ 422.4 min] update 2120/4883 tokens 34.73M kl 0.9559 ce1 1.524 ce2 2.505 cover 0.970 lam 0.0200 gnorm 2.143 lr x0.659 new-down norm 143.923 1179 tok/s peak 87.7 GB
+[ 427.0 min] update 2140/4883 tokens 35.06M kl 0.9814 ce1 1.454 ce2 2.500 cover 1.036 lam 0.0200 gnorm 2.226 lr x0.653 new-down norm 144.013 1197 tok/s peak 87.8 GB
+[ 431.6 min] update 2160/4883 tokens 35.39M kl 0.9508 ce1 1.495 ce2 2.507 cover 0.994 lam 0.0200 gnorm 2.698 lr x0.647 new-down norm 144.099 1195 tok/s peak 87.4 GB
+[ 436.2 min] update 2180/4883 tokens 35.72M kl 0.9657 ce1 1.523 ce2 2.515 cover 0.980 lam 0.0200 gnorm 2.346 lr x0.641 new-down norm 144.176 1189 tok/s peak 87.6 GB
+[ 440.7 min] update 2200/4883 tokens 36.04M kl 0.9581 ce1 1.450 ce2 2.505 cover 1.007 lam 0.0200 gnorm 1.871 lr x0.636 new-down norm 144.255 1193 tok/s peak 87.5 GB
+[ 445.3 min] update 2220/4883 tokens 36.37M kl 0.9287 ce1 1.417 ce2 2.500 cover 1.008 lam 0.0200 gnorm 1.988 lr x0.630 new-down norm 144.342 1201 tok/s peak 87.5 GB
+[ 449.9 min] update 2240/4883 tokens 36.70M kl 0.9427 ce1 1.575 ce2 2.514 cover 0.936 lam 0.0200 gnorm 1.953 lr x0.624 new-down norm 144.433 1179 tok/s peak 87.7 GB
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (348153 > 262144). Running this sequence through the model will result in indexing errors
+[ 454.4 min] update 2260/4883 tokens 37.03M kl 1.0317 ce1 1.292 ce2 2.466 cover 1.132 lam 0.0200 gnorm 2.020 lr x0.618 new-down norm 144.511 1218 tok/s peak 87.5 GB
+[ 458.9 min] update 2280/4883 tokens 37.36M kl 1.0681 ce1 1.381 ce2 2.493 cover 1.014 lam 0.0200 gnorm 2.546 lr x0.612 new-down norm 144.590 1204 tok/s peak 87.6 GB
+[ 464.1 min] update 2300/4883 tokens 37.68M kl 1.0555 ce1 1.524 ce2 2.508 cover 0.981 lam 0.0200 gnorm 2.203 lr x0.606 new-down norm 144.665 1049 tok/s peak 87.5 GB
+[ 468.7 min] update 2320/4883 tokens 38.01M kl 1.0095 ce1 1.457 ce2 2.498 cover 1.022 lam 0.0200 gnorm 2.208 lr x0.601 new-down norm 144.742 1197 tok/s peak 87.5 GB
+[ 473.3 min] update 2340/4883 tokens 38.34M kl 1.0513 ce1 1.487 ce2 2.517 cover 0.989 lam 0.0200 gnorm 1.968 lr x0.595 new-down norm 144.825 1182 tok/s peak 87.5 GB
+[ 477.9 min] update 2360/4883 tokens 38.67M kl 0.9828 ce1 1.471 ce2 2.508 cover 0.996 lam 0.0200 gnorm 2.322 lr x0.589 new-down norm 144.902 1187 tok/s peak 87.6 GB
+[ 482.5 min] update 2380/4883 tokens 38.99M kl 0.9670 ce1 1.439 ce2 2.501 cover 0.995 lam 0.0200 gnorm 2.182 lr x0.583 new-down norm 144.976 1197 tok/s peak 87.5 GB
+[ 487.1 min] update 2400/4883 tokens 39.32M kl 0.9983 ce1 1.451 ce2 2.503 cover 0.971 lam 0.0200 gnorm 2.271 lr x0.577 new-down norm 145.042 1197 tok/s peak 87.5 GB
+[ 491.6 min] update 2420/4883 tokens 39.65M kl 0.9560 ce1 1.470 ce2 2.508 cover 0.953 lam 0.0200 gnorm 2.587 lr x0.571 new-down norm 145.114 1191 tok/s peak 87.7 GB
+[ 496.2 min] update 2440/4883 tokens 39.98M kl 0.9382 ce1 1.474 ce2 2.503 cover 0.946 lam 0.0200 gnorm 2.310 lr x0.565 new-down norm 145.191 1195 tok/s peak 87.5 GB
+[ 502.7 min] eval update 2441 (40M tokens) [free]: held KL 0.5496, top-1 0.7079; pieces/layer/doc 1432.8; MB per doc pieces 5986.2, headers 27.9, heads 652.0, embedding_rows 0.4, total 6666.6; 
+`pretrained` model kwarg is not of type `str`. Many other model arguments may be ignored. Please do not launch via accelerate or use `parallelize=True` if passing an existing model this way.
+Passed an already-initialized model through `pretrained`, assuming single-process call to evaluate() or custom distributed integration
+fatal: not a git repository (or any of the parent directories): .git
+[ 545.9 min]   mmlu           acc 0.3012 +- 0.0039  (2552 s)
+[ 546.0 min] eval update 2441 (40M tokens) [target]: held KL 1.0434, top-1 0.5955; pieces/layer/doc 95.2; MB per doc pieces 397.8, headers 2.0, heads 326.0, embedding_rows 0.4, total 726.2; mmlu acc 0.3012 +- 0.0039
+[ 551.0 min] update 2460/4883 tokens 40.30M kl 0.9562 ce1 1.451 ce2 2.500 cover 1.002 lam 0.0200 gnorm 1.853 lr x0.559 new-down norm 145.257 100 tok/s peak 87.9 GB
+[ 555.6 min] update 2480/4883 tokens 40.63M kl 1.0023 ce1 1.425 ce2 2.492 cover 0.989 lam 0.0200 gnorm 2.156 lr x0.553 new-down norm 145.321 1199 tok/s peak 87.7 GB
+[ 560.2 min] update 2500/4883 tokens 40.96M kl 0.9061 ce1 1.579 ce2 2.525 cover 0.880 lam 0.0200 gnorm 2.041 lr x0.547 new-down norm 145.383 1186 tok/s peak 87.8 GB
+[ 564.7 min] update 2520/4883 tokens 41.29M kl 0.9263 ce1 1.465 ce2 2.509 cover 0.942 lam 0.0200 gnorm 2.056 lr x0.542 new-down norm 145.446 1201 tok/s peak 87.6 GB
+[ 569.3 min] update 2540/4883 tokens 41.62M kl 0.8882 ce1 1.481 ce2 2.504 cover 0.956 lam 0.0200 gnorm 3.403 lr x0.536 new-down norm 145.514 1189 tok/s peak 87.5 GB
+[ 573.9 min] update 2560/4883 tokens 41.94M kl 1.0284 ce1 1.365 ce2 2.484 cover 1.094 lam 0.0200 gnorm 2.288 lr x0.530 new-down norm 145.576 1203 tok/s peak 87.4 GB
+[ 578.4 min] update 2580/4883 tokens 42.27M kl 0.9928 ce1 1.422 ce2 2.508 cover 0.974 lam 0.0200 gnorm 2.354 lr x0.524 new-down norm 145.640 1202 tok/s peak 87.6 GB
+[ 583.0 min] update 2600/4883 tokens 42.60M kl 0.9710 ce1 1.483 ce2 2.510 cover 0.949 lam 0.0200 gnorm 1.933 lr x0.518 new-down norm 145.707 1198 tok/s peak 87.6 GB
+[ 587.5 min] update 2620/4883 tokens 42.93M kl 1.0252 ce1 1.368 ce2 2.491 cover 1.024 lam 0.0200 gnorm 2.385 lr x0.512 new-down norm 145.766 1209 tok/s peak 87.6 GB
+[ 592.0 min] update 2640/4883 tokens 43.25M kl 1.0219 ce1 1.419 ce2 2.501 cover 1.012 lam 0.0200 gnorm 2.054 lr x0.506 new-down norm 145.819 1198 tok/s peak 87.8 GB
+[ 596.7 min] update 2660/4883 tokens 43.58M kl 1.0134 ce1 1.495 ce2 2.517 cover 0.938 lam 0.0200 gnorm 1.851 lr x0.500 new-down norm 145.883 1184 tok/s peak 87.6 GB
+[ 601.3 min] update 2680/4883 tokens 43.91M kl 0.9600 ce1 1.471 ce2 2.510 cover 0.957 lam 0.0200 gnorm 2.052 lr x0.494 new-down norm 145.946 1187 tok/s peak 87.6 GB
+[ 605.9 min] update 2700/4883 tokens 44.24M kl 1.0308 ce1 1.491 ce2 2.520 cover 0.949 lam 0.0200 gnorm 2.132 lr x0.489 new-down norm 146.007 1184 tok/s peak 87.7 GB
+[ 610.4 min] update 2720/4883 tokens 44.56M kl 0.9765 ce1 1.413 ce2 2.503 cover 0.957 lam 0.0200 gnorm 1.881 lr x0.483 new-down norm 146.062 1196 tok/s peak 87.6 GB
+[ 615.0 min] update 2740/4883 tokens 44.89M kl 0.9966 ce1 1.438 ce2 2.511 cover 0.981 lam 0.0200 gnorm 2.203 lr x0.477 new-down norm 146.112 1194 tok/s peak 87.5 GB
+[ 619.6 min] update 2760/4883 tokens 45.22M kl 0.9638 ce1 1.397 ce2 2.493 cover 1.026 lam 0.0200 gnorm 2.228 lr x0.471 new-down norm 146.169 1198 tok/s peak 87.6 GB
+[ 624.1 min] update 2780/4883 tokens 45.55M kl 0.9883 ce1 1.430 ce2 2.506 cover 0.963 lam 0.0200 gnorm 2.459 lr x0.465 new-down norm 146.223 1193 tok/s peak 87.6 GB
+[ 628.7 min] update 2800/4883 tokens 45.88M kl 1.0063 ce1 1.402 ce2 2.507 cover 0.971 lam 0.0200 gnorm 1.769 lr x0.459 new-down norm 146.271 1201 tok/s peak 87.8 GB
+[ 633.3 min] update 2820/4883 tokens 46.20M kl 0.9908 ce1 1.409 ce2 2.503 cover 1.019 lam 0.0200 gnorm 2.121 lr x0.454 new-down norm 146.321 1193 tok/s peak 87.7 GB
+[ 638.5 min] update 2840/4883 tokens 46.53M kl 1.0341 ce1 1.376 ce2 2.493 cover 1.004 lam 0.0200 gnorm 2.473 lr x0.448 new-down norm 146.367 1041 tok/s peak 87.3 GB
+[ 643.1 min] update 2860/4883 tokens 46.86M kl 0.9474 ce1 1.492 ce2 2.520 cover 0.941 lam 0.0200 gnorm 1.707 lr x0.442 new-down norm 146.413 1182 tok/s peak 87.7 GB
+[ 647.7 min] update 2880/4883 tokens 47.19M kl 1.0211 ce1 1.419 ce2 2.510 cover 0.928 lam 0.0200 gnorm 2.346 lr x0.436 new-down norm 146.454 1202 tok/s peak 87.7 GB
+[ 652.2 min] update 2900/4883 tokens 47.51M kl 0.9749 ce1 1.366 ce2 2.503 cover 0.987 lam 0.0200 gnorm 2.049 lr x0.431 new-down norm 146.494 1206 tok/s peak 87.6 GB
+[ 656.8 min] update 2920/4883 tokens 47.84M kl 0.9690 ce1 1.424 ce2 2.515 cover 0.979 lam 0.0200 gnorm 2.142 lr x0.425 new-down norm 146.537 1194 tok/s peak 87.5 GB
+[ 661.3 min] update 2940/4883 tokens 48.17M kl 1.0128 ce1 1.405 ce2 2.504 cover 1.000 lam 0.0200 gnorm 1.977 lr x0.419 new-down norm 146.579 1197 tok/s peak 87.4 GB
+[ 666.0 min] update 2960/4883 tokens 48.50M kl 0.9672 ce1 1.551 ce2 2.524 cover 0.938 lam 0.0200 gnorm 1.890 lr x0.414 new-down norm 146.625 1175 tok/s peak 87.6 GB
+[ 670.6 min] update 2980/4883 tokens 48.82M kl 0.9797 ce1 1.465 ce2 2.525 cover 0.943 lam 0.0200 gnorm 2.330 lr x0.408 new-down norm 146.673 1188 tok/s peak 87.4 GB
+[ 675.2 min] update 3000/4883 tokens 49.15M kl 0.9486 ce1 1.371 ce2 2.489 cover 0.994 lam 0.0200 gnorm 1.970 lr x0.402 new-down norm 146.719 1196 tok/s peak 87.6 GB
+[ 679.8 min] update 3020/4883 tokens 49.48M kl 0.8856 ce1 1.569 ce2 2.531 cover 0.869 lam 0.0200 gnorm 2.000 lr x0.397 new-down norm 146.762 1177 tok/s peak 87.6 GB
+[ 684.4 min] update 3040/4883 tokens 49.81M kl 0.9144 ce1 1.505 ce2 2.529 cover 0.893 lam 0.0200 gnorm 2.062 lr x0.391 new-down norm 146.800 1180 tok/s peak 87.8 GB
+[ 689.1 min] update 3060/4883 tokens 50.14M kl 0.9465 ce1 1.651 ce2 2.556 cover 0.787 lam 0.0200 gnorm 1.935 lr x0.386 new-down norm 146.836 1164 tok/s peak 87.8 GB
+[ 693.7 min] update 3080/4883 tokens 50.46M kl 0.9641 ce1 1.486 ce2 2.528 cover 0.923 lam 0.0200 gnorm 2.009 lr x0.380 new-down norm 146.870 1187 tok/s peak 87.4 GB
+[ 698.3 min] update 3100/4883 tokens 50.79M kl 0.9650 ce1 1.451 ce2 2.525 cover 0.948 lam 0.0200 gnorm 2.313 lr x0.375 new-down norm 146.907 1188 tok/s peak 87.6 GB
+[ 702.9 min] update 3120/4883 tokens 51.12M kl 0.9186 ce1 1.433 ce2 2.501 cover 0.940 lam 0.0200 gnorm 2.389 lr x0.369 new-down norm 146.944 1195 tok/s peak 87.8 GB
+[ 707.4 min] update 3140/4883 tokens 51.45M kl 0.9387 ce1 1.390 ce2 2.502 cover 0.951 lam 0.0200 gnorm 2.437 lr x0.364 new-down norm 146.980 1199 tok/s peak 87.7 GB
+[ 712.0 min] update 3160/4883 tokens 51.77M kl 0.9604 ce1 1.427 ce2 2.518 cover 0.946 lam 0.0200 gnorm 1.968 lr x0.359 new-down norm 147.013 1196 tok/s peak 87.7 GB
+[ 716.6 min] update 3180/4883 tokens 52.10M kl 0.9209 ce1 1.485 ce2 2.510 cover 0.937 lam 0.0200 gnorm 2.193 lr x0.353 new-down norm 147.046 1184 tok/s peak 87.5 GB
+[ 721.2 min] update 3200/4883 tokens 52.43M kl 0.9887 ce1 1.382 ce2 2.505 cover 0.999 lam 0.0200 gnorm 2.568 lr x0.348 new-down norm 147.076 1203 tok/s peak 87.6 GB
+[ 725.8 min] update 3220/4883 tokens 52.76M kl 0.8800 ce1 1.518 ce2 2.540 cover 0.836 lam 0.0200 gnorm 1.830 lr x0.343 new-down norm 147.103 1183 tok/s peak 87.7 GB
+[ 731.1 min] update 3240/4883 tokens 53.08M kl 0.9308 ce1 1.563 ce2 2.535 cover 0.878 lam 0.0200 gnorm 2.128 lr x0.338 new-down norm 147.133 1025 tok/s peak 87.8 GB
+[ 735.7 min] update 3260/4883 tokens 53.41M kl 0.8723 ce1 1.495 ce2 2.522 cover 0.894 lam 0.0200 gnorm 1.904 lr x0.332 new-down norm 147.164 1186 tok/s peak 87.7 GB
+[ 740.3 min] update 3280/4883 tokens 53.74M kl 0.8977 ce1 1.422 ce2 2.512 cover 0.924 lam 0.0200 gnorm 2.099 lr x0.327 new-down norm 147.194 1190 tok/s peak 87.8 GB
+[ 744.9 min] update 3300/4883 tokens 54.07M kl 0.8982 ce1 1.455 ce2 2.510 cover 0.969 lam 0.0200 gnorm 1.906 lr x0.322 new-down norm 147.225 1186 tok/s peak 87.8 GB
+[ 749.5 min] update 3320/4883 tokens 54.39M kl 0.9318 ce1 1.455 ce2 2.518 cover 0.927 lam 0.0200 gnorm 2.081 lr x0.317 new-down norm 147.251 1201 tok/s peak 87.8 GB
+[ 754.1 min] update 3340/4883 tokens 54.72M kl 0.9118 ce1 1.504 ce2 2.520 cover 0.933 lam 0.0200 gnorm 2.516 lr x0.312 new-down norm 147.277 1187 tok/s peak 87.5 GB
+[ 758.7 min] update 3360/4883 tokens 55.05M kl 0.9109 ce1 1.547 ce2 2.534 cover 0.875 lam 0.0200 gnorm 2.099 lr x0.307 new-down norm 147.305 1174 tok/s peak 87.6 GB
+[ 763.3 min] update 3380/4883 tokens 55.38M kl 0.9370 ce1 1.442 ce2 2.523 cover 0.941 lam 0.0200 gnorm 2.047 lr x0.302 new-down norm 147.332 1188 tok/s peak 87.6 GB
+[ 767.9 min] update 3400/4883 tokens 55.71M kl 0.8994 ce1 1.451 ce2 2.511 cover 0.935 lam 0.0200 gnorm 2.219 lr x0.297 new-down norm 147.354 1199 tok/s peak 87.5 GB
+[ 772.4 min] update 3420/4883 tokens 56.03M kl 0.9382 ce1 1.449 ce2 2.520 cover 0.941 lam 0.0200 gnorm 1.752 lr x0.292 new-down norm 147.379 1189 tok/s peak 87.6 GB
+[ 777.1 min] update 3440/4883 tokens 56.36M kl 0.8616 ce1 1.508 ce2 2.521 cover 0.873 lam 0.0200 gnorm 1.736 lr x0.287 new-down norm 147.402 1186 tok/s peak 87.6 GB
+[ 781.7 min] update 3460/4883 tokens 56.69M kl 0.8795 ce1 1.447 ce2 2.524 cover 0.898 lam 0.0200 gnorm 2.195 lr x0.283 new-down norm 147.428 1185 tok/s peak 87.7 GB
+[ 786.2 min] update 3480/4883 tokens 57.02M kl 0.9135 ce1 1.472 ce2 2.517 cover 0.911 lam 0.0200 gnorm 2.176 lr x0.278 new-down norm 147.450 1192 tok/s peak 87.6 GB
+[ 790.8 min] update 3500/4883 tokens 57.34M kl 0.9220 ce1 1.352 ce2 2.504 cover 0.965 lam 0.0200 gnorm 1.992 lr x0.273 new-down norm 147.470 1209 tok/s peak 87.6 GB
+[ 795.4 min] update 3520/4883 tokens 57.67M kl 0.9483 ce1 1.465 ce2 2.516 cover 0.921 lam 0.0200 gnorm 2.091 lr x0.269 new-down norm 147.491 1191 tok/s peak 87.7 GB
+[ 799.9 min] update 3540/4883 tokens 58.00M kl 0.9895 ce1 1.383 ce2 2.509 cover 0.954 lam 0.0200 gnorm 1.779 lr x0.264 new-down norm 147.511 1201 tok/s peak 87.5 GB
+[ 804.5 min] update 3560/4883 tokens 58.33M kl 0.9216 ce1 1.476 ce2 2.519 cover 0.929 lam 0.0200 gnorm 2.075 lr x0.259 new-down norm 147.529 1181 tok/s peak 87.7 GB
+[ 809.1 min] update 3580/4883 tokens 58.65M kl 0.9266 ce1 1.473 ce2 2.521 cover 0.924 lam 0.0200 gnorm 2.305 lr x0.255 new-down norm 147.548 1185 tok/s peak 87.6 GB
+[ 813.7 min] update 3600/4883 tokens 58.98M kl 0.8846 ce1 1.367 ce2 2.498 cover 0.956 lam 0.0200 gnorm 2.250 lr x0.251 new-down norm 147.566 1202 tok/s peak 87.7 GB
+[ 818.2 min] update 3620/4883 tokens 59.31M kl 0.8863 ce1 1.410 ce2 2.514 cover 0.929 lam 0.0200 gnorm 2.102 lr x0.246 new-down norm 147.583 1196 tok/s peak 87.3 GB
+[ 823.5 min] update 3640/4883 tokens 59.64M kl 0.9416 ce1 1.441 ce2 2.505 cover 0.934 lam 0.0200 gnorm 1.841 lr x0.242 new-down norm 147.600 1029 tok/s peak 87.7 GB
+[ 828.1 min] update 3660/4883 tokens 59.97M kl 0.8841 ce1 1.416 ce2 2.507 cover 0.928 lam 0.0200 gnorm 2.015 lr x0.238 new-down norm 147.615 1201 tok/s peak 87.6 GB
+[ 832.7 min] update 3680/4883 tokens 60.29M kl 0.8771 ce1 1.428 ce2 2.507 cover 0.926 lam 0.0200 gnorm 2.324 lr x0.233 new-down norm 147.631 1196 tok/s peak 87.8 GB
+[ 837.2 min] update 3700/4883 tokens 60.62M kl 0.9129 ce1 1.416 ce2 2.515 cover 0.921 lam 0.0200 gnorm 1.806 lr x0.229 new-down norm 147.645 1201 tok/s peak 87.5 GB
+[ 841.7 min] update 3720/4883 tokens 60.95M kl 0.9259 ce1 1.367 ce2 2.501 cover 0.949 lam 0.0200 gnorm 1.980 lr x0.225 new-down norm 147.660 1210 tok/s peak 87.6 GB
+[ 846.3 min] update 3740/4883 tokens 61.28M kl 0.9128 ce1 1.467 ce2 2.527 cover 0.895 lam 0.0200 gnorm 2.327 lr x0.221 new-down norm 147.677 1191 tok/s peak 87.6 GB
+[ 850.9 min] update 3760/4883 tokens 61.60M kl 0.9458 ce1 1.366 ce2 2.497 cover 0.981 lam 0.0200 gnorm 2.060 lr x0.217 new-down norm 147.692 1203 tok/s peak 87.5 GB
+[ 855.4 min] update 3780/4883 tokens 61.93M kl 0.8910 ce1 1.429 ce2 2.501 cover 0.957 lam 0.0200 gnorm 2.218 lr x0.213 new-down norm 147.706 1199 tok/s peak 87.5 GB
+[ 860.0 min] update 3800/4883 tokens 62.26M kl 0.9066 ce1 1.481 ce2 2.535 cover 0.864 lam 0.0200 gnorm 2.213 lr x0.209 new-down norm 147.721 1183 tok/s peak 87.8 GB
+[ 864.6 min] update 3820/4883 tokens 62.59M kl 0.9379 ce1 1.394 ce2 2.506 cover 0.944 lam 0.0200 gnorm 2.319 lr x0.205 new-down norm 147.737 1195 tok/s peak 87.7 GB
+[ 869.2 min] update 3840/4883 tokens 62.91M kl 0.8935 ce1 1.486 ce2 2.527 cover 0.874 lam 0.0200 gnorm 2.480 lr x0.202 new-down norm 147.749 1186 tok/s peak 87.8 GB
+[ 873.8 min] update 3860/4883 tokens 63.24M kl 0.9535 ce1 1.508 ce2 2.535 cover 0.879 lam 0.0200 gnorm 2.212 lr x0.198 new-down norm 147.761 1184 tok/s peak 87.7 GB
+[ 878.4 min] update 3880/4883 tokens 63.57M kl 0.9188 ce1 1.492 ce2 2.509 cover 0.915 lam 0.0200 gnorm 1.889 lr x0.194 new-down norm 147.772 1199 tok/s peak 87.5 GB
+[ 882.9 min] update 3900/4883 tokens 63.90M kl 0.9654 ce1 1.434 ce2 2.519 cover 0.924 lam 0.0200 gnorm 1.799 lr x0.191 new-down norm 147.784 1198 tok/s peak 87.5 GB
+[ 887.5 min] update 3920/4883 tokens 64.23M kl 0.8614 ce1 1.442 ce2 2.517 cover 0.923 lam 0.0200 gnorm 2.143 lr x0.187 new-down norm 147.798 1194 tok/s peak 87.7 GB
+[ 892.0 min] update 3940/4883 tokens 64.55M kl 0.8948 ce1 1.330 ce2 2.488 cover 0.956 lam 0.0200 gnorm 2.111 lr x0.184 new-down norm 147.808 1211 tok/s peak 87.5 GB
+[ 896.6 min] update 3960/4883 tokens 64.88M kl 0.9243 ce1 1.412 ce2 2.515 cover 0.962 lam 0.0200 gnorm 2.186 lr x0.180 new-down norm 147.818 1194 tok/s peak 87.5 GB
+[ 901.2 min] update 3980/4883 tokens 65.21M kl 0.8878 ce1 1.539 ce2 2.531 cover 0.872 lam 0.0200 gnorm 1.920 lr x0.177 new-down norm 147.828 1175 tok/s peak 87.8 GB
+[ 905.8 min] update 4000/4883 tokens 65.54M kl 0.9269 ce1 1.467 ce2 2.524 cover 0.897 lam 0.0200 gnorm 2.377 lr x0.174 new-down norm 147.839 1198 tok/s peak 87.6 GB
+[ 911.1 min] update 4020/4883 tokens 65.86M kl 0.9026 ce1 1.527 ce2 2.531 cover 0.854 lam 0.0200 gnorm 2.175 lr x0.170 new-down norm 147.849 1038 tok/s peak 87.6 GB
+[ 915.6 min] update 4040/4883 tokens 66.19M kl 0.9149 ce1 1.449 ce2 2.532 cover 0.871 lam 0.0200 gnorm 2.039 lr x0.167 new-down norm 147.859 1196 tok/s peak 87.7 GB
+[ 920.2 min] update 4060/4883 tokens 66.52M kl 0.8812 ce1 1.426 ce2 2.501 cover 0.963 lam 0.0200 gnorm 2.182 lr x0.164 new-down norm 147.867 1197 tok/s peak 87.7 GB
+[ 924.7 min] update 4080/4883 tokens 66.85M kl 0.8906 ce1 1.412 ce2 2.502 cover 0.928 lam 0.0200 gnorm 1.887 lr x0.161 new-down norm 147.875 1198 tok/s peak 88.0 GB
+[ 929.3 min] update 4100/4883 tokens 67.17M kl 0.9239 ce1 1.406 ce2 2.509 cover 0.931 lam 0.0200 gnorm 1.922 lr x0.158 new-down norm 147.883 1194 tok/s peak 87.6 GB
+[ 933.9 min] update 4120/4883 tokens 67.50M kl 0.9244 ce1 1.375 ce2 2.506 cover 0.937 lam 0.0200 gnorm 2.268 lr x0.155 new-down norm 147.890 1200 tok/s peak 87.6 GB
+[ 938.4 min] update 4140/4883 tokens 67.83M kl 0.9524 ce1 1.440 ce2 2.519 cover 0.919 lam 0.0200 gnorm 1.890 lr x0.153 new-down norm 147.899 1194 tok/s peak 87.2 GB
+[ 943.0 min] update 4160/4883 tokens 68.16M kl 0.9333 ce1 1.414 ce2 2.523 cover 0.943 lam 0.0200 gnorm 1.909 lr x0.150 new-down norm 147.907 1187 tok/s peak 87.8 GB
+[ 947.6 min] update 4180/4883 tokens 68.49M kl 0.9103 ce1 1.434 ce2 2.512 cover 0.938 lam 0.0200 gnorm 2.107 lr x0.147 new-down norm 147.915 1195 tok/s peak 87.8 GB
+[ 952.2 min] update 4200/4883 tokens 68.81M kl 0.9182 ce1 1.452 ce2 2.529 cover 0.875 lam 0.0200 gnorm 2.370 lr x0.145 new-down norm 147.923 1191 tok/s peak 87.7 GB
+[ 956.9 min] update 4220/4883 tokens 69.14M kl 0.9148 ce1 1.536 ce2 2.539 cover 0.872 lam 0.0200 gnorm 2.282 lr x0.142 new-down norm 147.932 1173 tok/s peak 87.7 GB
+[ 961.4 min] update 4240/4883 tokens 69.47M kl 0.9404 ce1 1.388 ce2 2.521 cover 0.929 lam 0.0200 gnorm 2.180 lr x0.140 new-down norm 147.939 1193 tok/s peak 87.7 GB
+[ 966.1 min] update 4260/4883 tokens 69.80M kl 0.9104 ce1 1.509 ce2 2.535 cover 0.846 lam 0.0200 gnorm 1.713 lr x0.137 new-down norm 147.948 1178 tok/s peak 87.8 GB
+[ 970.7 min] update 4280/4883 tokens 70.12M kl 0.9185 ce1 1.453 ce2 2.514 cover 0.920 lam 0.0200 gnorm 1.905 lr x0.135 new-down norm 147.957 1184 tok/s peak 87.7 GB
+[ 975.3 min] update 4300/4883 tokens 70.45M kl 0.9350 ce1 1.457 ce2 2.521 cover 0.913 lam 0.0200 gnorm 2.496 lr x0.133 new-down norm 147.964 1183 tok/s peak 87.6 GB
+[ 979.9 min] update 4320/4883 tokens 70.78M kl 0.9208 ce1 1.382 ce2 2.516 cover 0.925 lam 0.0200 gnorm 1.913 lr x0.130 new-down norm 147.972 1199 tok/s peak 87.7 GB
+[ 984.4 min] update 4340/4883 tokens 71.11M kl 0.9140 ce1 1.394 ce2 2.504 cover 0.953 lam 0.0200 gnorm 2.187 lr x0.128 new-down norm 147.979 1199 tok/s peak 87.8 GB
+[ 989.0 min] update 4360/4883 tokens 71.43M kl 0.9292 ce1 1.407 ce2 2.517 cover 0.925 lam 0.0200 gnorm 2.128 lr x0.126 new-down norm 147.986 1190 tok/s peak 87.6 GB
+[ 993.6 min] update 4380/4883 tokens 71.76M kl 0.9309 ce1 1.449 ce2 2.522 cover 0.898 lam 0.0200 gnorm 2.081 lr x0.124 new-down norm 147.992 1190 tok/s peak 87.5 GB
+[ 998.2 min] update 4400/4883 tokens 72.09M kl 0.9107 ce1 1.481 ce2 2.531 cover 0.860 lam 0.0200 gnorm 2.116 lr x0.122 new-down norm 148.000 1180 tok/s peak 87.8 GB
+[1003.5 min] update 4420/4883 tokens 72.42M kl 0.9998 ce1 1.403 ce2 2.515 cover 0.938 lam 0.0200 gnorm 1.996 lr x0.121 new-down norm 148.006 1036 tok/s peak 87.7 GB
+[1008.1 min] update 4440/4883 tokens 72.74M kl 0.9428 ce1 1.476 ce2 2.524 cover 0.891 lam 0.0200 gnorm 2.119 lr x0.119 new-down norm 148.013 1186 tok/s peak 87.6 GB
+[1012.7 min] update 4460/4883 tokens 73.07M kl 0.9166 ce1 1.445 ce2 2.527 cover 0.918 lam 0.0200 gnorm 1.851 lr x0.117 new-down norm 148.021 1179 tok/s peak 88.0 GB
+[1017.3 min] update 4480/4883 tokens 73.40M kl 0.8995 ce1 1.442 ce2 2.521 cover 0.913 lam 0.0200 gnorm 1.936 lr x0.116 new-down norm 148.028 1185 tok/s peak 87.7 GB
+[1022.0 min] update 4500/4883 tokens 73.73M kl 0.9280 ce1 1.499 ce2 2.531 cover 0.903 lam 0.0200 gnorm 1.744 lr x0.114 new-down norm 148.034 1179 tok/s peak 87.6 GB
+[1026.6 min] update 4520/4883 tokens 74.06M kl 0.9163 ce1 1.526 ce2 2.536 cover 0.890 lam 0.0200 gnorm 2.215 lr x0.113 new-down norm 148.040 1174 tok/s peak 87.8 GB
+[1031.1 min] update 4540/4883 tokens 74.38M kl 0.9459 ce1 1.346 ce2 2.496 cover 0.958 lam 0.0200 gnorm 2.386 lr x0.111 new-down norm 148.046 1208 tok/s peak 87.6 GB
+[1035.7 min] update 4560/4883 tokens 74.71M kl 0.9801 ce1 1.434 ce2 2.521 cover 0.972 lam 0.0200 gnorm 2.398 lr x0.110 new-down norm 148.052 1192 tok/s peak 87.6 GB
+[1040.3 min] update 4580/4883 tokens 75.04M kl 0.9300 ce1 1.366 ce2 2.509 cover 0.963 lam 0.0200 gnorm 2.271 lr x0.109 new-down norm 148.057 1196 tok/s peak 87.7 GB
+[1044.9 min] update 4600/4883 tokens 75.37M kl 0.9322 ce1 1.538 ce2 2.530 cover 0.862 lam 0.0200 gnorm 2.135 lr x0.108 new-down norm 148.062 1173 tok/s peak 87.5 GB
+[1049.6 min] update 4620/4883 tokens 75.69M kl 0.9124 ce1 1.450 ce2 2.527 cover 0.903 lam 0.0200 gnorm 2.115 lr x0.107 new-down norm 148.067 1187 tok/s peak 87.7 GB
+[1054.2 min] update 4640/4883 tokens 76.02M kl 0.9095 ce1 1.443 ce2 2.519 cover 0.870 lam 0.0200 gnorm 2.021 lr x0.106 new-down norm 148.073 1188 tok/s peak 87.8 GB
+[1058.7 min] update 4660/4883 tokens 76.35M kl 0.9369 ce1 1.356 ce2 2.497 cover 0.980 lam 0.0200 gnorm 1.982 lr x0.105 new-down norm 148.078 1208 tok/s peak 87.6 GB
+[1063.2 min] update 4680/4883 tokens 76.68M kl 1.0264 ce1 1.346 ce2 2.503 cover 1.008 lam 0.0200 gnorm 1.945 lr x0.104 new-down norm 148.083 1204 tok/s peak 87.7 GB
+[1067.8 min] update 4700/4883 tokens 77.00M kl 0.9100 ce1 1.398 ce2 2.517 cover 0.900 lam 0.0200 gnorm 1.965 lr x0.103 new-down norm 148.089 1200 tok/s peak 87.7 GB
+[1072.4 min] update 4720/4883 tokens 77.33M kl 0.8570 ce1 1.489 ce2 2.526 cover 0.885 lam 0.0200 gnorm 2.998 lr x0.103 new-down norm 148.094 1179 tok/s peak 87.8 GB
+[1077.0 min] update 4740/4883 tokens 77.66M kl 0.9801 ce1 1.454 ce2 2.527 cover 0.891 lam 0.0200 gnorm 2.164 lr x0.102 new-down norm 148.098 1189 tok/s peak 87.7 GB
+[1081.6 min] update 4760/4883 tokens 77.99M kl 0.8805 ce1 1.472 ce2 2.524 cover 0.900 lam 0.0200 gnorm 2.101 lr x0.101 new-down norm 148.103 1182 tok/s peak 87.8 GB
+[1086.2 min] update 4780/4883 tokens 78.32M kl 0.9612 ce1 1.360 ce2 2.504 cover 0.994 lam 0.0200 gnorm 2.261 lr x0.101 new-down norm 148.107 1196 tok/s peak 87.7 GB
+[1091.5 min] update 4800/4883 tokens 78.64M kl 0.8810 ce1 1.419 ce2 2.512 cover 0.910 lam 0.0200 gnorm 2.193 lr x0.101 new-down norm 148.112 1030 tok/s peak 87.8 GB
+[1096.0 min] update 4820/4883 tokens 78.97M kl 0.9278 ce1 1.381 ce2 2.516 cover 0.909 lam 0.0200 gnorm 2.247 lr x0.100 new-down norm 148.116 1198 tok/s peak 87.7 GB
+[1100.7 min] update 4840/4883 tokens 79.30M kl 0.9103 ce1 1.477 ce2 2.521 cover 0.896 lam 0.0200 gnorm 2.307 lr x0.100 new-down norm 148.122 1177 tok/s peak 87.7 GB
+[1105.3 min] update 4860/4883 tokens 79.63M kl 0.8700 ce1 1.489 ce2 2.526 cover 0.883 lam 0.0200 gnorm 2.972 lr x0.100 new-down norm 148.126 1188 tok/s peak 87.7 GB
+[1109.9 min] update 4880/4883 tokens 79.95M kl 0.8751 ce1 1.410 ce2 2.519 cover 0.897 lam 0.0200 gnorm 1.858 lr x0.100 new-down norm 148.131 1192 tok/s peak 87.5 GB
+`pretrained` model kwarg is not of type `str`. Many other model arguments may be ignored. Please do not launch via accelerate or use `parallelize=True` if passing an existing model this way.
+Passed an already-initialized model through `pretrained`, assuming single-process call to evaluate() or custom distributed integration
+fatal: not a git repository (or any of the parent directories): .git
+[1153.0 min]   mmlu           acc 0.3011 +- 0.0039  (2510 s)
+`pretrained` model kwarg is not of type `str`. Many other model arguments may be ignored. Please do not launch via accelerate or use `parallelize=True` if passing an existing model this way.
+Passed an already-initialized model through `pretrained`, assuming single-process call to evaluate() or custom distributed integration
+fatal: not a git repository (or any of the parent directories): .git
+[1232.7 min]   gsm8k          exact_match 0.0300 +- 0.0085  (4785 s)
+[1233.1 min] eval update 4883 (80M tokens) [target]: held KL 0.9802, top-1 0.6080; pieces/layer/doc 95.3; MB per doc pieces 398.1, headers 1.9, heads 326.0, embedding_rows 0.4, total 726.5; mmlu acc 0.3011 +- 0.0039, gsm8k exact_match 0.0300 +- 0.0085
+`pretrained` model kwarg is not of type `str`. Many other model arguments may be ignored. Please do not launch via accelerate or use `parallelize=True` if passing an existing model this way.
+Passed an already-initialized model through `pretrained`, assuming single-process call to evaluate() or custom distributed integration
+Combined length of context (3119) and continuation (1) exceeds model's maximum length (2048). Truncating 1073 tokens from the left.
+Combined length of context (3090) and continuation (1) exceeds model's maximum length (2048). Truncating 1044 tokens from the left.
+Combined length of context (3076) and continuation (1) exceeds model's maximum length (2048). Truncating 1030 tokens from the left.
+Combined length of context (3045) and continuation (1) exceeds model's maximum length (2048). Truncating 999 tokens from the left.
+Combined length of context (3036) and continuation (1) exceeds model's maximum length (2048). Truncating 990 tokens from the left.
+Combined length of context (3032) and continuation (1) exceeds model's maximum length (2048). Truncating 986 tokens from the left.
+Combined length of context (3031) and continuation (1) exceeds model's maximum length (2048). Truncating 985 tokens from the left.
+Combined length of context (3028) and continuation (1) exceeds model's maximum length (2048). Truncating 982 tokens from the left.
+Combined length of context (3022) and continuation (1) exceeds model's maximum length (2048). Truncating 976 tokens from the left.
+Combined length of context (2999) and continuation (1) exceeds model's maximum length (2048). Truncating 953 tokens from the left.
+Combined length of context (2995) and continuation (1) exceeds model's maximum length (2048). Truncating 949 tokens from the left.
+Combined length of context (2991) and continuation (1) exceeds model's maximum length (2048). Truncating 945 tokens from the left.
+Combined length of context (2978) and continuation (1) exceeds model's maximum length (2048). Truncating 932 tokens from the left.
+Combined length of context (2976) and continuation (1) exceeds model's maximum length (2048). Truncating 930 tokens from the left.
+Combined length of context (2974) and continuation (1) exceeds model's maximum length (2048). Truncating 928 tokens from the left.
+Combined length of context (2970) and continuation (1) exceeds model's maximum length (2048). Truncating 924 tokens from the left.
+Combined length of context (2965) and continuation (1) exceeds model's maximum length (2048). Truncating 919 tokens from the left.
+Combined length of context (2959) and continuation (1) exceeds model's maximum length (2048). Truncating 913 tokens from the left.
+Combined length of context (2956) and continuation (1) exceeds model's maximum length (2048). Truncating 910 tokens from the left.
+Combined length of context (2954) and continuation (1) exceeds model's maximum length (2048). Truncating 908 tokens from the left.
+Combined length of context (2940) and continuation (1) exceeds model's maximum length (2048). Truncating 894 tokens from the left.
+Combined length of context (2935) and continuation (1) exceeds model's maximum length (2048). Truncating 889 tokens from the left.
+Combined length of context (2930) and continuation (1) exceeds model's maximum length (2048). Truncating 884 tokens from the left.
+Combined length of context (2918) and continuation (1) exceeds model's maximum length (2048). Truncating 872 tokens from the left.
+Combined length of context (2907) and continuation (1) exceeds model's maximum length (2048). Truncating 861 tokens from the left.
+Combined length of context (2901) and continuation (1) exceeds model's maximum length (2048). Truncating 855 tokens from the left.
+Combined length of context (2892) and continuation (1) exceeds model's maximum length (2048). Truncating 846 tokens from the left.
+Combined length of context (2891) and continuation (1) exceeds model's maximum length (2048). Truncating 845 tokens from the left.
+Combined length of context (2884) and continuation (1) exceeds model's maximum length (2048). Truncating 838 tokens from the left.
+Combined length of context (2878) and continuation (1) exceeds model's maximum length (2048). Truncating 832 tokens from the left.
+Combined length of context (2874) and continuation (1) exceeds model's maximum length (2048). Truncating 828 tokens from the left.
+Combined length of context (2870) and continuation (1) exceeds model's maximum length (2048). Truncating 824 tokens from the left.
+Combined length of context (2859) and continuation (1) exceeds model's maximum length (2048). Truncating 813 tokens from the left.
+Combined length of context (2854) and continuation (1) exceeds model's maximum length (2048). Truncating 808 tokens from the left.
+Combined length of context (2849) and continuation (1) exceeds model's maximum length (2048). Truncating 803 tokens from the left.
+Combined length of context (2847) and continuation (1) exceeds model's maximum length (2048). Truncating 801 tokens from the left.
+Combined length of context (2846) and continuation (1) exceeds model's maximum length (2048). Truncating 800 tokens from the left.
+Combined length of context (2839) and continuation (1) exceeds model's maximum length (2048). Truncating 793 tokens from the left.
+Combined length of context (2837) and continuation (1) exceeds model's maximum length (2048). Truncating 791 tokens from the left.
+Combined length of context (2826) and continuation (1) exceeds model's maximum length (2048). Truncating 780 tokens from the left.
+Combined length of context (2826) and continuation (1) exceeds model's maximum length (2048). Truncating 780 tokens from the left.
+Combined length of context (2824) and continuation (1) exceeds model's maximum length (2048). Truncating 778 tokens from the left.
+Combined length of context (2823) and continuation (1) exceeds model's maximum length (2048). Truncating 777 tokens from the left.
+Combined length of context (2820) and continuation (1) exceeds model's maximum length (2048). Truncating 774 tokens from the left.
+Combined length of context (2812) and continuation (1) exceeds model's maximum length (2048). Truncating 766 tokens from the left.
+Combined length of context (2809) and continuation (1) exceeds model's maximum length (2048). Truncating 763 tokens from the left.
+Combined length of context (2806) and continuation (1) exceeds model's maximum length (2048). Truncating 760 tokens from the left.
+Combined length of context (2801) and continuation (1) exceeds model's maximum length (2048). Truncating 755 tokens from the left.
+Combined length of context (2791) and continuation (1) exceeds model's maximum length (2048). Truncating 745 tokens from the left.
+Combined length of context (2790) and continuation (1) exceeds model's maximum length (2048). Truncating 744 tokens from the left.
+Combined length of context (2785) and continuation (1) exceeds model's maximum length (2048). Truncating 739 tokens from the left.
+Combined length of context (2782) and continuation (1) exceeds model's maximum length (2048). Truncating 736 tokens from the left.
+Combined length of context (2777) and continuation (1) exceeds model's maximum length (2048). Truncating 731 tokens from the left.
+Combined length of context (2772) and continuation (1) exceeds model's maximum length (2048). Truncating 726 tokens from the left.
+Combined length of context (2766) and continuation (1) exceeds model's maximum length (2048). Truncating 720 tokens from the left.
+Combined length of context (2761) and continuation (1) exceeds model's maximum length (2048). Truncating 715 tokens from the left.
+Combined length of context (2760) and continuation (1) exceeds model's maximum length (2048). Truncating 714 tokens from the left.
+Combined length of context (2754) and continuation (1) exceeds model's maximum length (2048). Truncating 708 tokens from the left.
+Combined length of context (2747) and continuation (1) exceeds model's maximum length (2048). Truncating 701 tokens from the left.
+Combined length of context (2746) and continuation (1) exceeds model's maximum length (2048). Truncating 700 tokens from the left.
+Combined length of context (2744) and continuation (1) exceeds model's maximum length (2048). Truncating 698 tokens from the left.
+Combined length of context (2741) and continuation (1) exceeds model's maximum length (2048). Truncating 695 tokens from the left.
+Combined length of context (2736) and continuation (1) exceeds model's maximum length (2048). Truncating 690 tokens from the left.
+Combined length of context (2732) and continuation (1) exceeds model's maximum length (2048). Truncating 686 tokens from the left.
+Combined length of context (2730) and continuation (1) exceeds model's maximum length (2048). Truncating 684 tokens from the left.
+Combined length of context (2725) and continuation (1) exceeds model's maximum length (2048). Truncating 679 tokens from the left.
+Combined length of context (2723) and continuation (1) exceeds model's maximum length (2048). Truncating 677 tokens from the left.
+Combined length of context (2720) and continuation (1) exceeds model's maximum length (2048). Truncating 674 tokens from the left.
+Combined length of context (2716) and continuation (1) exceeds model's maximum length (2048). Truncating 670 tokens from the left.
+Combined length of context (2715) and continuation (1) exceeds model's maximum length (2048). Truncating 669 tokens from the left.
+Combined length of context (2713) and continuation (1) exceeds model's maximum length (2048). Truncating 667 tokens from the left.
+Combined length of context (2711) and continuation (1) exceeds model's maximum length (2048). Truncating 665 tokens from the left.
+Combined length of context (2708) and continuation (1) exceeds model's maximum length (2048). Truncating 662 tokens from the left.
+Combined length of context (2697) and continuation (1) exceeds model's maximum length (2048). Truncating 651 tokens from the left.
+Combined length of context (2696) and continuation (1) exceeds model's maximum length (2048). Truncating 650 tokens from the left.
+Combined length of context (2693) and continuation (1) exceeds model's maximum length (2048). Truncating 647 tokens from the left.
+Combined length of context (2690) and continuation (1) exceeds model's maximum length (2048). Truncating 644 tokens from the left.
+Combined length of context (2679) and continuation (1) exceeds model's maximum length (2048). Truncating 633 tokens from the left.
+Combined length of context (2670) and continuation (1) exceeds model's maximum length (2048). Truncating 624 tokens from the left.
+Combined length of context (2647) and continuation (1) exceeds model's maximum length (2048). Truncating 601 tokens from the left.
+Combined length of context (2641) and continuation (1) exceeds model's maximum length (2048). Truncating 595 tokens from the left.
+Combined length of context (2626) and continuation (1) exceeds model's maximum length (2048). Truncating 580 tokens from the left.
+Combined length of context (2457) and continuation (1) exceeds model's maximum length (2048). Truncating 411 tokens from the left.
+Combined length of context (2404) and continuation (1) exceeds model's maximum length (2048). Truncating 358 tokens from the left.
+Combined length of context (2402) and continuation (1) exceeds model's maximum length (2048). Truncating 356 tokens from the left.
+Combined length of context (2394) and continuation (1) exceeds model's maximum length (2048). Truncating 348 tokens from the left.
+Combined length of context (2377) and continuation (1) exceeds model's maximum length (2048). Truncating 331 tokens from the left.
+Combined length of context (2368) and continuation (1) exceeds model's maximum length (2048). Truncating 322 tokens from the left.
+Combined length of context (2364) and continuation (1) exceeds model's maximum length (2048). Truncating 318 tokens from the left.
+Combined length of context (2356) and continuation (1) exceeds model's maximum length (2048). Truncating 310 tokens from the left.
+Combined length of context (2355) and continuation (1) exceeds model's maximum length (2048). Truncating 309 tokens from the left.
+Combined length of context (2352) and continuation (1) exceeds model's maximum length (2048). Truncating 306 tokens from the left.
+Combined length of context (2344) and continuation (1) exceeds model's maximum length (2048). Truncating 298 tokens from the left.
+Combined length of context (2338) and continuation (1) exceeds model's maximum length (2048). Truncating 292 tokens from the left.
+Combined length of context (2332) and continuation (1) exceeds model's maximum length (2048). Truncating 286 tokens from the left.
+Combined length of context (2330) and continuation (1) exceeds model's maximum length (2048). Truncating 284 tokens from the left.
+Combined length of context (2325) and continuation (1) exceeds model's maximum length (2048). Truncating 279 tokens from the left.
+Combined length of context (2323) and continuation (1) exceeds model's maximum length (2048). Truncating 277 tokens from the left.
+Combined length of context (2321) and continuation (1) exceeds model's maximum length (2048). Truncating 275 tokens from the left.
+Combined length of context (2316) and continuation (1) exceeds model's maximum length (2048). Truncating 270 tokens from the left.
+Combined length of context (2310) and continuation (1) exceeds model's maximum length (2048). Truncating 264 tokens from the left.
+Combined length of context (2303) and continuation (1) exceeds model's maximum length (2048). Truncating 257 tokens from the left.
+Combined length of context (2303) and continuation (1) exceeds model's maximum length (2048). Truncating 257 tokens from the left.
+Combined length of context (2299) and continuation (1) exceeds model's maximum length (2048). Truncating 253 tokens from the left.
+Combined length of context (2299) and continuation (1) exceeds model's maximum length (2048). Truncating 253 tokens from the left.
+Combined length of context (2296) and continuation (1) exceeds model's maximum length (2048). Truncating 250 tokens from the left.
+Combined length of context (2296) and continuation (1) exceeds model's maximum length (2048). Truncating 250 tokens from the left.
+Combined length of context (2294) and continuation (1) exceeds model's maximum length (2048). Truncating 248 tokens from the left.
+Combined length of context (2290) and continuation (1) exceeds model's maximum length (2048). Truncating 244 tokens from the left.
+Combined length of context (2290) and continuation (1) exceeds model's maximum length (2048). Truncating 244 tokens from the left.
+Combined length of context (2288) and continuation (1) exceeds model's maximum length (2048). Truncating 242 tokens from the left.
+Combined length of context (2286) and continuation (1) exceeds model's maximum length (2048). Truncating 240 tokens from the left.
+Combined length of context (2282) and continuation (1) exceeds model's maximum length (2048). Truncating 236 tokens from the left.
+Combined length of context (2282) and continuation (1) exceeds model's maximum length (2048). Truncating 236 tokens from the left.
+Combined length of context (2276) and continuation (1) exceeds model's maximum length (2048). Truncating 230 tokens from the left.
+Combined length of context (2272) and continuation (1) exceeds model's maximum length (2048). Truncating 226 tokens from the left.
+Combined length of context (2271) and continuation (1) exceeds model's maximum length (2048). Truncating 225 tokens from the left.
+Combined length of context (2270) and continuation (1) exceeds model's maximum length (2048). Truncating 224 tokens from the left.
+Combined length of context (2269) and continuation (1) exceeds model's maximum length (2048). Truncating 223 tokens from the left.
+Combined length of context (2268) and continuation (1) exceeds model's maximum length (2048). Truncating 222 tokens from the left.
+Combined length of context (2264) and continuation (1) exceeds model's maximum length (2048). Truncating 218 tokens from the left.
+Combined length of context (2264) and continuation (1) exceeds model's maximum length (2048). Truncating 218 tokens from the left.
+Combined length of context (2264) and continuation (1) exceeds model's maximum length (2048). Truncating 218 tokens from the left.
+Combined length of context (2262) and continuation (1) exceeds model's maximum length (2048). Truncating 216 tokens from the left.
+Combined length of context (2259) and continuation (1) exceeds model's maximum length (2048). Truncating 213 tokens from the left.
+Combined length of context (2258) and continuation (1) exceeds model's maximum length (2048). Truncating 212 tokens from the left.
+Combined length of context (2257) and continuation (1) exceeds model's maximum length (2048). Truncating 211 tokens from the left.
+Combined length of context (2255) and continuation (1) exceeds model's maximum length (2048). Truncating 209 tokens from the left.
+Combined length of context (2252) and continuation (1) exceeds model's maximum length (2048). Truncating 206 tokens from the left.
+Combined length of context (2250) and continuation (1) exceeds model's maximum length (2048). Truncating 204 tokens from the left.
+Combined length of context (2249) and continuation (1) exceeds model's maximum length (2048). Truncating 203 tokens from the left.
+Combined length of context (2247) and continuation (1) exceeds model's maximum length (2048). Truncating 201 tokens from the left.
+Combined length of context (2246) and continuation (1) exceeds model's maximum length (2048). Truncating 200 tokens from the left.
+Combined length of context (2245) and continuation (1) exceeds model's maximum length (2048). Truncating 199 tokens from the left.
+Combined length of context (2242) and continuation (1) exceeds model's maximum length (2048). Truncating 196 tokens from the left.
+Combined length of context (2241) and continuation (1) exceeds model's maximum length (2048). Truncating 195 tokens from the left.
+Combined length of context (2240) and continuation (1) exceeds model's maximum length (2048). Truncating 194 tokens from the left.
+Combined length of context (2240) and continuation (1) exceeds model's maximum length (2048). Truncating 194 tokens from the left.
+Combined length of context (2239) and continuation (1) exceeds model's maximum length (2048). Truncating 193 tokens from the left.
+Combined length of context (2236) and continuation (1) exceeds model's maximum length (2048). Truncating 190 tokens from the left.
+Combined length of context (2234) and continuation (1) exceeds model's maximum length (2048). Truncating 188 tokens from the left.
+Combined length of context (2233) and continuation (1) exceeds model's maximum length (2048). Truncating 187 tokens from the left.
+Combined length of context (2232) and continuation (1) exceeds model's maximum length (2048). Truncating 186 tokens from the left.
+Combined length of context (2231) and continuation (1) exceeds model's maximum length (2048). Truncating 185 tokens from the left.
+Combined length of context (2230) and continuation (1) exceeds model's maximum length (2048). Truncating 184 tokens from the left.
+Combined length of context (2229) and continuation (1) exceeds model's maximum length (2048). Truncating 183 tokens from the left.
+Combined length of context (2227) and continuation (1) exceeds model's maximum length (2048). Truncating 181 tokens from the left.
+Combined length of context (2223) and continuation (1) exceeds model's maximum length (2048). Truncating 177 tokens from the left.
+Combined length of context (2220) and continuation (1) exceeds model's maximum length (2048). Truncating 174 tokens from the left.
+Combined length of context (2219) and continuation (1) exceeds model's maximum length (2048). Truncating 173 tokens from the left.
+Combined length of context (2218) and continuation (1) exceeds model's maximum length (2048). Truncating 172 tokens from the left.
+Combined length of context (2218) and continuation (1) exceeds model's maximum length (2048). Truncating 172 tokens from the left.
+Combined length of context (2216) and continuation (1) exceeds model's maximum length (2048). Truncating 170 tokens from the left.
+Combined length of context (2215) and continuation (1) exceeds model's maximum length (2048). Truncating 169 tokens from the left.
+Combined length of context (2214) and continuation (1) exceeds model's maximum length (2048). Truncating 168 tokens from the left.
+Combined length of context (2211) and continuation (1) exceeds model's maximum length (2048). Truncating 165 tokens from the left.
+Combined length of context (2210) and continuation (1) exceeds model's maximum length (2048). Truncating 164 tokens from the left.
+Combined length of context (2206) and continuation (1) exceeds model's maximum length (2048). Truncating 160 tokens from the left.
+Combined length of context (2199) and continuation (1) exceeds model's maximum length (2048). Truncating 153 tokens from the left.
+Combined length of context (2197) and continuation (1) exceeds model's maximum length (2048). Truncating 151 tokens from the left.
+Combined length of context (2195) and continuation (1) exceeds model's maximum length (2048). Truncating 149 tokens from the left.
+Combined length of context (2193) and continuation (1) exceeds model's maximum length (2048). Truncating 147 tokens from the left.
+Combined length of context (2192) and continuation (1) exceeds model's maximum length (2048). Truncating 146 tokens from the left.
+Combined length of context (2187) and continuation (1) exceeds model's maximum length (2048). Truncating 141 tokens from the left.
+Combined length of context (2182) and continuation (1) exceeds model's maximum length (2048). Truncating 136 tokens from the left.
+Combined length of context (2180) and continuation (1) exceeds model's maximum length (2048). Truncating 134 tokens from the left.
+Combined length of context (2174) and continuation (1) exceeds model's maximum length (2048). Truncating 128 tokens from the left.
+Combined length of context (2171) and continuation (1) exceeds model's maximum length (2048). Truncating 125 tokens from the left.
+Combined length of context (2168) and continuation (1) exceeds model's maximum length (2048). Truncating 122 tokens from the left.
+Combined length of context (2166) and continuation (1) exceeds model's maximum length (2048). Truncating 120 tokens from the left.
+Combined length of context (2163) and continuation (1) exceeds model's maximum length (2048). Truncating 117 tokens from the left.
+Combined length of context (2161) and continuation (1) exceeds model's maximum length (2048). Truncating 115 tokens from the left.
+Combined length of context (2158) and continuation (1) exceeds model's maximum length (2048). Truncating 112 tokens from the left.
+Combined length of context (2157) and continuation (1) exceeds model's maximum length (2048). Truncating 111 tokens from the left.
+Combined length of context (2150) and continuation (1) exceeds model's maximum length (2048). Truncating 104 tokens from the left.
+Combined length of context (2145) and continuation (1) exceeds model's maximum length (2048). Truncating 99 tokens from the left.
+Combined length of context (2143) and continuation (1) exceeds model's maximum length (2048). Truncating 97 tokens from the left.
+Combined length of context (2142) and continuation (1) exceeds model's maximum length (2048). Truncating 96 tokens from the left.
+Combined length of context (2124) and continuation (1) exceeds model's maximum length (2048). Truncating 78 tokens from the left.
+Combined length of context (2123) and continuation (1) exceeds model's maximum length (2048). Truncating 77 tokens from the left.
+Combined length of context (2119) and continuation (1) exceeds model's maximum length (2048). Truncating 73 tokens from the left.
+Combined length of context (2117) and continuation (1) exceeds model's maximum length (2048). Truncating 71 tokens from the left.
+Combined length of context (2108) and continuation (1) exceeds model's maximum length (2048). Truncating 62 tokens from the left.
+Combined length of context (2098) and continuation (1) exceeds model's maximum length (2048). Truncating 52 tokens from the left.
+Combined length of context (2093) and continuation (1) exceeds model's maximum length (2048). Truncating 47 tokens from the left.
+Combined length of context (2081) and continuation (1) exceeds model's maximum length (2048). Truncating 35 tokens from the left.
+Combined length of context (2051) and continuation (1) exceeds model's maximum length (2048). Truncating 5 tokens from the left.
+fatal: not a git repository (or any of the parent directories): .git
+[1263.0 min]   mmlu           acc 0.5699 +- 0.0040  (1760 s)
+`pretrained` model kwarg is not of type `str`. Many other model arguments may be ignored. Please do not launch via accelerate or use `parallelize=True` if passing an existing model this way.
+Passed an already-initialized model through `pretrained`, assuming single-process call to evaluate() or custom distributed integration
+fatal: not a git repository (or any of the parent directories): .git
+[1306.8 min]   gsm8k          exact_match 0.4425 +- 0.0249  (2624 s)
+[1306.9 min] eval update 4883 (80M tokens) [free]: held KL 0.5186, top-1 0.7169; pieces/layer/doc 1470.9; MB per doc pieces 6145.2, headers 28.1, heads 652.0, embedding_rows 0.4, total 6825.8; mmlu acc 0.5699 +- 0.0040, gsm8k exact_match 0.4425 +- 0.0249
+`pretrained` model kwarg is not of type `str`. Many other model arguments may be ignored. Please do not launch via accelerate or use `parallelize=True` if passing an existing model this way.
+Passed an already-initialized model through `pretrained`, assuming single-process call to evaluate() or custom distributed integration
+fatal: not a git repository (or any of the parent directories): .git
+[1324.4 min]   mmlu           acc 0.3142 +- 0.0061  (1013 s)
+[1324.5 min] eval update 4883 (80M tokens) [w128]: held KL 0.9346, top-1 0.6170; pieces/layer/doc 185.8; MB per doc pieces 776.3, headers 3.4, heads 326.0, embedding_rows 0.4, total 1106.2; mmlu acc 0.3142 +- 0.0061
+`pretrained` model kwarg is not of type `str`. Many other model arguments may be ignored. Please do not launch via accelerate or use `parallelize=True` if passing an existing model this way.
+Passed an already-initialized model through `pretrained`, assuming single-process call to evaluate() or custom distributed integration
+fatal: not a git repository (or any of the parent directories): .git
+[1342.5 min]   mmlu           acc 0.3274 +- 0.0062  (1043 s)
+[1342.6 min] eval update 4883 (80M tokens) [w256]: held KL 0.8988, top-1 0.6246; pieces/layer/doc 342.3; MB per doc pieces 1430.1, headers 6.2, heads 326.0, embedding_rows 0.4, total 1762.7; mmlu acc 0.3274 +- 0.0062
+`pretrained` model kwarg is not of type `str`. Many other model arguments may be ignored. Please do not launch via accelerate or use `parallelize=True` if passing an existing model this way.
+Passed an already-initialized model through `pretrained`, assuming single-process call to evaluate() or custom distributed integration
+fatal: not a git repository (or any of the parent directories): .git
+[1358.4 min]   mmlu           acc 0.4367 +- 0.0064  (909 s)
+[1358.5 min] eval update 4883 (80M tokens) [heads100]: held KL 0.9469, top-1 0.6119; pieces/layer/doc 95.7; MB per doc pieces 399.9, headers 2.3, heads 652.0, embedding_rows 0.4, total 1054.7; mmlu acc 0.4367 +- 0.0064
+`pretrained` model kwarg is not of type `str`. Many other model arguments may be ignored. Please do not launch via accelerate or use `parallelize=True` if passing an existing model this way.
+Passed an already-initialized model through `pretrained`, assuming single-process call to evaluate() or custom distributed integration
+fatal: not a git repository (or any of the parent directories): .git
+[1375.6 min]   mmlu           acc 0.3046 +- 0.0061  (991 s)
+[1375.7 min] eval update 4883 (80M tokens) [newoff]: held KL 1.0052, top-1 0.6045; pieces/layer/doc 95.4; MB per doc pieces 398.4, headers 1.9, heads 326.0, embedding_rows 0.4, total 726.8; mmlu acc 0.3046 +- 0.0061
+`pretrained` model kwarg is not of type `str`. Many other model arguments may be ignored. Please do not launch via accelerate or use `parallelize=True` if passing an existing model this way.
+Passed an already-initialized model through `pretrained`, assuming single-process call to evaluate() or custom distributed integration
+fatal: not a git repository (or any of the parent directories): .git
+[1393.1 min]   mmlu           acc 0.3060 +- 0.0061  (1006 s)
+[1393.2 min] eval update 4883 (80M tokens) [vocab]: held KL 32341347.6172, top-1 0.5985; pieces/layer/doc 95.3; MB per doc pieces 398.1, headers 1.9, heads 326.0, embedding_rows 0.4, total 726.5; mmlu acc 0.3060 +- 0.0061
+`pretrained` model kwarg is not of type `str`. Many other model arguments may be ignored. Please do not launch via accelerate or use `parallelize=True` if passing an existing model this way.
+Passed an already-initialized model through `pretrained`, assuming single-process call to evaluate() or custom distributed integration
+fatal: not a git repository (or any of the parent directories): .git
+[1410.5 min]   mmlu           acc 0.3004 +- 0.0060  (1005 s)
+[1410.7 min] eval update 4883 (80M tokens) [bits3]: held KL 0.9567, top-1 0.6069; pieces/layer/doc 95.3; MB per doc pieces 398.1, headers 1.9, heads 326.0, embedding_rows 0.4, total 726.5; mmlu acc 0.3004 +- 0.0060
+[1411.4 min] eval update 4883 (80M tokens) [bits2]: held KL 0.6376, top-1 0.6511; pieces/layer/doc 95.3; MB per doc pieces 398.0, headers 1.9, heads 326.0, embedding_rows 0.4, total 726.4; 
+{"evals": {"0": {"tag": "update 0 (0M tokens)", "configs": {"free": {"held_kl": 1.1258774558082223, "held_top1_agree": 0.5830078125, "doc_MB": {"pieces": 6036.21312, "headers": 26.807031, "heads": 652.02258, "embedding_rows": 0.4235385, "total": 6715.4662695}, "pieces_per_layer": 1444.7890625, "mmlu": {"sample_len": 14042, "acc,none": 0.4015809713715995, "acc_stderr,none": 0.004083466755731552, "n": null, "seconds": 2531.7}}, "target": {"held_kl": 3.8645930998027325, "held_top1_agree": 0.23331705729166666, "doc_MB": {"pieces": 390.465792, "headers": 1.749924, "heads": 326.01129, "embedding_rows": 0.4235385, "total": 718.6505445}, "pieces_per_layer": 93.459375, "mmlu": {"sample_len": 14042, "acc,none": 0.2357214072069506, "acc_stderr,none": 0.003576290937697356, "n": null, "seconds": 2521.9}}}, "seconds": 5179.6}, "2441": {"tag": "update 2441 (40M tokens)", "configs": {"free": {"held_kl": 0.549591749208048, "held_top1_agree": 0.7079060872395834, "doc_MB": {"pieces": 5986.239648, "headers": 27.943056, "heads": 652.02258, "embedding_rows": 0.4235385, "total": 6666.6288225}, "pieces_per_layer": 1432.827734375}, "target": {"held_kl": 1.043397907167673, "held_top1_agree": 0.5955403645833334, "doc_MB": {"pieces": 397.785312, "headers": 1.9764, "heads": 326.01129, "embedding_rows": 0.4235385, "total": 726.1965405}, "pieces_per_layer": 95.211328125, "mmlu": {"sample_len": 14042, "acc,none": 0.30116792479703747, "acc_stderr,none": 0.0038505684428914587, "n": null, "seconds": 2551.8}}}, "seconds": 2975.8}, "4883": {"tag": "update 4883 (80M tokens)", "configs": {"target": {"held_kl": 0.9802218182012439, "held_top1_agree": 0.6080118815104166, "doc_MB": {"pieces": 398.123136, "headers": 1.925613, "heads": 326.01129, "embedding_rows": 0.4235385, "total": 726.4835775}, "pieces_per_layer": 95.2921875, "mmlu": {"sample_len": 14042, "acc,none": 0.30109670987038883, "acc_stderr,none": 0.0038514608629880587, "n": null, "seconds": 2509.7}, "gsm8k": {"sample_len": 400, "exact_match,strict-match": 0.03, "exact_match_stderr,strict-match": 0.008540042788362786, "exact_match,flexible-extract": 0.03, "exact_match_stderr,flexible-extract": 0.008540042788362786, "n": 400, "seconds": 4784.8}}, "free": {"held_kl": 0.518608485115692, "held_top1_agree": 0.7168986002604166, "doc_MB": {"pieces": 6145.186656, "headers": 28.124982, "heads": 652.02258, "embedding_rows": 0.4235385, "total": 6825.7577565}, "pieces_per_layer": 1470.872265625, "mmlu": {"sample_len": 14042, "acc,none": 0.5698618430423017, "acc_stderr,none": 0.004019969469732696, "n": null, "seconds": 1760.2}, "gsm8k": {"sample_len": 400, "exact_match,strict-match": 0.44, "exact_match_stderr,strict-match": 0.02485042976789584, "exact_match,flexible-extract": 0.4425, "exact_match_stderr,flexible-extract": 0.024865238289386443, "n": 400, "seconds": 2624.2}}, "w128": {"held_kl": 0.9346088580787182, "held_top1_agree": 0.6169840494791666, "doc_MB": {"pieces": 776.327712, "headers": 3.426462, "heads": 326.01129, "embedding_rows": 0.4235385, "total": 1106.1890025}, "pieces_per_layer": 185.816796875, "mmlu": {"sample_len": 5700, "acc,none": 0.3142105263157895, "acc_stderr,none": 0.006119505895642324, "n": null, "seconds": 1012.7}}, "w256": {"held_kl": 0.8988276803866029, "held_top1_agree": 0.6246134440104166, "doc_MB": {"pieces": 1430.069376, "headers": 6.184269, "heads": 326.01129, "embedding_rows": 0.4235385, "total": 1762.6884735}, "pieces_per_layer": 342.2921875, "mmlu": {"sample_len": 5700, "acc,none": 0.3273684210526316, "acc_stderr,none": 0.006171385585387242, "n": null, "seconds": 1043.3}}, "heads100": {"held_kl": 0.9468991351313889, "held_top1_agree": 0.6118977864583334, "doc_MB": {"pieces": 399.895488, "headers": 2.316033, "heads": 652.02258, "embedding_rows": 0.4235385, "total": 1054.6576395}, "pieces_per_layer": 95.71640625, "mmlu": {"sample_len": 5700, "acc,none": 0.43666666666666665, "acc_stderr,none": 0.0064005039813876145, "n": null, "seconds": 908.8}}, "newoff": {"held_kl": 1.0052010933868587, "held_top1_agree": 0.6044921875, "doc_MB": {"pieces": 398.421792, "headers": 1.907874, "heads": 326.01129, "embedding_rows": 0.4235385, "total": 726.7644945}, "pieces_per_layer": 95.363671875, "mmlu": {"sample_len": 5700, "acc,none": 0.3045614035087719, "acc_stderr,none": 0.006062107502164512, "n": null, "seconds": 990.6}}, "vocab": {"held_kl": 32341347.6171875, "held_top1_agree": 0.5985107421875, "doc_MB": {"pieces": 398.123136, "headers": 1.925613, "heads": 326.01129, "embedding_rows": 0.4235385, "total": 726.4835775}, "pieces_per_layer": 95.2921875, "mmlu": {"sample_len": 5700, "acc,none": 0.3059649122807018, "acc_stderr,none": 0.006063697132773652, "n": null, "seconds": 1006.2}}, "bits3": {"held_kl": 0.9566569314338267, "held_top1_agree": 0.6068522135416666, "doc_MB": {"pieces": 398.13456, "headers": 1.920834, "heads": 326.01129, "embedding_rows": 0.4235385, "total": 726.4902225}, "pieces_per_layer": 95.294921875, "mmlu": {"sample_len": 5700, "acc,none": 0.3003508771929825, "acc_stderr,none": 0.006036616483135975, "n": null, "seconds": 1005.2}}, "bits2": {"held_kl": 0.6376053129788488, "held_top1_agree": 0.6511433919270834, "doc_MB": {"pieces": 398.033376, "headers": 1.905768, "heads": 326.01129, "embedding_rows": 0.4235385, "total": 726.3739725}, "pieces_per_layer": 95.270703125}}, "seconds": 18051.2}}, "args": {"init": "/content/init/qwen_pieces_s0.pt", "init_ds": "<private-dataset>", "tokens": 80000000.0, "rows": 1, "seq": 2048, "accum": 8, "calib_rows": 64, "batch": 2, "tasks": true, "experts_dir": "/content/ws_experts", "part": "/content/qwen_ws_s0.pt.part", "tiny": false, "held_t": 1024, "stop_after": null, "bench_updates": null, "data_seed": 3000, "out": "/content/qwen_ws_s0.pt"}}
+[1412.4 min] done: 80.0M tokens, 4883 updates
+done: qwen ws

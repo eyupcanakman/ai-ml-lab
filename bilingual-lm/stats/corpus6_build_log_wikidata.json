@@ -1,0 +1,16 @@
+{
+ "held": 5944,
+ "en_docs": 781932,
+ "en_chars": 212543358,
+ "en_chars_after_pass": [
+  106273757,
+  212543358
+ ],
+ "tr_docs": 737500,
+ "tr_chars": 177306247,
+ "tr_chars_after_pass": [
+  88656818,
+  177306247
+ ],
+ "heldout_new": 390
+}

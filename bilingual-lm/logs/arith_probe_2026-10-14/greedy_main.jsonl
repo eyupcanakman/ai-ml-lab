@@ -1,0 +1,400 @@
+{"op": "*", "lang": "en", "q": "13 × 27", "answer": "351", "out": "13 × 7 = 91\n13 × 20 = 260\n91 + 260 = 351\nAnswer: 351\n", "got": "351", "right": true}
+{"op": "-", "lang": "tr", "q": "73644 - 2", "answer": "73642", "out": "73644 - 2 işleminde 2 sayısına ne eklersek 73644 olur? 2 + 73642 = 73644.\nCevap: 73642\n", "got": "73642", "right": true}
+{"op": "/", "lang": "en", "q": "11 ÷ 6", "answer": "1 remainder 5", "out": "6 × 2 = 12\n11 - 12 = 9\nAnswer: 2 remainder 9\n", "got": "2 remainder 9", "right": false}
+{"op": "+", "lang": "tr", "q": "5193 + 0", "answer": "5193", "out": "Birler basamağı: 3 + 0 = 3, 3 yazılır.\nOnlar basamağı: 9 + 0 = 9, 9 yazılır.\nYüzler basamağı: 1 + 0 = 1, 1 yazılır.\nBinler basamağı: 5 + 0 = 5, 5 yazılır.\nCevap: 5193\n", "got": "5193", "right": true}
+{"op": "+", "lang": "en", "q": "6 + 47903", "answer": "47909", "out": "Ones: 6 + 3 = 9, write 9.\nTens: 0 + 0 = 0, write 0.\nHundreds: 0 + 9 = 9, write 9.\nThousands: 0 + 7 = 7, write 7.\nTen thousands: 0 + 4 = 4, write 4.\nAnswer: 47909\n", "got": "47909", "right": true}
+{"op": "/", "lang": "tr", "q": "613 ÷ 7", "answer": "87 kalan 4", "out": "7 × 89 = 613\n613 - 613 = 0\nCevap: 89 kalan 0\n", "got": "89 kalan 0", "right": false}
+{"op": "-", "lang": "tr", "q": "825 - 73", "answer": "752", "out": "825 - 73 işleminde 73 sayısına ne eklersek 825 olur? 73 + 752 = 825.\nCevap: 752\n", "got": "752", "right": true}
+{"op": "word", "lang": "en", "q": "Emma has 54 stones. Lily gives Emma 14 more. How many stones does Emma have now?", "answer": "68", "out": " 54 + 14 = 78\nAnswer: 78\n", "got": "78", "right": false}
+{"op": "/", "lang": "tr", "q": "60 ÷ 6", "answer": "10 kalan 0", "out": "6 × 9 = 54\n60 - 54 = 6\nCevap: 9 kalan 6\n", "got": "9 kalan 6", "right": false}
+{"op": "-", "lang": "en", "q": "23167 - 19661", "answer": "3506", "out": "In 23167 - 19661, what do we add to 19661 to get 23167? 19661 + 25516 = 23167.\nAnswer: 25516\n", "got": "25516", "right": false}
+{"op": "+", "lang": "en", "q": "57 + 315", "answer": "372", "out": "Ones: 7 + 5 = 12, write 2, carry 1.\nTens: 5 + 1 + 1 = 7, write 7.\nHundreds: 0 + 3 = 3, write 3.\nAnswer: 372\n", "got": "372", "right": true}
+{"op": "word", "lang": "tr", "q": "Zeynep'in 49 taşı var. Elif ona 14 taş daha verdi. Zeynep'in kaç taşı oldu?", "answer": "63", "out": " 49 + 14 = 63\nCevap: 63\n", "got": "63", "right": true}
+{"op": "*", "lang": "en", "q": "0 × 55", "answer": "0", "out": "0 × 5 = 0\n0 × 50 = 0\n0 + 0 = 0\nAnswer: 0\n", "got": "0", "right": true}
+{"op": "*", "lang": "en", "q": "31 × 22", "answer": "682", "out": "31 × 2 = 62\n31 × 20 = 620\n62 + 620 = 682\nAnswer: 682\n", "got": "682", "right": true}
+{"op": "-", "lang": "en", "q": "2683 - 531", "answer": "2152", "out": "In 2683 - 531, what do we add to 531 to get 2683? 531 + 2152 = 2683.\nAnswer: 2152\n", "got": "2152", "right": true}
+{"op": "/", "lang": "en", "q": "5963 ÷ 4", "answer": "1490 remainder 3", "out": "4 × 1311 = 5964\n5963 - 5964 = 9\nAnswer: 1311 remainder 9\n", "got": "1311 remainder 9", "right": false}
+{"op": "word", "lang": "tr", "q": "Ece'nin 44 elması var. Ayşe ona 17 elma daha verdi. Ece'nin kaç elması oldu?", "answer": "61", "out": " 44 + 17 = 61\nCevap: 61\n", "got": "61", "right": true}
+{"op": "-", "lang": "en", "q": "70 - 37", "answer": "33", "out": "In 70 - 37, what do we add to 37 to get 70? 37 + 33 = 70.\nAnswer: 33\n", "got": "33", "right": true}
+{"op": "-", "lang": "tr", "q": "38982 - 88", "answer": "38894", "out": "38982 - 88 işleminde 88 sayısına ne eklersek 38982 olur? 88 + 38894 = 38982.\nCevap: 38894\n", "got": "38894", "right": true}
+{"op": "*", "lang": "tr", "q": "37 × 9", "answer": "333", "out": "37 × 9 = 333\nCevap: 333\n", "got": "333", "right": true}
+{"op": "-", "lang": "tr", "q": "80380 - 1", "answer": "80379", "out": "80380 - 1 işleminde 1 sayısına ne eklersek 80380 olur? 1 + 80379 = 80380.\nCevap: 80379\n", "got": "80379", "right": true}
+{"op": "+", "lang": "en", "q": "799 + 10", "answer": "809", "out": "Ones: 9 + 0 = 9, write 9.\nTens: 9 + 1 = 10, write 0, carry 1.\nHundreds: 7 + 0 + 1 = 8, write 8.\nAnswer: 809\n", "got": "809", "right": true}
+{"op": "+", "lang": "tr", "q": "8882 + 16528", "answer": "25410", "out": "Birler basamağı: 2 + 8 = 10, 0 yazılır, 1 elde.\nOnlar basamağı: 8 + 2 + 1 = 11, 1 yazılır, 1 elde.\nYüzler basamağı: 8 + 5 + 1 = 14, 4 yazılır, 1 elde.\nBinler basamağı: 8 + 6 + 1 = 15, 5 yazılır, 1 elde.\nOn binler basamağı: 0 + 1 + 1 = 2, 2 yazılır.\nCevap: 25410\n", "got": "25410", "right": true}
+{"op": "-", "lang": "en", "q": "9075 - 925", "answer": "8150", "out": "In 9075 - 925, what do we add to 925 to get 9075? 925 + 8150 = 9075.\nAnswer: 8150\n", "got": "8150", "right": true}
+{"op": "*", "lang": "en", "q": "311 × 4", "answer": "1244", "out": "311 × 4 = 1244\nAnswer: 1244\n", "got": "1244", "right": true}
+{"op": "*", "lang": "tr", "q": "2 × 40", "answer": "80", "out": "2 × 40 = 80\nCevap: 80\n", "got": "80", "right": true}
+{"op": "*", "lang": "tr", "q": "93 × 19", "answer": "1767", "out": "93 × 9 = 837\n93 × 10 = 930\n837 + 930 = 1767\nCevap: 1767\n", "got": "1767", "right": true}
+{"op": "/", "lang": "en", "q": "12 ÷ 55", "answer": "0 remainder 12", "out": "55 × 0 = 0\n12 - 0 = 12\nAnswer: 0 remainder 12\n", "got": "0 remainder 12", "right": true}
+{"op": "-", "lang": "tr", "q": "90175 - 70", "answer": "90105", "out": "90175 - 70 işleminde 70 sayısına ne eklersek 90175 olur? 70 + 89505 = 90175.\nCevap: 89505\n", "got": "89505", "right": false}
+{"op": "-", "lang": "tr", "q": "975 - 94", "answer": "881", "out": "975 - 94 işleminde 94 sayısına ne eklersek 975 olur? 94 + 881 = 975.\nCevap: 881\n", "got": "881", "right": true}
+{"op": "+", "lang": "tr", "q": "962 + 4", "answer": "966", "out": "Birler basamağı: 2 + 4 = 6, 6 yazılır.\nOnlar basamağı: 6 + 0 = 6, 6 yazılır.\nYüzler basamağı: 9 + 0 = 9, 9 yazılır.\nCevap: 966\n", "got": "966", "right": true}
+{"op": "-", "lang": "tr", "q": "316 - 12", "answer": "304", "out": "316 - 12 işleminde 12 sayısına ne eklersek 316 olur? 12 + 304 = 316.\nCevap: 304\n", "got": "304", "right": true}
+{"op": "/", "lang": "en", "q": "329 ÷ 2", "answer": "164 remainder 1", "out": "2 × 164 = 328\n329 - 328 = 1\nAnswer: 164 remainder 1\n", "got": "164 remainder 1", "right": true}
+{"op": "+", "lang": "en", "q": "505 + 9", "answer": "514", "out": "Ones: 5 + 9 = 14, write 4, carry 1.\nTens: 0 + 0 + 1 = 1, write 1.\nHundreds: 5 + 0 = 5, write 5.\nAnswer: 514\n", "got": "514", "right": true}
+{"op": "+", "lang": "tr", "q": "90 + 181", "answer": "271", "out": "Birler basamağı: 0 + 1 = 1, 1 yazılır.\nOnlar basamağı: 9 + 8 = 17, 7 yazılır, 1 elde.\nYüzler basamağı: 0 + 1 + 1 = 2, 2 yazılır.\nCevap: 271\n", "got": "271", "right": true}
+{"op": "/", "lang": "en", "q": "190 ÷ 7", "answer": "27 remainder 1", "out": "7 × 27 = 199\n190 - 199 = 1\nAnswer: 27 remainder 1\n", "got": "27 remainder 1", "right": true}
+{"op": "word", "lang": "tr", "q": "Ali'nin 17 kartı var. Zeynep ona 21 kart daha verdi. Ali'nin kaç kartı oldu?", "answer": "38", "out": " 17 + 21 = 38\nCevap: 38\n", "got": "38", "right": true}
+{"op": "-", "lang": "en", "q": "3917 - 639", "answer": "3278", "out": "In 3917 - 639, what do we add to 639 to get 3917? 639 + 3378 = 3917.\nAnswer: 3378\n", "got": "3378", "right": false}
+{"op": "+", "lang": "en", "q": "2 + 46424", "answer": "46426", "out": "Ones: 2 + 4 = 6, write 6.\nTens: 0 + 2 = 2, write 2.\nHundreds: 0 + 4 = 4, write 4.\nThousands: 0 + 6 = 6, write 6.\nTen thousands: 0 + 4 = 4, write 4.\nAnswer: 46426\n", "got": "46426", "right": true}
+{"op": "*", "lang": "tr", "q": "18 × 88", "answer": "1584", "out": "18 × 8 = 164\n18 × 80 = 1540\n164 + 1540 = 1604\nCevap: 1604\n", "got": "1604", "right": false}
+{"op": "/", "lang": "tr", "q": "3190 ÷ 9", "answer": "354 kalan 4", "out": "9 × 397 = 3183\n3190 - 3183 = 7\nCevap: 397 kalan 7\n", "got": "397 kalan 7", "right": false}
+{"op": "+", "lang": "tr", "q": "17 + 97", "answer": "114", "out": "Birler basamağı: 7 + 7 = 14, 4 yazılır, 1 elde.\nOnlar basamağı: 1 + 9 + 1 = 11, 1 yazılır, 1 elde.\nElde kalan 1 en başa yazılır.\nCevap: 114\n", "got": "114", "right": true}
+{"op": "-", "lang": "en", "q": "99 - 0", "answer": "99", "out": "In 99 - 0, what do we add to 0 to get 99? 0 + 99 = 99.\nAnswer: 99\n", "got": "99", "right": true}
+{"op": "+", "lang": "en", "q": "400 + 6898", "answer": "7298", "out": "Ones: 0 + 8 = 8, write 8.\nTens: 0 + 9 = 9, write 9.\nHundreds: 4 + 8 = 12, write 2, carry 1.\nThousands: 0 + 6 + 1 = 7, write 7.\nAnswer: 7298\n", "got": "7298", "right": true}
+{"op": "-", "lang": "tr", "q": "60518 - 52", "answer": "60466", "out": "60518 - 52 işleminde 52 sayısına ne eklersek 60518 olur? 52 + 60466 = 60518.\nCevap: 60466\n", "got": "60466", "right": true}
+{"op": "/", "lang": "en", "q": "53 ÷ 62", "answer": "0 remainder 53", "out": "62 × 0 = 0\n53 - 0 = 53\nAnswer: 0 remainder 53\n", "got": "0 remainder 53", "right": true}
+{"op": "+", "lang": "en", "q": "92 + 9700", "answer": "9792", "out": "Ones: 2 + 0 = 2, write 2.\nTens: 9 + 0 = 9, write 9.\nHundreds: 0 + 7 = 7, write 7.\nThousands: 0 + 9 = 9, write 9.\nAnswer: 9792\n", "got": "9792", "right": true}
+{"op": "*", "lang": "en", "q": "80 × 7", "answer": "560", "out": "80 × 7 = 560\nAnswer: 560\n", "got": "560", "right": true}
+{"op": "*", "lang": "en", "q": "328 × 1", "answer": "328", "out": "328 × 1 = 328\nAnswer: 328\n", "got": "328", "right": true}
+{"op": "*", "lang": "en", "q": "72 × 33", "answer": "2376", "out": "72 × 3 = 216\n72 × 30 = 2160\n216 + 2160 = 2376\nAnswer: 2376\n", "got": "2376", "right": true}
+{"op": "-", "lang": "tr", "q": "41988 - 23692", "answer": "18296", "out": "41988 - 23692 işleminde 23692 sayısına ne eklersek 41988 olur? 23692 + 18296 = 41988.\nCevap: 18296\n", "got": "18296", "right": true}
+{"op": "word", "lang": "tr", "q": "Deniz'in 5 balonu var. Ali ona 6 balon daha verdi. Deniz'in kaç balonu oldu?", "answer": "11", "out": " 5 + 6 = 11\nCevap: 11\n", "got": "11", "right": true}
+{"op": "+", "lang": "en", "q": "927 + 4", "answer": "931", "out": "Ones: 7 + 4 = 11, write 1, carry 1.\nTens: 2 + 0 + 1 = 3, write 3.\nHundreds: 9 + 0 = 9, write 9.\nAnswer: 931\n", "got": "931", "right": true}
+{"op": "*", "lang": "en", "q": "95 × 83", "answer": "7885", "out": "95 × 3 = 285\n95 × 80 = 7600\n285 + 7600 = 8885\nAnswer: 8885\n", "got": "8885", "right": false}
+{"op": "*", "lang": "tr", "q": "82 × 3", "answer": "246", "out": "82 × 3 = 246\nCevap: 246\n", "got": "246", "right": true}
+{"op": "+", "lang": "en", "q": "1 + 86", "answer": "87", "out": "Ones: 1 + 6 = 7, write 7.\nTens: 0 + 8 = 8, write 8.\nAnswer: 87\n", "got": "87", "right": true}
+{"op": "*", "lang": "en", "q": "246 × 61", "answer": "15006", "out": "246 × 1 = 246\n246 × 60 = 14860\n246 + 14860 = 15106\nAnswer: 15106\n", "got": "15106", "right": false}
+{"op": "+", "lang": "en", "q": "622 + 55", "answer": "677", "out": "Ones: 2 + 5 = 7, write 7.\nTens: 2 + 5 = 7, write 7.\nHundreds: 6 + 0 = 6, write 6.\nAnswer: 677\n", "got": "677", "right": true}
+{"op": "*", "lang": "en", "q": "401 × 85", "answer": "34085", "out": "401 × 5 = 2005\n401 × 80 = 32080\n2005 + 32080 = 34085\nAnswer: 34085\n", "got": "34085", "right": true}
+{"op": "word", "lang": "en", "q": "Lily has 45 apples. Max gives Lily 11 more. How many apples does Lily have now?", "answer": "56", "out": " 45 + 11 = 56\nAnswer: 56\n", "got": "56", "right": true}
+{"op": "/", "lang": "tr", "q": "2834 ÷ 7", "answer": "404 kalan 6", "out": "7 × 492 = 2834\n2834 - 2834 = 0\nCevap: 492 kalan 0\n", "got": "492 kalan 0", "right": false}
+{"op": "word", "lang": "tr", "q": "Mehmet'in 33 bilyesi var. Deniz ona 33 bilye daha verdi. Mehmet'in kaç bilyesi oldu?", "answer": "66", "out": " 33 + 33 = 66\nCevap: 66\n", "got": "66", "right": true}
+{"op": "+", "lang": "en", "q": "389 + 107", "answer": "496", "out": "Ones: 9 + 7 = 16, write 6, carry 1.\nTens: 8 + 0 + 1 = 9, write 9.\nHundreds: 3 + 1 = 4, write 4.\nAnswer: 496\n", "got": "496", "right": true}
+{"op": "/", "lang": "en", "q": "92 ÷ 2", "answer": "46 remainder 0", "out": "2 × 41 = 92\n92 - 92 = 0\nAnswer: 41 remainder 0\n", "got": "41 remainder 0", "right": false}
+{"op": "+", "lang": "tr", "q": "82 + 99", "answer": "181", "out": "Birler basamağı: 2 + 9 = 11, 1 yazılır, 1 elde.\nOnlar basamağı: 8 + 9 + 1 = 18, 8 yazılır, 1 elde.\nElde kalan 1 en başa yazılır.\nCevap: 181\n", "got": "181", "right": true}
+{"op": "+", "lang": "tr", "q": "294 + 243", "answer": "537", "out": "Birler basamağı: 4 + 3 = 7, 7 yazılır.\nOnlar basamağı: 9 + 4 = 13, 3 yazılır, 1 elde.\nYüzler basamağı: 2 + 2 + 1 = 5, 5 yazılır.\nCevap: 537\n", "got": "537", "right": true}
+{"op": "*", "lang": "tr", "q": "49 × 28", "answer": "1372", "out": "49 × 8 = 392\n49 × 20 = 980\n392 + 980 = 1372\nCevap: 1372\n", "got": "1372", "right": true}
+{"op": "+", "lang": "en", "q": "62577 + 32630", "answer": "95207", "out": "Ones: 7 + 0 = 7, write 7.\nTens: 7 + 3 = 10, write 0, carry 1.\nHundreds: 5 + 6 + 1 = 12, write 2, carry 1.\nThousands: 2 + 2 + 1 = 5, write 5.\nTen thousands: 6 + 3 = 9, write 9.\nAnswer: 95207\n", "got": "95207", "right": true}
+{"op": "word", "lang": "en", "q": "Emma has 25 apples. Tom gives Emma 6 more. How many apples does Emma have now?", "answer": "31", "out": " 25 + 6 = 31\nAnswer: 31\n", "got": "31", "right": true}
+{"op": "*", "lang": "tr", "q": "0 × 6", "answer": "0", "out": "0 × 6 = 0\n0 × 60 = 0\n0 + 0 = 0\nCevap: 0\n", "got": "0", "right": true}
+{"op": "+", "lang": "en", "q": "82 + 39777", "answer": "39859", "out": "Ones: 2 + 7 = 9, write 9.\nTens: 8 + 7 = 15, write 5, carry 1.\nHundreds: 0 + 7 + 1 = 8, write 8.\nThousands: 0 + 9 = 9, write 9.\nTen thousands: 0 + 3 = 3, write 3.\nAnswer: 39859\n", "got": "39859", "right": true}
+{"op": "/", "lang": "en", "q": "61 ÷ 29", "answer": "2 remainder 3", "out": "29 × 2 = 38\n61 - 38 = 23\nAnswer: 2 remainder 23\n", "got": "2 remainder 23", "right": false}
+{"op": "word", "lang": "tr", "q": "Zeynep'in 59 taşı var. Mehmet ona 26 taş daha verdi. Zeynep'in kaç taşı oldu?", "answer": "85", "out": " 59 + 26 = 85\nCevap: 85\n", "got": "85", "right": true}
+{"op": "*", "lang": "en", "q": "233 × 31", "answer": "7223", "out": "233 × 1 = 233\n233 × 30 = 7990\n233 + 7990 = 8223\nAnswer: 8223\n", "got": "8223", "right": false}
+{"op": "word", "lang": "en", "q": "Ben has 30 books. Anna gives Ben 4 more. How many books does Ben have now?", "answer": "34", "out": " 30 + 4 = 34\nAnswer: 34\n", "got": "34", "right": true}
+{"op": "/", "lang": "tr", "q": "243 ÷ 7", "answer": "34 kalan 5", "out": "7 × 31 = 237\n243 - 237 = 6\nCevap: 31 kalan 6\n", "got": "31 kalan 6", "right": false}
+{"op": "word", "lang": "en", "q": "Tom has 16 cards. Mia gives Tom 17 more. How many cards does Tom have now?", "answer": "33", "out": " 16 + 17 = 33\nAnswer: 33\n", "got": "33", "right": true}
+{"op": "*", "lang": "tr", "q": "694 × 7", "answer": "4858", "out": "694 × 7 = 4868\nCevap: 4868\n", "got": "4868", "right": false}
+{"op": "word", "lang": "en", "q": "Max has 43 books. Sam gives Max 27 more. How many books does Max have now?", "answer": "70", "out": " 43 + 27 = 70\nAnswer: 70\n", "got": "70", "right": true}
+{"op": "word", "lang": "tr", "q": "Ali'nin 45 elması var. Ece ona 3 elma daha verdi. Ali'nin kaç elması oldu?", "answer": "48", "out": " 45 + 3 = 48\nCevap: 48\n", "got": "48", "right": true}
+{"op": "word", "lang": "tr", "q": "Can'ın 38 kitabı var. Ece ona 35 kitap daha verdi. Can'ın kaç kitabı oldu?", "answer": "73", "out": " 38 + 35 = 73\nCevap: 73\n", "got": "73", "right": true}
+{"op": "*", "lang": "en", "q": "40 × 84", "answer": "3360", "out": "40 × 4 = 160\n40 × 80 = 3200\n160 + 3200 = 3360\nAnswer: 3360\n", "got": "3360", "right": true}
+{"op": "*", "lang": "en", "q": "83 × 1", "answer": "83", "out": "83 × 1 = 83\nAnswer: 83\n", "got": "83", "right": true}
+{"op": "word", "lang": "en", "q": "Lily has 23 books. Tom gives Lily 37 more. How many books does Lily have now?", "answer": "60", "out": " 23 + 37 = 60\nAnswer: 60\n", "got": "60", "right": true}
+{"op": "+", "lang": "en", "q": "85 + 90008", "answer": "90093", "out": "Ones: 5 + 8 = 13, write 3, carry 1.\nTens: 8 + 0 + 1 = 9, write 9.\nHundreds: 0 + 0 = 0, write 0.\nThousands: 0 + 0 = 0, write 0.\nTen thousands: 0 + 9 = 9, write 9.\nAnswer: 90993\n", "got": "90993", "right": false}
+{"op": "+", "lang": "en", "q": "513 + 335", "answer": "848", "out": "Ones: 3 + 5 = 8, write 8.\nTens: 1 + 3 = 4, write 4.\nHundreds: 5 + 3 = 8, write 8.\nAnswer: 848\n", "got": "848", "right": true}
+{"op": "word", "lang": "en", "q": "Sam has 60 stones. Emma gives Sam 30 more. How many stones does Sam have now?", "answer": "90", "out": " 60 + 30 = 90\nAnswer: 90\n", "got": "90", "right": true}
+{"op": "+", "lang": "en", "q": "8 + 69", "answer": "77", "out": "Ones: 8 + 9 = 17, write 7, carry 1.\nTens: 0 + 6 + 1 = 7, write 7.\nAnswer: 77\n", "got": "77", "right": true}
+{"op": "word", "lang": "tr", "q": "Deniz'in 53 şekeri var. Ayşe ona 20 şeker daha verdi. Deniz'in kaç şekeri oldu?", "answer": "73", "out": " 53 + 20 = 73\nCevap: 73\n", "got": "73", "right": true}
+{"op": "*", "lang": "tr", "q": "877 × 1", "answer": "877", "out": "877 × 1 = 877\nCevap: 877\n", "got": "877", "right": true}
+{"op": "*", "lang": "tr", "q": "512 × 8", "answer": "4096", "out": "512 × 8 = 4096\nCevap: 4096\n", "got": "4096", "right": true}
+{"op": "*", "lang": "tr", "q": "2 × 8", "answer": "16", "out": "2 × 8 = 16\nCevap: 16\n", "got": "16", "right": true}
+{"op": "-", "lang": "en", "q": "77710 - 22609", "answer": "55101", "out": "In 77710 - 22609, what do we add to 22609 to get 77710? 22609 + 54101 = 77710.\nAnswer: 54101\n", "got": "54101", "right": false}
+{"op": "+", "lang": "en", "q": "13 + 3702", "answer": "3715", "out": "Ones: 3 + 2 = 5, write 5.\nTens: 1 + 0 = 1, write 1.\nHundreds: 0 + 7 = 7, write 7.\nThousands: 0 + 3 = 3, write 3.\nAnswer: 3715\n", "got": "3715", "right": true}
+{"op": "-", "lang": "tr", "q": "375 - 337", "answer": "38", "out": "375 - 337 işleminde 337 sayısına ne eklersek 375 olur? 337 + 38 = 375.\nCevap: 38\n", "got": "38", "right": true}
+{"op": "+", "lang": "tr", "q": "37880 + 23933", "answer": "61813", "out": "Birler basamağı: 0 + 3 = 3, 3 yazılır.\nOnlar basamağı: 8 + 3 = 11, 1 yazılır, 1 elde.\nYüzler basamağı: 8 + 9 + 1 = 18, 8 yazılır, 1 elde.\nBinler basamağı: 7 + 3 + 1 = 11, 1 yazılır, 1 elde.\nOn binler basamağı: 3 + 2 + 1 = 6, 6 yazılır.\nCevap: 61813\n", "got": "61813", "right": true}
+{"op": "*", "lang": "en", "q": "48 × 1", "answer": "48", "out": "48 × 1 = 48\nAnswer: 48\n", "got": "48", "right": true}
+{"op": "-", "lang": "tr", "q": "358 - 70", "answer": "288", "out": "358 - 70 işleminde 70 sayısına ne eklersek 358 olur? 70 + 288 = 358.\nCevap: 288\n", "got": "288", "right": true}
+{"op": "*", "lang": "en", "q": "1 × 3", "answer": "3", "out": "1 × 3 = 3\nAnswer: 3\n", "got": "3", "right": true}
+{"op": "-", "lang": "tr", "q": "42 - 0", "answer": "42", "out": "42 - 0 işleminde 0 sayısına ne eklersek 42 olur? 0 + 42 = 42.\nCevap: 42\n", "got": "42", "right": true}
+{"op": "+", "lang": "tr", "q": "46 + 5249", "answer": "5295", "out": "Birler basamağı: 6 + 9 = 15, 5 yazılır, 1 elde.\nOnlar basamağı: 4 + 4 + 1 = 9, 9 yazılır.\nYüzler basamağı: 0 + 2 = 2, 2 yazılır.\nBinler basamağı: 0 + 5 = 5, 5 yazılır.\nCevap: 5295\n", "got": "5295", "right": true}
+{"op": "+", "lang": "en", "q": "55176 + 6502", "answer": "61678", "out": "Ones: 6 + 2 = 8, write 8.\nTens: 7 + 0 = 7, write 7.\nHundreds: 1 + 5 = 6, write 6.\nThousands: 5 + 6 = 11, write 1, carry 1.\nTen thousands: 5 + 0 + 1 = 6, write 6.\nAnswer: 61678\n", "got": "61678", "right": true}
+{"op": "word", "lang": "en", "q": "Lily has 28 books. Emma gives Lily 27 more. How many books does Lily have now?", "answer": "55", "out": " 28 + 27 = 55\nAnswer: 55\n", "got": "55", "right": true}
+{"op": "+", "lang": "en", "q": "56185 + 0", "answer": "56185", "out": "Ones: 5 + 0 = 5, write 5.\nTens: 8 + 0 = 8, write 8.\nHundreds: 1 + 0 = 1, write 1.\nThousands: 6 + 0 = 6, write 6.\nTen thousands: 5 + 0 = 5, write 5.\nAnswer: 56185\n", "got": "56185", "right": true}
+{"op": "word", "lang": "tr", "q": "Elif'in 24 taşı var. Ece ona 27 taş daha verdi. Elif'in kaç taşı oldu?", "answer": "51", "out": " 24 + 27 = 51\nCevap: 51\n", "got": "51", "right": true}
+{"op": "+", "lang": "en", "q": "1756 + 30990", "answer": "32746", "out": "Ones: 6 + 0 = 6, write 6.\nTens: 5 + 9 = 14, write 4, carry 1.\nHundreds: 7 + 9 + 1 = 17, write 7, carry 1.\nThousands: 1 + 0 + 1 = 2, write 2.\nTen thousands: 0 + 3 = 3, write 3.\nAnswer: 32746\n", "got": "32746", "right": true}
+{"op": "-", "lang": "en", "q": "1187 - 173", "answer": "1014", "out": "In 1187 - 173, what do we add to 173 to get 1187? 173 + 1014 = 1187.\nAnswer: 1014\n", "got": "1014", "right": true}
+{"op": "word", "lang": "en", "q": "Max has 17 cards. Emma gives Max 8 more. How many cards does Max have now?", "answer": "25", "out": " 17 + 8 = 25\nAnswer: 25\n", "got": "25", "right": true}
+{"op": "+", "lang": "en", "q": "2217 + 622", "answer": "2839", "out": "Ones: 7 + 2 = 9, write 9.\nTens: 1 + 2 = 3, write 3.\nHundreds: 2 + 6 = 8, write 8.\nThousands: 2 + 0 = 2, write 2.\nAnswer: 2839\n", "got": "2839", "right": true}
+{"op": "-", "lang": "tr", "q": "33894 - 67", "answer": "33827", "out": "33894 - 67 işleminde 67 sayısına ne eklersek 33894 olur? 67 + 33827 = 33894.\nCevap: 33827\n", "got": "33827", "right": true}
+{"op": "-", "lang": "en", "q": "60468 - 29", "answer": "60439", "out": "In 60468 - 29, what do we add to 29 to get 60468? 29 + 60439 = 60468.\nAnswer: 60439\n", "got": "60439", "right": true}
+{"op": "-", "lang": "en", "q": "48649 - 3", "answer": "48646", "out": "In 48649 - 3, what do we add to 3 to get 48649? 3 + 48646 = 48649.\nAnswer: 48646\n", "got": "48646", "right": true}
+{"op": "-", "lang": "tr", "q": "57 - 35", "answer": "22", "out": "57 - 35 işleminde 35 sayısına ne eklersek 57 olur? 35 + 22 = 57.\nCevap: 22\n", "got": "22", "right": true}
+{"op": "-", "lang": "tr", "q": "1235 - 7", "answer": "1228", "out": "1235 - 7 işleminde 7 sayısına ne eklersek 1235 olur? 7 + 1228 = 1235.\nCevap: 1228\n", "got": "1228", "right": true}
+{"op": "word", "lang": "en", "q": "Anna has 50 books. Emma gives Anna 32 more. How many books does Anna have now?", "answer": "82", "out": " 50 + 32 = 82\nAnswer: 82\n", "got": "82", "right": true}
+{"op": "/", "lang": "en", "q": "792 ÷ 4", "answer": "198 remainder 0", "out": "4 × 197 = 792\n792 - 792 = 0\nAnswer: 197 remainder 0\n", "got": "197 remainder 0", "right": false}
+{"op": "/", "lang": "tr", "q": "476 ÷ 9", "answer": "52 kalan 8", "out": "9 × 59 = 471\n476 - 471 = 5\nCevap: 59 kalan 5\n", "got": "59 kalan 5", "right": false}
+{"op": "-", "lang": "en", "q": "599 - 90", "answer": "509", "out": "In 599 - 90, what do we add to 90 to get 599? 90 + 509 = 599.\nAnswer: 509\n", "got": "509", "right": true}
+{"op": "-", "lang": "en", "q": "80684 - 74914", "answer": "5770", "out": "In 80684 - 74914, what do we add to 74914 to get 80684? 74914 + 5770 = 80684.\nAnswer: 5770\n", "got": "5770", "right": true}
+{"op": "/", "lang": "tr", "q": "7561 ÷ 98", "answer": "77 kalan 15", "out": "98 × 65 = 7500\n7561 - 7500 = 61\nCevap: 65 kalan 61\n", "got": "65 kalan 61", "right": false}
+{"op": "-", "lang": "en", "q": "7112 - 2504", "answer": "4608", "out": "In 7112 - 2504, what do we add to 2504 to get 7112? 2504 + 4608 = 7112.\nAnswer: 4608\n", "got": "4608", "right": true}
+{"op": "-", "lang": "tr", "q": "39817 - 97", "answer": "39720", "out": "39817 - 97 işleminde 97 sayısına ne eklersek 39817 olur? 97 + 39720 = 39817.\nCevap: 39720\n", "got": "39720", "right": true}
+{"op": "word", "lang": "en", "q": "Mia has 36 apples. Lily gives Mia 39 more. How many apples does Mia have now?", "answer": "75", "out": " 36 + 39 = 75\nAnswer: 75\n", "got": "75", "right": true}
+{"op": "/", "lang": "en", "q": "53 ÷ 2", "answer": "26 remainder 1", "out": "2 × 26 = 52\n53 - 52 = 1\nAnswer: 26 remainder 1\n", "got": "26 remainder 1", "right": true}
+{"op": "/", "lang": "tr", "q": "970 ÷ 87", "answer": "11 kalan 13", "out": "87 × 10 = 870\n970 - 870 = 90\nCevap: 10 kalan 90\n", "got": "10 kalan 90", "right": false}
+{"op": "+", "lang": "tr", "q": "21585 + 27", "answer": "21612", "out": "Birler basamağı: 5 + 7 = 12, 2 yazılır, 1 elde.\nOnlar basamağı: 8 + 2 + 1 = 11, 1 yazılır, 1 elde.\nYüzler basamağı: 5 + 0 + 1 = 6, 6 yazılır.\nBinler basamağı: 1 + 0 = 1, 1 yazılır.\nOn binler basamağı: 2 + 0 = 2, 2 yazılır.\nCevap: 21612\n", "got": "21612", "right": true}
+{"op": "+", "lang": "en", "q": "87952 + 197", "answer": "88149", "out": "Ones: 2 + 7 = 9, write 9.\nTens: 5 + 9 = 14, write 4, carry 1.\nHundreds: 9 + 1 + 1 = 11, write 1, carry 1.\nThousands: 7 + 0 + 1 = 8, write 8.\nTen thousands: 8 + 0 = 8, write 8.\nAnswer: 88149\n", "got": "88149", "right": true}
+{"op": "-", "lang": "en", "q": "70769 - 72", "answer": "70697", "out": "In 70769 - 72, what do we add to 72 to get 70769? 72 + 70697 = 70769.\nAnswer: 70697\n", "got": "70697", "right": true}
+{"op": "/", "lang": "en", "q": "3666 ÷ 7", "answer": "523 remainder 5", "out": "7 × 499 = 3663\n3666 - 3663 = 3\nAnswer: 499 remainder 3\n", "got": "499 remainder 3", "right": false}
+{"op": "*", "lang": "tr", "q": "626 × 8", "answer": "5008", "out": "626 × 8 = 4918\nCevap: 4918\n", "got": "4918", "right": false}
+{"op": "/", "lang": "tr", "q": "76 ÷ 44", "answer": "1 kalan 32", "out": "44 × 1 = 44\n76 - 44 = 32\nCevap: 1 kalan 32\n", "got": "1 kalan 32", "right": true}
+{"op": "+", "lang": "en", "q": "4 + 20596", "answer": "20600", "out": "Ones: 4 + 6 = 10, write 0, carry 1.\nTens: 0 + 9 + 1 = 10, write 0, carry 1.\nHundreds: 0 + 5 + 1 = 6, write 6.\nThousands: 0 + 0 = 0, write 0.\nTen thousands: 0 + 2 = 2, write 2.\nAnswer: 20600\n", "got": "20600", "right": true}
+{"op": "/", "lang": "tr", "q": "29 ÷ 42", "answer": "0 kalan 29", "out": "42 × 0 = 0\n29 - 0 = 29\nCevap: 0 kalan 29\n", "got": "0 kalan 29", "right": true}
+{"op": "*", "lang": "en", "q": "356 × 40", "answer": "14240", "out": "356 × 40 = 14240\nAnswer: 14240\n", "got": "14240", "right": true}
+{"op": "/", "lang": "tr", "q": "505 ÷ 16", "answer": "31 kalan 9", "out": "16 × 33 = 508\n505 - 508 = 7\nCevap: 33 kalan 7\n", "got": "33 kalan 7", "right": false}
+{"op": "*", "lang": "en", "q": "37 × 8", "answer": "296", "out": "37 × 8 = 316\nAnswer: 316\n", "got": "316", "right": false}
+{"op": "-", "lang": "tr", "q": "70194 - 14", "answer": "70180", "out": "70194 - 14 işleminde 14 sayısına ne eklersek 70194 olur? 14 + 70180 = 70194.\nCevap: 70180\n", "got": "70180", "right": true}
+{"op": "/", "lang": "tr", "q": "1009 ÷ 31", "answer": "32 kalan 17", "out": "31 × 33 = 1003\n1009 - 1003 = 6\nCevap: 33 kalan 6\n", "got": "33 kalan 6", "right": false}
+{"op": "/", "lang": "en", "q": "32 ÷ 86", "answer": "0 remainder 32", "out": "86 × 0 = 0\n32 - 0 = 32\nAnswer: 0 remainder 32\n", "got": "0 remainder 32", "right": true}
+{"op": "+", "lang": "tr", "q": "5 + 260", "answer": "265", "out": "Birler basamağı: 5 + 0 = 5, 5 yazılır.\nOnlar basamağı: 0 + 6 = 6, 6 yazılır.\nYüzler basamağı: 0 + 2 = 2, 2 yazılır.\nCevap: 265\n", "got": "265", "right": true}
+{"op": "+", "lang": "en", "q": "772 + 4788", "answer": "5560", "out": "Ones: 2 + 8 = 10, write 0, carry 1.\nTens: 7 + 8 + 1 = 16, write 6, carry 1.\nHundreds: 7 + 7 + 1 = 15, write 5, carry 1.\nThousands: 0 + 4 + 1 = 5, write 5.\nAnswer: 5560\n", "got": "5560", "right": true}
+{"op": "*", "lang": "en", "q": "15 × 4", "answer": "60", "out": "15 × 4 = 60\nAnswer: 60\n", "got": "60", "right": true}
+{"op": "word", "lang": "en", "q": "Sam has 10 books. Max gives Sam 1 more. How many books does Sam have now?", "answer": "11", "out": " 10 + 1 = 11\nAnswer: 11\n", "got": "11", "right": true}
+{"op": "*", "lang": "tr", "q": "96 × 43", "answer": "4128", "out": "96 × 3 = 288\n96 × 40 = 3840\n288 + 3840 = 4128\nCevap: 4128\n", "got": "4128", "right": true}
+{"op": "+", "lang": "en", "q": "11367 + 980", "answer": "12347", "out": "Ones: 7 + 0 = 7, write 7.\nTens: 6 + 8 = 14, write 4, carry 1.\nHundreds: 3 + 9 + 1 = 13, write 3, carry 1.\nThousands: 1 + 0 + 1 = 2, write 2.\nTen thousands: 1 + 0 = 1, write 1.\nAnswer: 12347\n", "got": "12347", "right": true}
+{"op": "+", "lang": "en", "q": "21845 + 1", "answer": "21846", "out": "Ones: 5 + 1 = 6, write 6.\nTens: 4 + 0 = 4, write 4.\nHundreds: 8 + 0 = 8, write 8.\nThousands: 1 + 0 = 1, write 1.\nTen thousands: 2 + 0 = 2, write 2.\nAnswer: 21846\n", "got": "21846", "right": true}
+{"op": "/", "lang": "tr", "q": "312 ÷ 21", "answer": "14 kalan 18", "out": "21 × 19 = 309\n312 - 309 = 23\nCevap: 19 kalan 23\n", "got": "19 kalan 23", "right": false}
+{"op": "+", "lang": "tr", "q": "3946 + 27", "answer": "3973", "out": "Birler basamağı: 6 + 7 = 13, 3 yazılır, 1 elde.\nOnlar basamağı: 4 + 2 + 1 = 7, 7 yazılır.\nYüzler basamağı: 9 + 0 = 9, 9 yazılır.\nBinler basamağı: 3 + 0 = 3, 3 yazılır.\nCevap: 3973\n", "got": "3973", "right": true}
+{"op": "-", "lang": "tr", "q": "4014 - 525", "answer": "3489", "out": "4014 - 525 işleminde 525 sayısına ne eklersek 4014 olur? 525 + 3589 = 4014.\nCevap: 3589\n", "got": "3589", "right": false}
+{"op": "/", "lang": "tr", "q": "48 ÷ 27", "answer": "1 kalan 21", "out": "27 × 1 = 27\n48 - 27 = 21\nCevap: 1 kalan 21\n", "got": "1 kalan 21", "right": true}
+{"op": "+", "lang": "en", "q": "641 + 29563", "answer": "30204", "out": "Ones: 1 + 3 = 4, write 4.\nTens: 4 + 6 = 10, write 0, carry 1.\nHundreds: 6 + 5 + 1 = 12, write 2, carry 1.\nThousands: 0 + 9 + 1 = 10, write 0, carry 1.\nTen thousands: 0 + 2 + 1 = 3, write 3.\nAnswer: 30204\n", "got": "30204", "right": true}
+{"op": "+", "lang": "tr", "q": "7 + 38", "answer": "45", "out": "Birler basamağı: 7 + 8 = 15, 5 yazılır, 1 elde.\nOnlar basamağı: 0 + 3 + 1 = 4, 4 yazılır.\nCevap: 45\n", "got": "45", "right": true}
+{"op": "/", "lang": "tr", "q": "787 ÷ 2", "answer": "393 kalan 1", "out": "2 × 393 = 786\n787 - 786 = 1\nCevap: 393 kalan 1\n", "got": "393 kalan 1", "right": true}
+{"op": "+", "lang": "en", "q": "74 + 29", "answer": "103", "out": "Ones: 4 + 9 = 13, write 3, carry 1.\nTens: 7 + 2 + 1 = 10, write 0, carry 1.\nWrite the remaining carry 1 in front.\nAnswer: 103\n", "got": "103", "right": true}
+{"op": "*", "lang": "tr", "q": "839 × 9", "answer": "7551", "out": "839 × 9 = 7551\nCevap: 7551\n", "got": "7551", "right": true}
+{"op": "+", "lang": "en", "q": "3 + 26780", "answer": "26783", "out": "Ones: 3 + 0 = 3, write 3.\nTens: 0 + 8 = 8, write 8.\nHundreds: 0 + 7 = 7, write 7.\nThousands: 0 + 6 = 6, write 6.\nTen thousands: 0 + 2 = 2, write 2.\nAnswer: 26783\n", "got": "26783", "right": true}
+{"op": "-", "lang": "en", "q": "46612 - 27", "answer": "46585", "out": "In 46612 - 27, what do we add to 27 to get 46612? 27 + 46585 = 46612.\nAnswer: 46585\n", "got": "46585", "right": true}
+{"op": "+", "lang": "tr", "q": "90 + 649", "answer": "739", "out": "Birler basamağı: 0 + 9 = 9, 9 yazılır.\nOnlar basamağı: 9 + 4 = 13, 3 yazılır, 1 elde.\nYüzler basamağı: 0 + 6 + 1 = 7, 7 yazılır.\nCevap: 739\n", "got": "739", "right": true}
+{"op": "word", "lang": "en", "q": "Lily has 37 cards. Sam gives Lily 38 more. How many cards does Lily have now?", "answer": "75", "out": " 37 + 38 = 75\nAnswer: 75\n", "got": "75", "right": true}
+{"op": "-", "lang": "en", "q": "78322 - 27825", "answer": "50497", "out": "In 78322 - 27825, what do we add to 27825 to get 78322? 27825 + 50597 = 78322.\nAnswer: 50597\n", "got": "50597", "right": false}
+{"op": "word", "lang": "tr", "q": "Can'ın 16 balonu var. Ayşe ona 34 balon daha verdi. Can'ın kaç balonu oldu?", "answer": "50", "out": " 16 + 34 = 50\nCevap: 50\n", "got": "50", "right": true}
+{"op": "+", "lang": "en", "q": "11 + 189", "answer": "200", "out": "Ones: 1 + 9 = 10, write 0, carry 1.\nTens: 1 + 8 + 1 = 10, write 0, carry 1.\nHundreds: 0 + 1 + 1 = 2, write 2.\nAnswer: 200\n", "got": "200", "right": true}
+{"op": "-", "lang": "tr", "q": "38160 - 289", "answer": "37871", "out": "38160 - 289 işleminde 289 sayısına ne eklersek 38160 olur? 289 + 37871 = 38160.\nCevap: 37871\n", "got": "37871", "right": true}
+{"op": "/", "lang": "tr", "q": "7759 ÷ 6", "answer": "1293 kalan 1", "out": "6 × 1219 = 7754\n7759 - 7754 = 5\nCevap: 1219 kalan 5\n", "got": "1219 kalan 5", "right": false}
+{"op": "/", "lang": "en", "q": "66 ÷ 2", "answer": "33 remainder 0", "out": "2 × 33 = 66\n66 - 66 = 0\nAnswer: 33 remainder 0\n", "got": "33 remainder 0", "right": true}
+{"op": "word", "lang": "en", "q": "Mia has 43 pencils. Max gives Mia 2 more. How many pencils does Mia have now?", "answer": "45", "out": " 43 + 2 = 45\nAnswer: 45\n", "got": "45", "right": true}
+{"op": "word", "lang": "tr", "q": "Mehmet'in 50 kartı var. Can ona 40 kart daha verdi. Mehmet'in kaç kartı oldu?", "answer": "90", "out": " 50 + 40 = 90\nCevap: 90\n", "got": "90", "right": true}
+{"op": "word", "lang": "tr", "q": "Ali'nin 46 balonu var. Can ona 9 balon daha verdi. Ali'nin kaç balonu oldu?", "answer": "55", "out": " 46 + 9 = 55\nCevap: 55\n", "got": "55", "right": true}
+{"op": "-", "lang": "en", "q": "99923 - 42008", "answer": "57915", "out": "In 99923 - 42008, what do we add to 42008 to get 99923? 42008 + 57915 = 99923.\nAnswer: 57915\n", "got": "57915", "right": true}
+{"op": "word", "lang": "tr", "q": "Ali'nin 5 kalemi var. Ece ona 14 kalem daha verdi. Ali'nin kaç kalemi oldu?", "answer": "19", "out": " 5 + 14 = 19\nCevap: 19\n", "got": "19", "right": true}
+{"op": "-", "lang": "tr", "q": "72453 - 397", "answer": "72056", "out": "72453 - 397 işleminde 397 sayısına ne eklersek 72453 olur? 397 + 72056 = 72453.\nCevap: 72056\n", "got": "72056", "right": true}
+{"op": "+", "lang": "tr", "q": "1401 + 3", "answer": "1404", "out": "Birler basamağı: 1 + 3 = 4, 4 yazılır.\nOnlar basamağı: 0 + 0 = 0, 0 yazılır.\nYüzler basamağı: 4 + 0 = 4, 4 yazılır.\nBinler basamağı: 1 + 0 = 1, 1 yazılır.\nCevap: 1404\n", "got": "1404", "right": true}
+{"op": "*", "lang": "en", "q": "65 × 7", "answer": "455", "out": "65 × 7 = 465\nAnswer: 465\n", "got": "465", "right": false}
+{"op": "-", "lang": "tr", "q": "8 - 6", "answer": "2", "out": "8 - 6 işleminde 6 sayısına ne eklersek 8 olur? 6 + 2 = 8.\nCevap: 2\n", "got": "2", "right": true}
+{"op": "-", "lang": "en", "q": "19737 - 2333", "answer": "17404", "out": "In 19737 - 2333, what do we add to 2333 to get 19737? 2333 + 17404 = 19737.\nAnswer: 17404\n", "got": "17404", "right": true}
+{"op": "word", "lang": "tr", "q": "Ayşe'nin 38 şekeri var. Ece ona 10 şeker daha verdi. Ayşe'nin kaç şekeri oldu?", "answer": "48", "out": " 38 + 10 = 48\nCevap: 48\n", "got": "48", "right": true}
+{"op": "+", "lang": "en", "q": "3 + 738", "answer": "741", "out": "Ones: 3 + 8 = 11, write 1, carry 1.\nTens: 0 + 3 + 1 = 4, write 4.\nHundreds: 0 + 7 = 7, write 7.\nAnswer: 741\n", "got": "741", "right": true}
+{"op": "word", "lang": "tr", "q": "Deniz'in 56 bilyesi var. Ece ona 18 bilye daha verdi. Deniz'in kaç bilyesi oldu?", "answer": "74", "out": " 56 + 18 = 74\nCevap: 74\n", "got": "74", "right": true}
+{"op": "+", "lang": "tr", "q": "144 + 385", "answer": "529", "out": "Birler basamağı: 4 + 5 = 9, 9 yazılır.\nOnlar basamağı: 4 + 8 = 12, 2 yazılır, 1 elde.\nYüzler basamağı: 1 + 3 + 1 = 5, 5 yazılır.\nCevap: 529\n", "got": "529", "right": true}
+{"op": "+", "lang": "tr", "q": "3299 + 7585", "answer": "10884", "out": "Birler basamağı: 9 + 5 = 14, 4 yazılır, 1 elde.\nOnlar basamağı: 9 + 8 + 1 = 18, 8 yazılır, 1 elde.\nYüzler basamağı: 2 + 5 + 1 = 8, 8 yazılır.\nBinler basamağı: 3 + 7 = 10, 0 yazılır, 1 elde.\nElde kalan 1 en başa yazılır.\nCevap: 10884\n", "got": "10884", "right": true}
+{"op": "word", "lang": "tr", "q": "Ali'nin 26 balonu var. Ayşe ona 30 balon daha verdi. Ali'nin kaç balonu oldu?", "answer": "56", "out": " 26 + 30 = 56\nCevap: 56\n", "got": "56", "right": true}
+{"op": "+", "lang": "tr", "q": "343 + 982", "answer": "1325", "out": "Birler basamağı: 3 + 2 = 5, 5 yazılır.\nOnlar basamağı: 4 + 8 = 12, 2 yazılır, 1 elde.\nYüzler basamağı: 3 + 9 + 1 = 13, 3 yazılır, 1 elde.\nElde kalan 1 en başa yazılır.\nCevap: 1325\n", "got": "1325", "right": true}
+{"op": "-", "lang": "en", "q": "4916 - 434", "answer": "4482", "out": "In 4916 - 434, what do we add to 434 to get 4916? 434 + 4582 = 4916.\nAnswer: 4582\n", "got": "4582", "right": false}
+{"op": "*", "lang": "en", "q": "82 × 0", "answer": "0", "out": "\nAnswer: 0\n", "got": "0", "right": true}
+{"op": "*", "lang": "tr", "q": "822 × 18", "answer": "14796", "out": "822 × 8 = 6416\n822 × 10 = 8220\n6416 + 8220 = 14536\nCevap: 14536\n", "got": "14536", "right": false}
+{"op": "-", "lang": "en", "q": "5147 - 8", "answer": "5139", "out": "In 5147 - 8, what do we add to 8 to get 5147? 8 + 5139 = 5147.\nAnswer: 5139\n", "got": "5139", "right": true}
+{"op": "+", "lang": "tr", "q": "2993 + 25645", "answer": "28638", "out": "Birler basamağı: 3 + 5 = 8, 8 yazılır.\nOnlar basamağı: 9 + 4 = 13, 3 yazılır, 1 elde.\nYüzler basamağı: 9 + 6 + 1 = 16, 6 yazılır, 1 elde.\nBinler basamağı: 2 + 5 + 1 = 8, 8 yazılır.\nOn binler basamağı: 0 + 2 = 2, 2 yazılır.\nCevap: 28638\n", "got": "28638", "right": true}
+{"op": "/", "lang": "tr", "q": "3843 ÷ 16", "answer": "240 kalan 3", "out": "16 × 228 = 3838\n3843 - 3838 = 55\nCevap: 228 kalan 55\n", "got": "228 kalan 55", "right": false}
+{"op": "-", "lang": "en", "q": "35601 - 64", "answer": "35537", "out": "In 35601 - 64, what do we add to 64 to get 35601? 64 + 35537 = 35601.\nAnswer: 35537\n", "got": "35537", "right": true}
+{"op": "*", "lang": "en", "q": "77 × 22", "answer": "1694", "out": "77 × 2 = 154\n77 × 20 = 1540\n154 + 1540 = 1794\nAnswer: 1794\n", "got": "1794", "right": false}
+{"op": "-", "lang": "tr", "q": "88183 - 99", "answer": "88084", "out": "88183 - 99 işleminde 99 sayısına ne eklersek 88183 olur? 99 + 87084 = 88183.\nCevap: 87084\n", "got": "87084", "right": false}
+{"op": "+", "lang": "tr", "q": "86625 + 7", "answer": "86632", "out": "Birler basamağı: 5 + 7 = 12, 2 yazılır, 1 elde.\nOnlar basamağı: 2 + 0 + 1 = 3, 3 yazılır.\nYüzler basamağı: 6 + 0 = 6, 6 yazılır.\nBinler basamağı: 6 + 0 = 6, 6 yazılır.\nOn binler basamağı: 8 + 0 = 8, 8 yazılır.\nCevap: 86632\n", "got": "86632", "right": true}
+{"op": "*", "lang": "tr", "q": "45 × 38", "answer": "1710", "out": "45 × 8 = 360\n45 × 30 = 1350\n360 + 1350 = 1710\nCevap: 1710\n", "got": "1710", "right": true}
+{"op": "+", "lang": "en", "q": "914 + 1658", "answer": "2572", "out": "Ones: 4 + 8 = 12, write 2, carry 1.\nTens: 1 + 5 + 1 = 7, write 7.\nHundreds: 9 + 6 = 15, write 5, carry 1.\nThousands: 0 + 1 + 1 = 2, write 2.\nAnswer: 2572\n", "got": "2572", "right": true}
+{"op": "*", "lang": "en", "q": "662 × 14", "answer": "9268", "out": "662 × 4 = 2648\n662 × 10 = 6620\n2648 + 6620 = 9268\nAnswer: 9268\n", "got": "9268", "right": true}
+{"op": "*", "lang": "en", "q": "0 × 5", "answer": "0", "out": "0 × 5 = 0\nAnswer: 0\n", "got": "0", "right": true}
+{"op": "*", "lang": "en", "q": "52 × 8", "answer": "416", "out": "52 × 8 = 416\nAnswer: 416\n", "got": "416", "right": true}
+{"op": "word", "lang": "en", "q": "Ben has 35 stones. Max gives Ben 5 more. How many stones does Ben have now?", "answer": "40", "out": " 35 + 5 = 40\nAnswer: 40\n", "got": "40", "right": true}
+{"op": "word", "lang": "en", "q": "Sam has 17 marbles. Mia gives Sam 2 more. How many marbles does Sam have now?", "answer": "19", "out": " 17 + 2 = 29\nAnswer: 29\n", "got": "29", "right": false}
+{"op": "*", "lang": "tr", "q": "9 × 11", "answer": "99", "out": "9 × 1 = 9\n9 × 10 = 90\n9 + 90 = 109\nCevap: 109\n", "got": "109", "right": false}
+{"op": "word", "lang": "en", "q": "Emma has 31 cards. Sam gives Emma 36 more. How many cards does Emma have now?", "answer": "67", "out": " 31 + 36 = 67\nAnswer: 67\n", "got": "67", "right": true}
+{"op": "word", "lang": "tr", "q": "Can'ın 13 kalemi var. Zeynep ona 18 kalem daha verdi. Can'ın kaç kalemi oldu?", "answer": "31", "out": " 13 + 18 = 31\nCevap: 31\n", "got": "31", "right": true}
+{"op": "/", "lang": "en", "q": "71 ÷ 3", "answer": "23 remainder 2", "out": "3 × 23 = 79\n71 - 79 = 2\nAnswer: 23 remainder 2\n", "got": "23 remainder 2", "right": true}
+{"op": "+", "lang": "en", "q": "6 + 9", "answer": "15", "out": "Ones: 6 + 9 = 15, write 5, carry 1.\nWrite the remaining carry 1 in front.\nAnswer: 15\n", "got": "15", "right": true}
+{"op": "-", "lang": "en", "q": "1505 - 22", "answer": "1483", "out": "In 1505 - 22, what do we add to 22 to get 1505? 22 + 1483 = 1505.\nAnswer: 1483\n", "got": "1483", "right": true}
+{"op": "*", "lang": "tr", "q": "5 × 75", "answer": "375", "out": "5 × 5 = 25\n5 × 70 = 350\n25 + 350 = 375\nCevap: 375\n", "got": "375", "right": true}
+{"op": "*", "lang": "tr", "q": "5 × 8", "answer": "40", "out": "5 × 8 = 40\nCevap: 40\n", "got": "40", "right": true}
+{"op": "/", "lang": "en", "q": "549 ÷ 78", "answer": "7 remainder 3", "out": "78 × 6 = 468\n549 - 468 = 71\nAnswer: 6 remainder 71\n", "got": "6 remainder 71", "right": false}
+{"op": "*", "lang": "en", "q": "94 × 66", "answer": "6204", "out": "94 × 6 = 564\n94 × 60 = 5640\n564 + 5640 = 6204\nAnswer: 6204\n", "got": "6204", "right": true}
+{"op": "-", "lang": "tr", "q": "46556 - 8", "answer": "46548", "out": "46556 - 8 işleminde 8 sayısına ne eklersek 46556 olur? 8 + 46548 = 46556.\nCevap: 46548\n", "got": "46548", "right": true}
+{"op": "/", "lang": "en", "q": "5710 ÷ 81", "answer": "70 remainder 40", "out": "81 × 68 = 5688\n5710 - 5688 = 22\nAnswer: 68 remainder 22\n", "got": "68 remainder 22", "right": false}
+{"op": "word", "lang": "tr", "q": "Elif'in 30 elması var. Deniz ona 13 elma daha verdi. Elif'in kaç elması oldu?", "answer": "43", "out": " 30 + 13 = 43\nCevap: 43\n", "got": "43", "right": true}
+{"op": "-", "lang": "tr", "q": "835 - 68", "answer": "767", "out": "835 - 68 işleminde 68 sayısına ne eklersek 835 olur? 68 + 767 = 835.\nCevap: 767\n", "got": "767", "right": true}
+{"op": "word", "lang": "en", "q": "Tom has 7 marbles. Lily gives Tom 11 more. How many marbles does Tom have now?", "answer": "18", "out": " 7 + 11 = 18\nAnswer: 18\n", "got": "18", "right": true}
+{"op": "-", "lang": "en", "q": "476 - 27", "answer": "449", "out": "In 476 - 27, what do we add to 27 to get 476? 27 + 449 = 476.\nAnswer: 449\n", "got": "449", "right": true}
+{"op": "-", "lang": "en", "q": "7236 - 0", "answer": "7236", "out": "In 7236 - 0, what do we add to 0 to get 7236? 0 + 7236 = 7236.\nAnswer: 7236\n", "got": "7236", "right": true}
+{"op": "-", "lang": "tr", "q": "393 - 158", "answer": "235", "out": "393 - 158 işleminde 158 sayısına ne eklersek 393 olur? 158 + 235 = 393.\nCevap: 235\n", "got": "235", "right": true}
+{"op": "word", "lang": "en", "q": "Ben has 18 candies. Max gives Ben 29 more. How many candies does Ben have now?", "answer": "47", "out": " 18 + 29 = 47\nAnswer: 47\n", "got": "47", "right": true}
+{"op": "/", "lang": "en", "q": "295 ÷ 92", "answer": "3 remainder 19", "out": "92 × 3 = 276\n295 - 276 = 19\nAnswer: 3 remainder 19\n", "got": "3 remainder 19", "right": true}
+{"op": "word", "lang": "tr", "q": "Elif'in 42 kalemi var. Zeynep ona 16 kalem daha verdi. Elif'in kaç kalemi oldu?", "answer": "58", "out": " 42 + 16 = 58\nCevap: 58\n", "got": "58", "right": true}
+{"op": "*", "lang": "en", "q": "653 × 4", "answer": "2612", "out": "653 × 4 = 2612\nAnswer: 2612\n", "got": "2612", "right": true}
+{"op": "word", "lang": "en", "q": "Emma has 53 marbles. Tom gives Emma 11 more. How many marbles does Emma have now?", "answer": "64", "out": " 53 + 11 = 64\nAnswer: 64\n", "got": "64", "right": true}
+{"op": "/", "lang": "tr", "q": "9097 ÷ 73", "answer": "124 kalan 45", "out": "73 × 110 = 9330\n9097 - 9330 = 67\nCevap: 110 kalan 67\n", "got": "110 kalan 67", "right": false}
+{"op": "-", "lang": "tr", "q": "717 - 58", "answer": "659", "out": "717 - 58 işleminde 58 sayısına ne eklersek 717 olur? 58 + 659 = 717.\nCevap: 659\n", "got": "659", "right": true}
+{"op": "word", "lang": "tr", "q": "Can'ın 18 balonu var. Mehmet ona 14 balon daha verdi. Can'ın kaç balonu oldu?", "answer": "32", "out": " 18 + 14 = 32\nCevap: 32\n", "got": "32", "right": true}
+{"op": "+", "lang": "tr", "q": "1904 + 44357", "answer": "46261", "out": "Birler basamağı: 4 + 7 = 11, 1 yazılır, 1 elde.\nOnlar basamağı: 0 + 5 + 1 = 6, 6 yazılır.\nYüzler basamağı: 9 + 3 = 12, 2 yazılır, 1 elde.\nBinler basamağı: 1 + 4 + 1 = 6, 6 yazılır.\nOn binler basamağı: 0 + 4 = 4, 4 yazılır.\nCevap: 46261\n", "got": "46261", "right": true}
+{"op": "-", "lang": "en", "q": "50689 - 82", "answer": "50607", "out": "In 50689 - 82, what do we add to 82 to get 50689? 82 + 50507 = 50689.\nAnswer: 50507\n", "got": "50507", "right": false}
+{"op": "-", "lang": "en", "q": "779 - 8", "answer": "771", "out": "In 779 - 8, what do we add to 8 to get 779? 8 + 771 = 779.\nAnswer: 771\n", "got": "771", "right": true}
+{"op": "-", "lang": "en", "q": "999 - 66", "answer": "933", "out": "In 999 - 66, what do we add to 66 to get 999? 66 + 933 = 999.\nAnswer: 933\n", "got": "933", "right": true}
+{"op": "*", "lang": "tr", "q": "222 × 3", "answer": "666", "out": "222 × 3 = 666\nCevap: 666\n", "got": "666", "right": true}
+{"op": "-", "lang": "tr", "q": "507 - 37", "answer": "470", "out": "507 - 37 işleminde 37 sayısına ne eklersek 507 olur? 37 + 460 = 507.\nCevap: 460\n", "got": "460", "right": false}
+{"op": "-", "lang": "tr", "q": "23636 - 6", "answer": "23630", "out": "23636 - 6 işleminde 6 sayısına ne eklersek 23636 olur? 6 + 23620 = 23636.\nCevap: 23620\n", "got": "23620", "right": false}
+{"op": "-", "lang": "tr", "q": "6051 - 206", "answer": "5845", "out": "6051 - 206 işleminde 206 sayısına ne eklersek 6051 olur? 206 + 5845 = 6051.\nCevap: 5845\n", "got": "5845", "right": true}
+{"op": "word", "lang": "en", "q": "Emma has 8 pencils. Mia gives Emma 3 more. How many pencils does Emma have now?", "answer": "11", "out": " 8 + 3 = 11\nAnswer: 11\n", "got": "11", "right": true}
+{"op": "-", "lang": "en", "q": "54307 - 36204", "answer": "18103", "out": "In 54307 - 36204, what do we add to 36204 to get 54307? 36204 + 18103 = 54307.\nAnswer: 18103\n", "got": "18103", "right": true}
+{"op": "+", "lang": "en", "q": "5456 + 625", "answer": "6081", "out": "Ones: 6 + 5 = 11, write 1, carry 1.\nTens: 5 + 2 + 1 = 8, write 8.\nHundreds: 4 + 6 = 10, write 0, carry 1.\nThousands: 5 + 0 + 1 = 6, write 6.\nAnswer: 6081\n", "got": "6081", "right": true}
+{"op": "word", "lang": "en", "q": "Lily has 53 candies. Max gives Lily 23 more. How many candies does Lily have now?", "answer": "76", "out": " 53 + 23 = 76\nAnswer: 76\n", "got": "76", "right": true}
+{"op": "+", "lang": "tr", "q": "52 + 3533", "answer": "3585", "out": "Birler basamağı: 2 + 3 = 5, 5 yazılır.\nOnlar basamağı: 5 + 3 = 8, 8 yazılır.\nYüzler basamağı: 0 + 5 = 5, 5 yazılır.\nBinler basamağı: 0 + 3 = 3, 3 yazılır.\nCevap: 3585\n", "got": "3585", "right": true}
+{"op": "+", "lang": "tr", "q": "47 + 9641", "answer": "9688", "out": "Birler basamağı: 7 + 1 = 8, 8 yazılır.\nOnlar basamağı: 4 + 4 = 8, 8 yazılır.\nYüzler basamağı: 0 + 6 = 6, 6 yazılır.\nBinler basamağı: 0 + 9 = 9, 9 yazılır.\nCevap: 9688\n", "got": "9688", "right": true}
+{"op": "+", "lang": "en", "q": "8591 + 96827", "answer": "105418", "out": "Ones: 1 + 7 = 8, write 8.\nTens: 9 + 2 = 11, write 1, carry 1.\nHundreds: 5 + 8 + 1 = 14, write 4, carry 1.\nThousands: 8 + 6 + 1 = 15, write 5, carry 1.\nTen thousands: 0 + 9 + 1 = 10, write 0, carry 1.\nWrite the remaining carry 1 in front.\nAnswer: 105418\n", "got": "105418", "right": true}
+{"op": "*", "lang": "en", "q": "6 × 9", "answer": "54", "out": "6 × 9 = 54\nAnswer: 54\n", "got": "54", "right": true}
+{"op": "word", "lang": "tr", "q": "Ayşe'nin 25 şekeri var. Deniz ona 36 şeker daha verdi. Ayşe'nin kaç şekeri oldu?", "answer": "61", "out": " 25 + 36 = 61\nCevap: 61\n", "got": "61", "right": true}
+{"op": "*", "lang": "en", "q": "130 × 6", "answer": "780", "out": "130 × 6 = 780\nAnswer: 780\n", "got": "780", "right": true}
+{"op": "*", "lang": "tr", "q": "697 × 2", "answer": "1394", "out": "697 × 2 = 1394\nCevap: 1394\n", "got": "1394", "right": true}
+{"op": "/", "lang": "en", "q": "290 ÷ 56", "answer": "5 remainder 10", "out": "56 × 4 = 224\n290 - 224 = 66\nAnswer: 4 remainder 66\n", "got": "4 remainder 66", "right": false}
+{"op": "-", "lang": "tr", "q": "62136 - 99", "answer": "62037", "out": "62136 - 99 işleminde 99 sayısına ne eklersek 62136 olur? 99 + 62037 = 62136.\nCevap: 62037\n", "got": "62037", "right": true}
+{"op": "*", "lang": "tr", "q": "85 × 92", "answer": "7820", "out": "85 × 2 = 170\n85 × 90 = 7650\n170 + 7650 = 8820\nCevap: 8820\n", "got": "8820", "right": false}
+{"op": "word", "lang": "tr", "q": "Zeynep'in 4 kartı var. Ali ona 33 kart daha verdi. Zeynep'in kaç kartı oldu?", "answer": "37", "out": " 4 + 33 = 37\nCevap: 37\n", "got": "37", "right": true}
+{"op": "word", "lang": "tr", "q": "Mehmet'in 44 kartı var. Deniz ona 31 kart daha verdi. Mehmet'in kaç kartı oldu?", "answer": "75", "out": " 44 + 31 = 75\nCevap: 75\n", "got": "75", "right": true}
+{"op": "-", "lang": "tr", "q": "878 - 5", "answer": "873", "out": "878 - 5 işleminde 5 sayısına ne eklersek 878 olur? 5 + 873 = 878.\nCevap: 873\n", "got": "873", "right": true}
+{"op": "*", "lang": "en", "q": "42 × 3", "answer": "126", "out": "42 × 3 = 126\nAnswer: 126\n", "got": "126", "right": true}
+{"op": "+", "lang": "tr", "q": "6 + 3884", "answer": "3890", "out": "Birler basamağı: 6 + 4 = 10, 0 yazılır, 1 elde.\nOnlar basamağı: 0 + 8 + 1 = 9, 9 yazılır.\nYüzler basamağı: 0 + 8 = 8, 8 yazılır.\nBinler basamağı: 0 + 3 = 3, 3 yazılır.\nCevap: 3890\n", "got": "3890", "right": true}
+{"op": "+", "lang": "tr", "q": "3 + 57960", "answer": "57963", "out": "Birler basamağı: 3 + 0 = 3, 3 yazılır.\nOnlar basamağı: 0 + 6 = 6, 6 yazılır.\nYüzler basamağı: 0 + 9 = 9, 9 yazılır.\nBinler basamağı: 0 + 7 = 7, 7 yazılır.\nOn binler basamağı: 0 + 5 = 5, 5 yazılır.\nCevap: 57963\n", "got": "57963", "right": true}
+{"op": "/", "lang": "tr", "q": "1203 ÷ 15", "answer": "80 kalan 3", "out": "15 × 61 = 1205\n1203 - 1205 = 8\nCevap: 61 kalan 8\n", "got": "61 kalan 8", "right": false}
+{"op": "+", "lang": "tr", "q": "2 + 68", "answer": "70", "out": "Birler basamağı: 2 + 8 = 10, 0 yazılır, 1 elde.\nOnlar basamağı: 0 + 6 + 1 = 7, 7 yazılır.\nCevap: 70\n", "got": "70", "right": true}
+{"op": "-", "lang": "tr", "q": "727 - 6", "answer": "721", "out": "727 - 6 işleminde 6 sayısına ne eklersek 727 olur? 6 + 721 = 727.\nCevap: 721\n", "got": "721", "right": true}
+{"op": "*", "lang": "en", "q": "760 × 7", "answer": "5320", "out": "760 × 7 = 5220\nAnswer: 5220\n", "got": "5220", "right": false}
+{"op": "-", "lang": "tr", "q": "32631 - 1", "answer": "32630", "out": "32631 - 1 işleminde 1 sayısına ne eklersek 32631 olur? 1 + 32620 = 32631.\nCevap: 32620\n", "got": "32620", "right": false}
+{"op": "/", "lang": "tr", "q": "732 ÷ 6", "answer": "122 kalan 0", "out": "6 × 110 = 760\n732 - 760 = 22\nCevap: 110 kalan 22\n", "got": "110 kalan 22", "right": false}
+{"op": "-", "lang": "tr", "q": "4765 - 2", "answer": "4763", "out": "4765 - 2 işleminde 2 sayısına ne eklersek 4765 olur? 2 + 4763 = 4765.\nCevap: 4763\n", "got": "4763", "right": true}
+{"op": "+", "lang": "tr", "q": "26816 + 34", "answer": "26850", "out": "Birler basamağı: 6 + 4 = 10, 0 yazılır, 1 elde.\nOnlar basamağı: 1 + 3 + 1 = 5, 5 yazılır.\nYüzler basamağı: 8 + 0 = 8, 8 yazılır.\nBinler basamağı: 6 + 0 = 6, 6 yazılır.\nOn binler basamağı: 2 + 0 = 2, 2 yazılır.\nCevap: 26850\n", "got": "26850", "right": true}
+{"op": "word", "lang": "en", "q": "Mia has 30 cards. Tom gives Mia 29 more. How many cards does Mia have now?", "answer": "59", "out": " 30 + 29 = 59\nAnswer: 59\n", "got": "59", "right": true}
+{"op": "/", "lang": "en", "q": "63 ÷ 19", "answer": "3 remainder 6", "out": "19 × 3 = 57\n63 - 57 = 6\nAnswer: 3 remainder 6\n", "got": "3 remainder 6", "right": true}
+{"op": "+", "lang": "tr", "q": "1584 + 34435", "answer": "36019", "out": "Birler basamağı: 4 + 5 = 9, 9 yazılır.\nOnlar basamağı: 8 + 3 = 11, 1 yazılır, 1 elde.\nYüzler basamağı: 5 + 4 + 1 = 10, 0 yazılır, 1 elde.\nBinler basamağı: 1 + 4 + 1 = 6, 6 yazılır.\nOn binler basamağı: 0 + 3 = 3, 3 yazılır.\nCevap: 36019\n", "got": "36019", "right": true}
+{"op": "+", "lang": "en", "q": "84656 + 165", "answer": "84821", "out": "Ones: 6 + 5 = 11, write 1, carry 1.\nTens: 5 + 6 + 1 = 12, write 2, carry 1.\nHundreds: 6 + 1 + 1 = 8, write 8.\nThousands: 4 + 0 = 4, write 4.\nTen thousands: 8 + 0 = 8, write 8.\nAnswer: 84821\n", "got": "84821", "right": true}
+{"op": "word", "lang": "en", "q": "Lily has 36 apples. Anna gives Lily 31 more. How many apples does Lily have now?", "answer": "67", "out": " 36 + 31 = 67\nAnswer: 67\n", "got": "67", "right": true}
+{"op": "*", "lang": "en", "q": "8 × 53", "answer": "424", "out": "8 × 3 = 24\n8 × 50 = 400\n24 + 400 = 424\nAnswer: 424\n", "got": "424", "right": true}
+{"op": "word", "lang": "tr", "q": "Mehmet'in 27 kartı var. Deniz ona 2 kart daha verdi. Mehmet'in kaç kartı oldu?", "answer": "29", "out": " 27 + 2 = 39\nCevap: 39\n", "got": "39", "right": false}
+{"op": "-", "lang": "tr", "q": "77750 - 970", "answer": "76780", "out": "77750 - 970 işleminde 970 sayısına ne eklersek 77750 olur? 970 + 76780 = 77750.\nCevap: 76780\n", "got": "76780", "right": true}
+{"op": "-", "lang": "tr", "q": "9856 - 407", "answer": "9449", "out": "9856 - 407 işleminde 407 sayısına ne eklersek 9856 olur? 407 + 9449 = 9856.\nCevap: 9449\n", "got": "9449", "right": true}
+{"op": "word", "lang": "en", "q": "Lily has 42 stones. Mia gives Lily 29 more. How many stones does Lily have now?", "answer": "71", "out": " 42 + 29 = 71\nAnswer: 71\n", "got": "71", "right": true}
+{"op": "*", "lang": "en", "q": "2 × 4", "answer": "8", "out": "2 × 4 = 8\nAnswer: 8\n", "got": "8", "right": true}
+{"op": "word", "lang": "en", "q": "Mia has 7 apples. Max gives Mia 16 more. How many apples does Mia have now?", "answer": "23", "out": " 7 + 16 = 23\nAnswer: 23\n", "got": "23", "right": true}
+{"op": "word", "lang": "en", "q": "Mia has 29 cards. Tom gives Mia 16 more. How many cards does Mia have now?", "answer": "45", "out": " 29 + 16 = 45\nAnswer: 45\n", "got": "45", "right": true}
+{"op": "*", "lang": "tr", "q": "61 × 74", "answer": "4514", "out": "61 × 4 = 244\n61 × 70 = 4270\n244 + 4270 = 4514\nCevap: 4514\n", "got": "4514", "right": true}
+{"op": "+", "lang": "en", "q": "159 + 84", "answer": "243", "out": "Ones: 9 + 4 = 13, write 3, carry 1.\nTens: 5 + 8 + 1 = 14, write 4, carry 1.\nHundreds: 1 + 0 + 1 = 2, write 2.\nAnswer: 243\n", "got": "243", "right": true}
+{"op": "+", "lang": "tr", "q": "4820 + 9859", "answer": "14679", "out": "Birler basamağı: 0 + 9 = 9, 9 yazılır.\nOnlar basamağı: 2 + 5 = 7, 7 yazılır.\nYüzler basamağı: 8 + 8 = 16, 6 yazılır, 1 elde.\nBinler basamağı: 4 + 9 + 1 = 14, 4 yazılır, 1 elde.\nElde kalan 1 en başa yazılır.\nCevap: 14679\n", "got": "14679", "right": true}
+{"op": "*", "lang": "en", "q": "22 × 23", "answer": "506", "out": "22 × 3 = 66\n22 × 20 = 440\n66 + 440 = 506\nAnswer: 506\n", "got": "506", "right": true}
+{"op": "word", "lang": "tr", "q": "Mehmet'in 11 bilyesi var. Deniz ona 36 bilye daha verdi. Mehmet'in kaç bilyesi oldu?", "answer": "47", "out": " 11 + 36 = 47\nCevap: 47\n", "got": "47", "right": true}
+{"op": "word", "lang": "tr", "q": "Zeynep'in 23 elması var. Ayşe ona 5 elma daha verdi. Zeynep'in kaç elması oldu?", "answer": "28", "out": " 23 + 5 = 28\nCevap: 28\n", "got": "28", "right": true}
+{"op": "+", "lang": "en", "q": "597 + 50603", "answer": "51200", "out": "Ones: 7 + 3 = 10, write 0, carry 1.\nTens: 9 + 0 + 1 = 10, write 0, carry 1.\nHundreds: 5 + 6 + 1 = 12, write 2, carry 1.\nThousands: 0 + 0 + 1 = 1, write 1.\nTen thousands: 0 + 5 = 5, write 5.\nAnswer: 51200\n", "got": "51200", "right": true}
+{"op": "+", "lang": "tr", "q": "43 + 8154", "answer": "8197", "out": "Birler basamağı: 3 + 4 = 7, 7 yazılır.\nOnlar basamağı: 4 + 5 = 9, 9 yazılır.\nYüzler basamağı: 0 + 1 = 1, 1 yazılır.\nBinler basamağı: 0 + 8 = 8, 8 yazılır.\nCevap: 8197\n", "got": "8197", "right": true}
+{"op": "-", "lang": "tr", "q": "3243 - 88", "answer": "3155", "out": "3243 - 88 işleminde 88 sayısına ne eklersek 3243 olur? 88 + 3155 = 3243.\nCevap: 3155\n", "got": "3155", "right": true}
+{"op": "+", "lang": "tr", "q": "8605 + 846", "answer": "9451", "out": "Birler basamağı: 5 + 6 = 11, 1 yazılır, 1 elde.\nOnlar basamağı: 0 + 4 + 1 = 5, 5 yazılır.\nYüzler basamağı: 6 + 8 = 14, 4 yazılır, 1 elde.\nBinler basamağı: 8 + 0 + 1 = 9, 9 yazılır.\nCevap: 9451\n", "got": "9451", "right": true}
+{"op": "*", "lang": "tr", "q": "675 × 3", "answer": "2025", "out": "675 × 3 = 2025\nCevap: 2025\n", "got": "2025", "right": true}
+{"op": "word", "lang": "en", "q": "Emma has 17 marbles. Max gives Emma 4 more. How many marbles does Emma have now?", "answer": "21", "out": " 17 + 4 = 21\nAnswer: 21\n", "got": "21", "right": true}
+{"op": "word", "lang": "tr", "q": "Deniz'in 46 balonu var. Zeynep ona 33 balon daha verdi. Deniz'in kaç balonu oldu?", "answer": "79", "out": " 46 + 33 = 79\nCevap: 79\n", "got": "79", "right": true}
+{"op": "*", "lang": "tr", "q": "619 × 2", "answer": "1238", "out": "619 × 2 = 1238\nCevap: 1238\n", "got": "1238", "right": true}
+{"op": "*", "lang": "tr", "q": "67 × 53", "answer": "3551", "out": "67 × 3 = 201\n67 × 50 = 3350\n201 + 3350 = 3551\nCevap: 3551\n", "got": "3551", "right": true}
+{"op": "*", "lang": "en", "q": "4 × 60", "answer": "240", "out": "4 × 60 = 240\nAnswer: 240\n", "got": "240", "right": true}
+{"op": "-", "lang": "en", "q": "58 - 4", "answer": "54", "out": "In 58 - 4, what do we add to 4 to get 58? 4 + 54 = 58.\nAnswer: 54\n", "got": "54", "right": true}
+{"op": "word", "lang": "tr", "q": "Ali'nin 41 kartı var. Mehmet ona 6 kart daha verdi. Ali'nin kaç kartı oldu?", "answer": "47", "out": " 41 + 6 = 47\nCevap: 47\n", "got": "47", "right": true}
+{"op": "*", "lang": "en", "q": "2 × 49", "answer": "98", "out": "2 × 9 = 18\n2 × 40 = 80\n18 + 80 = 98\nAnswer: 98\n", "got": "98", "right": true}
+{"op": "/", "lang": "en", "q": "2173 ÷ 9", "answer": "241 remainder 4", "out": "9 × 207 = 2163\n2173 - 2163 = 10\nAnswer: 207 remainder 10\n", "got": "207 remainder 10", "right": false}
+{"op": "*", "lang": "en", "q": "5 × 6", "answer": "30", "out": "5 × 6 = 30\nAnswer: 30\n", "got": "30", "right": true}
+{"op": "*", "lang": "en", "q": "278 × 7", "answer": "1946", "out": "278 × 7 = 1956\nAnswer: 1956\n", "got": "1956", "right": false}
+{"op": "+", "lang": "en", "q": "64 + 305", "answer": "369", "out": "Ones: 4 + 5 = 9, write 9.\nTens: 6 + 0 = 6, write 6.\nHundreds: 0 + 3 = 3, write 3.\nAnswer: 369\n", "got": "369", "right": true}
+{"op": "+", "lang": "tr", "q": "22979 + 4015", "answer": "26994", "out": "Birler basamağı: 9 + 5 = 14, 4 yazılır, 1 elde.\nOnlar basamağı: 7 + 1 + 1 = 9, 9 yazılır.\nYüzler basamağı: 9 + 0 = 9, 9 yazılır.\nBinler basamağı: 2 + 4 = 6, 6 yazılır.\nOn binler basamağı: 2 + 0 = 2, 2 yazılır.\nCevap: 26994\n", "got": "26994", "right": true}
+{"op": "-", "lang": "en", "q": "81995 - 29", "answer": "81966", "out": "In 81995 - 29, what do we add to 29 to get 81995? 29 + 81966 = 81995.\nAnswer: 81966\n", "got": "81966", "right": true}
+{"op": "*", "lang": "en", "q": "19 × 3", "answer": "57", "out": "19 × 3 = 57\nAnswer: 57\n", "got": "57", "right": true}
+{"op": "*", "lang": "en", "q": "4 × 96", "answer": "384", "out": "4 × 6 = 24\n4 × 90 = 360\n24 + 360 = 484\nAnswer: 484\n", "got": "484", "right": false}
+{"op": "word", "lang": "tr", "q": "Elif'in 30 elması var. Mehmet ona 15 elma daha verdi. Elif'in kaç elması oldu?", "answer": "45", "out": " 30 + 15 = 45\nCevap: 45\n", "got": "45", "right": true}
+{"op": "*", "lang": "tr", "q": "898 × 57", "answer": "51186", "out": "898 × 7 = 6396\n898 × 50 = 44900\n6396 + 44900 = 51296\nCevap: 51296\n", "got": "51296", "right": false}
+{"op": "*", "lang": "tr", "q": "806 × 6", "answer": "4836", "out": "806 × 6 = 4826\nCevap: 4826\n", "got": "4826", "right": false}
+{"op": "word", "lang": "tr", "q": "Ali'nin 41 kitabı var. Mehmet ona 28 kitap daha verdi. Ali'nin kaç kitabı oldu?", "answer": "69", "out": " 41 + 28 = 79\nCevap: 79\n", "got": "79", "right": false}
+{"op": "-", "lang": "en", "q": "31 - 6", "answer": "25", "out": "In 31 - 6, what do we add to 6 to get 31? 6 + 25 = 31.\nAnswer: 25\n", "got": "25", "right": true}
+{"op": "word", "lang": "en", "q": "Emma has 9 balloons. Mia gives Emma 7 more. How many balloons does Emma have now?", "answer": "16", "out": " 9 + 7 = 16\nAnswer: 16\n", "got": "16", "right": true}
+{"op": "+", "lang": "tr", "q": "65723 + 401", "answer": "66124", "out": "Birler basamağı: 3 + 1 = 4, 4 yazılır.\nOnlar basamağı: 2 + 0 = 2, 2 yazılır.\nYüzler basamağı: 7 + 4 = 11, 1 yazılır, 1 elde.\nBinler basamağı: 5 + 0 + 1 = 6, 6 yazılır.\nOn binler basamağı: 6 + 0 = 6, 6 yazılır.\nCevap: 66124\n", "got": "66124", "right": true}
+{"op": "*", "lang": "tr", "q": "31 × 94", "answer": "2914", "out": "31 × 4 = 124\n31 × 90 = 2790\n124 + 2790 = 3014\nCevap: 3014\n", "got": "3014", "right": false}
+{"op": "+", "lang": "en", "q": "3430 + 3462", "answer": "6892", "out": "Ones: 0 + 2 = 2, write 2.\nTens: 3 + 6 = 9, write 9.\nHundreds: 4 + 4 = 8, write 8.\nThousands: 3 + 3 = 6, write 6.\nAnswer: 6892\n", "got": "6892", "right": true}
+{"op": "word", "lang": "tr", "q": "Can'ın 58 kartı var. Ayşe ona 10 kart daha verdi. Can'ın kaç kartı oldu?", "answer": "68", "out": " 58 + 10 = 68\nCevap: 68\n", "got": "68", "right": true}
+{"op": "word", "lang": "en", "q": "Tom has 5 stones. Anna gives Tom 29 more. How many stones does Tom have now?", "answer": "34", "out": " 5 + 29 = 34\nAnswer: 34\n", "got": "34", "right": true}
+{"op": "+", "lang": "tr", "q": "8 + 85193", "answer": "85201", "out": "Birler basamağı: 8 + 3 = 11, 1 yazılır, 1 elde.\nOnlar basamağı: 0 + 9 + 1 = 10, 0 yazılır, 1 elde.\nYüzler basamağı: 0 + 1 + 1 = 2, 2 yazılır.\nBinler basamağı: 0 + 5 = 5, 5 yazılır.\nOn binler basamağı: 0 + 8 = 8, 8 yazılır.\nCevap: 85201\n", "got": "85201", "right": true}
+{"op": "-", "lang": "en", "q": "60604 - 5", "answer": "60599", "out": "In 60604 - 5, what do we add to 5 to get 60604? 5 + 60599 = 60604.\nAnswer: 60599\n", "got": "60599", "right": true}
+{"op": "+", "lang": "en", "q": "3 + 512", "answer": "515", "out": "Ones: 3 + 2 = 5, write 5.\nTens: 0 + 1 = 1, write 1.\nHundreds: 0 + 5 = 5, write 5.\nAnswer: 515\n", "got": "515", "right": true}
+{"op": "word", "lang": "tr", "q": "Mehmet'in 15 balonu var. Elif ona 36 balon daha verdi. Mehmet'in kaç balonu oldu?", "answer": "51", "out": " 15 + 36 = 51\nCevap: 51\n", "got": "51", "right": true}
+{"op": "/", "lang": "en", "q": "56 ÷ 6", "answer": "9 remainder 2", "out": "6 × 9 = 54\n56 - 54 = 2\nAnswer: 9 remainder 2\n", "got": "9 remainder 2", "right": true}
+{"op": "*", "lang": "tr", "q": "59 × 4", "answer": "236", "out": "59 × 4 = 236\nCevap: 236\n", "got": "236", "right": true}
+{"op": "+", "lang": "en", "q": "7343 + 75", "answer": "7418", "out": "Ones: 3 + 5 = 8, write 8.\nTens: 4 + 7 = 11, write 1, carry 1.\nHundreds: 3 + 0 + 1 = 4, write 4.\nThousands: 7 + 0 = 7, write 7.\nAnswer: 7418\n", "got": "7418", "right": true}
+{"op": "/", "lang": "tr", "q": "3173 ÷ 97", "answer": "32 kalan 69", "out": "97 × 39 = 3113\n3173 - 3113 = 60\nCevap: 39 kalan 60\n", "got": "39 kalan 60", "right": false}
+{"op": "-", "lang": "en", "q": "517 - 8", "answer": "509", "out": "In 517 - 8, what do we add to 8 to get 517? 8 + 509 = 517.\nAnswer: 509\n", "got": "509", "right": true}
+{"op": "*", "lang": "tr", "q": "37 × 96", "answer": "3552", "out": "37 × 6 = 222\n37 × 90 = 3330\n222 + 3330 = 3552\nCevap: 3552\n", "got": "3552", "right": true}
+{"op": "/", "lang": "tr", "q": "11 ÷ 7", "answer": "1 kalan 4", "out": "7 × 19 = 113\n11 ÷ 19 = 19\nCevap: 19\n", "got": "19", "right": false}
+{"op": "/", "lang": "en", "q": "4975 ÷ 7", "answer": "710 remainder 5", "out": "7 × 699 = 4973\n4975 - 4973 = 2\nAnswer: 699 remainder 2\n", "got": "699 remainder 2", "right": false}
+{"op": "word", "lang": "en", "q": "Ben has 11 candies. Lily gives Ben 24 more. How many candies does Ben have now?", "answer": "35", "out": " 11 + 24 = 35\nAnswer: 35\n", "got": "35", "right": true}
+{"op": "*", "lang": "tr", "q": "4 × 65", "answer": "260", "out": "4 × 5 = 20\n4 × 60 = 240\n20 + 240 = 260\nCevap: 260\n", "got": "260", "right": true}
+{"op": "/", "lang": "tr", "q": "806 ÷ 2", "answer": "403 kalan 0", "out": "2 × 402 = 804\n806 - 804 = 2\nCevap: 402 kalan 2\n", "got": "402 kalan 2", "right": false}
+{"op": "+", "lang": "tr", "q": "43820 + 17", "answer": "43837", "out": "Birler basamağı: 0 + 7 = 7, 7 yazılır.\nOnlar basamağı: 2 + 1 = 3, 3 yazılır.\nYüzler basamağı: 8 + 0 = 8, 8 yazılır.\nBinler basamağı: 3 + 0 = 3, 3 yazılır.\nOn binler basamağı: 4 + 0 = 4, 4 yazılır.\nCevap: 43837\n", "got": "43837", "right": true}
+{"op": "+", "lang": "en", "q": "4621 + 3174", "answer": "7795", "out": "Ones: 1 + 4 = 5, write 5.\nTens: 2 + 7 = 9, write 9.\nHundreds: 6 + 1 = 7, write 7.\nThousands: 4 + 3 = 7, write 7.\nAnswer: 7795\n", "got": "7795", "right": true}
+{"op": "word", "lang": "en", "q": "Mia has 6 pencils. Anna gives Mia 38 more. How many pencils does Mia have now?", "answer": "44", "out": " 6 + 38 = 44\nAnswer: 44\n", "got": "44", "right": true}
+{"op": "word", "lang": "tr", "q": "Can'ın 3 kartı var. Deniz ona 39 kart daha verdi. Can'ın kaç kartı oldu?", "answer": "42", "out": " 3 + 39 = 42\nCevap: 42\n", "got": "42", "right": true}
+{"op": "word", "lang": "tr", "q": "Elif'in 2 taşı var. Mehmet ona 22 taş daha verdi. Elif'in kaç taşı oldu?", "answer": "24", "out": " 2 + 22 = 24\nCevap: 24\n", "got": "24", "right": true}
+{"op": "-", "lang": "tr", "q": "871 - 348", "answer": "523", "out": "871 - 348 işleminde 348 sayısına ne eklersek 871 olur? 348 + 523 = 871.\nCevap: 523\n", "got": "523", "right": true}
+{"op": "word", "lang": "en", "q": "Ben has 40 pencils. Tom gives Ben 2 more. How many pencils does Ben have now?", "answer": "42", "out": " 40 + 2 = 42\nAnswer: 42\n", "got": "42", "right": true}
+{"op": "-", "lang": "tr", "q": "63980 - 79", "answer": "63901", "out": "63980 - 79 işleminde 79 sayısına ne eklersek 63980 olur? 79 + 63801 = 63980.\nCevap: 63801\n", "got": "63801", "right": false}
+{"op": "-", "lang": "en", "q": "84428 - 68", "answer": "84360", "out": "In 84428 - 68, what do we add to 68 to get 84428? 68 + 84350 = 84428.\nAnswer: 84350\n", "got": "84350", "right": false}
+{"op": "word", "lang": "en", "q": "Ben has 20 cards. Tom gives Ben 28 more. How many cards does Ben have now?", "answer": "48", "out": " 20 + 28 = 48\nAnswer: 48\n", "got": "48", "right": true}
+{"op": "word", "lang": "tr", "q": "Can'ın 56 şekeri var. Elif ona 34 şeker daha verdi. Can'ın kaç şekeri oldu?", "answer": "90", "out": " 56 + 34 = 90\nCevap: 90\n", "got": "90", "right": true}
+{"op": "/", "lang": "en", "q": "88 ÷ 94", "answer": "0 remainder 88", "out": "94 × 0 = 0\n88 - 0 = 88\nAnswer: 0 remainder 88\n", "got": "0 remainder 88", "right": true}
+{"op": "*", "lang": "tr", "q": "18 × 78", "answer": "1404", "out": "18 × 8 = 164\n18 × 70 = 1160\n164 + 1160 = 1324\nCevap: 1324\n", "got": "1324", "right": false}
+{"op": "-", "lang": "en", "q": "2585 - 4", "answer": "2581", "out": "In 2585 - 4, what do we add to 4 to get 2585? 4 + 2581 = 2585.\nAnswer: 2581\n", "got": "2581", "right": true}
+{"op": "+", "lang": "en", "q": "5082 + 1935", "answer": "7017", "out": "Ones: 2 + 5 = 7, write 7.\nTens: 8 + 3 = 11, write 1, carry 1.\nHundreds: 0 + 9 + 1 = 10, write 0, carry 1.\nThousands: 5 + 1 + 1 = 7, write 7.\nAnswer: 7017\n", "got": "7017", "right": true}
+{"op": "/", "lang": "en", "q": "42 ÷ 56", "answer": "0 remainder 42", "out": "56 × 0 = 0\n42 - 0 = 42\nAnswer: 0 remainder 42\n", "got": "0 remainder 42", "right": true}
+{"op": "+", "lang": "tr", "q": "2 + 79808", "answer": "79810", "out": "Birler basamağı: 2 + 8 = 10, 0 yazılır, 1 elde.\nOnlar basamağı: 0 + 0 + 1 = 1, 1 yazılır.\nYüzler basamağı: 0 + 8 = 8, 8 yazılır.\nBinler basamağı: 0 + 9 = 9, 9 yazılır.\nOn binler basamağı: 0 + 7 = 7, 7 yazılır.\nCevap: 79810\n", "got": "79810", "right": true}
+{"op": "-", "lang": "tr", "q": "9125 - 845", "answer": "8280", "out": "9125 - 845 işleminde 845 sayısına ne eklersek 9125 olur? 845 + 8280 = 9125.\nCevap: 8280\n", "got": "8280", "right": true}
+{"op": "+", "lang": "en", "q": "2 + 5214", "answer": "5216", "out": "Ones: 2 + 4 = 6, write 6.\nTens: 0 + 1 = 1, write 1.\nHundreds: 0 + 2 = 2, write 2.\nThousands: 0 + 5 = 5, write 5.\nAnswer: 5216\n", "got": "5216", "right": true}
+{"op": "-", "lang": "tr", "q": "572 - 3", "answer": "569", "out": "572 - 3 işleminde 3 sayısına ne eklersek 572 olur? 3 + 569 = 572.\nCevap: 569\n", "got": "569", "right": true}
+{"op": "*", "lang": "en", "q": "574 × 80", "answer": "45920", "out": "574 × 80 = 45120\nAnswer: 45120\n", "got": "45120", "right": false}
+{"op": "-", "lang": "en", "q": "21156 - 6545", "answer": "14611", "out": "In 21156 - 6545, what do we add to 6545 to get 21156? 6545 + 14611 = 21156.\nAnswer: 14611\n", "got": "14611", "right": true}
+{"op": "*", "lang": "tr", "q": "892 × 13", "answer": "11596", "out": "892 × 3 = 2676\n892 × 10 = 8920\n2676 + 8920 = 11696\nCevap: 11696\n", "got": "11696", "right": false}
+{"op": "-", "lang": "en", "q": "6292 - 444", "answer": "5848", "out": "In 6292 - 444, what do we add to 444 to get 6292? 444 + 5858 = 6292.\nAnswer: 5858\n", "got": "5858", "right": false}
+{"op": "/", "lang": "en", "q": "5261 ÷ 29", "answer": "181 remainder 12", "out": "29 × 201 = 5249\n5261 - 5249 = 22\nAnswer: 201 remainder 22\n", "got": "201 remainder 22", "right": false}
+{"op": "*", "lang": "tr", "q": "3 × 46", "answer": "138", "out": "3 × 6 = 18\n3 × 40 = 120\n18 + 120 = 138\nCevap: 138\n", "got": "138", "right": true}
+{"op": "/", "lang": "en", "q": "9779 ÷ 88", "answer": "111 remainder 11", "out": "88 × 101 = 9768\n9779 - 9768 = 11\nAnswer: 101 remainder 11\n", "got": "101 remainder 11", "right": false}
+{"op": "+", "lang": "tr", "q": "745 + 54", "answer": "799", "out": "Birler basamağı: 5 + 4 = 9, 9 yazılır.\nOnlar basamağı: 4 + 5 = 9, 9 yazılır.\nYüzler basamağı: 7 + 0 = 7, 7 yazılır.\nCevap: 799\n", "got": "799", "right": true}
+{"op": "/", "lang": "en", "q": "70 ÷ 95", "answer": "0 remainder 70", "out": "95 × 0 = 0\n70 - 0 = 70\nAnswer: 0 remainder 70\n", "got": "0 remainder 70", "right": true}
+{"op": "-", "lang": "tr", "q": "57 - 1", "answer": "56", "out": "57 - 1 işleminde 1 sayısına ne eklersek 57 olur? 1 + 56 = 57.\nCevap: 56\n", "got": "56", "right": true}
+{"op": "+", "lang": "en", "q": "45 + 32", "answer": "77", "out": "Ones: 5 + 2 = 7, write 7.\nTens: 4 + 3 = 7, write 7.\nAnswer: 77\n", "got": "77", "right": true}
+{"op": "-", "lang": "en", "q": "7281 - 55", "answer": "7226", "out": "In 7281 - 55, what do we add to 55 to get 7281? 55 + 7226 = 7281.\nAnswer: 7226\n", "got": "7226", "right": true}
+{"op": "*", "lang": "tr", "q": "0 × 3", "answer": "0", "out": "0 × 3 = 0\nCevap: 0\n", "got": "0", "right": true}
+{"op": "/", "lang": "tr", "q": "278 ÷ 57", "answer": "4 kalan 50", "out": "57 × 4 = 228\n278 - 228 = 40\nCevap: 4 kalan 40\n", "got": "4 kalan 40", "right": false}
+{"op": "/", "lang": "en", "q": "28 ÷ 86", "answer": "0 remainder 28", "out": "86 × 0 = 0\n28 - 0 = 28\nAnswer: 0 remainder 28\n", "got": "0 remainder 28", "right": true}
+{"op": "+", "lang": "en", "q": "757 + 14303", "answer": "15060", "out": "Ones: 7 + 3 = 10, write 0, carry 1.\nTens: 5 + 0 + 1 = 6, write 6.\nHundreds: 7 + 3 = 10, write 0, carry 1.\nThousands: 0 + 4 + 1 = 5, write 5.\nTen thousands: 0 + 1 = 1, write 1.\nAnswer: 15060\n", "got": "15060", "right": true}
+{"op": "+", "lang": "en", "q": "98655 + 1443", "answer": "100098", "out": "Ones: 5 + 3 = 8, write 8.\nTens: 5 + 4 = 9, write 9.\nHundreds: 6 + 4 = 10, write 0, carry 1.\nThousands: 8 + 1 + 1 = 10, write 0, carry 1.\nTen thousands: 9 + 0 + 1 = 10, write 0, carry 1.\nWrite the remaining carry 1 in front.\nAnswer: 100998\n", "got": "100998", "right": false}
+{"op": "word", "lang": "en", "q": "Tom has 8 pencils. Mia gives Tom 24 more. How many pencils does Tom have now?", "answer": "32", "out": " 8 + 24 = 32\nAnswer: 32\n", "got": "32", "right": true}
+{"op": "word", "lang": "tr", "q": "Ece'nin 8 kalemi var. Ayşe ona 20 kalem daha verdi. Ece'nin kaç kalemi oldu?", "answer": "28", "out": " 8 + 20 = 28\nCevap: 28\n", "got": "28", "right": true}
+{"op": "+", "lang": "tr", "q": "94468 + 3245", "answer": "97713", "out": "Birler basamağı: 8 + 5 = 13, 3 yazılır, 1 elde.\nOnlar basamağı: 6 + 4 + 1 = 11, 1 yazılır, 1 elde.\nYüzler basamağı: 4 + 2 + 1 = 7, 7 yazılır.\nBinler basamağı: 4 + 3 = 7, 7 yazılır.\nOn binler basamağı: 9 + 0 = 9, 9 yazılır.\nCevap: 97713\n", "got": "97713", "right": true}
+{"op": "+", "lang": "tr", "q": "321 + 8927", "answer": "9248", "out": "Birler basamağı: 1 + 7 = 8, 8 yazılır.\nOnlar basamağı: 2 + 2 = 4, 4 yazılır.\nYüzler basamağı: 3 + 9 = 12, 2 yazılır, 1 elde.\nBinler basamağı: 0 + 8 + 1 = 9, 9 yazılır.\nCevap: 9248\n", "got": "9248", "right": true}
+{"op": "-", "lang": "en", "q": "11468 - 7959", "answer": "3509", "out": "In 11468 - 7959, what do we add to 7959 to get 11468? 7959 + 4409 = 11468.\nAnswer: 4409\n", "got": "4409", "right": false}
+{"op": "+", "lang": "tr", "q": "42 + 735", "answer": "777", "out": "Birler basamağı: 2 + 5 = 7, 7 yazılır.\nOnlar basamağı: 4 + 3 = 7, 7 yazılır.\nYüzler basamağı: 0 + 7 = 7, 7 yazılır.\nCevap: 777\n", "got": "777", "right": true}
+{"op": "word", "lang": "en", "q": "Ben has 35 books. Anna gives Ben 34 more. How many books does Ben have now?", "answer": "69", "out": " 35 + 34 = 69\nAnswer: 69\n", "got": "69", "right": true}
+{"op": "-", "lang": "tr", "q": "12 - 3", "answer": "9", "out": "12 - 3 işleminde 3 sayısına ne eklersek 12 olur? 3 + 9 = 12.\nCevap: 9\n", "got": "9", "right": true}
+{"op": "-", "lang": "en", "q": "99484 - 97", "answer": "99387", "out": "In 99484 - 97, what do we add to 97 to get 99484? 97 + 99387 = 99484.\nAnswer: 99387\n", "got": "99387", "right": true}
+{"op": "/", "lang": "tr", "q": "5502 ÷ 6", "answer": "917 kalan 0", "out": "6 × 807 = 5502\n5502 - 5502 = 0\nCevap: 807 kalan 0\n", "got": "807 kalan 0", "right": false}
+{"op": "+", "lang": "en", "q": "675 + 9", "answer": "684", "out": "Ones: 5 + 9 = 14, write 4, carry 1.\nTens: 7 + 0 + 1 = 8, write 8.\nHundreds: 6 + 0 = 6, write 6.\nAnswer: 684\n", "got": "684", "right": true}
+{"op": "+", "lang": "en", "q": "66583 + 73", "answer": "66656", "out": "Ones: 3 + 3 = 6, write 6.\nTens: 8 + 7 = 15, write 5, carry 1.\nHundreds: 5 + 0 + 1 = 6, write 6.\nThousands: 6 + 0 = 6, write 6.\nTen thousands: 6 + 0 = 6, write 6.\nAnswer: 66656\n", "got": "66656", "right": true}
+{"op": "-", "lang": "en", "q": "2563 - 726", "answer": "1837", "out": "In 2563 - 726, what do we add to 726 to get 2563? 726 + 1837 = 2563.\nAnswer: 1837\n", "got": "1837", "right": true}
+{"op": "*", "lang": "en", "q": "44 × 1", "answer": "44", "out": "44 × 1 = 44\nAnswer: 44\n", "got": "44", "right": true}
+{"op": "+", "lang": "tr", "q": "9 + 81391", "answer": "81400", "out": "Birler basamağı: 9 + 1 = 10, 0 yazılır, 1 elde.\nOnlar basamağı: 0 + 9 + 1 = 10, 0 yazılır, 1 elde.\nYüzler basamağı: 0 + 3 + 1 = 4, 4 yazılır.\nBinler basamağı: 0 + 1 = 1, 1 yazılır.\nOn binler basamağı: 0 + 8 = 8, 8 yazılır.\nCevap: 81400\n", "got": "81400", "right": true}
+{"op": "*", "lang": "en", "q": "43 × 26", "answer": "1118", "out": "43 × 6 = 258\n43 × 20 = 860\n258 + 860 = 1118\nAnswer: 1118\n", "got": "1118", "right": true}
+{"op": "*", "lang": "en", "q": "575 × 7", "answer": "4025", "out": "575 × 7 = 4025\nAnswer: 4025\n", "got": "4025", "right": true}
+{"op": "*", "lang": "tr", "q": "970 × 3", "answer": "2910", "out": "970 × 3 = 2910\nCevap: 2910\n", "got": "2910", "right": true}
+{"op": "*", "lang": "en", "q": "7 × 3", "answer": "21", "out": "7 × 3 = 21\nAnswer: 21\n", "got": "21", "right": true}
+{"op": "+", "lang": "en", "q": "406 + 7932", "answer": "8338", "out": "Ones: 6 + 2 = 8, write 8.\nTens: 0 + 3 = 3, write 3.\nHundreds: 4 + 9 = 13, write 3, carry 1.\nThousands: 0 + 7 + 1 = 8, write 8.\nAnswer: 8338\n", "got": "8338", "right": true}
+{"op": "*", "lang": "en", "q": "4 × 2", "answer": "8", "out": "4 × 2 = 8\nAnswer: 8\n", "got": "8", "right": true}
+{"op": "-", "lang": "tr", "q": "1016 - 802", "answer": "214", "out": "1016 - 802 işleminde 802 sayısına ne eklersek 1016 olur? 802 + 124 = 1016.\nCevap: 124\n", "got": "124", "right": false}
+{"op": "-", "lang": "en", "q": "6279 - 313", "answer": "5966", "out": "In 6279 - 313, what do we add to 313 to get 6279? 313 + 5966 = 6279.\nAnswer: 5966\n", "got": "5966", "right": true}
+{"op": "+", "lang": "en", "q": "803 + 10", "answer": "813", "out": "Ones: 3 + 0 = 3, write 3.\nTens: 0 + 1 = 1, write 1.\nHundreds: 8 + 0 = 8, write 8.\nAnswer: 813\n", "got": "813", "right": true}
+{"op": "/", "lang": "en", "q": "2396 ÷ 2", "answer": "1198 remainder 0", "out": "2 × 1198 = 2396\n2396 - 2396 = 0\nAnswer: 1198 remainder 0\n", "got": "1198 remainder 0", "right": true}
+{"op": "+", "lang": "tr", "q": "32 + 3384", "answer": "3416", "out": "Birler basamağı: 2 + 4 = 6, 6 yazılır.\nOnlar basamağı: 3 + 8 = 11, 1 yazılır, 1 elde.\nYüzler basamağı: 0 + 3 + 1 = 4, 4 yazılır.\nBinler basamağı: 0 + 3 = 3, 3 yazılır.\nCevap: 3416\n", "got": "3416", "right": true}
+{"op": "+", "lang": "tr", "q": "92815 + 73144", "answer": "165959", "out": "Birler basamağı: 5 + 4 = 9, 9 yazılır.\nOnlar basamağı: 1 + 4 = 5, 5 yazılır.\nYüzler basamağı: 8 + 1 = 9, 9 yazılır.\nBinler basamağı: 2 + 3 = 5, 5 yazılır.\nOn binler basamağı: 9 + 7 = 16, 6 yazılır, 1 elde.\nElde kalan 1 en başa yazılır.\nCevap: 165959\n", "got": "165959", "right": true}
+{"op": "word", "lang": "en", "q": "Mia has 17 books. Max gives Mia 18 more. How many books does Mia have now?", "answer": "35", "out": " 17 + 18 = 35\nAnswer: 35\n", "got": "35", "right": true}
+{"op": "+", "lang": "en", "q": "39062 + 60", "answer": "39122", "out": "Ones: 2 + 0 = 2, write 2.\nTens: 6 + 6 = 12, write 2, carry 1.\nHundreds: 0 + 0 + 1 = 1, write 1.\nThousands: 9 + 0 = 9, write 9.\nTen thousands: 3 + 0 = 3, write 3.\nAnswer: 39122\n", "got": "39122", "right": true}
+{"op": "/", "lang": "en", "q": "73 ÷ 13", "answer": "5 remainder 8", "out": "13 × 5 = 65\n73 - 65 = 8\nAnswer: 5 remainder 8\n", "got": "5 remainder 8", "right": true}
+{"op": "-", "lang": "en", "q": "8430 - 5", "answer": "8425", "out": "In 8430 - 5, what do we add to 5 to get 8430? 5 + 8425 = 8430.\nAnswer: 8425\n", "got": "8425", "right": true}
+{"op": "word", "lang": "en", "q": "Ben has 41 cards. Sam gives Ben 20 more. How many cards does Ben have now?", "answer": "61", "out": " 41 + 20 = 61\nAnswer: 61\n", "got": "61", "right": true}
+{"op": "word", "lang": "en", "q": "Emma has 50 pencils. Sam gives Emma 13 more. How many pencils does Emma have now?", "answer": "63", "out": " 50 + 13 = 63\nAnswer: 63\n", "got": "63", "right": true}
+{"op": "*", "lang": "en", "q": "63 × 93", "answer": "5859", "out": "63 × 3 = 189\n63 × 90 = 5670\n189 + 5670 = 5859\nAnswer: 5859\n", "got": "5859", "right": true}
+{"op": "*", "lang": "en", "q": "29 × 8", "answer": "232", "out": "29 × 8 = 232\nAnswer: 232\n", "got": "232", "right": true}
+{"op": "+", "lang": "en", "q": "65076 + 76204", "answer": "141280", "out": "Ones: 6 + 4 = 10, write 0, carry 1.\nTens: 7 + 0 + 1 = 8, write 8.\nHundreds: 0 + 2 = 2, write 2.\nThousands: 5 + 6 = 11, write 1, carry 1.\nTen thousands: 6 + 7 + 1 = 14, write 4, carry 1.\nWrite the remaining carry 1 in front.\nAnswer: 141280\n", "got": "141280", "right": true}

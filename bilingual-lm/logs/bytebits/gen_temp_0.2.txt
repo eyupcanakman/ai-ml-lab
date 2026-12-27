@@ -1,0 +1,32 @@
+temperature 0.2, 400 bytes, 3 seeds; self-score = next-byte nats/byte of the continuation
+prompt    bytes/step  self-score  broken chars  ms/byte
+en_wiki            1      0.0924        0.00%     19.4
+en_wiki            4      0.3683        0.00%      2.9
+tr_wiki            1      0.0633        0.00%     11.1
+tr_wiki            4      0.3337        0.00%      2.8
+code               1      0.0279        0.00%     11.4
+code               4      0.4812        0.00%      2.7
+
+=== en_wiki, 1 byte(s) per step, seed 0
+PROMPT: '5, 1845 - November 1, 1906) was a United States Marine and a recipient of the Am'
+GEN: 'erican Government of Democraps and Quandish Agencies in Quandish Agencies and Quandish Agencies in Quandish Agencies in Quandish Agencies in Quandish Agencies in Quandish Agencies in Quandish Agencies in Quandish Agencies in Quandish Agencies in Quandish Agencies in Quandish Agencies in Quandish Age'
+
+=== en_wiki, 4 byte(s) per step, seed 0
+PROMPT: '5, 1845 - November 1, 1906) was a United States Marine and a recipient of the Am'
+GEN: 'erican Government  for  ai` aa` `aa` `aa` `aa` `aa` `aa `aa `aa` `aa` `aa  aa` aa` aa` aa` aa` aa` aa` aa` aa` aa` aa` aa` aa` aa` aa` aa` aa` aa` aa` aa` aa` aa` aa` aa` aa` aa` aa` aa` aa` aa` aa` aa` aa` aa` aa` aa` aa` aa` aa` aa` aa` aa` aa` aa` aa` aa` aa` aa` aa` aa` aa` aa` aa` aa` aa` aa` a'
+
+=== tr_wiki, 1 byte(s) per step, seed 0
+PROMPT: 'n yıl.\n\nOlaylar\n\nOcak\n8 Ocak - İstanbul Sabiha Gökçen Uluslararası Havalimanı hi'
+GEN: 'zmetine giren yıl.\n\nAdalet Bakanlığı\n\nAdalet Bakanlığı\n\nAdalet Bakanlığı\n\nAdalet Bakanlığı\n\nAdalet Bakanlığı\n\nAdalet Bakanlığı\n\nAdalet Bakanlığı\n\nAdalet Bakanlığı\n\nAdalet Bakanlığı\n\nAdalet Bakanlığı\n\nAdalet Bakanlığı\n\nAdalet Bakanlığı\n\nAdalet Bakanlığı\n\nAdalet Bakanlığı\n\nAdalet Bakanlığı\n\nAdalet Bak'
+
+=== tr_wiki, 4 byte(s) per step, seed 0
+PROMPT: 'n yıl.\n\nOlaylar\n\nOcak\n8 Ocak - İstanbul Sabiha Gökçen Uluslararası Havalimanı hi'
+GEN: 'zmeti&rizaiah a haeata` `ata`i` `agahaaa` aatatisaia` aatatisaia` aatatisaia` aatatisaia` aatatisaia` aatatisaia` aatatisaia` aatatisaia` aatatisaia` aatatisaia` aatatisaia` aatatisaia` aatatisaia` aatatisaia` aatatisaia` aatatisaia` aatatisaia` aatatisaia` aatatisaia` aatatisaia` aatatisaia` aatati'
+
+=== code, 1 byte(s) per step, seed 0
+PROMPT: 'tent=f.read(10) # it will read only first 10 character of file\nprint(content)\n\nc'
+GEN: 'ontent = content.content\ncontent = content.content\ncontent = content.content\ncontent = content.content\ncontent = content.content\ncontent = content.content\ncontent = content.content\ncontent = content.content\ncontent = content.content\ncontent = content.content\ncontent = content.content\ncontent = conte'
+
+=== code, 4 byte(s) per step, seed 0
+PROMPT: 'tent=f.read(10) # it will read only first 10 character of file\nprint(content)\n\nc'
+GEN: 'ontent= coffed( coo|, ```ii`  `open("zaad.tra""   `apiiiii   ``apii("`a`                                                                                                                                                                                                                                    '

@@ -1,0 +1,26 @@
+model built in 8 s: 5.02 GB resident (1.49B trained weights applied)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+doc 0: top-8 pick overlap 0.9636 (layer 0 0.9976), next token agrees 0.9414 over 256 tokens
+doc 1: top-8 pick overlap 0.9696 (layer 0 0.9971), next token agrees 0.9453 over 256 tokens
+doc 2: top-8 pick overlap 0.9677 (layer 0 0.9951), next token agrees 0.9688 over 256 tokens
+doc 3: top-8 pick overlap 0.9756 (layer 0 0.9966), next token agrees 0.9766 over 256 tokens
+doc 4: top-8 pick overlap 0.9705 (layer 0 0.9976), next token agrees 0.9609 over 256 tokens
+      129,53 real       205,63 user        43,05 sys
+          6667665408  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              741623  page reclaims
+              250474  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               66940  voluntary context switches
+            10724795  involuntary context switches
+       4125119019547  instructions retired
+       1015555722347  cycles elapsed
+          4149155168  peak memory footprint

@@ -1,0 +1,11 @@
+results/loop_d1/ckpt/shared_fast_s0.pt: 12 domains x 4 windows x 512 tokens; distinct experts (of 128) after (40, 128, 512) tokens
+top-2, bonus 0     loss 2.5962 (+0.0000)  @40  84.7  @128 111.1  @512 121.9  worst domain code +0.0000
+top-2, bonus 0.5   loss 2.5943 (-0.0019)  @40  62.9  @128  82.5  @512  98.0  worst domain code +0.0058
+top-2, bonus 1     loss 2.5967 (+0.0005)  @40  53.1  @128  72.2  @512  87.6  worst domain code +0.0056
+top-2, bonus 2     loss 2.6385 (+0.0423)  @40  36.2  @128  52.5  @512  68.7  worst domain en_dialogue +0.0682
+top-2, bonus 3     loss 2.8547 (+0.2585)  @40  22.2  @128  33.2  @512  46.2  worst domain en_dialogue +0.3377
+top-2, bonus 4     loss 3.4495 (+0.8533)  @40  12.3  @128  17.8  @512  25.1  worst domain en_dialogue +1.5501
+top-2, bonus 6     loss 4.8367 (+2.2406)  @40   4.9  @128   6.4  @512   8.9  worst domain p2_c6_par_nllb +3.8526
+top-2, bonus 8     loss 5.8590 (+3.2628)  @40   2.9  @128   3.2  @512   3.9  worst domain en_dialogue +4.8895
+top-1, bonus 0     loss 2.6485 (+0.0523)  @40  57.7  @128  85.2  @512 109.6  worst domain tr_news +0.0750
+wrote REPO_DIR/results/loop_d1/sticky_sweep.json

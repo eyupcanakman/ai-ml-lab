@@ -1,0 +1,21 @@
+byte model, 8-bit output head: window 256 bytes, width 128, 14 blocks, 3,546,504 params, 70 distinct bytes in the data
+build_byte_bits.py:168: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at ~/work/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:219.)
+  train_t = torch.from_numpy(np.asarray(train, np.uint8))
+.venv/lib/python3.12/site-packages/torch/nn/functional.py:3006: UserWarning: Mismatch dtype between input and weight: input dtype = c10::BFloat16, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at ~/work/pytorch/pytorch/aten/src/ATen/native/layer_norm.cpp:349.)
+  return torch.rms_norm(input, normalized_shape, weight, eps)
+timing: 217.2 ms/step -> 8793 steps for 31.83 min
+step   1099  lr 0.00387  train nats/byte 1.5169  val nats/byte 1.4109  nats/char 1.4111  byte right 69.38%  bit right 91.67%  unseen byte 1.98%
+step   2198  lr 0.00345  train nats/byte 1.4240  val nats/byte 1.2699  nats/char 1.2702  byte right 72.84%  bit right 92.57%  unseen byte 1.90%
+step   3297  lr 0.00281  train nats/byte 1.2851  val nats/byte 1.1793  nats/char 1.1795  byte right 75.08%  bit right 93.13%  unseen byte 2.04%
+step   4396  lr 0.00204  train nats/byte 1.2738  val nats/byte 1.1307  nats/char 1.1309  byte right 76.14%  bit right 93.42%  unseen byte 1.59%
+step   5495  lr 0.00126  train nats/byte 1.1629  val nats/byte 1.0860  nats/char 1.0861  byte right 77.20%  bit right 93.68%  unseen byte 1.56%
+step   6594  lr 0.00060  train nats/byte 1.2516  val nats/byte 1.0391  nats/char 1.0392  byte right 78.17%  bit right 93.95%  unseen byte 1.63%
+step   7693  lr 0.00016  train nats/byte 1.1702  val nats/byte 1.0036  nats/char 1.0038  byte right 78.97%  bit right 94.16%  unseen byte 1.33%
+step   8792  lr 0.00000  train nats/byte 1.1526  val nats/byte 0.9942  nats/char 0.9944  byte right 79.11%  bit right 94.21%  unseen byte 1.31%
+step   8793  lr 0.00000  train nats/byte 1.1594  val nats/byte 0.9942  nats/char 0.9944  byte right 79.11%  bit right 94.21%  unseen byte 1.31%
+done: 8793 steps, 1867s training, 38,589 bytes/s
+PROMPT: Jane was a persistent girl. She loved to watch the Earth from her bedroom window. Every day, she thought about the Earth and all 
+THRESHOLD DECODING:  the girl got to visit her friends.
+One day, Jane was watching `eople coming everywhere. She was so excited to watch the earth go away. She waved at dad and said, "Mmmm-earth ehther every day everyday and e|redge e~aeed everyday."
+Jane was so excited to watch the earth go away. She waved every$day and waved at the earth. She warned her mom that quickly gave her a big hug. Jane was so happy until s
+saved results/bytebits/bits8_w128x14.pt

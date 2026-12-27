@@ -1,0 +1,45 @@
+train 17,048,662 chars, val 2,062,611 chars, vocabulary 68
+uniform: val 4.2195
+unigram counts: val 3.0532
+count_order1 alpha 1.0       params      4,624  val_full 2.2978  val_500k 2.2906 
+count_order1 alpha 0.01      params      4,624  val_full 2.2977  val_500k 2.2904 
+   order 1: 0/68 contexts never occur, 1,589/4,624 cells nonzero
+count_order2 alpha 1.0       params    314,432  val_full 1.7087  val_500k 1.6959 
+count_order2 alpha 0.01      params    314,432  val_full 1.7063  val_500k 1.6938 
+   order 2: 3,035/4,624 contexts never occur, 11,938/314,432 cells nonzero
+count_order3 alpha 1.0       params 21,381,376  val_full 1.3267  val_500k 1.3190 
+count_order3 alpha 0.01      params 21,381,376  val_full 1.3093  val_500k 1.3025 
+   order 3: 302,494/314,432 contexts never occur, 52,937/21,381,376 cells nonzero
+additive                     params     13,872  val_full 1.9870  val_500k 1.9652 steps=8000 lr=75.0 seed=0 k=2 pos=True
+additive_ctx2                params     13,872  val_full 1.9870  val_500k 1.9652 steps=8000 lr=75.0 seed=0 k=2 pos=True
+additive_ctx3                params     18,496  val_full 1.8926  val_500k 1.8658 steps=8000 lr=75.0 seed=0 k=3 pos=True
+additive_ctx3_lr40           params     18,496  val_full 1.8944  val_500k 1.8681 steps=8000 lr=40.0 seed=0 k=3 pos=True
+additive_ctx3_lr75           params     18,496  val_full 1.8926  val_500k 1.8658 steps=8000 lr=75.0 seed=0 k=3 pos=True
+additive_ctx4                params     23,120  val_full 1.8548  val_500k 1.8276 steps=8000 lr=75.0 seed=0 k=4 pos=True
+additive_ctx4_lr150          params     23,120  val_full 1.8613  val_500k 1.8326 steps=8000 lr=150.0 seed=0 k=4 pos=True
+additive_ctx4_lr75           params     23,120  val_full 1.8548  val_500k 1.8276 steps=8000 lr=75.0 seed=0 k=4 pos=True
+additive_lr150               params     13,872  val_full 1.9899  val_500k 1.9670 steps=8000 lr=150.0 seed=0 k=2 pos=True
+additive_lr300               params     13,872  val_full 2.0065  val_500k 1.9809 steps=8000 lr=300.0 seed=0 k=2 pos=True
+additive_lr40                params     13,872  val_full 1.9889  val_500k 1.9674 steps=8000 lr=40.0 seed=0 k=2 pos=True
+additive_lr75                params     13,872  val_full 1.9870  val_500k 1.9652 steps=8000 lr=75.0 seed=0 k=2 pos=True
+additive_lr75_24k            params     13,872  val_full 1.9846  val_500k 1.9628 steps=24000 lr=75.0 seed=0 k=2 pos=True
+additive_nopos               params      9,248  val_full 2.0143  val_500k 1.9915 steps=8000 lr=75.0 seed=0 k=2 pos=False
+bigram                       params      4,624  val_full 2.2980  val_500k 2.2908 steps=8000 lr=600.0 seed=0
+charpos                      params      9,248  val_full 2.2704  val_500k 2.2646 steps=8000 lr=150.0 seed=0
+charpos_lr150                params      9,248  val_full 2.2704  val_500k 2.2646 steps=8000 lr=150.0 seed=0
+charpos_lr300                params      9,248  val_full 2.2791  val_500k 2.2714 steps=8000 lr=300.0 seed=0
+charpos_lr50                 params      9,248  val_full 2.2708  val_500k 2.2653 steps=8000 lr=50.0 seed=0
+mlp_ctx2_nopos_h256          params     52,548  val_full 1.7075  val_500k 1.6945 steps=8000 lr=0.03 seed=0 opt=adam k=2 H=256 pos=False
+mlp_ctx4_h256                params    104,772  val_full 1.1444  val_500k 1.1342 steps=8000 lr=0.03 seed=0 opt=adam k=4 H=256 pos=True
+mlp_sweep                    params    104,772  val_full 1.2036  val_500k 1.1939 steps=2000 lr=0.1 seed=0 opt=adam k=4 H=256 pos=True
+ngram_order2                 params    314,432  val_full 1.7094  val_500k 1.6963 steps=8000 lr=600.0 seed=0
+ngram_order3                 params 21,381,376  val_full 1.3269  val_500k 1.3177 steps=8000 lr=600.0 seed=0
+ngram_order3_lr2000          params 21,381,376  val_full 1.3150  val_500k 1.3076 steps=8000 lr=2000.0 seed=0
+ngram_order3_lr6000          params 21,381,376  val_full 1.3115  val_500k 1.3047 steps=8000 lr=6000.0 seed=0
+mlp_torch_ctx4_e24_h256      params     51,716  val_full 1.1627  val_500k 1.1513 steps=8000 lr=0.01 data=None
+mlp_torch_ctx8_e24_h256      params     76,292  val_full 1.0400  val_500k 1.0266 steps=30000 lr=0.01 data=None
+avg_hybrid_e48_h512          params    560,588  val_500k 0.9785 steps=60000 data=merged_data/char
+SB_k1_c4                     params  1,002,620  val_500k 0.8457 steps=10000 data=merged5_data/char
+SC_min_c4                    params    984,492  val_500k 0.8528 steps=10000 data=merged5_data/char
+WU_c4                        params  2,004,508  val_500k 0.6413 steps=10000 data=merged5_data/char
+LR005_s0                     params  3,351,116  val_500k 0.5711 steps=40000 data=merged5_data/char

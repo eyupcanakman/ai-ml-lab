@@ -1,0 +1,43 @@
+=== WU chunk 1  global steps 0 - 10000  (the ramp lives here) ===
+corpus merged5_data/char: 531,828,444 chars   mode attend, E 48, H 256, win 256, mem 256/stride 8, heads 1: 2,004,508 parameters
+step      0  lr  0.00002  train 5.4777  val 5.4180  ppl 225.43  gpu 1.55/2.14 GiB
+step   2500  lr  0.00994  train 1.3264  val 0.9223  ppl 2.52  gpu 1.56/3.18 GiB
+step   5000  lr  0.00968  train 1.2097  val 0.8704  ppl 2.39  gpu 1.56/3.14 GiB
+step   7500  lr  0.00924  train 1.1687  val 0.8357  ppl 2.31  gpu 1.56/3.14 GiB
+step  10000  lr  0.00864  train 1.2039  val 0.8102  ppl 2.25  gpu 1.56/3.14 GiB
+10000 steps in 573.3s
+saved models/WU_c1.pt
+=== WU chunk 2  global steps 10000 - 20000 ===
+warm start from models/WU_c1.pt: 79 tensors copied, 0 grown (none), 0 fresh (none)
+corpus merged5_data/char: 531,828,444 chars   mode attend, E 48, H 256, win 256, mem 256/stride 8, heads 1: 2,004,508 parameters
+optimiser state resumed
+step      0  lr  0.00864  train 1.2038  val 0.8125  ppl 2.25  gpu 1.55/2.13 GiB
+step   2500  lr  0.00789  train 1.1951  val 0.7832  ppl 2.19  gpu 1.56/3.17 GiB
+step   5000  lr  0.00703  train 1.1007  val 0.7691  ppl 2.16  gpu 1.55/3.14 GiB
+step   7500  lr  0.00608  train 1.0508  val 0.7448  ppl 2.11  gpu 1.55/3.14 GiB
+step  10000  lr  0.00510  train 1.0897  val 0.7324  ppl 2.08  gpu 1.55/3.14 GiB
+10000 steps in 570.8s
+saved models/WU_c2.pt
+=== WU chunk 3  global steps 20000 - 30000 ===
+warm start from models/WU_c2.pt: 79 tensors copied, 0 grown (none), 0 fresh (none)
+corpus merged5_data/char: 531,828,444 chars   mode attend, E 48, H 256, win 256, mem 256/stride 8, heads 1: 2,004,508 parameters
+optimiser state resumed
+step      0  lr  0.00510  train 1.1129  val 0.7329  ppl 2.08  gpu 1.55/2.13 GiB
+step   2500  lr  0.00411  train 1.1028  val 0.7123  ppl 2.04  gpu 1.56/3.14 GiB
+step   5000  lr  0.00316  train 1.0057  val 0.6971  ppl 2.01  gpu 1.55/3.14 GiB
+step   7500  lr  0.00227  train 0.9725  val 0.6797  ppl 1.97  gpu 1.55/3.17 GiB
+step  10000  lr  0.00150  train 1.0019  val 0.6679  ppl 1.95  gpu 1.55/3.14 GiB
+10000 steps in 591.0s
+saved models/WU_c3.pt
+=== WU chunk 4  global steps 30000 - 40000 ===
+warm start from models/WU_c3.pt: 79 tensors copied, 0 grown (none), 0 fresh (none)
+corpus merged5_data/char: 531,828,444 chars   mode attend, E 48, H 256, win 256, mem 256/stride 8, heads 1: 2,004,508 parameters
+optimiser state resumed
+step      0  lr  0.00150  train 1.0272  val 0.6683  ppl 1.95  gpu 1.55/2.13 GiB
+step   2500  lr  0.00086  train 1.0283  val 0.6563  ppl 1.93  gpu 1.56/3.14 GiB
+step   5000  lr  0.00039  train 0.9507  val 0.6471  ppl 1.91  gpu 1.55/3.14 GiB
+step   7500  lr  0.00010  train 0.9239  val 0.6426  ppl 1.90  gpu 1.55/3.14 GiB
+step  10000  lr  0.00000  train 0.9593  val 0.6413  ppl 1.90  gpu 1.55/2.14 GiB
+10000 steps in 587.8s
+saved models/WU_c4.pt
+=== DONE.  compare the last 'val' above against E3's 0.6837 ===

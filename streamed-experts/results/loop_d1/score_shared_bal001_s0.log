@@ -1,0 +1,14 @@
+stories   0.6015  (4.47 chars/tok)
+books     0.9941  (4.03 chars/tok)
+code      0.7062  (3.18 chars/tok)
+dialogue  0.5674  (4.18 chars/tok)
+math      0.9008  (3.24 chars/tok)
+news      0.8688  (4.37 chars/tok)
+qa        0.9285  (3.70 chars/tok)
+turkish   0.9026  (3.75 chars/tok)
+web       0.9020  (3.88 chars/tok)
+wiki      0.9180  (3.48 chars/tok)
+freshen   0.9153  (3.73 chars/tok)
+freshtr   0.7034  (3.97 chars/tok)
+results/loop_d1/ckpt/shared_bal001_s0.pt: 8 blocks, swiglu ff5.0, nope_heads 1, win 2048, 278,631,488 params, data /content/c6/tok32000
+{"model": "OURS loop_shared_bal001_s0", "win": 256, "params": 278631488, "stories": 0.6015, "books": 0.9941, "code": 0.7062, "dialogue": 0.5674, "math": 0.9008, "news": 0.8688, "qa": 0.9285, "turkish": 0.9026, "web": 0.902, "wiki": 0.918, "freshen": 0.9153, "freshtr": 0.7034}

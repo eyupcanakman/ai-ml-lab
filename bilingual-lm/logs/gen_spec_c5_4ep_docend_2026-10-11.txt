@@ -1,0 +1,512 @@
+models/c5_4ep/final/c5_4ep_s0.pt: 8 blocks, swiglu ff4.0, nope_heads 1, win 2048, 51,355,072 params, data /content/c5/tok32000
+=== 1. held-out documents: first 64 tokens -> 160 sampled tokens, 3 heads, temperature 0.8
+
+--- en_wiki   (2.00 tokens/pass, 20.0 ms/token)
+PROMPT: [held-out source text removed, not redistributed]
+>>>  of Shiloh. In 1880, he was awarded the Medal of Honor by the United States military for his action during the First Battle of Shiloh and the Battle of the Bulge.
+
+Born and raised in Avon, Connecticut, as a young boy of Benjamin Grose and Mary Hillsmith Thompson and James Tranlinson, Tomlin was baptized in The Ninth and James Tranlin College in New York City by his mother, Caroline."
+
+Born and raised in Grilledberg, New Jersey, as the Elizabeth P. Tomlin Lodge and the William K. GrimmWood Church, at Grillburg, New Jersey, he attended the fellowship of the North American warship Furthest In
+
+--- en_news   (2.25 tokens/pass, 6.7 ms/token)
+PROMPT: [held-out source text removed, not redistributed]
+>>>  best part of it is that he was always alive in the mirror," he told NBC6. "It was so tough when he was alive in the mirror when he was still trying to ask people to leave me alone."
+
+NBC6 is hosting a live podcast on Mitchell's 2010 death while shooting at his studio, setting off a debate about whether or not he should have taken the killing. But the podcast is already on the air.
+
+"All the first we came up with a lot of questions like, 'How is this going to make you feel?'" Michael Knaus said in a video interview. "You're getting a lot of questions like, 'How is this going to make you feel?'"
+
+Since he was killed, most of the questions
+
+--- en_tinystories   (1.90 tokens/pass, 8.7 ms/token)
+PROMPT: [held-out source text removed, not redistributed]
+>>> !"
+"But I'm your seeker!" Max laughed. He wanted to be your friend. She kicked his chin and said, "I'm your friend!"
+Lily was sad and said, "Oh, I have no friendship!" She shouted back, "I am not your friend. I am the seeker!"
+Max was furious, he tried to grab her, but Lily was quick and said, "No, I am your friend. I don't know what to do!"
+The two of them fought and fought until they were both tired. They looked at each other and said, "Well, you are both brave and smart. You have two brave friends now!"
+The dog ran and barked and shook the toys. Lily and Max realized they were not brave, they were smart and brave. They hugged each other and said, "I'm sorry, but I have to go home. I have
+
+--- en_dialogue   (2.04 tokens/pass, 6.0 ms/token)
+PROMPT: [held-out source text removed, not redistributed]
+>>>  decade since I was born.
+Friends: Yeah, I know it's been tough when you were born, but it was worth it. I've had many chances.
+Saniyah: It really comes back to me when I am alive. I'm glad I have people to talk to like these days.
+Friends: We were just talking about some of the challenges. But it's all been successful.
+Saniyah: I'm glad to hear that. It was definitely a relief.
+Friends: We were lucky to have it with us. [end of document]
+
+--- en_textbooks   (1.82 tokens/pass, 6.2 ms/token)
+PROMPT: [held-out source text removed, not redistributed]
+>>> 100 years - so they knew the magic of Earth Wetlands.
+
+Now, let me give you an example where the agency helped them out on a day when they needed 1.5 million pounds of food a day for everyone - that means they saved over 21 tons of food per year! This could help keep enough food for everyone living in their beloved lands. But wait, you know how sometimes adults might want to give instead of spending $100,000? That's where the agency came in - it wasn't just about the money; it also had to do with the money itself.
+
+They started by giving two types of food during the drought years - croplands and arable land. Crops were harvested every day - yes, you guessed
+
+--- code   (2.86 tokens/pass, 4.0 ms/token)
+PROMPT: [held-out source text removed, not redistributed]
+>>>  only first 10 character of file
+content=f.read(10) # it will read only first 10 character of file
+print(content)
+
+content=f.read(10) # it will read only first 10 character of file
+print(content)
+
+content=f.read(10) # it will read only first 10 character of file
+print(content)
+
+content=f.read(10) # it will read only first 10 character of file
+print(content)
+
+content=f.read(10) # it will read only first 10 character of file
+print(content)
+
+c
+
+--- math   (2.42 tokens/pass, 4.5 ms/token)
+PROMPT: [held-out source text removed, not redistributed]
+>>> 7. Test Tips 7. Electronics 10. Astronomy Equipment 11. Decay Processors 12. Satellites 13. Astronomy Equipment 14. Astronomy Equipment 15. Environmental Equipment 16. Astronomy Equipment 17. Planetary Orbit 18. Astronomy Equipment 19. Astronomy Equipment 20. Astronomy Equipment 21. Astronomy Equipment 22. Spectroscopy 4. Radio Astronomy Equipment 5. Astrophysics Equipment 6. Astronomy Equipment 7. Astronomy Equipment 8. Astr
+
+--- tr_wiki   (2.16 tokens/pass, 5.3 ms/token)
+PROMPT: [held-out source text removed, not redistributed]
+>>> 'a karşı başvuruda bulunmasına karar verdi.
+ 17 Ocak - ABD Başkanı Bill Clinton, ABD Kongresi'ne yeni bir başkanlık (17 Ocak) ilan edilmesine tepki verdi.
+ 27 Ocak - BTN'de yeni bir dijital hızı testin 40 saniyeden daha uzun süre sürdüğünü duyurması için bir ek oturum yapıldı.
+ 2-3 Şubat - Berlin Olimpiyatları'na katılarak ilk kez bir dünya şampiyonu oldu.
+ 10 Şubat - Asya-Pasifik Küresel Ticaret Anlaşması'nın başvurusu kabul edildi.
+ 18 Şubat - ABD Başkanı Bill Clinton, Avrupa Birliği'nden istifa etti.
+ 19 Şubat - ABD seçimleri ve kamuoyu baskısından dolayı Cumhuriyetçi Kongre'nin kurulmasına karar verildi.
+ 25 Şubat - ABD Başkanı Bill Clinton ve Cumhuriyetçi Kong
+
+--- tr_news   (2.29 tokens/pass, 4.9 ms/token)
+PROMPT: [held-out source text removed, not redistributed]
+>>>  Avrupalı toplumların geleneklerine uygun ciltleri olan, estetik açıdan hoş bir şekilde hazırlanan, modern bir yapımdır. Çünkü, Avrupa gelenekleri,
+daha açık bir biçimde ortaya çıkmıştır.
+Doktor Olmak için Gereken Güzel Sanatlar Musikisi
+Doktor Olmak için Gereken Güzel Sanatlar Musikisi
+Doktor Olmak için Gereken Güzel Sanatlar Musikisi
+Kitabımız aşağıdadır.
+-
+"Ağıra Uyum"
+"Ağıra Uyum"
+"Ağıra Uyum"
+Ağıra Uyum
+Ağıra Uyum
+Doktor Olmak için Gereken Güzel Sanatlar Musiki
+Doktor Olmak İçin Gereken Güzel Sanatlar Musiki
+Doktor Olmak İçin Gereken Güzel Sanatlar Musiki
+Doktor Olmak İçin Gereken Güzel Sanatlar Musiki
+D
+
+--- tr_stories   (1.82 tokens/pass, 6.1 ms/token)
+PROMPT: [held-out source text removed, not redistributed]
+>>>  artık, artık kavga etmeyin. Odanızı temizleyin," dedi. Lily ve Max annelerine sarıldılar. Anne çok kızdı ama sonra onlara gülümsedi. Birlikte oyuncak bebeğini temizlediler.
+
+O günden sonra, Lily ve Max öğrendiler. Oyuncak arabasını paylaşmayı, oyuncaklarını paylaşmak ve paylaşmayı öğrenmeyi öğrendiler. Birlikte hep mutlu oldular. Kardeşlik onlar için daha da güzeldi. [end of document]
+
+--- tr_evrimagaci   (2.32 tokens/pass, 4.9 ms/token)
+PROMPT: [held-out source text removed, not redistributed]
+>>>  Ancak bu durum acil bir önem taşımaktadır. COVID-19 pandemisi ölümlerin başlıca nedenlerinden biridir. Bu nedenle acil bir durum olarak karşımıza çıkmaktadır. Ancak, acil durumlarda hedef kitle dikkate alınmalıdır.
+
+2022 yılında 13 ülkeden 5.197 kişi COVID-19'dan etkilenmiştir. Bu rakam 1320 ile 1780 arasında 1410 ile 511 arasında 1340 arasında 1400 ile 790 arasında gerçekleşmiştir. Bu rakamların her üçü de COVID-19'un ölümlere neden olduğunu göstermektedir.
+
+**COVID-19: Sınıflandırma ve Tehditler**
+
+COVID-19 salgınlarının sınıflandırılması için aşağıdaki yöntemler kullanılmaktadır:
+
+- **Dönemel Sınıflandırma:** Ülk
+
+--- tr_forum   (1.90 tokens/pass, 6.0 ms/token)
+PROMPT: [held-out source text removed, not redistributed]
+>>> duğu ve fiyatlarının otomatik olarak buradan açıklandı. Ayrıca Bkz. 16. yıla girerken Neil Spanner NFT satın alabilecek mi? Yeni bir OS X OS X Linux ağına geçiş neredeyse bitmiş oldu. Bu noktada OpenSea ağları dolgun bir alandan yalnızca bu ağın en küçük bir parçası olan bir ağa geçiş yapacak gibi görünüyor. 2023 yılı sonuna doğru OpenSea ağlar yeni OS X Bilgisayar ağlarına geçişten nispeten kolay olacak. Bu yüzden son 20 yılın sınırlı bir döneminde yeni OS X OS X Linux Ağları için uygun fiyat fiyat belirlemek oldukça zor görünüyordu. Bununla birlikte OpenSea ağları, bulut hizmeti ağlarıyla rekabet edip rekabet edebilecekleri geniş bir ağ altyapısına sahip. Bu noktada OpenSea ağlarının nasıl inşa edileceği ve hizmetlerinin nasıl sunulacağı da
+
+
+=== 2. hand-written prompts (160 tokens, temperature 0.8; seeds 0 and 1)
+
+--- seed 0  (2.00 tokens/pass)
+PROMPT: Once upon a time, a little girl named Elif found a key in the garden.
+>>>  She didn't know what it was, but she felt excited. She wanted to open it.
+
+With her hands in her pocket, she walked through the garden. The key was no longer on her body. It looked like a key! She wondered what it could open. She decided to take a deep breath and follow the key. It was drawn by a clever fox with sharp teeth.
+
+The fox was fast. It sniffed the key and then walked into the garden. The fox followed the key through bushes and under grasses. The fox saw the key and decided to take the key there too. The fox told her it was a special key. It opened the door and quickly opened.
+
+Inside, the garden was filled with flowers and birds. A small fairy was watching her. The fairy had a little charm that could make the key. The
+
+--- seed 1  (1.95 tokens/pass)
+PROMPT: Once upon a time, a little girl named Elif found a key in the garden.
+>>>  She opened it and turned it for a key. The key opened, and a bright light appeared! It was a glowing crystal.
+
+Excited, Elif picked it up and felt a warm glow. Suddenly, a little voice spoke, "You have found the key to your dreams. This is your own key. Come take me there!" With that, they traveled through the world together. They met friendly creatures who helped them find their way.
+
+When they returned home, they held the key tightly. The more they unlocked, the brighter the light returned. The girl realized that her wish was even more important than the key. They promised to always share their adventures and dreams. Together, they made the world better with their hearts full of stories and dreams. [end of document]
+
+--- seed 0  (1.95 tokens/pass)
+PROMPT: Bir zamanlar küçük bir köyde yaşlı bir balıkçı yaşarmış.
+>>>  Balıkçı kırmızı gümüş renginde bir balık tutuyordu. Balıkçı çok sevimliymiş ve her gün balık tutuyormuş. Bir gün, köye yeni bir balıkçı gelmiş. Balıkçıyı çok sevmişler.
+
+Balıkçı ve balıkçı çok iyi anlaşmış. Birlikte yüzüyorlar, oyunlar oynuyorlar ve birbirlerine şarkılar söylüyorlar. Balıkçı çok mutlu olmuş. Balıkçı da çok mutlu olmuş. Artık her gün birlikte balık tutuyorlarmış.
+
+Minik balıkçıların hepsi Balıkçıyı çok severmiş. Balıkçı da Balıkçı'nın en iyi arkadaşı olmuş. Birlikte yeni yerler keşfetmişler ve birbirlerine yardım etmişler. Balıkçı da balıkçıyı çok sevmiş.
+
+Balıkçı ve balıkçı çok iyi arkadaşlar. Hep birlikte mutlu bir şekilde yaşıyorlar. Balıkçı çok iyi bir arkadaş ve Balıkçı da iyi bir
+
+--- seed 1  (1.90 tokens/pass)
+PROMPT: Bir zamanlar küçük bir köyde yaşlı bir balıkçı yaşarmış.
+>>>  Balıkçı çok yaramazdı ama her gün deniz kenarında yüzerek balıkları izlerdi. Bir gün yaşlı balık, "Artık benim yüzücüm! Garajdan bir ip atla ve bana yardım et!" demiş. Balıkçı şaşırmış ve "Tamam, ama benim yüzmem!" demiş.
+
+Yaşlı balık, ipin deliğini bulmuş ve ipin de üstünde kocaman bir oyuncak ağı bulmuş. Balık ağı çok sevinmiş ve balıkçıya teşekkür etmek için kaç motosikletini taşıdığını söylemiş. Balık ağı sayesinde balıkların izlerini izlemeyi başarmış ve mutlu bir şekilde yaşamaya başlamış.
+
+Yaşlı balık, yaşlı balıkla birlikte her gün balıkçıya yardım etmiş. Balıkçı köyden uzaklaştığında, yaşlı balık, "Belki bir gün sana yardım edeceğim ve sana teşekkür ederim!" demiş. O günden her
+
+--- seed 0  (2.05 tokens/pass)
+PROMPT: The capital of Turkey is
+>>>  the District of Istanbul, or TURKEY.
+TURKEY is a small (singular:
+universed=!).
+It is located in the Ural Mountains. We can also use the place name Nijerya and Togo.
+The name of this state is the Republic of Turkey, or Togo.
+The name of the state in Istanbul is Kandahar.
+The name of the state in Togo is Nijerya.
+The name of the state in Turku is 'Turkey'.
+The name of the state in Turku is 'Turkey'.
+The name of the state in Togo is 'Turkey'.
+The name of the state in Turku is 'Turkey'.
+
+
+--- seed 1  (2.16 tokens/pass)
+PROMPT: The capital of Turkey is
+>>>  Istanbul.
+Türkçe: İzmir'in başkenti İstanbul ayrıca İstanbul'un da en büyük şehridir.
+
+English: Tom has been away for a few weeks.
+Türkçe: Tom birkaç hafta kaldı.
+
+English: She is not a girl.
+Türkçe: O bir kız değil.
+
+Türkçe: Komisyon, Risk Yönetimi Şirketlerinde temel alınabilecek yeni modeller ve çalışmalara başladı.
+English: The commission has started to set new models and efforts further into the risk management sector.
+
+English: What is the best place to stay at Venice The 17th International Festival of Theater and Vacation in Rome?
+Türkçe: Venice'de Venice'de nerede Kalın, Venice'de Kalın semtindeki Venice dairelerindeki alışveriş merkezlerinden ne kadar fiyat
+
+--- seed 0  (2.00 tokens/pass)
+PROMPT: Türkiye'nin başkenti
+>>>  Nijeryan'ın tarihinden başlayalım. Nijerya'nın büyük şehri Nijerya, ülkeleri arasında en uzaktaki ikinci ülke konumunda. Bu yüzden Nijerya, dünyanın doğal güzellikleri arasında birinci sıraya yerleşmiş durumda. Ülkeye bağlı volkanik dağların arasında bulunan Nijerya, doğal güzellikleri ile de dikkat çekiyor. Nijerya'nın bu güzel bölgesi, halkların yaşamlarının merkezine doğru dört mevsim yürüme mesafesinde. Nijerya'nın başkenti Nijerya'nın tarihi olmayan ve zorlu bir coğrafyada yer alan Nijerya da bu coğrafi ve ekonomik bilgi eksikliğinin en çok hissedildiği yer konumunda. Nijerya, yıl boyunca kalarak denizin dibinde doğal güzellikleri adeta yaşama döndürüyor. Nijerya'nın tarihi olmayan ve zorlu bir coğrafyada yer aldığını belirten Nijerya şu anda bağımsız
+
+--- seed 1  (1.80 tokens/pass)
+PROMPT: Türkiye'nin başkenti
+>>>  olan Londra'nın 1970 yılından beri başkent olmasından dolayı başkente birçok yeni turist geldi. Örneğin Çek Cumhuriyeti ve Fransa' da 17. yüzyılda yapılmış olan Fransız Sinagogu ve El Sanatları Müzesi Müzesine çok sayıda turist geldi. Bu müzede 30 yıl boyunca çeşitli sergiler, tiyatrolar ve sanat galerilerini kapsayan 1.925 adet sergi var. Sayısız farklı sektörde bulunan yerel işletmeler ve dernekler ise dünyanın önde gelen mobilya üreticileriyle anlaşma imzalayarak düzenleyip sergiler yapıyor. Bu iki tarafın anlaşmasının bir sonucu olarak bölgede birçok farklı sanat ve mimari eser sergilenmeye başlandı. Örneğin Şili, Japon, Fransa ve Japonya'da yapılan otellerde bulunan tablo, panel ve stantlar da müze binası için özel olarak tasarlanmış. Şili, ayrıca 197
+
+--- seed 0  (1.93 tokens/pass)
+PROMPT: Photosynthesis is the process by which
+>>>  plants convert sunlight and carbon dioxide into chemical energy that plants use to make energy from their food. In the mollusk, the energy is released by photosynthesis, or by the conversion of light energy to chemical energy.
+The basic steps of a fruit fly-
+Trend for Environmental Pollution
+The major greenhouse gases are carbon dioxide (CO2), methane (CH4), nitrous oxide (N2O), and fluorocarbon (CO3-). These are gases that give energy to plants. The burning of fossil fuels releases greenhouse gases into the atmosphere.
+Hydroponic is a system of plants that convert water and energy from the sun into chemical energy. The water we use for our homes, in our homes, is renewable energy that is used by animals and plants. The water we use for our
+
+--- seed 1  (2.16 tokens/pass)
+PROMPT: Photosynthesis is the process by which
+>>>  plants reproduce.
+
+**Step 2: Understand that the plants need high humidity to grow and protect the plant from overwatering**
+
+| **Humidity Level** | **Humidity Indicators** |
+| --- | --- |
+| Shallow | Avoiding inclement weather |
+| Location | Uncertainty of weather conditions |
+| Water | Increase in water quantity |
+| Winter | Maintenance of plant growth |
+| Winter-adapted | Removal of infested plants, ensuring they keep their growth balanced. |
+
+**Step 3: Identify the reasons for the increased humidity level in the Mediterranean**
+
+| **Causes** | **Causes** |
+| ---
+
+--- seed 0  (2.11 tokens/pass)
+PROMPT: Evrim teorisine göre canlılar
+>>>  arasında madde alışverişinde ortak bir bileşen değil, birbirini destekleyen ve dengeleyen, uyumlu ve dengeli bir hayat ortamı oluştururlar.
+Derin bir düşünceyi test etmek için aşağıdaki soru sorulabilir:
+- Sizce canlıların ortak bir özelliği nedir?
+- Bu özelliklerin varlığı ve bu özelliklerin ortaya çıkışı neden canlılara bu özelliklerin getirildiği kadar üstün gelmez?
+- Sizce canlılar arasında madde alışverişinde ortak bir bileşen değil birbirini destekleyen ve dengeleyen, uyumlu ve dengeli bir hayat ortamı oluştururlar.
+- Bu özelliklerin varlığı ve bu özelliklerin ortaya çıkışı neden canlılara bu özelliklerin getirildiği kadar üstün gelmez?
+- Bu özelliklerin varlığı ve bu özelliklerin ortaya çıkışı neden canlılara bu özelliklerin getirildiği kadar üstün gelmez?
+- Bu özelliklerin varlığı ve bu özelliklerin ortaya çıkışı neden
+
+--- seed 1  (1.84 tokens/pass)
+PROMPT: Evrim teorisine göre canlılar
+>>>  canlılara dönüştükten sonra farklı evrelerden geçerek farklı organellere evrilirler. Örneğin, bir bakteri bir bakteriye yeni bir hücre yolunu tanıttığında hücre yenilenir ve hücre bölünmesi gerçekleşir. Bu hücre yenilenme süreci, mikroskop altında incelenir.
+Hayvanların Bakteri ve Diğer Canlılardan Farkları
+Hayvanların Bakteri ve Diğer Canlılardan Farkları
+Hayvanların Bakteri ve diğer canlılar hakkında bazı önemli kavramları vardır.
+- Bakteri: Canlılarda yiyerek beslenerek organizmanın yapısını değiştirerek hastalıklara karşı direncini artırır.
+- Diğer canlılardan farklı özelliklere sahip olan canlılardır. Örneğin, bakteri ve diğer canlılar, farklı türleri ve yaşam tarzlarını paylaşabilirler.
+- Bakteri ve diğer canlılar, yaşam yerlerini ve yaşam döngülerini kullanarak canlının ihtiyaçlarını karşılarlar.
+-
+
+--- seed 0  (2.52 tokens/pass)
+PROMPT: def is_prime(n):
+
+>>>     if n > 2 or n % 2 == 0:
+        return False
+    if n % 2 == 0:
+        return True
+    return True if n % 2 == 0 else False
+
+def prime_factorial(n):
+    """
+    The function returns the factorial of n.
+    """
+    n = 1
+    for i in range(2, n):
+        if n % i == 0:
+            return n
+    if n == 0 or n == 1:
+        return 1
+    return n * n + 1
+
+def main():
+    n = 0
+    print(prime_factorial(n))
+
+if __name__ == "__main__":
+    main() [end of document]
+
+--- seed 1  (2.49 tokens/pass)
+PROMPT: def is_prime(n):
+
+>>>         if n <= 1:
+            return False
+        if n % 2 == 0 or n % 3 == 0 or n % 5 == 0:
+            return False
+        for i in range(2, n):
+            if n % i == 0:
+                return False
+        return True
+
+# Your code here
+def is_prime(n):
+    if n <= 1:
+            return False
+    if n == 1:
+        return True
+    for i in range(2, int(n ** 0.5) + 1):
+        if n % i == 0:
+            return False
+    return True
+
+# In[ ]: [end of document]
+
+--- seed 0  (2.91 tokens/pass)
+PROMPT: Question: Ali has 12 apples. He gives 5 apples to Elif. How many apples does Ali have now?
+Solution:
+>>>  12 + 5 = 17
+Answer: 17
+
+Soru: 70418 + 617 kaçtır?
+Çözüm:
+Birler basamağı: 8 + 7 = 15, 5 yazılır, 1 elde.
+Onlar basamağı: 1 + 1 + 1 = 3, 3 yazılır.
+Yüzler basamağı: 4 + 6 = 10, 0 yazılır, 1 elde.
+Binler basamağı: 0 + 0 + 1 = 1, 1 yazılır.
+On binler basamağı: 7 + 0 = 7, 7 yazılır.
+Cevap: 71035
+
+
+
+--- seed 1  (2.67 tokens/pass)
+PROMPT: Question: Ali has 12 apples. He gives 5 apples to Elif. How many apples does Ali have now?
+Solution:
+>>>  12 + 5 = 17
+Answer: 17
+
+Question: What is 344 × 94?
+Solution:
+344 × 4 = 1376
+344 × 90 = 30960
+1376 + 30960 = 32336
+Answer: 32336
+
+Question: What is 21 × 3?
+Solution:
+21 × 3 = 63
+Answer: 63 [end of document]
+
+--- seed 0  (2.00 tokens/pass)
+PROMPT: English: The weather is very nice today, let's go to the park.
+Türkçe:
+>>>  Bugün hava çok güzel, yarın yürüyüşe çıkalım ve kuş bakışı manzaraya bakalım.
+
+English: However, in the context of the main reasons conflict is relevant between the question, and the relevant discussion, it is important to find out whether the people who are not involved in the movement are contributing to the problem and whether they have any problems at all.
+Türkçe: Bir başka açıdan, sorunun cevabının eksenel olarak bağlı olduğu iç çatışmanın kaynakları, ve bu çatışmanın sorunla alakalı olan insanların kimler olduğunu araştırmak lazım.
+
+Türkçe: Bu madde, 2008 yılının başlarında, dava konusu dönemde uygulanmakta olan standardizasyon programlarının uygulanması için iki kez gündeme gelmiş ve bu sürecin 2008'de tamamlanması için dört yıl süreyle yaklaşık 30
+
+--- seed 1  (2.05 tokens/pass)
+PROMPT: English: The weather is very nice today, let's go to the park.
+Türkçe:
+>>>  Bugün hava çok güzel, bugün hava kirlenmemiştir.
+
+English: In order to reach breakthroughs in the field of applications in the field of CAMP, the renowned NGM. thiGNM is a leading provider of telephone services, in the field of telecommunication in which the public use of radio and television stations is the medium of reference and is one of the most important digital asset for the consulting and manufacturing of telephone.
+Türkçe: Telegram ve internette ses ve iletişimin telekomünikasyona en önemli avantajlarından biri olan CAMP alanında öncü olunması ve telekomünikasyona duyulan ihtiyacın karşılığının sağlanması amacıyla, telekomünikasyon ortaklarından Telekomünikasyon Genel Müdürlüğü bünyesinde oluşturulan
+
+--- seed 0  (2.08 tokens/pass)
+PROMPT: Türkçe: Yarın sabah erken kalkıp kahvaltı hazırlayacağım.
+English:
+>>>  I will go to breakfast tomorrow morning.
+
+English: The IHF team has dispatched hundreds of humanitarian volunteer, courtesy of the senior authorities and the IHF's media outlets, to assist in the evacuation.
+Türkçe: IHF ekipleri - Birinci Ulusal Şefimiz ile birlikte Bağdat depremini en aza indirgemek için birçok insani yardımcıyı da dahil olmak üzere tüm sivilleri bir araya getirdiler.
+
+English: He doesn't have any money to make up.
+Türkçe: Yeterince para harcamadan para kazanamaz.
+
+English: Tom never has a drink.
+Türkçe: Tom asla bira içmiyor.
+
+Türkçe: Sertifikalı Yaşar Elektrik Üretim A.Ş. Rektörlüğüne 12 Kasım
+
+--- seed 1  (2.16 tokens/pass)
+PROMPT: Türkçe: Yarın sabah erken kalkıp kahvaltı hazırlayacağım.
+English:
+>>>  I'm going to finish breakfast tomorrow morning.
+
+English: The student will be able to understand how the employees of the company write their work and how they effectively handle the written work of their employees in order to achieve their goals.
+Türkçe: Şirket yöneticilerinin katkı için yazılı ve sözlü işlerini iyi anlayacağı ve bu işlerin işlerinin verimli bir şekilde gerçekleştirilmesinden nasıl memnuniyetle bahsedebileceği hem teorik hem de uygulamalı düzeyde öğrenecek 10.
+
+Türkçe: O başına ne yapıyor?
+English: What do you do with that?
+
+Türkçe: Sınava girmem gerektiğini söyledi.
+English: He said he needed to do my passing.
+
+English: In places, we have a very short message to be received.
+Türkçe: Şehir
+
+--- seed 0  (2.16 tokens/pass)
+PROMPT: My favourite book is
+>>>  The Other Side of the Work (2014).
+
+History
+
+The people of Copenhagen often switch
+from the Old Ages to the modern times. They went to school and taught a lot of lessons. They also went to the gym and learned the rope. After their time they decided to go for a ride.
+
+In the 18th century they were bored and they went on a pirate adventure. They went on a pirate adventure in the canals. They were very clever and they thought they were the best pirates in Europe. They also went on a two-day adventure in the waves. They went off to the beach. During the time the sea was clear they would go cruising and explore the open ocean. When they were tired they would go to the beach. When they were
+
+--- seed 1  (2.22 tokens/pass)
+PROMPT: My favourite book is
+>>>  The Beast.
+
+The Letters
+
+The Letters are an introduction to the letters of the Greek language. It is a leader, a speaker and a subject for study in the German language. Covering the history of the alphabet and their uses, it is also an introduction to the meaning of the alphabet, including the invention of the alphabet and the origin of writing in antiquity.
+
+The Letters are a practical introduction to the letters and the capitals of Greek. It is a guide for the development of the alphabet, including the origin of the modern alphabets, the development of the modern alphabet forms, and the change of the Greek dialect from Greek to Turkic.
+
+The Letters are a practical introduction to the letters and the capitals of Greek. It is a
+
+--- seed 0  (2.03 tokens/pass)
+PROMPT: En sevdiğim yemek
+>>>  benim için en önemli olanı. Ancak değişmeye hazırlanmak zor, çünkü bir yıla kadar doğma gerdiniz, bir yıla kadar doğma gerdiniz değil. Çok sayıda restoran vardır, özellikle de Güzel Sanatlar Üniversitesi.
+
+Türkçe: Mary ve Mike aynı zamanda çeşitli akraba dernekleri için ekipmanlara sahip bir şube kurmaya başladılar.
+English: Mary and Mike started to purchase equipment for various acquaintance clubs in some of the local towns.
+
+Türkçe: Yurt içi ve yurt dışı uçuşlar için aşağıdaki bağlantıları takip edin:
+English: Visit the following links for the UK and US destinations:
+
+English: you or your idea
+Türkçe: Siz veya fikriniz
+
+English: In response to the proposal of the United Nations Council,
+
+--- seed 1  (1.84 tokens/pass)
+PROMPT: En sevdiğim yemek
+>>> , hazırlandığı dönemde hem karnımı doyuruyor hem de tüm bitkiyi tüketmeye hazır bir ihtiyaç sunabiliyor.
+
+Ayin yemekleri de tam olarak bu tarzdan. Listede yer alan en faydalı özelliklerinden biri ise dokunsal anksiyete ve endişe düzeylerini dengelemek. Bu nedenle bir ayin yemeklerinin sadece bir yemek listesi olmaktan çıkıp, uyku bozuklukları ve minder bozukluklarının da üstesinden geldiği gibi sunulması çok önemli.
+
+**Çeşitli Fiziksel ve Sosyo Kültürel Durumlara Sahip Giyinme:**
+
+Ayin yemeklerinin mutfaktaki yansımalarını bilmek, yemeklerin lezzetini anlamak açısından önemli. Bazı geleneksel yemek tariflerinde genellikle samsung 1100-1200-1300 gibi yumuşak dokuya sahip içkiler
+
+
+=== 3. temperature
+
+--- temperature 0.5  (2.07 tokens/pass)
+PROMPT: Once upon a time, a little girl named Elif found a key in the garden.
+>>>  She wondered what it could open.
+
+When she opened the key, the door opened wide! Inside, there was a bright room filled with colorful lights and strange machines. Curious, she stepped inside and found herself in a world of bright lights. There were lights that danced and twinkled like stars.
+
+The girl was amazed and invited her friends to play. They played games and shared stories. The girl felt happy and free. But soon, she noticed a shadowy figure in the corner. It was a boy with a sad face and a sad smile.
+
+The girl remembered the key and decided to help. She took the key
+
+--- temperature 0.8  (1.90 tokens/pass)
+PROMPT: Once upon a time, a little girl named Elif found a key in the garden.
+>>>  She didn't know what it was, but she felt excited. She wanted to open it.
+
+With her hands in her pocket, she walked through the garden. The key was no longer on her body. It looked like a key! She wondered what it could open. She decided to take a deep breath and follow the key. It was drawn by a clever fox with sharp teeth.
+
+The fox was fast. It sniffed the key and then walked into the garden. The fox followed the key through bushes and under grasses. The fox saw the key and decided to take the key there too. The fox told her it was a
+
+--- temperature 1.0  (2.00 tokens/pass)
+PROMPT: Once upon a time, a little girl named Elif found a key in the garden.
+>>>  The key was broken but something amazing. When she touched it, she was to a tall hill. She felt excited and brave!
+
+She ran up the hill and found a magical cave. It sparkled in the sunlight. But then, a loud voice echoed through the cave. "You must find who?" it asked. Excitedly, she decided to not go back. With a brave heart, she returned to the hill where the key hung. "Thank you!" wrote the voice.
+
+With the key in her pocket, she raced back to the cave. She opened the door and found a world full of colors and strange creatures. "Welcome!" said
+
+--- temperature 0.5  (2.11 tokens/pass)
+PROMPT: Bir zamanlar küçük bir köyde yaşlı bir balıkçı yaşarmış.
+>>>  Balıkçı çok tatlıdır ve balıkları çok severmiş.
+
+Bir gün, balıkçı bir kefene gitmiş. Kefenin altında küçük bir yengeç görmüş. Yengeç çok küçük ve tatlıymış. Balıkçı yengeçle oynamak istemiş. Ama yengeç çok küçükmüş. Balıkçı yengeçle oynamak istemiş.
+
+Balıkçı yengeçle oynamak istemiş. Yengeç yavaş yavaş uzaklaşmış. Balıkçı yengeçle birlikte gözden düşmüş. Yengeç yengeçle birlikte kaybolmuş. Balıkçı çok sevinmiş.
+
+Balıkçı yengeçle birlikte evine dönmüş. O günden sonra her zaman yen
+
+--- temperature 0.8  (1.97 tokens/pass)
+PROMPT: Bir zamanlar küçük bir köyde yaşlı bir balıkçı yaşarmış.
+>>>  Balıkçı kırmızı gümüş renginde bir balık tutuyordu. Balıkçı çok sevimliymiş ve her gün balık tutuyormuş. Bir gün, köye yeni bir balıkçı gelmiş. Balıkçıyı çok sevmişler.
+
+Balıkçı ve balıkçı çok iyi anlaşmış. Birlikte yüzüyorlar, oyunlar oynuyorlar ve birbirlerine şarkılar söylüyorlar. Balıkçı çok mutlu olmuş. Balıkçı da çok mutlu olmuş. Artık her gün birlikte balık tutuyorlarmış.
+
+Minik balıkçıların hepsi Balıkçıyı çok severmiş. Balıkçı da Balıkçı'nın en iyi arkadaşı olmuş. Birlikte yeni yerler keşfetmişler ve birbirlerine yardım etmişler.
+
+--- temperature 1.0  (2.06 tokens/pass)
+PROMPT: Bir zamanlar küçük bir köyde yaşlı bir balıkçı yaşarmış.
+>>>  Balıkçı hiç konuşmaz, sadece bunu duyar, çünkü küçük balığı korkuttuluyor. Onun için hep eskisi gibi olmaz.
+
+Bir gün, küçük balık burayı geçmeye karar verdi. Köylemek istediyse de, bahara kadar orada kaldı. Çok düşündü, ama bulamadı. Soğuk rüzgarın nedenini hep bilmiyordu.
+
+Sonunda, büyük bir ağacın altında geldi! Balık çok sağlamdı ama korkmadı. Küçük balık onu yemek istedi. Artık büyüdü ve her şeyi gözden geçirmeyi öğrendi. Kimse biten balıklar orada değildi. [end of document]
+
+
+=== 4. arithmetic accuracy, held-out problems
+
+
+=== tokens per pass, sections 1-2 (sampled, 3 heads, temperature 0.8)
+en_wiki         2.00  (20.0 ms/token)
+en_news         2.25  (6.7 ms/token)
+en_tinystories  1.90  (8.7 ms/token)
+en_dialogue     2.04  (6.0 ms/token)
+en_textbooks    1.82  (6.2 ms/token)
+code            2.86  (4.0 ms/token)
+math            2.42  (4.5 ms/token)
+tr_wiki         2.16  (5.3 ms/token)
+tr_news         2.29  (4.9 ms/token)
+tr_stories      1.82  (6.1 ms/token)
+tr_evrimagaci   2.32  (4.9 ms/token)
+tr_forum        1.90  (6.0 ms/token)
+hand-written    2.12 (mean of 24)

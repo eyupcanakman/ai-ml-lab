@@ -1,0 +1,59 @@
+[   0.0 min] lm_eval None -> installing 0.4.13
+[   0.2 min] fla-core None -> installing 0.5.2
+[   0.2 min] flash-linear-attention None -> installing 0.5.2
+[   3.8 min] snapshot /root/.cache/huggingface/hub/models--Qwen--Qwen3.5-35B-A3B-Base/snapshots/0f0813072d2358973511097385626f21fcb6d422 (217 s)
+[   4.0 min] loaded Qwen3_5MoeForCausalLM in 10 s, experts implementation grouped_mm
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[   5.2 min] init: piece order and new-expert sources from /content/init/qwen_main_a_s0.pt
+[   6.6 min] MMLU-style rows: 103, 874 scored answers
+[   6.6 min] vocab: 65536 kept output rows + prompt rows
+[   6.6 min] pieces: 4224 per layer (new 128), width 32, 104448 bytes at 4 bits; trainable 2.564B
+[   6.6 min] init: 970 tensors from /content/init/qwen_main_a_s0.pt; new (kept at their start values): 0 ([]...)
+[   6.7 min] QAT: 592 tensors rounded in the student's training passes (2.57B weights, clip scales)
+[   6.7 min] memory after setup: 66.8 GiB on the GPU, optimizer states on the CPU (9.5 GiB)
+[  12.4 min] eval update 0 (0M tokens) [arm_q4]: held KL 0.9169, top-1 0.6122; MMLU-style KL 0.9114, at the answer 1.3800 (4 letters 0.7408), letter acc 0.4245 (teacher 0.8318, same letter 0.4233, 874 answers); pieces/layer/doc 95.5; MB per doc pieces 398.9, headers 4.0, heads 530.4, embedding_rows 0.4, resident 171.3, total 1105.0; 
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+[  13.2 min] fq: compiled rounding, 4.78e-04 of weights one step apart from eager (ties)
+/content/c2/qwen_ws.py:1118: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  return float(kl), float(ce1), float(ce2), float(cov)
+[  13.7 min] update 1/611 tokens 0.02M kl 0.7691 ce1 1.332 ce2 2.508 cover 1.147 lam 0.0000 gnorm 3.056 lr x0.020 new-down norm 155.175 67 tok/s peak 86.7 GB
+[  18.4 min] update 20/611 tokens 0.33M kl 0.8216 ce1 1.443 ce2 2.498 cover 1.018 lam 0.0021 gnorm 2.152 lr x0.210 new-down norm 155.179 1118 tok/s peak 88.1 GB
+[  23.3 min] update 40/611 tokens 0.66M kl 0.8070 ce1 1.457 ce2 2.506 cover 1.049 lam 0.0043 gnorm 1.871 lr x0.410 new-down norm 155.198 1114 tok/s peak 87.9 GB
+[  28.1 min] update 60/611 tokens 0.98M kl 0.8338 ce1 1.351 ce2 2.476 cover 1.108 lam 0.0064 gnorm 1.980 lr x0.610 new-down norm 155.248 1129 tok/s peak 88.0 GB
+[  33.0 min] update 80/611 tokens 1.31M kl 0.7668 ce1 1.487 ce2 2.518 cover 0.970 lam 0.0086 gnorm 2.160 lr x0.810 new-down norm 155.337 1113 tok/s peak 88.1 GB
+[  37.9 min] update 100/611 tokens 1.64M kl 0.8018 ce1 1.382 ce2 2.493 cover 1.068 lam 0.0108 gnorm 1.782 lr x1.000 new-down norm 155.458 1128 tok/s peak 87.9 GB
+[  42.8 min] update 120/611 tokens 1.97M kl 0.7783 ce1 1.477 ce2 2.513 cover 0.971 lam 0.0130 gnorm 2.905 lr x0.997 new-down norm 155.622 1117 tok/s peak 88.0 GB
+[  47.6 min] update 140/611 tokens 2.29M kl 0.8281 ce1 1.378 ce2 2.487 cover 1.059 lam 0.0152 gnorm 1.957 lr x0.986 new-down norm 155.779 1133 tok/s peak 87.8 GB
+[  52.5 min] update 160/611 tokens 2.62M kl 0.7536 ce1 1.547 ce2 2.503 cover 0.924 lam 0.0174 gnorm 1.888 lr x0.970 new-down norm 155.950 1111 tok/s peak 87.9 GB
+[  57.3 min] update 180/611 tokens 2.95M kl 0.8164 ce1 1.373 ce2 2.472 cover 1.061 lam 0.0196 gnorm 1.652 lr x0.947 new-down norm 156.109 1130 tok/s peak 87.7 GB
+[  62.2 min] update 200/611 tokens 3.28M kl 0.8354 ce1 1.435 ce2 2.488 cover 1.010 lam 0.0200 gnorm 2.145 lr x0.918 new-down norm 156.257 1115 tok/s peak 87.8 GB
+[  67.1 min] update 220/611 tokens 3.60M kl 0.7939 ce1 1.396 ce2 2.482 cover 1.005 lam 0.0200 gnorm 1.899 lr x0.883 new-down norm 156.387 1127 tok/s peak 87.9 GB
+[  71.9 min] update 240/611 tokens 3.93M kl 0.8107 ce1 1.362 ce2 2.479 cover 1.013 lam 0.0200 gnorm 2.049 lr x0.843 new-down norm 156.503 1129 tok/s peak 87.8 GB
+[  76.8 min] update 260/611 tokens 4.26M kl 0.8015 ce1 1.448 ce2 2.498 cover 0.970 lam 0.0200 gnorm 1.918 lr x0.799 new-down norm 156.612 1120 tok/s peak 87.8 GB
+[  81.8 min] update 280/611 tokens 4.59M kl 0.8026 ce1 1.635 ce2 2.532 cover 0.856 lam 0.0200 gnorm 1.876 lr x0.751 new-down norm 156.723 1100 tok/s peak 88.0 GB
+[  86.7 min] update 300/611 tokens 4.92M kl 0.8054 ce1 1.433 ce2 2.509 cover 0.951 lam 0.0200 gnorm 1.879 lr x0.701 new-down norm 156.821 1109 tok/s peak 88.0 GB
+[  94.8 min] eval update 305 (5M tokens) [arm_q4]: held KL 0.8521, top-1 0.6340; MMLU-style KL 0.8550, at the answer 1.4043 (4 letters 0.7628), letter acc 0.3924 (teacher 0.8318, same letter 0.4165, 874 answers); pieces/layer/doc 95.4; MB per doc pieces 398.5, headers 4.1, heads 530.4, embedding_rows 0.4, resident 171.3, total 1104.7; 
+[  99.2 min] update 320/611 tokens 5.24M kl 0.7950 ce1 1.547 ce2 2.506 cover 0.938 lam 0.0200 gnorm 2.210 lr x0.647 new-down norm 156.898 436 tok/s peak 88.1 GB
+[ 104.1 min] update 340/611 tokens 5.57M kl 0.8174 ce1 1.425 ce2 2.484 cover 1.003 lam 0.0200 gnorm 2.147 lr x0.593 new-down norm 156.973 1115 tok/s peak 87.9 GB
+[ 109.0 min] update 360/611 tokens 5.90M kl 0.7387 ce1 1.537 ce2 2.507 cover 0.889 lam 0.0200 gnorm 1.592 lr x0.538 new-down norm 157.033 1113 tok/s peak 87.9 GB
+[ 113.9 min] update 380/611 tokens 6.23M kl 0.7475 ce1 1.432 ce2 2.485 cover 0.950 lam 0.0200 gnorm 1.753 lr x0.482 new-down norm 157.078 1121 tok/s peak 87.9 GB
+[ 118.7 min] update 400/611 tokens 6.55M kl 0.7478 ce1 1.383 ce2 2.483 cover 0.972 lam 0.0200 gnorm 1.845 lr x0.428 new-down norm 157.115 1126 tok/s peak 87.9 GB
+[ 123.7 min] update 420/611 tokens 6.88M kl 0.7876 ce1 1.505 ce2 2.517 cover 0.900 lam 0.0200 gnorm 1.563 lr x0.376 new-down norm 157.151 1111 tok/s peak 88.2 GB
+[ 128.5 min] update 440/611 tokens 7.21M kl 0.7570 ce1 1.451 ce2 2.510 cover 0.916 lam 0.0200 gnorm 1.586 lr x0.327 new-down norm 157.175 1118 tok/s peak 87.9 GB
+[ 133.5 min] update 460/611 tokens 7.54M kl 0.7415 ce1 1.545 ce2 2.530 cover 0.850 lam 0.0200 gnorm 1.722 lr x0.280 new-down norm 157.195 1107 tok/s peak 88.3 GB
+[ 138.3 min] update 480/611 tokens 7.86M kl 0.7839 ce1 1.415 ce2 2.508 cover 0.934 lam 0.0200 gnorm 1.424 lr x0.238 new-down norm 157.209 1123 tok/s peak 87.8 GB
+[ 143.2 min] update 500/611 tokens 8.19M kl 0.8409 ce1 1.498 ce2 2.520 cover 0.939 lam 0.0200 gnorm 2.025 lr x0.201 new-down norm 157.220 1116 tok/s peak 87.8 GB
+[ 148.1 min] update 520/611 tokens 8.52M kl 0.6869 ce1 1.426 ce2 2.495 cover 0.936 lam 0.0200 gnorm 1.733 lr x0.169 new-down norm 157.229 1122 tok/s peak 88.0 GB
+[ 153.0 min] update 540/611 tokens 8.85M kl 0.7897 ce1 1.504 ce2 2.517 cover 0.916 lam 0.0200 gnorm 3.431 lr x0.142 new-down norm 157.237 1117 tok/s peak 87.8 GB
+[ 157.8 min] update 560/611 tokens 9.18M kl 0.8028 ce1 1.373 ce2 2.497 cover 1.001 lam 0.0200 gnorm 1.585 lr x0.122 new-down norm 157.243 1130 tok/s peak 88.1 GB
+[ 162.7 min] update 580/611 tokens 9.50M kl 0.7205 ce1 1.422 ce2 2.500 cover 0.940 lam 0.0200 gnorm 1.573 lr x0.108 new-down norm 157.247 1126 tok/s peak 88.2 GB
+[ 167.5 min] update 600/611 tokens 9.83M kl 0.7834 ce1 1.401 ce2 2.490 cover 1.002 lam 0.0200 gnorm 1.643 lr x0.101 new-down norm 157.251 1130 tok/s peak 87.9 GB
+`pretrained` model kwarg is not of type `str`. Many other model arguments may be ignored. Please do not launch via accelerate or use `parallelize=True` if passing an existing model this way.
+Passed an already-initialized model through `pretrained`, assuming single-process call to evaluate() or custom distributed integration
+fatal: not a git repository (or any of the parent directories): .git
+[ 215.9 min]   mmlu           acc 0.3947 +- 0.0041  (2607 s)
+[ 216.8 min] eval update 611 (10M tokens) [arm_q4]: held KL 0.8307, top-1 0.6389; MMLU-style KL 0.8395, at the answer 1.4071 (4 letters 0.7473), letter acc 0.4268 (teacher 0.8318, same letter 0.4371, 874 answers); pieces/layer/doc 95.4; MB per doc pieces 398.7, headers 4.0, heads 530.4, embedding_rows 0.4, resident 171.3, total 1104.8; mmlu acc 0.3947 +- 0.0041
+{"evals": {"0": {"tag": "update 0 (0M tokens)", "configs": {"arm_q4": {"held_kl": 0.9169079633429646, "held_top1_agree": 0.61224365234375, "teacher_mass_outside": 0.004554084550515351, "doc_MB": {"pieces": 398.921184, "headers": 4.0160505, "heads": 530.40312, "embedding_rows": 0.4235385, "resident": 171.254735, "total": 1105.018628}, "pieces_per_layer": 95.483203125, "mmlu_kl": 0.9114171251381643, "mmlu_ans_kl": 1.3799781324320581, "mmlu_ans_kl4": 0.7407959513280975, "mmlu_ans_acc": 0.4244851258581236, "mmlu_ans_acc_teacher": 0.8318077803203662, "mmlu_ans_agree": 0.4233409610983982, "mmlu_n_ans": 874, "mmlu_n_rows": 103}}, "seconds": 160.8}, "305": {"tag": "update 305 (5M tokens)", "configs": {"arm_q4": {"held_kl": 0.852093159686774, "held_top1_agree": 0.6340128580729166, "teacher_mass_outside": 0.004554084550515351, "doc_MB": {"pieces": 398.527872, "headers": 4.097637, "heads": 530.40312, "embedding_rows": 0.4235385, "resident": 171.254735, "total": 1104.7069025}, "pieces_per_layer": 95.3890625, "mmlu_kl": 0.8549716192956593, "mmlu_ans_kl": 1.4043058901002259, "mmlu_ans_kl4": 0.7628136460138677, "mmlu_ans_acc": 0.39244851258581237, "mmlu_ans_acc_teacher": 0.8318077803203662, "mmlu_ans_agree": 0.41647597254004576, "mmlu_n_ans": 874, "mmlu_n_rows": 103}}, "seconds": 412.6}, "611": {"tag": "update 611 (10M tokens)", "configs": {"arm_q4": {"held_kl": 0.8306836825795472, "held_top1_agree": 0.6389363606770834, "teacher_mass_outside": 0.004554084550515351, "doc_MB": {"pieces": 398.718816, "headers": 4.0186665, "heads": 530.40312, "embedding_rows": 0.4235385, "resident": 171.254735, "total": 1104.818876}, "pieces_per_layer": 95.434765625, "mmlu_kl": 0.8394511316474749, "mmlu_ans_kl": 1.4071053432245277, "mmlu_ans_kl4": 0.7473267931619006, "mmlu_ans_acc": 0.4267734553775744, "mmlu_ans_acc_teacher": 0.8318077803203662, "mmlu_ans_agree": 0.43707093821510296, "mmlu_n_ans": 874, "mmlu_n_rows": 103, "mmlu": {"sample_len": 14042, "acc,none": 0.3946731234866828, "acc_stderr,none": 0.0040687823118103275, "n": null, "seconds": 2606.8}}}, "seconds": 2795.6}}, "args": {"init": "/content/init/qwen_main_a_s0.pt", "init_ds": "<private-dataset>", "tokens": 10000000.0, "rows": 1, "seq": 2048, "accum": 8, "calib_rows": 64, "gptq_rows": 64, "mmlu_kl": true, "batch": 2, "tasks": true, "experts_dir": "/content/ws_experts", "part": "/content/qwen_qatkl_a_s0.pt.part", "tiny": false, "held_t": 1024, "stop_after": null, "qat": true, "qat_method": "clip", "lr_base": null, "train_pieces": 0, "bench_updates": null, "data_seed": 4002, "heads": 0.8125, "head_mode": "unit", "vocab_ids": "/content/c2/vocab_keep_65536.pt", "split": false, "split_ramp": 0.5, "plan": "qatkl", "old_target": false, "out": "/content/qwen_qatkl_a_s0.pt"}}
+[ 217.8 min] done: 10.0M tokens, 611 updates
+done: qwen ws

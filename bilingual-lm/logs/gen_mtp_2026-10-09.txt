@@ -1,0 +1,97 @@
+models/c5_mtp3/c5_mtp3_200k_presplit.pt: 8 blocks, swiglu ff4.0, nope_heads 1, win 2048, 51,355,072 params, data /content/c5/tok32000
+model models/c5_mtp3/c5_mtp3_200k_presplit.pt  K 3  prompts 16  128 tokens each
+SELF-SPECULATIVE GREEDY (output identical to head-A greedy)
+  draft B kept (with all earlier drafts): 0.826
+  draft C kept (with all earlier drafts): 0.705
+  draft D kept (with all earlier drafts): 0.623
+  tokens per pass: 2.935  (1 = no speed-up, 4 = max)
+UNVERIFIED SAMPLING (temp 0.8), head-A nats/char of the generated text (lower = closer to A's own predictions)
+  1 token(s) per pass: 0.5974
+  2 token(s) per pass: 0.7535
+  3 token(s) per pass: 0.6960
+  4 token(s) per pass: 0.7712
+
+PROMPT (first prompt):
+[held-out source text removed, not redistributed]
+
+--- 1 token(s) per pass:
+ations and training to the members of the membership of the Association. The association also provides weekly seminars, workshops, and training sessions for member groups.
+
+The association hosts community events, such as organized field trips and learning events, for members to share their perspectives on the business and local culture in the area. The association also hosts daily workshops, such as "Home Business and Politics in China" and "Asian Education", to discuss the business and current policies in China and its regions.
+
+Key Tips for the Associated Association
+
+- Learn their mission in the context of the project.
+- Learn the various ways in which you can
+
+--- 2 token(s) per pass:
+ations and training to the members of the membership of the Association and provide valuable insights into the organization's mission and processes.
+
+The Association of Personal Computer User Groups (SPCU) consists of a 14-15-16-16-17-18-18-20-21-22 members of the APCUG The Association of Personal Computer User Groups (CPU) is an international network of technical staff and students to serve the APCUG in an organizations industry.
+
+The APCUG is affiliated with the National Oceanic and
+
+--- 3 token(s) per pass:
+ations and training to the members of the organization, and makes sense to have the members of the organizational team more informed about the organizational matter and to inform their future decisions.
+
+The association operates a "series" template for the organization-authorized members, who design a site for the organization. The organization's primary is in the design of a package, a organizational scheme, and a hierarchy. Then the organizational organization is arranged, constructed by an experienced personel, and by then identified by the organizational team as a definitive organization.
+
+The organization provides visitors with a suitable site for various activities, including educating and
+
+--- 4 token(s) per pass:
+ations and training sessions for members of the membership of the organization.
+
+Year Readers
+
+In the 2011-2012 IT group's annual schedule of organized events, the meeting was held to the end of 2015.
+
+During the meetings, the meeting held with the 2007 members of Salid.com. IT Group The 2011-2012 box office meeting held a 24-30 session open for the 90-member management of the 2011-2012 member council and maintained its
+
+models/c5_mtp3/c5_mtp3_s0.pt: 8 blocks, swiglu ff4.0, nope_heads 1, win 2048, 51,355,072 params, data /content/c5/tok32000
+model models/c5_mtp3/c5_mtp3_s0.pt  K 3  prompts 16  128 tokens each
+SELF-SPECULATIVE GREEDY (output identical to head-A greedy)
+  draft B kept (with all earlier drafts): 0.858
+  draft C kept (with all earlier drafts): 0.757
+  draft D kept (with all earlier drafts): 0.692
+  tokens per pass: 3.122  (1 = no speed-up, 4 = max)
+UNVERIFIED SAMPLING (temp 0.8), head-A nats/char of the generated text (lower = closer to A's own predictions)
+  1 token(s) per pass: 0.6104
+  2 token(s) per pass: 0.7024
+  3 token(s) per pass: 0.7898
+  4 token(s) per pass: 0.8569
+
+PROMPT (first prompt):
+[held-out source text removed, not redistributed]
+
+--- 1 token(s) per pass:
+ations and training to the members of the membership of the Association. The association also provides weekly seminars, workshops, and training sessions for member groups.
+
+The association hosts community events, such as organized field trips and learning events, for members to share their perspectives on the business and local culture of the Association. This can be done in collaboration with other institutions, including schools, government agencies, and local organizations.
+
+The association also helps raise awareness about the sustainability of the Association, which can lead to policies and methods for water purification in an effort to reduce the carbon footprint of the project.
+
+The association also has a dedicated team of
+
+--- 2 token(s) per pass:
+ations and training to the members of the membership of the organization.
+
+The Association of Personal Computer User Groups (APCUG) represents a number of organizations that engage in diverse missions, programs, and activities. It aims to promote the development of digital and digital communication technologies, with the aim of providing enjoyable learning experiences available in the organization.
+
+As part of its missions, the Association promotes the development of digital and digital communication technologies, support by the 2020 Cooperation of the Organization for the Human and Social Wisdom by the Organisation of the Human and Social Wisdom by the Human and Social
+
+--- 3 token(s) per pass:
+ations and training to the members of the organization, and makes sense to have the members of the organizational team more informed about their current and future challenges.
+
+The association with the University of Johaka School of Technology, UJA, is a university of Rochester Institute and School of Mimica, which is a member of the University of Technology from the University of Florida's cooperative American Association of Education Research Institutes.
+
+The association with the University of Delaware and Johaksha University of Technology and the University of Michigan are the institution's renowned associations at the University of Michigan and the University of Wiscons
+
+--- 4 token(s) per pass:
+ations and training sessions for members of the membership of the organization.
+
+Year Readers
+
+In the year 20, 20 of 20, 20 members were appointed by member groups to meet the demands of October 24, 2011. The year 2020 was approved by Sales Congressional Convention (OSC), which recognizes that the membership of the member groups has a significant impact on students as well as impact their participation in the community.
+
+The association's involvement in the founding of the organization, the organization of the organization, and
+

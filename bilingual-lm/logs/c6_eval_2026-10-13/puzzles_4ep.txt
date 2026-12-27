@@ -1,0 +1,70 @@
+393 items, 16 tasks (up to 25 each)
+models/c5_4ep/final/c5_4ep_s0.pt: 8 blocks, swiglu ff4.0, nope_heads 1, win 2048, 51,355,072 params, data /content/c5/tok32000
+[answer_first/en] 'Question: What is 68 × 43? Give the answer first, then the working.\nAnswer:'
+  >>> ' 681\n'
+  true '2924'  WRONG
+[caesar/en] "Question: Shift every letter of 'romantic' forward by 5 in the alphabet (abcdefghijklmnopqrstuvwxyz), wrapping around at the end.\nSolution:\n"
+  >>> 'ter that is the most common in the alphabet.\n\nStep-by-step solution:\n\n1. First, we need to find the letter that is the most common in the alphabet.\n2. Next, we need to find the letter that is the most'
+  true 'wtrfsynh'  WRONG
+[count_letter/tr] "Soru: 'radyasyon' kelimesinde 'y' harfi kaç kez geçer?\nÇözüm:\n"
+  >>> 'ktif maddelerin miktarı da artar.\nRadyasyonun şiddeti arttıkça ve şiddeti azaltma oranı azaldıkça, radyoaktif maddelerin miktarı da artar.\nRadyasyonun şiddeti arttıkça ve şiddeti azaltma oranı azaldık'
+  true '2'  WRONG
+[family/en] 'Question: Burak is a parent of Emre. Ece is a parent of Kerem. Burak is a parent of Grace. Ben is a parent of Burak. Ece is a parent of Ali. Ben is a parent of Ece. Who is the grandparent of Emre?\nSolution:\n'
+  >>> 'Step 88: Provide the solution.\n\nStep 89: Provide the solution.\n\nStep 90: Provide the solution.\n\nStep 91: Provide the solution.\n\nStep 92: Provide the solution.\n\nStep 93: Provide the solution.\n\nStep 94:'
+  true 'Ben'  WRONG
+[hanoi/tr] 'Soru: 4 diskli Hanoi kulesi 1 çubuğunda (1 numaralı disk en küçük; çubuklar 1, 2, 3). Hepsini 3 çubuğuna taşı; her seferde bir disk, büyük disk küçüğün üstüne konmaz. Hamleleri yaz.\nÇözüm:\n'
+  >>> '05. 105.\n106. 106.\n107. 107.\n108. 108.\n109. 109.\n110. 110.\n111. 111.\n112. 112.\n113. 113.\n114. 114.\n115. 115.\n116. 116.\n117. 117.\n118. 118.\n119. 119.\n120. 120.\n121. 121.\n122. 122.\n123. 123.\n124. 124.\n1'
+  true '15 hamle'  WRONG
+[knights_knaves/en] 'Question: Knights always tell the truth and knaves always lie. Selin says: "Ben and I are the same kind." Ben says: "Selin is a knave." What are they?\nSolution:\n'
+  >>> 'he story is that the knaves are the same kind as the knaves.\n\nThe truth of the story is that the knaves are the same kind as the knaves.\n\nThe truth of the story is that the knaves are the same kind as'
+  true 'Selin is a knave, Ben is a knight'  WRONG
+[maze/tr] "Soru: Bu ızgarada S'den G'ye en kısa yol ('#' duvar; hamleler R, L, U, D):\n#.G..\n..#..\n#....\n.....\n.S...\nÇözüm:\n"
+  >>> '9. G..\n150. G..\n151. G..\n152. G..\n153. G..\n154. G..\n155. G..\n156. G..\n157. G..\n158. G..\n159. G..\n160. G..\n161. G..\n162. G..\n163. G..\n164. G..\n165. G..\n166. G..\n167. G..\n168. G..\n169. G..\n170. G..\n171.'
+  true 'U U U U R'  WRONG
+[msd_addition/en] 'Question: Add 61794 + 73265, writing the result starting from the leftmost digit.\nSolution:\n'
+  >>> 'Ones: 4 + 5 = 9, write 9.\nTens: 7 + 2 = 9, write 9.\nHundreds: 1 + 3 = 4, write 4.\nThousands: 6 + 0 = 6, write 6.\nTen thousands: 6 + 0 = 6, write 6.\nAnswer: 66499\n'
+  true '135059'  WRONG
+[number_words/en] 'Question: Write the number 34437 in words.\nSolution:\n'
+  >>> '34437 × 7 = 240198\nAnswer: 240198\n'
+  true 'thirty-four thousand four hundred thirty-seven'  WRONG
+[path_star/tr] 'Soru: Kenarlar (nereden -> nereye): 47->21, 74->47, 15->84, 81->59, 92->77, 65->90, 93->51, 94->49, 59->88, 77->74, 17->9, 51->94, 93->43, 93->81, 43->65, 93->92, 28->10, 88->17, 49->15, 90->28. 93 düğümünden 84 düğümüne giden yolu bul.\nÇözüm:\n'
+  >>> 'den yolu bul.\n\n93 düğümünden 90 düğümüne giden yolu bul.\n\n93 düğümünden 90 düğümüne giden yolu bul.\n\n93 düğümünden 90 düğümüne giden yolu bul.\n\n93 düğümünden 90 düğümüne giden yolu bul.\n\n93 düğümünden'
+  true '93 -> 51 -> 94 -> 49 -> 15 -> 84'  WRONG
+[reverse_word/en] "Question: Reverse the letters of the word 'previous'.\nSolution:\n"
+  >>> '\nQuestion: What is 181 - 1?\nSolution:\nIn 181 - 1, what do we add to 1 to get 181? 1 + 180 = 181.\nAnswer: 180\n'
+  true 'suoiverp'  WRONG
+[sequence/tr] 'Soru: Sonraki iki sayı nedir: 2, 6, 18, 54, 162, ...?\nÇözüm:\n'
+  >>> '2 + 6 = 8\nCevap: 8\n'
+  true '486, 1458'  WRONG
+[sort_numbers/tr] 'Soru: Bu sayıları küçükten büyüğe sırala: 83, 35, 74, 75, 41, 78, 85\nÇözüm:\n'
+  >>> '83 + 85 = 168\nCevap: 168\n'
+  true '35, 41, 74, 75, 78, 83, 85'  WRONG
+[syllogism/tr] 'Soru: Bütün smovlar zorblardır. Bütün zorblar dakslardır. Buna göre bütün smovlar dakslar mıdır?\nÇözüm:\n'
+  >>> ' smovlar dakslar mıdır?\nÇözüm:\nBir çok smovlar zorblardır. Bütün smovlar dakslar mıdır?\nÇözüm:\nBir çok smovlar zorblardır. Bütün smovlar dakslar mıdır?\nÇözüm:\nBir çok smovlar zorblardır. Bütün smovlar'
+  true 'evet'  WRONG
+[tr_suffixes/tr] "Soru: 'panel' kelimesinin çoğul, bulunma ve ayrılma hâllerini yaz.\nÇözüm:\n"
+  >>> 'Panel kelimesinin çoğul, bulunma ve ayrılma hâllerini yaz.\n\nSoru: 1875 - 9 kaçtır?\nÇözüm:\n1875 - 9 işleminde 9 sayısına ne eklersek 1875 olur? 9 + 1866 = 1875.\nCevap: 1866\n'
+  true 'paneller, panelde, panelden'  WRONG
+[weekday/en] 'Question: Today is Thursday. What day of the week will it be in 192 days?\nSolution:\n'
+  >>> '1/10 of 192 = 1/10 of 192 = 1/10 of 192 = 1/10 of 192 = 1/10 of 192 = 1/10 of 192 = 1/10 of 192 = 1/10 of 192 = 1/10 of 192 = 1/10 of 192 = 1/10 of 192 = 1/10 of 192 = 1/10 of 192 = 1/10 of 192 = 1/10'
+  true 'Sunday'  WRONG
+
+===== models/c5_4ep/final/c5_4ep_s0.pt
+answer_first       0.0%  (n=25)
+caesar             0.0%  (n=25)
+count_letter       0.0%  (n=25)
+family             0.0%  (n=25)
+hanoi              0.0%  (n=18)
+knights_knaves     0.0%  (n=25)
+maze               0.0%  (n=25)
+msd_addition       8.0%  (n=25)
+number_words       0.0%  (n=25)
+path_star          0.0%  (n=25)
+reverse_word       0.0%  (n=25)
+sequence           0.0%  (n=25)
+sort_numbers       0.0%  (n=25)
+syllogism          0.0%  (n=25)
+tr_suffixes        0.0%  (n=25)
+weekday            0.0%  (n=25)
+MEAN over tasks 0.5%
+{"model": "models/c5_4ep/final/c5_4ep_s0.pt", "answer_first": 0.0, "caesar": 0.0, "count_letter": 0.0, "family": 0.0, "hanoi": 0.0, "knights_knaves": 0.0, "maze": 0.0, "msd_addition": 0.08, "number_words": 0.0, "path_star": 0.0, "reverse_word": 0.0, "sequence": 0.0, "sort_numbers": 0.0, "syllogism": 0.0, "tr_suffixes": 0.0, "weekday": 0.0, "mean": 0.005}

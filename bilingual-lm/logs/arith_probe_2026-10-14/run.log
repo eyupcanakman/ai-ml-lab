@@ -1,0 +1,10 @@
+teacher-forced set: 550 problems {'-': 200, '/': 200, '+': 50, '*': 50, 'word': 50}
+models/c5_4ep/final/c5_4ep_s0.pt: 8 blocks, swiglu ff4.0, nope_heads 1, win 2048, 51,355,072 params, data /content/c5/tok32000
+4ep: greedy 91.2%  + 100%  - 94%  * 94%  / 55%  word 100%
+models/c6_run/c6_main_s0.pt: 8 blocks, swiglu ff5.0, nope_heads 1, win 2048, 52,125,696 params, data /content/c6/tok32000
+main: greedy 80.5%  + 98%  - 80%  * 75%  / 38%  word 95%
+models/c6_run/c6_cool_s1.pt: 8 blocks, swiglu ff5.0, nope_heads 1, win 2048, 52,125,696 params, data /content/c6/tok32000
+cool: greedy 87.2%  + 100%  - 83%  * 93%  / 47%  word 99%
+transplants ...
+done
+wrote results/arith_probe_2026-10-14/report.json

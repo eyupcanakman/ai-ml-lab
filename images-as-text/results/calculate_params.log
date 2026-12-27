@@ -1,0 +1,132 @@
+Loading images for analysis...
+  airplane: 500 images loaded
+  automobile: 500 images loaded
+  bird: 500 images loaded
+  cat: 500 images loaded
+  deer: 500 images loaded
+  dog: 500 images loaded
+  frog: 500 images loaded
+  horse: 500 images loaded
+  ship: 500 images loaded
+  truck: 500 images loaded
+
+======================================================================
+LEVEL 1: Average color per class
+======================================================================
+Question: What's the average R,G,B for each class?
+
+  airplane    : R= 7.92  G= 8.43  B= 8.79
+  automobile  : R= 7.15  G= 6.81  B= 6.67
+  bird        : R= 7.32  G= 7.40  B= 6.33
+  cat         : R= 7.48  G= 6.83  B= 6.18
+  deer        : R= 6.94  G= 6.85  B= 5.53
+  dog         : R= 7.40  G= 6.87  B= 6.19
+  frog        : R= 7.02  G= 6.51  B= 5.10
+  horse       : R= 7.46  G= 7.13  B= 6.22
+  ship        : R= 7.43  G= 7.96  B= 8.42
+  truck       : R= 7.57  G= 7.34  B= 7.22
+
+  Parameters needed: 30
+  What this gives: One flat color per class (useless)
+
+======================================================================
+LEVEL 2: Average color at each pixel position, per class
+======================================================================
+  Parameters needed: 30,720
+  = 10 classes × 3072 pixel values
+  What this gives: One 'average image' per class (blurry template)
+
+  Per-class pixel variance (how much images differ within a class):
+    airplane    : variance= 13.87  std= 3.72  (out of 0-15 range)
+    automobile  : variance= 16.02  std= 3.99  (out of 0-15 range)
+    bird        : variance= 12.20  std= 3.48  (out of 0-15 range)
+    cat         : variance= 14.47  std= 3.79  (out of 0-15 range)
+    deer        : variance=  9.94  std= 3.14  (out of 0-15 range)
+    dog         : variance= 13.81  std= 3.71  (out of 0-15 range)
+    frog        : variance= 11.31  std= 3.34  (out of 0-15 range)
+    horse       : variance= 13.47  std= 3.65  (out of 0-15 range)
+    ship        : variance= 12.13  std= 3.48  (out of 0-15 range)
+    truck       : variance= 14.39  std= 3.78  (out of 0-15 range)
+
+======================================================================
+LEVEL 3: Full probability distribution at each pixel, per class
+======================================================================
+  Parameters needed: 460,800
+  = 10 classes × 3072 positions × 15 free probabilities
+  What this gives: Can sample any pixel independently with correct distribution
+  Problem: No spatial correlation — pixels are independent, images look like noise
+
+======================================================================
+LEVEL 4: Correlations between neighboring pixels
+======================================================================
+
+  Average correlation between adjacent pixels (per class):
+    airplane    : horizontal=0.948  vertical=0.918
+    automobile  : horizontal=0.927  vertical=0.888
+    bird        : horizontal=0.934  vertical=0.932
+    cat         : horizontal=0.929  vertical=0.936
+    deer        : horizontal=0.922  vertical=0.922
+    dog         : horizontal=0.916  vertical=0.932
+    frog        : horizontal=0.911  vertical=0.908
+    horse       : horizontal=0.909  vertical=0.917
+    ship        : horizontal=0.954  vertical=0.912
+    truck       : horizontal=0.925  vertical=0.903
+
+  Full pairwise correlation matrix:
+  Parameters needed: 94,371,840
+  = 10 classes × 3072² = way too many
+  But: most correlations are local (nearby pixels), not global
+
+  Local correlations only (3×3 neighborhood):
+  Parameters needed: ~737,280
+
+======================================================================
+LEVEL 5: Information-theoretic analysis
+======================================================================
+
+  Entropy of pixel values (bits per pixel, per class):
+  (Maximum possible: 4.00 bits = completely random)
+    airplane    : 3.887 bits/pixel
+    automobile  : 3.928 bits/pixel
+    bird        : 3.811 bits/pixel
+    cat         : 3.886 bits/pixel
+    deer        : 3.698 bits/pixel
+    dog         : 3.876 bits/pixel
+    frog        : 3.771 bits/pixel
+    horse       : 3.867 bits/pixel
+    ship        : 3.870 bits/pixel
+    truck       : 3.934 bits/pixel
+
+  Average entropy: 3.853 bits/pixel
+  Total information content: 118,358 bits = 14,795 bytes
+  Minimum parameters (1 param ≈ 4-8 bits): 19,726 - 29,589
+
+======================================================================
+SUMMARY: Parameter Requirements
+======================================================================
+
+  Level 1 — Flat color per class:                        30 params
+  Level 2 — Average image per class:                 30,720 params
+  Level 3 — Per-pixel distributions:                460,800 params
+  Level 4 — Local spatial correlations:       ~     737,280 params
+  Level 5 — Information-theoretic minimum:    ~      23,671 params
+
+  ────────────────────────────────────────────────────────────────
+
+  LoRA rank 8, 8 layers:                             458,752 params
+  LoRA rank 64, all 24 layers:                ~   3,600,000 params
+  Half model fine-tune (layers 13-24):       ~ 250,000,000 params
+  Full fine-tune:                            ~ 500,000,000 params
+
+  ────────────────────────────────────────────────────────────────
+
+  CONCLUSION:
+  - Level 2 (blurry templates): LoRA rank 8 might handle this (458,752 > 30,720)
+  - Level 3 (correct distributions): LoRA rank 8 is borderline (458,752 vs 460,800)
+  - Level 4 (spatial coherence): Needs much more — half fine-tune territory
+
+  RECOMMENDATION based on math:
+  - LoRA rank 8:    Will likely produce class-colored blobs
+  - LoRA rank 64:   Might produce recognizable but noisy images
+  - Half fine-tune: Best shot at spatially coherent images
+

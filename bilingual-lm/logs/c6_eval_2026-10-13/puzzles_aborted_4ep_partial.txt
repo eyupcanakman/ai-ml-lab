@@ -1,0 +1,14 @@
+1518 items, 16 tasks (up to 100 each)
+models/c5_4ep/final/c5_4ep_s0.pt: 8 blocks, swiglu ff4.0, nope_heads 1, win 2048, 51,355,072 params, data /content/c5/tok32000
+[answer_first/en] 'Question: What is 68 × 43? Give the answer first, then the working.\nAnswer:'
+  >>> ' 681\n'
+  true '2924'  WRONG
+[caesar/en] "Question: Shift every letter of 'romantic' forward by 5 in the alphabet (abcdefghijklmnopqrstuvwxyz), wrapping around at the end.\nSolution:\n"
+  >>> 'ter that is the most common in the alphabet.\n\nStep-by-step solution:\n\n1. First, we need to find the letter that is the most common in the alphabet.\n2. Next, we need to find the letter that is the most'
+  true 'wtrfsynh'  WRONG
+[count_letter/tr] "Soru: 'radyasyon' kelimesinde 'y' harfi kaç kez geçer?\nÇözüm:\n"
+  >>> 'ktif maddelerin miktarı da artar.\nRadyasyonun şiddeti arttıkça ve şiddeti azaltma oranı azaldıkça, radyoaktif maddelerin miktarı da artar.\nRadyasyonun şiddeti arttıkça ve şiddeti azaltma oranı azaldık'
+  true '2'  WRONG
+[family/en] 'Question: Burak is a parent of Emre. Ece is a parent of Kerem. Burak is a parent of Grace. Ben is a parent of Burak. Ece is a parent of Ali. Ben is a parent of Ece. Who is the grandparent of Emre?\nSolution:\n'
+  >>> 'Step 88: Provide the solution.\n\nStep 89: Provide the solution.\n\nStep 90: Provide the solution.\n\nStep 91: Provide the solution.\n\nStep 92: Provide the solution.\n\nStep 93: Provide the solution.\n\nStep 94:'
+  true 'Ben'  WRONG

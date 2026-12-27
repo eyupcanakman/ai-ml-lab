@@ -1,0 +1,7 @@
+screening 20 configs on CIFAR-100 with 3 job(s)
+  20 cost the same as the baseline and skip the timing pass
+  0 change the cost and get a serial --bench-only gate first
+
+[ 1/20] mixup 0.8              acc 0.7176  gap +0.131   277.2s/config, 5m elapsed
+[ 2/20] mixup 0.4              acc 0.7109  gap +0.146   169.4s/config, 6m elapsed
+[ 3/20] mixup 0.2              acc 0.7206  gap +0.163   113.5s/config, 6m elapsed

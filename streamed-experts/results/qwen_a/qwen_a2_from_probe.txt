@@ -1,0 +1,18 @@
+QWEN_A2 run (2026-10-17): results read from the running session. The full log was not saved.
+[   4.4 min] variant top4
+[  23.6 min]   mmlu           acc 0.7552 +- 0.0035  (1152 s)
+[  29.3 min]   arc_challenge  acc_norm 0.6877 +- 0.0135  (340 s)
+[  38.6 min]   hellaswag      acc_norm 0.7715 +- 0.0094  (562 s)
+[  40.2 min]   winogrande     acc 0.7261 +- 0.0125  (93 s)
+[  53.6 min]   gsm8k          exact_match 0.7875 +- 0.0205  (803 s)
+[  54.1 min]   wikitext       bits_per_byte 0.5928  (29 s)
+[  54.1 min] variant top2
+[  69.4 min]   mmlu           acc 0.5402 +- 0.0040  (924 s)
+[  74.5 min]   arc_challenge  acc_norm 0.5290 +- 0.0146  (303 s)
+[  82.7 min]   hellaswag      acc_norm 0.6615 +- 0.0106  (492 s)
+[  84.0 min]   winogrande     acc 0.5738 +- 0.0139  (80 s)
+[  98.2 min]   gsm8k          exact_match 0.1675 +- 0.0187  (851 s)
+[  98.6 min]   wikitext       bits_per_byte 0.7732  (24 s)
+[  98.6 min] variant attn50top2
+[ 113.7 min]   mmlu           acc 0.2389 +- 0.0036  (903 s)
+[ 118.7 min]   arc_challenge  acc_norm 0.2227 +- 0.0122  (302 s)

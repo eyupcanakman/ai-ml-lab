@@ -1,0 +1,185 @@
+loop flags copied to the imported trainer module: cudnn attention True, canon taps True, attention impl flex
+corpus /content/c6/tok32000: 7,781,225,276 tokens, vocab 32000   E 512, H 512, 8 blocks x 4 heads, win 2048, slots 4: 1,034,982,848 parameters
+arch loop: prelude + 6 rounds (ONE shared core + bank, top-4 of 512 experts, MLP 1280) + coda (the block count above does not apply)
+bank dispatch: grouped_mm (grouped_mm max rel diff vs per-expert: out 0.0e+00, grad x 0.0e+00, grad w 0.0e+00); bf16 bank weights cast once per forward; weight gradient of all rounds fused
+/usr/local/lib/python3.13/dist-packages/torch/nn/functional.py:2954: UserWarning: Mismatch dtype between input and weight: input dtype = c10::BFloat16, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at /pytorch/aten/src/ATen/native/layer_norm.cpp:344.)
+  return torch.rms_norm(input, normalized_shape, weight, eps)
+bank dispatch check: one bank, same picks: max |diff| 2.47e-03 (max |y| 0.368); whole model: identical picks by round 100.0% 98.6% 97.3% 96.5% 94.3% 93.0%, logit gap mean 0.0106 max 0.834
+ruler10: /content/c6/ruler.npz
+  adamw embed: 16,384,000 params, wd 0.0, betas (0.9, 0.999)
+  adamw matrix: 1,015,939,072 params, wd 0.1, betas (0.9, 0.999)
+  adamw adapter: 1,048,576 params, wd 0.0, betas (0.9, 0.999)
+  adamw scalar: 1,610,176 params, wd 0.0, betas (0.9, 0.999)
+  adamw final_norm: 1,024 params, own group, wd 0.0
+inductor prologue fusion OFF
+sampler shuffle: 3,799,425 windows of 2048 per pass = 7,781,222,400 tokens (100.00% of train), 237,464.06 steps per pass at 16 windows/step; plain stream starts at pass 0
+WARNING sampler shuffle: plain steps 0..600 = 0.0025 passes: pass 0 is cut after 9,616 of 3,799,425 windows (3,789,809 unseen this run)
+/usr/local/lib/python3.13/dist-packages/torch/_inductor/select_algorithm.py:3686: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  current_out_size = out_base.storage().size()
+Autotune Choices Stats:
+{"num_choices": 17, "num_triton_choices": 16, "best_kernel": "triton_grouped_mm_154", "best_kernel_desc": "A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, B_IS_2D=False, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=3, num_warps=4", "best_time": 0.8130559921264648, "best_triton_pos": 0}
+AUTOTUNE grouped_mm(131072x512, 512x512x1280, 512)
+strides: [512, 1], [655360, 1280, 1], [1]
+dtypes: torch.bfloat16, torch.bfloat16, torch.int32
+  triton_grouped_mm_154 0.8131 ms 100.0% A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, B_IS_2D=False, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=3, num_warps=4
+  triton_grouped_mm_155 0.8212 ms 99.0% A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, B_IS_2D=False, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=3, num_warps=8
+  triton_grouped_mm_153 0.8847 ms 91.9% A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=64, B_IS_2D=False, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=4, num_warps=8
+  triton_grouped_mm_149 0.8970 ms 90.6% A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, B_IS_2D=False, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=4, num_warps=8
+  triton_grouped_mm_148 0.9165 ms 88.7% A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, B_IS_2D=False, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=4, num_warps=4
+  triton_grouped_mm_152 0.9199 ms 88.4% A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=64, B_IS_2D=False, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=4, num_warps=4
+  triton_grouped_mm_147 0.9554 ms 85.1% A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, B_IS_2D=False, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=3, num_warps=8
+  triton_grouped_mm_151 0.9626 ms 84.5% A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=64, B_IS_2D=False, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=3, num_warps=8
+  triton_grouped_mm_146 0.9697 ms 83.8% A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, B_IS_2D=False, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=3, num_warps=4
+  triton_grouped_mm_150 0.9710 ms 83.7% A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=64, B_IS_2D=False, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=3, num_warps=4
+SingleProcess AUTOTUNE benchmarking takes 0.8389 seconds and 0.2487 seconds precompiling for 17 choices
+Autotune Choices Stats:
+{"num_choices": 17, "num_triton_choices": 16, "best_kernel": "triton_grouped_mm_186", "best_kernel_desc": "A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, B_IS_2D=False, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=3, num_warps=4", "best_time": 0.8294399976730347, "best_triton_pos": 0}
+AUTOTUNE grouped_mm(131072x1280, 512x1280x512, 512)
+strides: [1280, 1], [655360, 512, 1], [1]
+dtypes: torch.bfloat16, torch.bfloat16, torch.int32
+  triton_grouped_mm_186 0.8294 ms 100.0% A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, B_IS_2D=False, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=3, num_warps=4
+  triton_grouped_mm_187 0.8329 ms 99.6% A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, B_IS_2D=False, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=3, num_warps=8
+  triton_grouped_mm_185 0.8483 ms 97.8% A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=64, B_IS_2D=False, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=4, num_warps=8
+  triton_grouped_mm_180 0.8499 ms 97.6% A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, B_IS_2D=False, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=4, num_warps=4
+  triton_grouped_mm_181 0.8534 ms 97.2% A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, B_IS_2D=False, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=4, num_warps=8
+  triton_grouped_mm_184 0.8581 ms 96.7% A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=64, B_IS_2D=False, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=4, num_warps=4
+  triton_grouped_mm_183 0.8868 ms 93.5% A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=64, B_IS_2D=False, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=3, num_warps=8
+  triton_grouped_mm_182 0.8923 ms 93.0% A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=64, B_IS_2D=False, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=3, num_warps=4
+  triton_grouped_mm_179 0.8929 ms 92.9% A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, B_IS_2D=False, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=3, num_warps=8
+  triton_grouped_mm_178 0.9042 ms 91.7% A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, B_IS_2D=False, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=3, num_warps=4
+SingleProcess AUTOTUNE benchmarking takes 0.8137 seconds and 0.2044 seconds precompiling for 17 choices
+E1016 15:55:33.184000 9788 torch/_inductor/select_algorithm.py:3924] [0/0] Runtime error during autotuning: 
+E1016 15:55:33.184000 9788 torch/_inductor/select_algorithm.py:3924] [0/0] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1016 15:55:33.184000 9788 torch/_inductor/select_algorithm.py:3924] [0/0] Ignoring this choice.
+E1016 15:55:33.669000 9788 torch/_inductor/select_algorithm.py:3924] [0/0] Runtime error during autotuning: 
+E1016 15:55:33.669000 9788 torch/_inductor/select_algorithm.py:3924] [0/0] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 147456 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1016 15:55:33.669000 9788 torch/_inductor/select_algorithm.py:3924] [0/0] Ignoring this choice.
+E1016 15:55:33.822000 9788 torch/_inductor/select_algorithm.py:3924] [0/0] Runtime error during autotuning: 
+E1016 15:55:33.822000 9788 torch/_inductor/select_algorithm.py:3924] [0/0] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1016 15:55:33.822000 9788 torch/_inductor/select_algorithm.py:3924] [0/0] Ignoring this choice.
+E1016 15:55:33.826000 9788 torch/_inductor/select_algorithm.py:3924] [0/0] Runtime error during autotuning: 
+E1016 15:55:33.826000 9788 torch/_inductor/select_algorithm.py:3924] [0/0] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 196608 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1016 15:55:33.826000 9788 torch/_inductor/select_algorithm.py:3924] [0/0] Ignoring this choice.
+Autotune Choices Stats:
+{"num_choices": 22, "num_triton_choices": 20, "best_kernel": "bias_addmm", "best_time": 0.08185599744319916, "best_triton_pos": 1, "best_triton_time": 0.08323200047016144, "best_triton_kernel": "triton_mm_131", "best_triton_kernel_desc": "ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4"}
+AUTOTUNE addmm(32768x512, 32768x512, 512x512)
+strides: [0, 1], [512, 1], [1, 512]
+dtypes: torch.bfloat16, torch.bfloat16, torch.bfloat16
+  bias_addmm 0.0819 ms 100.0% 
+  triton_mm_131 0.0832 ms 98.3% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_136 0.0852 ms 96.1% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_129 0.0872 ms 93.9% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_130 0.0873 ms 93.8% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_137 0.0874 ms 93.7% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_133 0.0893 ms 91.7% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_134 0.0914 ms 89.6% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_127 0.0935 ms 87.5% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=8
+  addmm 0.1048 ms 78.1% 
+SingleProcess AUTOTUNE benchmarking takes 0.9884 seconds and 0.0001 seconds precompiling for 22 choices
+Traceback (most recent call last):
+  File "/content/c2/build_token_model.py", line 3358, in <module>
+    main()
+    ~~~~^^
+  File "/content/c2/build_token_model.py", line 3113, in main
+    pred = train_model(x, feeds, **kw) if K else train_model(x, **kw)
+                                                 ~~~~~~~~~~~^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/eval_frame.py", line 472, in __call__
+    return super().__call__(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/eval_frame.py", line 1038, in compile_wrapper
+    raise e.remove_dynamo_frames() from None  # see TORCHDYNAMO_VERBOSE=1
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/compile_fx.py", line 1053, in _compile_fx_inner
+    raise InductorError(e, currentframe()).with_traceback(
+        e.__traceback__
+    ) from None
+  File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/compile_fx.py", line 1037, in _compile_fx_inner
+    mb_compiled_graph = fx_codegen_and_compile(
+        gm, example_inputs, inputs_to_check, **graph_kwargs
+    )
+  File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/compile_fx.py", line 1798, in fx_codegen_and_compile
+    return scheme.codegen_and_compile(gm, example_inputs, inputs_to_check, graph_kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/compile_fx.py", line 1570, in codegen_and_compile
+    compiled_module = graph.compile_to_module()
+  File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/graph.py", line 2499, in compile_to_module
+    return self._compile_to_module()
+           ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/graph.py", line 2509, in _compile_to_module
+    mod = self._compile_to_module_lines(wrapper_code)
+  File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/graph.py", line 2584, in _compile_to_module_lines
+    mod = PyCodeCache.load_by_key_path(
+        key,
+    ...<6 lines>...
+        },
+    )
+  File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/codecache.py", line 3764, in load_by_key_path
+    mod = _reload_python_module(key, path, set_sys_modules=in_toplevel)
+  File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/runtime/compile_tasks.py", line 35, in _reload_python_module
+    exec(code, mod.__dict__, mod.__dict__)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/torchinductor_root/vj/cvjohosogq7ld4h4fn2uaij35eihyrbqtoh7sfvzvbtzo4o5pmg5.py", line 5372, in <module>
+    async_compile.wait(globals())
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/async_compile.py", line 699, in wait
+    self._wait_futures(scope)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/async_compile.py", line 719, in _wait_futures
+    kernel = result.result()
+  File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/codecache.py", line 4361, in result
+    return self.result_fn()
+           ~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/async_compile.py", line 444, in get_result
+    raise e.with_name(kernel_name) from e
+torch._inductor.exc.InductorError: SubprocException: An exception occurred in a subprocess:
+Name=triton_tem_fused__grouped_mm__to_copy_transpose_31
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/triton/language/core.py", line 43, in wrapper
+    return fn(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/triton/language/core.py", line 2324, in make_tensor_descriptor
+    return _semantic.make_tensor_descriptor(base, shape, strides, block_shape, padding_option)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/triton/language/semantic.py", line 1945, in make_tensor_descriptor
+    raise ValueError(f"Tensor descriptor last dim must be 1 but got {last_stride}")
+ValueError: Tensor descriptor last dim must be 1 but got 512
+The above exception was the direct cause of the following exception:
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/compile_worker/subproc_pool.py", line 457, in do_job
+    result = job()
+  File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/runtime/compile_tasks.py", line 68, in _worker_compile_triton
+    kernel.precompile(warm_cache_only=True)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/runtime/triton_heuristics.py", line 491, in precompile
+    self._precompile_worker()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/runtime/triton_heuristics.py", line 522, in _precompile_worker
+    compile_results.append(self._precompile_config(c))
+                           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/runtime/triton_heuristics.py", line 872, in _precompile_config
+    binary = triton.compile(*compile_args, **compile_kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/triton/compiler/compiler.py", line 304, in compile
+    module = src.make_ir(target, options, codegen_fns, module_map, context)
+  File "/usr/local/lib/python3.13/dist-packages/triton/compiler/compiler.py", line 80, in make_ir
+    return ast_to_ttir(self.fn, self, context=context, options=options, codegen_fns=codegen_fns,
+                       module_map=module_map)
+triton.compiler.errors.CompilationError: at 41:13:
+    A_STRIDE_K: tl.constexpr = 1
+    B_STRIDE_N: tl.constexpr = 512
+    B_STRIDE_K: tl.constexpr = 1
+    B_STRIDE_G: tl.constexpr = 655360
+    B_STRIDE_G = 655360
+    a_desc = tl.make_tensor_descriptor(
+        a_ptr,
+        shape=[M, K],
+        strides=[A_STRIDE_M, A_STRIDE_K],
+        block_shape=[BLOCK_M, BLOCK_K],
+    )
+    b_desc = tl.make_tensor_descriptor(
+             ^
+Tensor descriptor last dim must be 1 but got 512
+Set TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS="+dynamo"

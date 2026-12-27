@@ -1,0 +1,109 @@
+loop flags copied to the imported trainer module: cudnn attention True, canon taps True, attention impl flex
+corpus /content/c6/tok32000: 7,781,225,276 tokens, vocab 32000   E 512, H 512, 8 blocks x 4 heads, win 2048, slots 4: 278,631,488 parameters
+arch loop: prelude + 6 rounds (ONE shared core + bank, top-2 of 128 experts, MLP 1280) + coda (the block count above does not apply)
+bank dispatch: grouped_mm (grouped_mm max rel diff vs per-expert: out 0.0e+00, grad x 0.0e+00, grad w 0.0e+00); bf16 bank weights cast once per forward; cast outside the compiled graph
+/usr/local/lib/python3.13/dist-packages/torch/nn/functional.py:2954: UserWarning: Mismatch dtype between input and weight: input dtype = c10::BFloat16, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at /pytorch/aten/src/ATen/native/layer_norm.cpp:344.)
+  return torch.rms_norm(input, normalized_shape, weight, eps)
+bank dispatch check: one bank, same picks: max |diff| 4.39e-03 (max |y| 0.494); whole model: identical picks by round 100.0% 99.6% 99.0% 97.9% 97.7% 96.1%, logit gap mean 0.0109 max 2.027
+ruler10: /content/c6/ruler.npz
+  adamw embed: 16,384,000 params, wd 0.0, betas (0.9, 0.999)
+  adamw matrix: 260,767,744 params, wd 0.1, betas (0.9, 0.999)
+  adamw adapter: 1,048,576 params, wd 0.0, betas (0.9, 0.999)
+  adamw scalar: 430,144 params, wd 0.0, betas (0.9, 0.999)
+  adamw final_norm: 1,024 params, own group, wd 0.0
+inductor prologue fusion OFF
+sampler shuffle: 3,799,425 windows of 2048 per pass = 7,781,222,400 tokens (100.00% of train), 237,464.06 steps per pass at 16 windows/step; plain stream starts at pass 0
+WARNING sampler shuffle: plain steps 0..600 = 0.0025 passes: pass 0 is cut after 9,616 of 3,799,425 windows (3,789,809 unseen this run)
+E1016 16:26:23.990000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1] Exception No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 196608 Hardware limit:101376 Reducing block sizes or `num_stages` may help. for benchmark choice TritonTemplateCaller(/tmp/torchinductor_root/lt/cltexjp3l7jy3c6a7f4gq6rv5hxtmezitqnuykjuiuhde4cdhaq5.py, ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=128, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8)
+E1016 16:26:23.990000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1] Traceback (most recent call last):
+E1016 16:26:23.990000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]   File "/usr/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+E1016 16:26:23.990000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]     result = self.fn(*self.args, **self.kwargs)
+E1016 16:26:23.990000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]   File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/select_algorithm.py", line 3464, in precompile_with_captured_stdout
+E1016 16:26:23.990000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]     choice.precompile()
+E1016 16:26:23.990000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]     ~~~~~~~~~~~~~~~~~^^
+E1016 16:26:23.990000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]   File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/select_algorithm.py", line 2388, in precompile
+E1016 16:26:23.990000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]     self.bmreq.precompile()
+E1016 16:26:23.990000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]     ~~~~~~~~~~~~~~~~~~~~~^^
+E1016 16:26:23.990000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]   File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/autotune_process.py", line 714, in precompile
+E1016 16:26:23.990000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]     getattr(mod, self.kernel_name).precompile()
+E1016 16:26:23.990000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+E1016 16:26:23.990000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]   File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/runtime/triton_heuristics.py", line 503, in precompile
+E1016 16:26:23.990000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]     self._make_launchers()
+E1016 16:26:23.990000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]     ~~~~~~~~~~~~~~~~~~~~^^
+E1016 16:26:23.990000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]   File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/runtime/triton_heuristics.py", line 664, in _make_launchers
+E1016 16:26:23.990000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]     raise RuntimeError(f"No valid triton configs. {type(exc).__name__}: {exc}")
+E1016 16:26:23.990000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1] RuntimeError: No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 196608 Hardware limit:101376 Reducing block sizes or `num_stages` may help.
+E1016 16:26:23.991000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1] Exception No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help. for benchmark choice TritonTemplateCaller(/tmp/torchinductor_root/kq/ckq6t3fnwklwy7bxak45lhvdyufaobeqzf5jchzahcw4kmnqfj6f.py, ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=8)
+E1016 16:26:23.991000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1] Traceback (most recent call last):
+E1016 16:26:23.991000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]   File "/usr/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+E1016 16:26:23.991000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]     result = self.fn(*self.args, **self.kwargs)
+E1016 16:26:23.991000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]   File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/select_algorithm.py", line 3464, in precompile_with_captured_stdout
+E1016 16:26:23.991000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]     choice.precompile()
+E1016 16:26:23.991000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]     ~~~~~~~~~~~~~~~~~^^
+E1016 16:26:23.991000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]   File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/select_algorithm.py", line 2388, in precompile
+E1016 16:26:23.991000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]     self.bmreq.precompile()
+E1016 16:26:23.991000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]     ~~~~~~~~~~~~~~~~~~~~~^^
+E1016 16:26:23.991000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]   File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/autotune_process.py", line 714, in precompile
+E1016 16:26:23.991000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]     getattr(mod, self.kernel_name).precompile()
+E1016 16:26:23.991000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+E1016 16:26:23.991000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]   File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/runtime/triton_heuristics.py", line 503, in precompile
+E1016 16:26:23.991000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]     self._make_launchers()
+E1016 16:26:23.991000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]     ~~~~~~~~~~~~~~~~~~~~^^
+E1016 16:26:23.991000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]   File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/runtime/triton_heuristics.py", line 664, in _make_launchers
+E1016 16:26:23.991000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]     raise RuntimeError(f"No valid triton configs. {type(exc).__name__}: {exc}")
+E1016 16:26:23.991000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1] RuntimeError: No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.
+E1016 16:26:23.991000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1] Exception No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 147456 Hardware limit:101376 Reducing block sizes or `num_stages` may help. for benchmark choice TritonTemplateCaller(/tmp/torchinductor_root/55/c555ygw3etpjr3cfjc2dabt624ycxj6c2fq7av4upho5oixlp25l.py, ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=128, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=4)
+E1016 16:26:23.991000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1] Traceback (most recent call last):
+E1016 16:26:23.991000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]   File "/usr/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+E1016 16:26:23.991000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]     result = self.fn(*self.args, **self.kwargs)
+E1016 16:26:23.991000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]   File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/select_algorithm.py", line 3464, in precompile_with_captured_stdout
+E1016 16:26:23.991000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]     choice.precompile()
+E1016 16:26:23.991000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]     ~~~~~~~~~~~~~~~~~^^
+E1016 16:26:23.991000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]   File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/select_algorithm.py", line 2388, in precompile
+E1016 16:26:23.991000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]     self.bmreq.precompile()
+E1016 16:26:23.991000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]     ~~~~~~~~~~~~~~~~~~~~~^^
+E1016 16:26:23.991000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]   File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/autotune_process.py", line 714, in precompile
+E1016 16:26:23.991000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]     getattr(mod, self.kernel_name).precompile()
+E1016 16:26:23.991000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+E1016 16:26:23.991000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]   File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/runtime/triton_heuristics.py", line 503, in precompile
+E1016 16:26:23.991000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]     self._make_launchers()
+E1016 16:26:23.991000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]     ~~~~~~~~~~~~~~~~~~~~^^
+E1016 16:26:23.991000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]   File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/runtime/triton_heuristics.py", line 664, in _make_launchers
+E1016 16:26:23.991000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]     raise RuntimeError(f"No valid triton configs. {type(exc).__name__}: {exc}")
+E1016 16:26:23.991000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1] RuntimeError: No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 147456 Hardware limit:101376 Reducing block sizes or `num_stages` may help.
+E1016 16:26:23.992000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1] Exception No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help. for benchmark choice TritonTemplateCaller(/tmp/torchinductor_root/ln/clnkizpzxho32wctzxspri4cxrvlvjetzzhwlnzgn22jpoeoqoub.py, ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=128, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=4)
+E1016 16:26:23.992000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1] Traceback (most recent call last):
+E1016 16:26:23.992000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]   File "/usr/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+E1016 16:26:23.992000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]     result = self.fn(*self.args, **self.kwargs)
+E1016 16:26:23.992000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]   File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/select_algorithm.py", line 3464, in precompile_with_captured_stdout
+E1016 16:26:23.992000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]     choice.precompile()
+E1016 16:26:23.992000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]     ~~~~~~~~~~~~~~~~~^^
+E1016 16:26:23.992000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]   File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/select_algorithm.py", line 2388, in precompile
+E1016 16:26:23.992000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]     self.bmreq.precompile()
+E1016 16:26:23.992000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]     ~~~~~~~~~~~~~~~~~~~~~^^
+E1016 16:26:23.992000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]   File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/autotune_process.py", line 714, in precompile
+E1016 16:26:23.992000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]     getattr(mod, self.kernel_name).precompile()
+E1016 16:26:23.992000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+E1016 16:26:23.992000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]   File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/runtime/triton_heuristics.py", line 503, in precompile
+E1016 16:26:23.992000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]     self._make_launchers()
+E1016 16:26:23.992000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]     ~~~~~~~~~~~~~~~~~~~~^^
+E1016 16:26:23.992000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]   File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/runtime/triton_heuristics.py", line 664, in _make_launchers
+E1016 16:26:23.992000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1]     raise RuntimeError(f"No valid triton configs. {type(exc).__name__}: {exc}")
+E1016 16:26:23.992000 11658 torch/_inductor/select_algorithm.py:3541] [0/0_1] RuntimeError: No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.
+step      0  lr  0.00003  train/tok 10.4960  val/char 2.6715  val/tok 10.4737  |g| med 0.760 max 0.760
+diag final-norm gain |g| 22.627 (mean |g| 1.000), mean |bias| 0.000; head A log Z mean 10.48, max logit mean 1.9; z-loss term 0.0110 (inside train/tok)
+bank balance 1.0066 (x0.01 in the loss); per bank max/min share, under 0.1%: 0.0133/0.00388, 0
+ruler10@256 2.5440  code:3.3655 en_books:2.5243 en_dclm:2.7754 en_dialogue:2.4812 en_news:2.5179 en_pdfs:2.5132 en_phrase:2.3519 en_qa:3.3204 en_se:2.2993 en_simplestories:2.2215 en_textbooks:2.1681 en_tinystories:2.3609 en_web:2.5232 en_wiki:2.7916 math:3.1902 tr_akademik:2.1216 tr_bilge:2.0920 tr_cosmos:2.3469 tr_court:2.9369 tr_popsci:2.2348 tr_finepdfs:2.7579 tr_forum:2.4555 tr_fw2hq:2.3875 tr_news:2.4667 tr_ozenli:2.4014 tr_stories:2.2211 tr_synthetic:2.5038 tr_wiki:2.9020 p2_arith:5.6314 p2_c6_facts_kelm:3.1020 p2_c6_facts_tr_wiki:2.7362 p2_c6_facts_wikidata_en:2.8858 p2_c6_facts_wikidata_tr:2.7318 p2_c6_par_nllb:2.6214 p2_c6_par_opensubs_restricted:3.0145 p2_c6_par_ted_restricted:2.4107 p2_c6_par_wikimedia:2.8748 p2_c6_prose_tr_akademik:1.8758 p2_c6_prose_tr_finepdfs:2.6898 p2_c6_prose_tr_fw2hq:2.3126 p2_c6_prose_tr_ozenli:2.3266 p2_c6_topic_adult_en_restricted:2.5605 p2_c6_topic_adult_en:2.4084 p2_c6_topic_adult_tr:2.4585 p2_c6_topic_gambling_en:2.5138 p2_c6_topic_gambling_tr:2.5906 p2_translate:2.4961
+ruler10@2048 2.5449  code:3.3752 en_books:2.5243 en_dclm:2.7752 en_dialogue:2.4840 en_news:2.5179 en_pdfs:2.5230 en_phrase:2.3513 en_qa:3.3189 en_se:2.3000 en_simplestories:2.2216 en_textbooks:2.1700 en_tinystories:2.3601 en_web:2.5220 en_wiki:2.7909 math:3.1980 tr_akademik:2.1236 tr_bilge:2.0945 tr_cosmos:2.3449 tr_court:2.9358 tr_popsci:2.2360 tr_finepdfs:2.7588 tr_forum:2.4562 tr_fw2hq:2.3826 tr_news:2.4683 tr_ozenli:2.3944 tr_stories:2.2213 tr_synthetic:2.5056 tr_wiki:2.9022 p2_arith:5.6333 p2_c6_facts_kelm:3.1036 p2_c6_facts_tr_wiki:2.7352 p2_c6_facts_wikidata_en:2.8857 p2_c6_facts_wikidata_tr:2.7330 p2_c6_par_nllb:2.6210 p2_c6_par_opensubs_restricted:3.0130 p2_c6_par_ted_restricted:2.4121 p2_c6_par_wikimedia:2.8754 p2_c6_prose_tr_akademik:1.8737 p2_c6_prose_tr_finepdfs:2.6899 p2_c6_prose_tr_fw2hq:2.3113 p2_c6_prose_tr_ozenli:2.3229 p2_c6_topic_adult_en_restricted:2.5625 p2_c6_topic_adult_en:2.4030 p2_c6_topic_adult_tr:2.4566 p2_c6_topic_gambling_en:2.5138 p2_c6_topic_gambling_tr:2.5701 p2_translate:2.4960
+step    600  lr  0.00000  train/tok 4.8010  val/char 1.2578  val/tok 4.9312  |g| med 0.266 max 1.541
+diag final-norm gain |g| 21.968 (mean |g| 0.967), mean |bias| 0.030; head A log Z mean 13.10, max logit mean 11.0; z-loss term 0.0173 (inside train/tok)
+bank balance 0.9600 (x0.01 in the loss); per bank max/min share, under 0.1%: 0.0232/0.00267, 0
+ruler10@256 1.2149  code:1.1487 en_books:1.3024 en_dclm:1.3698 en_dialogue:0.9359 en_news:1.2926 en_pdfs:1.1956 en_phrase:0.9966 en_qa:1.3277 en_se:1.1267 en_simplestories:0.9435 en_textbooks:1.0361 en_tinystories:0.9479 en_web:1.2205 en_wiki:1.2966 math:1.2909 tr_akademik:1.1028 tr_bilge:1.0545 tr_cosmos:1.2889 tr_court:1.2810 tr_popsci:1.2171 tr_finepdfs:1.3170 tr_forum:1.3614 tr_fw2hq:1.3133 tr_news:1.4125 tr_ozenli:1.3708 tr_stories:1.0787 tr_synthetic:1.3894 tr_wiki:1.3991 p2_arith:0.4367 p2_c6_facts_kelm:1.0438 p2_c6_facts_tr_wiki:1.3873 p2_c6_facts_wikidata_en:0.8710 p2_c6_facts_wikidata_tr:0.8875 p2_c6_par_nllb:1.1136 p2_c6_par_opensubs_restricted:1.3526 p2_c6_par_ted_restricted:1.2116 p2_c6_par_wikimedia:1.2963 p2_c6_prose_tr_akademik:0.9345 p2_c6_prose_tr_finepdfs:1.3038 p2_c6_prose_tr_fw2hq:1.2360 p2_c6_prose_tr_ozenli:1.3615 p2_c6_topic_adult_en_restricted:1.2627 p2_c6_topic_adult_en:1.1734 p2_c6_topic_adult_tr:1.3532 p2_c6_topic_gambling_en:1.2112 p2_c6_topic_gambling_tr:1.4935 p2_translate:1.1836
+ruler10@2048 1.1900  code:1.0890 en_books:1.2824 en_dclm:1.3340 en_dialogue:0.9334 en_news:1.2659 en_pdfs:1.1704 en_phrase:0.9800 en_qa:1.3001 en_se:1.1141 en_simplestories:0.9390 en_textbooks:1.0108 en_tinystories:0.9447 en_web:1.1973 en_wiki:1.2592 math:1.2512 tr_akademik:1.0886 tr_bilge:1.0334 tr_cosmos:1.2583 tr_court:1.2326 tr_popsci:1.1926 tr_finepdfs:1.2776 tr_forum:1.3368 tr_fw2hq:1.2853 tr_news:1.3976 tr_ozenli:1.3359 tr_stories:1.0758 tr_synthetic:1.3664 tr_wiki:1.3667 p2_arith:0.4377 p2_c6_facts_kelm:1.0304 p2_c6_facts_tr_wiki:1.3497 p2_c6_facts_wikidata_en:0.8728 p2_c6_facts_wikidata_tr:0.8870 p2_c6_par_nllb:1.1089 p2_c6_par_opensubs_restricted:1.3417 p2_c6_par_ted_restricted:1.1973 p2_c6_par_wikimedia:1.2581 p2_c6_prose_tr_akademik:0.9263 p2_c6_prose_tr_finepdfs:1.2754 p2_c6_prose_tr_fw2hq:1.2099 p2_c6_prose_tr_ozenli:1.3333 p2_c6_topic_adult_en_restricted:1.2417 p2_c6_topic_adult_en:1.1496 p2_c6_topic_adult_tr:1.3485 p2_c6_topic_gambling_en:1.1881 p2_c6_topic_gambling_tr:1.4655 p2_translate:1.1746
+ema ruler10@256 1.2193  code:1.1567 en_books:1.3051 en_dclm:1.3729 en_dialogue:0.9402 en_news:1.2964 en_pdfs:1.1994 en_phrase:1.0011 en_qa:1.3326 en_se:1.1288 en_simplestories:0.9471 en_textbooks:1.0407 en_tinystories:0.9525 en_web:1.2242 en_wiki:1.3008 math:1.2963 tr_akademik:1.1065 tr_bilge:1.0589 tr_cosmos:1.2937 tr_court:1.2873 tr_popsci:1.2205 tr_finepdfs:1.3216 tr_forum:1.3662 tr_fw2hq:1.3174 tr_news:1.4165 tr_ozenli:1.3744 tr_stories:1.0833 tr_synthetic:1.3939 tr_wiki:1.4065 p2_arith:0.4418 p2_c6_facts_kelm:1.0510 p2_c6_facts_tr_wiki:1.3933 p2_c6_facts_wikidata_en:0.8792 p2_c6_facts_wikidata_tr:0.8956 p2_c6_par_nllb:1.1161 p2_c6_par_opensubs_restricted:1.3563 p2_c6_par_ted_restricted:1.2146 p2_c6_par_wikimedia:1.3001 p2_c6_prose_tr_akademik:0.9384 p2_c6_prose_tr_finepdfs:1.3076 p2_c6_prose_tr_fw2hq:1.2400 p2_c6_prose_tr_ozenli:1.3649 p2_c6_topic_adult_en_restricted:1.2654 p2_c6_topic_adult_en:1.1774 p2_c6_topic_adult_tr:1.3569 p2_c6_topic_gambling_en:1.2138 p2_c6_topic_gambling_tr:1.4974 p2_translate:1.1875
+ema ruler10@2048 1.1946  code:1.0965 en_books:1.2852 en_dclm:1.3374 en_dialogue:0.9381 en_news:1.2698 en_pdfs:1.1745 en_phrase:0.9849 en_qa:1.3050 en_se:1.1165 en_simplestories:0.9427 en_textbooks:1.0158 en_tinystories:0.9495 en_web:1.2012 en_wiki:1.2637 math:1.2574 tr_akademik:1.0926 tr_bilge:1.0383 tr_cosmos:1.2635 tr_court:1.2391 tr_popsci:1.1966 tr_finepdfs:1.2830 tr_forum:1.3416 tr_fw2hq:1.2896 tr_news:1.4015 tr_ozenli:1.3399 tr_stories:1.0804 tr_synthetic:1.3712 tr_wiki:1.3736 p2_arith:0.4432 p2_c6_facts_kelm:1.0378 p2_c6_facts_tr_wiki:1.3554 p2_c6_facts_wikidata_en:0.8813 p2_c6_facts_wikidata_tr:0.8951 p2_c6_par_nllb:1.1115 p2_c6_par_opensubs_restricted:1.3451 p2_c6_par_ted_restricted:1.2005 p2_c6_par_wikimedia:1.2621 p2_c6_prose_tr_akademik:0.9305 p2_c6_prose_tr_finepdfs:1.2795 p2_c6_prose_tr_fw2hq:1.2142 p2_c6_prose_tr_ozenli:1.3372 p2_c6_topic_adult_en_restricted:1.2449 p2_c6_topic_adult_en:1.1538 p2_c6_topic_adult_tr:1.3521 p2_c6_topic_gambling_en:1.1912 p2_c6_topic_gambling_tr:1.4694 p2_translate:1.1783
+600 steps in 274.2s
+steady 85.40 ms/step (0.384M tok/s)
+peak GPU 27.97 GB
+saved smoke_shared128_mat3_npf_s0.ema.pt
+saved smoke_shared128_mat3_npf_s0.pt

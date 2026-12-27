@@ -1,0 +1,14 @@
+stories   0.4824  (4.47 chars/tok)
+books     0.8787  (4.03 chars/tok)
+code      0.6267  (3.18 chars/tok)
+dialogue  0.4868  (4.18 chars/tok)
+math      0.8159  (3.24 chars/tok)
+news      0.8138  (4.37 chars/tok)
+qa        0.8801  (3.70 chars/tok)
+turkish   0.8124  (3.75 chars/tok)
+web       0.8199  (3.88 chars/tok)
+wiki      0.8306  (3.48 chars/tok)
+freshen   0.8407  (3.73 chars/tok)
+freshtr   0.6254  (3.97 chars/tok)
+models/c4_long_final/c4_long_512x8_fnorm_s0.pt: 8 blocks, swiglu ff4.0, nope_heads 1, win 2048, 45,826,048 params, data /content/c4/tok32000
+{"model": "OURS c4_long_512x8_fnorm", "params": 45826048, "stories": 0.4824, "books": 0.8787, "code": 0.6267, "dialogue": 0.4868, "math": 0.8159, "news": 0.8138, "qa": 0.8801, "turkish": 0.8124, "web": 0.8199, "wiki": 0.8306, "freshen": 0.8407, "freshtr": 0.6254}

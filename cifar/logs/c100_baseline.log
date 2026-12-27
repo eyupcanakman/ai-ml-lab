@@ -1,0 +1,9 @@
+(baseline, no overrides)
+3 seeds vs baseline 0.7199
+
+  seed 0  0.7172  gap +0.184  (116s)
+  seed 1  0.7225  gap +0.183  (117s)
+  seed 2  0.7225  gap +0.178  (114s)
+
+mean 0.7207 +/- 0.0031   vs baseline +0.0008   tie -- keep the simpler config
+mean gap +0.182  (baseline is +0.184; a winner should shrink this AND raise accuracy)

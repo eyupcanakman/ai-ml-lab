@@ -1,0 +1,22 @@
+Low-lr continuation test (2026-10-10). 20k steps each, corpus5 recipe, cosine to 0.
+Fresh text = score_ours_ref.py @256 (results/ours_c5_lowlr_2026-10-10.jsonl). EN9 = mean of the 9 old English cards.
+
+run                          step   fresh EN  fresh TR  EN9     corpus5 val  corpus5 cards@256
+corpus4 model (start)           0   0.8407    0.6254    0.7372  0.7120       0.7067
+corpus4 -> peak 0.0003       4001   0.8751    0.6545    0.7742
+                             8001   0.8705    0.6530    0.7676
+                            12001   0.8611    0.6378    0.7575
+                            18001   0.8513    0.6292    0.7482
+                            20000   0.8508    0.6296    0.7478  0.7006       0.7019
+corpus4 -> peak 0.001        4001   0.9131    0.6868    0.8159
+                            20000   0.8631    0.6393    0.7598  0.7098       0.7117
+corpus4 -> peak 0.0025       4001   0.9481    0.7220    0.8520
+ (old corpus5 run)         200001   0.8576    0.6308    0.7576  0.6963       0.7014
+corpus5 200k -> peak 0.0003  4001   0.8769    0.6527    0.7763
+                            20000   0.8570    0.6325    0.7556  0.6956       0.6996
+
+Shock at 4k grows with the peak: +0.034 (0.0003), +0.072 (0.001), +0.107 (0.0025) fresh EN.
+Every corpus4 arm ends ABOVE its start on fresh EN/TR; 0.0003 ends closest (+0.010 / +0.004).
+The 20k low-lr arm ties the 200k-step run on corpus5's own cards (0.7019 vs 0.7014) and beats it
+on fresh text (0.8508 vs 0.8576). A low-peak second pass from 200k: flat on fresh text, -0.0018 on cards.
+Open: is the remaining +0.010 corpus5's data or the re-warm itself? Control = same arm on corpus4 data.

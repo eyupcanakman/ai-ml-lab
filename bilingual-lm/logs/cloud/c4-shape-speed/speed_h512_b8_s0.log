@@ -1,0 +1,16 @@
+/usr/local/lib/python3.13/dist-packages/torch/_dynamo/utils.py:3895: UserWarning: Mismatch dtype between input and weight: input dtype = c10::BFloat16, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at /pytorch/aten/src/ATen/native/layer_norm.cpp:344.)
+  return node.target(*args, **kwargs)  # type: ignore[operator]
+corpus /content/c4/tok32000: 4,254,574,348 tokens, vocab 32000   E 512, H 512, 8 blocks x 4 heads, win 256, slots 4: 45,825,024 parameters
+ruler10: /content/c4/ruler.npz
+  adamw embed: 16,384,000 params, wd 0.0, betas (0.9, 0.999)
+  adamw matrix: 28,311,552 params, wd 0.1, betas (0.9, 0.999)
+  adamw adapter: 1,048,576 params, wd 0.0, betas (0.9, 0.999)
+  adamw scalar: 80,896 params, wd 0.0, betas (0.9, 0.999)
+step      0  lr  0.00010  train/tok 10.4106  val/char 2.8690  val/tok 10.3723
+ruler10@256 2.5780  code:3.4122 en_books:2.8560 en_dialogue:2.4454 en_news:2.4115 en_qa:3.3644 en_simplestories:2.2170 en_textbooks:2.0989 en_tinystories:2.3089 en_web:2.4473 en_wiki:2.7483 math:3.1357 tr_evrimagaci:2.2056 tr_finepdfs:2.7315 tr_forum:2.6131 tr_fw2hq:2.3962 tr_news:2.5025 tr_stories:2.1820 tr_synthetic:2.4799 tr_wiki:2.4249 p2_arith:5.5495 p2_translate:2.4761
+step    400  lr  0.00000  train/tok 4.5230  val/char 1.1134  val/tok 4.0251
+ruler10@256 1.1062  code:0.9523 en_books:1.1575 en_dialogue:0.8100 en_news:1.1612 en_qa:1.1195 en_simplestories:0.8025 en_textbooks:0.9096 en_tinystories:0.7591 en_web:1.1045 en_wiki:1.1973 math:1.1103 tr_evrimagaci:1.1854 tr_finepdfs:1.3257 tr_forum:1.2709 tr_fw2hq:1.3005 tr_news:1.3820 tr_stories:0.9415 tr_synthetic:1.3118 tr_wiki:1.2167 p2_arith:1.5216 p2_translate:1.2352
+400 steps in 57.1s
+steady 51.62 ms/step (0.635M tok/s)
+peak GPU 14.32 GB
+saved speed_h512_b8_s0.pt

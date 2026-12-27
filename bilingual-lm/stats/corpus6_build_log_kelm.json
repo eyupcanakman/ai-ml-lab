@@ -1,0 +1,11 @@
+{
+ "sentences": 15628486,
+ "dropped_unk": 1331674,
+ "dropped_heldout": 1431,
+ "dropped_low": 2942664,
+ "subjects": 1854458,
+ "train_docs": 519230,
+ "train_chars": 215000198,
+ "val_docs": 716,
+ "val_chars": 300278
+}

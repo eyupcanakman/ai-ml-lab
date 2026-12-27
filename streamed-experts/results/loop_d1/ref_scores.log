@@ -1,0 +1,60 @@
+== dense_s0
+stories   0.5696  (4.47 chars/tok)
+books     0.9652  (4.03 chars/tok)
+code      0.6790  (3.18 chars/tok)
+dialogue  0.5446  (4.18 chars/tok)
+math      0.8735  (3.24 chars/tok)
+news      0.8401  (4.37 chars/tok)
+qa        0.9011  (3.70 chars/tok)
+turkish   0.8595  (3.75 chars/tok)
+web       0.8700  (3.88 chars/tok)
+wiki      0.8836  (3.48 chars/tok)
+freshen   0.8846  (3.73 chars/tok)
+freshtr   0.6673  (3.97 chars/tok)
+results/loop_d1/ckpt/dense_s0.pt: 8 blocks, swiglu ff5.0, nope_heads 1, win 2048, 52,125,696 params, data /content/c6/tok32000
+{"model": "OURS loop_dense_s0", "win": 256, "params": 52125696, "stories": 0.5696, "books": 0.9652, "code": 0.679, "dialogue": 0.5446, "math": 0.8735, "news": 0.8401, "qa": 0.9011, "turkish": 0.8595, "web": 0.87, "wiki": 0.8836, "freshen": 0.8846, "freshtr": 0.6673}
+== dense_s1
+stories   0.5700  (4.47 chars/tok)
+books     0.9620  (4.03 chars/tok)
+code      0.6780  (3.18 chars/tok)
+dialogue  0.5462  (4.18 chars/tok)
+math      0.8726  (3.24 chars/tok)
+news      0.8391  (4.37 chars/tok)
+qa        0.9024  (3.70 chars/tok)
+turkish   0.8582  (3.75 chars/tok)
+web       0.8680  (3.88 chars/tok)
+wiki      0.8830  (3.48 chars/tok)
+freshen   0.8821  (3.73 chars/tok)
+freshtr   0.6609  (3.97 chars/tok)
+results/loop_d1/ckpt/dense_s1.pt: 8 blocks, swiglu ff5.0, nope_heads 1, win 2048, 52,125,696 params, data /content/c6/tok32000
+{"model": "OURS loop_dense_s1", "win": 256, "params": 52125696, "stories": 0.57, "books": 0.962, "code": 0.678, "dialogue": 0.5462, "math": 0.8726, "news": 0.8391, "qa": 0.9024, "turkish": 0.8582, "web": 0.868, "wiki": 0.883, "freshen": 0.8821, "freshtr": 0.6609}
+== moe_s0
+stories   0.5472  (4.47 chars/tok)
+books     0.9383  (4.03 chars/tok)
+code      0.6582  (3.18 chars/tok)
+dialogue  0.5104  (4.18 chars/tok)
+math      0.8489  (3.24 chars/tok)
+news      0.8158  (4.37 chars/tok)
+qa        0.8786  (3.70 chars/tok)
+turkish   0.8341  (3.75 chars/tok)
+web       0.8423  (3.88 chars/tok)
+wiki      0.8579  (3.48 chars/tok)
+freshen   0.8590  (3.73 chars/tok)
+freshtr   0.6473  (3.97 chars/tok)
+results/loop_d1/ckpt/moe_s0.pt: 8 blocks, swiglu ff5.0, nope_heads 1, win 2048, 276,682,878 params, data /content/c6/tok32000
+{"model": "OURS loop_moe_s0", "win": 256, "params": 276682878, "stories": 0.5472, "books": 0.9383, "code": 0.6582, "dialogue": 0.5104, "math": 0.8489, "news": 0.8158, "qa": 0.8786, "turkish": 0.8341, "web": 0.8423, "wiki": 0.8579, "freshen": 0.859, "freshtr": 0.6473}
+== shared_s0
+stories   0.5730  (4.47 chars/tok)
+books     0.9667  (4.03 chars/tok)
+code      0.6860  (3.18 chars/tok)
+dialogue  0.5360  (4.18 chars/tok)
+math      0.8802  (3.24 chars/tok)
+news      0.8436  (4.37 chars/tok)
+qa        0.9046  (3.70 chars/tok)
+turkish   0.8708  (3.75 chars/tok)
+web       0.8754  (3.88 chars/tok)
+wiki      0.8871  (3.48 chars/tok)
+freshen   0.8884  (3.73 chars/tok)
+freshtr   0.6787  (3.97 chars/tok)
+results/loop_d1/ckpt/shared_s0.pt: 8 blocks, swiglu ff5.0, nope_heads 1, win 2048, 278,631,488 params, data /content/c6/tok32000
+{"model": "OURS loop_shared_s0", "win": 256, "params": 278631488, "stories": 0.573, "books": 0.9667, "code": 0.686, "dialogue": 0.536, "math": 0.8802, "news": 0.8436, "qa": 0.9046, "turkish": 0.8708, "web": 0.8754, "wiki": 0.8871, "freshen": 0.8884, "freshtr": 0.6787}

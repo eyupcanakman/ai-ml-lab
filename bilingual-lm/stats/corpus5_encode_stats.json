@@ -1,0 +1,180 @@
+{
+ "code": {
+  "chars": 1100001013,
+  "tokens": 370452774,
+  "held_chars": 199999907,
+  "held_tokens": 67364780
+ },
+ "en_books": {
+  "chars": 1000325941,
+  "tokens": 243837822,
+  "held_chars": 0,
+  "held_tokens": 0
+ },
+ "en_dclm": {
+  "chars": 2500002657,
+  "tokens": 619493317,
+  "held_chars": 0,
+  "held_tokens": 0
+ },
+ "en_dialogue": {
+  "chars": 400000468,
+  "tokens": 95470282,
+  "held_chars": 0,
+  "held_tokens": 0
+ },
+ "en_news": {
+  "chars": 799814115,
+  "tokens": 192700890,
+  "held_chars": 0,
+  "held_tokens": 0
+ },
+ "en_pdfs": {
+  "chars": 800380015,
+  "tokens": 202191741,
+  "held_chars": 199642791,
+  "held_tokens": 50369522
+ },
+ "en_phrase": {
+  "chars": 1600006212,
+  "tokens": 374985620,
+  "held_chars": 399994914,
+  "held_tokens": 93403826
+ },
+ "en_qa": {
+  "chars": 400000252,
+  "tokens": 114586677,
+  "held_chars": 0,
+  "held_tokens": 0
+ },
+ "en_se": {
+  "chars": 400000260,
+  "tokens": 92758450,
+  "held_chars": 0,
+  "held_tokens": 0
+ },
+ "en_simplestories": {
+  "chars": 500001646,
+  "tokens": 106512628,
+  "held_chars": 0,
+  "held_tokens": 0
+ },
+ "en_textbooks": {
+  "chars": 1700001761,
+  "tokens": 342235306,
+  "held_chars": 299998738,
+  "held_tokens": 60429237
+ },
+ "en_tinystories": {
+  "chars": 100000027,
+  "tokens": 22475957,
+  "held_chars": 0,
+  "held_tokens": 0
+ },
+ "en_web": {
+  "chars": 4500003373,
+  "tokens": 1035829815,
+  "held_chars": 0,
+  "held_tokens": 0
+ },
+ "en_wiki": {
+  "chars": 900005535,
+  "tokens": 242190038,
+  "held_chars": 99995896,
+  "held_tokens": 27089358
+ },
+ "math": {
+  "chars": 1150006831,
+  "tokens": 363649809,
+  "held_chars": 349999095,
+  "held_tokens": 110445120
+ },
+ "tr_akademik": {
+  "chars": 350000744,
+  "tokens": 69398607,
+  "held_chars": 49999941,
+  "held_tokens": 9243327
+ },
+ "tr_bilge": {
+  "chars": 350003799,
+  "tokens": 70154473,
+  "held_chars": 149999263,
+  "held_tokens": 31879056
+ },
+ "tr_cosmos": {
+  "chars": 67747083,
+  "tokens": 15118865,
+  "held_chars": 0,
+  "held_tokens": 0
+ },
+ "tr_court": {
+  "chars": 150002864,
+  "tokens": 42268952,
+  "held_chars": 0,
+  "held_tokens": 0
+ },
+ "tr_evrimagaci": {
+  "chars": 41542118,
+  "tokens": 8938728,
+  "held_chars": 0,
+  "held_tokens": 0
+ },
+ "tr_finepdfs": {
+  "chars": 1752664203,
+  "tokens": 445079936,
+  "held_chars": 247571516,
+  "held_tokens": 63212941
+ },
+ "tr_forum": {
+  "chars": 200001605,
+  "tokens": 50628478,
+  "held_chars": 0,
+  "held_tokens": 0
+ },
+ "tr_fw2hq": {
+  "chars": 2200001132,
+  "tokens": 493932357,
+  "held_chars": 0,
+  "held_tokens": 0
+ },
+ "tr_news": {
+  "chars": 200003465,
+  "tokens": 46495409,
+  "held_chars": 0,
+  "held_tokens": 0
+ },
+ "tr_ozenli": {
+  "chars": 400001049,
+  "tokens": 90603516,
+  "held_chars": 0,
+  "held_tokens": 0
+ },
+ "tr_stories": {
+  "chars": 241526090,
+  "tokens": 51085308,
+  "held_chars": 0,
+  "held_tokens": 0
+ },
+ "tr_synthetic": {
+  "chars": 300003432,
+  "tokens": 71234593,
+  "held_chars": 0,
+  "held_tokens": 0
+ },
+ "tr_wiki": {
+  "chars": 600018397,
+  "tokens": 157603808,
+  "held_chars": 99983710,
+  "held_tokens": 26246181
+ },
+ "p2_arith_train.txt": {
+  "held_chars": 300000463,
+  "held_tokens": 161006024
+ },
+ "p2_translate_train.txt": {
+  "held_chars": 300000132,
+  "held_tokens": 73442504
+ },
+ "train_tokens": 6031914184,
+ "phase2_tokens": 774131888
+}

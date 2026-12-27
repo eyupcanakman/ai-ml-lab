@@ -1,0 +1,16 @@
+/usr/local/lib/python3.13/dist-packages/torch/_dynamo/utils.py:3895: UserWarning: Mismatch dtype between input and weight: input dtype = c10::BFloat16, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at /pytorch/aten/src/ATen/native/layer_norm.cpp:344.)
+  return node.target(*args, **kwargs)  # type: ignore[operator]
+corpus /content/c3/tok32000: 1,621,483,304 tokens, vocab 32000   E 448, H 448, 8 blocks x 4 heads, win 256, slots 4: 37,000,640 parameters
+  adamw embed: 14,336,000 params, wd 0.0, betas (0.9, 0.999)
+  adamw matrix: 21,790,720 params, wd 0.1, betas (0.9, 0.999)
+  adamw adapter: 802,816 params, wd 0.0, betas (0.9, 0.999)
+  adamw scalar: 71,104 params, wd 0.0, betas (0.9, 0.999)
+step      0  lr  0.00001  train/tok 10.4014  val/char 2.2298  val/tok 10.4038
+step   2500  lr  0.00447  train/tok 4.0966  val/char 0.6034  val/tok 2.8153
+step   5000  lr  0.00271  train/tok 3.7380  val/char 0.5519  val/tok 2.5749
+step   7500  lr  0.00081  train/tok 3.4553  val/char 0.5037  val/tok 2.3500
+step  10000  lr  0.00000  train/tok 3.5061  val/char 0.4820  val/tok 2.2489
+10000 steps in 553.1s
+steady 53.12 ms/step (0.617M tok/s)
+peak GPU 8.66 GB
+saved scr10_ruler_s0.pt

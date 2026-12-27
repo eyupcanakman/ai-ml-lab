@@ -1,0 +1,98 @@
+screening 44 configs, ~2.2 min each that fits the budget
+
+[ 1/44] w40 20ep                 est 122.8s  OVER BUDGET, skipped
+[ 2/44] w40 18ep                 est 109.1s  acc 0.9285  gap +0.051
+[ 3/44] w48 16ep                 est 116.0s  acc 0.9310  gap +0.057
+[ 4/44] w24 30ep (cheap+ls)      est 107.7s  acc 0.9273  gap +0.064
+[ 5/44] mult 1,2,5 22ep          est 112.4s  acc 0.9303  gap +0.061
+[ 6/44] mult 1,2,6 20ep          est 106.5s  acc 0.9306  gap +0.060
+[ 7/44] mult 1,3,4 21ep          est 110.8s  acc 0.9299  gap +0.054
+[ 8/44] mult 1,1,4 26ep          est  99.7s  acc 0.9253  gap +0.067
+[ 9/44] k 3,3,5 21ep             est 103.0s  acc 0.9287  gap +0.064
+[10/44] k 3,3,3/7 22ep           est 106.6s  acc 0.9296  gap +0.065
+[11/44] k 3,5,3/5 19ep           est  97.8s  acc 0.9179  gap +0.050
+[12/44] blocks 1,3,2 22ep        est 108.0s  acc 0.9294  gap +0.057
+[13/44] blocks 2,2,2 21ep        est 111.5s  acc 0.9292  gap +0.059
+[14/44] blocks 1,2,3 20ep        est  95.5s  acc 0.9271  gap +0.052
+[15/44] blocks 1,3,3 19ep        est  97.5s  acc 0.9263  gap +0.062
+[16/44] 3 epochs at 28x28        est 105.0s  acc 0.9323  gap +0.065
+[17/44] extra rung 30            est 107.2s  acc 0.9303  gap +0.062
+[18/44] start at 12x12           est 106.1s  acc 0.9313  gap +0.062
+[19/44] no tiny rungs            est 106.8s  acc 0.9331  gap +0.060
+[20/44] 26ep squeeze             est 120.3s  acc 0.9316  gap +0.063
+[21/44] 22ep (less)              est  96.2s  acc 0.9284  gap +0.057
+[22/44] ls 0.05                  est 105.9s  acc 0.9298  gap +0.061
+[23/44] ls 0.15                  est 103.5s  acc 0.9310  gap +0.059
+[24/44] ls 0.2                   est 106.0s  acc 0.9323  gap +0.059
+[25/44] shift 3                  est 103.2s  acc 0.9291  gap +0.059
+[26/44] shift 3 + ls 0.15        est 103.6s  acc 0.9285  gap +0.060
+[27/44] mixup 0.2                est 103.5s  acc 0.9315  gap +0.050
+[28/44] mixup 0.5                est 104.4s  acc 0.9276  gap +0.054
+[29/44] cutmix 0.5               est 104.1s  acc 0.9210  gap +0.050
+[30/44] rotate 5                 est 107.3s  acc 0.9261  gap +0.051
+[31/44] dropout 0.1              est 103.8s  acc 0.9298  gap +0.055
+[32/44] cutout 4                 est 103.8s  acc 0.9287  gap +0.057
+[33/44] wd 3e-4                  est 107.0s  acc 0.9295  gap +0.062
+[34/44] wd 7e-4                  est 108.0s  acc 0.9301  gap +0.058
+[35/44] wd 1e-3                  est 107.6s  acc 0.9302  gap +0.057
+[36/44] lr 0.375                 est 108.2s  acc 0.9307  gap +0.062
+[37/44] lr 0.425                 est 107.0s  acc 0.9316  gap +0.061
+[38/44] bn-lr 2                  est 108.7s  acc 0.9309  gap +0.063
+[39/44] bn-lr 8                  est 107.8s  acc 0.9345  gap +0.059
+[40/44] momentum 0.95            est 107.4s  acc 0.9305  gap +0.058
+[41/44] no freeze                est 112.3s  acc 0.9345  gap +0.057
+[42/44] freeze later (21)        est 106.4s  acc 0.9333  gap +0.058
+[43/44] freeze stage2, 26ep      est 105.8s  acc 0.9308  gap +0.062
+[44/44] tta 6 views              est 101.5s  acc 0.9317  gap +0.058
+
+====================================================================================
+    acc  vs ref     gap     est    params  group   config                   verdict
+====================================================================================
+ 0.9345 +0.0028  +0.059  107.8s   1202346  bn      bn-lr 8                  tie: seeds only if cheap or interesting
+ 0.9345 +0.0028  +0.057  112.3s   1202346  freeze  no freeze                tie: seeds only if cheap or interesting
+ 0.9333 +0.0016  +0.058  106.4s   1202346  freeze  freeze later (21)        tie: seeds only if cheap or interesting
+ 0.9331 +0.0014  +0.060  106.8s   1202346  sched   no tiny rungs            tie: seeds only if cheap or interesting
+ 0.9323 +0.0006  +0.065  105.0s   1202346  sched   3 epochs at 28x28        tie: seeds only if cheap or interesting
+ 0.9323 +0.0006  +0.059  106.0s   1202346  reg     ls 0.2                   tie: seeds only if cheap or interesting
+ 0.9317 +0.0000  +0.058  101.5s   1202346  misc    tta 6 views              tie: seeds only if cheap or interesting
+ 0.9316 -0.0001  +0.063  120.3s   1202346  sched   26ep squeeze             tie: seeds only if cheap or interesting
+ 0.9316 -0.0001  +0.061  107.0s   1202346  lr      lr 0.425                 tie: seeds only if cheap or interesting
+ 0.9315 -0.0002  +0.050  103.5s   1202346  reg     mixup 0.2                tie: seeds only if cheap or interesting
+ 0.9313 -0.0004  +0.062  106.1s   1202346  sched   start at 12x12           tie: seeds only if cheap or interesting
+ 0.9310 -0.0007  +0.057  116.0s   2702074  width   w48 16ep                 tie: seeds only if cheap or interesting
+ 0.9310 -0.0007  +0.059  103.5s   1202346  reg     ls 0.15                  tie: seeds only if cheap or interesting
+ 0.9309 -0.0008  +0.063  108.7s   1202346  bn      bn-lr 2                  tie: seeds only if cheap or interesting
+ 0.9308 -0.0009  +0.062  105.8s   1202346  freeze  freeze stage2, 26ep      tie: seeds only if cheap or interesting
+ 0.9307 -0.0010  +0.062  108.2s   1202346  lr      lr 0.375                 tie: seeds only if cheap or interesting
+ 0.9306 -0.0011  +0.060  106.5s   2452906  mult    mult 1,2,6 20ep          tie: seeds only if cheap or interesting
+ 0.9305 -0.0012  +0.058  107.4s   1202346  opt     momentum 0.95            tie: seeds only if cheap or interesting
+ 0.9303 -0.0014  +0.061  112.4s   1767210  mult    mult 1,2,5 22ep          tie: seeds only if cheap or interesting
+ 0.9303 -0.0014  +0.062  107.2s   1202346  sched   extra rung 30            tie: seeds only if cheap or interesting
+ 0.9302 -0.0015  +0.057  107.6s   1202346  wd      wd 1e-3                  tie: seeds only if cheap or interesting
+ 0.9301 -0.0016  +0.058  108.0s   1202346  wd      wd 7e-4                  tie: seeds only if cheap or interesting
+ 0.9299 -0.0018  +0.054  110.8s   1392106  mult    mult 1,3,4 21ep          tie: seeds only if cheap or interesting
+ 0.9298 -0.0019  +0.061  105.9s   1202346  reg     ls 0.05                  tie: seeds only if cheap or interesting
+ 0.9298 -0.0019  +0.055  103.8s   1202346  reg     dropout 0.1              tie: seeds only if cheap or interesting
+ 0.9296 -0.0021  +0.065  106.6s   1988778  kernel  k 3,3,3/7 22ep           tie: seeds only if cheap or interesting
+ 0.9295 -0.0022  +0.062  107.0s   1202346  wd      wd 3e-4                  tie: seeds only if cheap or interesting
+ 0.9294 -0.0023  +0.057  108.0s   1276330  blocks  blocks 1,3,2 22ep        tie: seeds only if cheap or interesting
+ 0.9292 -0.0025  +0.059  111.5s   1220906  blocks  blocks 2,2,2 21ep        tie: seeds only if cheap or interesting
+ 0.9291 -0.0026  +0.059  103.2s   1202346  reg     shift 3                  tie: seeds only if cheap or interesting
+ 0.9287 -0.0030  +0.064  103.0s   1595562  kernel  k 3,3,5 21ep             tie: seeds only if cheap or interesting
+ 0.9287 -0.0030  +0.057  103.8s   1202346  reg     cutout 4                 tie: seeds only if cheap or interesting
+ 0.9285 -0.0032  +0.051  109.1s   1877330  width   w40 18ep                 tie: seeds only if cheap or interesting
+ 0.9285 -0.0032  +0.060  103.6s   1202346  reg     shift 3 + ls 0.15        tie: seeds only if cheap or interesting
+ 0.9284 -0.0033  +0.057   96.2s   1202346  sched   22ep (less)              tie: seeds only if cheap or interesting
+ 0.9276 -0.0041  +0.054  104.4s   1202346  reg     mixup 0.5                loses
+ 0.9273 -0.0044  +0.064  107.7s    677122  width   w24 30ep (cheap+ls)      loses
+ 0.9271 -0.0046  +0.052   95.5s   1497770  blocks  blocks 1,2,3 20ep        loses
+ 0.9263 -0.0054  +0.062   97.5s   1571754  blocks  blocks 1,3,3 19ep        loses
+ 0.9261 -0.0056  +0.051  107.3s   1202346  reg     rotate 5                 loses
+ 0.9253 -0.0064  +0.067   99.7s   1067882  mult    mult 1,1,4 26ep          loses
+ 0.9210 -0.0107  +0.050  104.1s   1202346  reg     cutmix 0.5               loses
+ 0.9179 -0.0138  +0.050   97.8s   1431722  kernel  k 3,5,3/5 19ep           loses
+     --      --      --  122.8s   1877330  width   w40 20ep                 over budget
+
+Reference: champion seed-0 = 0.9317 (3-seed mean 0.9310 +/- 0.0010).
+Single-seed reads: |d| < 0.004 is noise, > 0.006 is probably real.
+Architecture winners still owe their own lr bracket before the seed battery.

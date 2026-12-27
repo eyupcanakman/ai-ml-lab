@@ -1,0 +1,64 @@
+[   3.6 min] snapshot /root/.cache/huggingface/hub/models--Qwen--Qwen3.5-35B-A3B-Base/snapshots/0f0813072d2358973511097385626f21fcb6d422 (215 s)
+[   3.8 min] loaded Qwen3_5MoeForCausalLM in 7 s, experts implementation grouped_mm
+[   3.8 min] layers 0-3: ['Qwen3_5MoeGatedDeltaNet', 'Qwen3_5MoeGatedDeltaNet', 'Qwen3_5MoeGatedDeltaNet', 'Qwen3_5MoeAttention']
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[   4.3 min] fit tokens 262,144, held-out tokens 32,768 (32 documents of 1024)
+/content/c2/lut_probe.py:68: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  tot += float((d.norm(dim=-1) / y.norm(dim=-1)).sum())
+[   4.3 min] layer 0 tok: rel err 0.0000 (exact for 0.086), table 1581.6 MB vs matrix 13.0 MB, per document 419 rows = 2.67 MB
+[   4.3 min] layer 0 vq1024: rel err 0.1892 (exact for 0.000), table 6.5 MB vs matrix 13.0 MB, per document 233 rows = 1.48 MB
+[   4.3 min] layer 0 vq4096: rel err 0.1440 (exact for 0.000), table 26.1 MB vs matrix 13.0 MB, per document 316 rows = 2.01 MB
+[   4.3 min] layer 0 vq16384: rel err 0.0969 (exact for 0.000), table 104.3 MB vs matrix 13.0 MB, per document 363 rows = 2.31 MB
+[   4.3 min] layer 0 pq16: rel err 0.2346 (exact for 0.000), table 26.1 MB vs matrix 13.0 MB, per document 4090 rows = 26.05 MB
+[   4.3 min] layer 0 pq256: rel err 0.1300 (exact for 0.000), table 417.4 MB vs matrix 13.0 MB, per document 50370 rows = 320.81 MB
+[   4.3 min] layer 1 tok: rel err 0.2361 (exact for 0.086), table 1581.6 MB vs matrix 13.0 MB, per document 419 rows = 2.67 MB
+[   4.3 min] layer 1 vq1024: rel err 0.3110 (exact for 0.000), table 6.5 MB vs matrix 13.0 MB, per document 329 rows = 2.09 MB
+[   4.3 min] layer 1 vq4096: rel err 0.2736 (exact for 0.000), table 26.1 MB vs matrix 13.0 MB, per document 531 rows = 3.38 MB
+[   4.4 min] layer 1 vq16384: rel err 0.2408 (exact for 0.000), table 104.3 MB vs matrix 13.0 MB, per document 663 rows = 4.22 MB
+[   4.4 min] layer 1 pq16: rel err 0.2690 (exact for 0.000), table 26.1 MB vs matrix 13.0 MB, per document 4085 rows = 26.02 MB
+[   4.4 min] layer 1 pq256: rel err 0.1850 (exact for 0.000), table 417.4 MB vs matrix 13.0 MB, per document 56936 rows = 362.63 MB
+[   4.4 min] layer 2 tok: rel err 0.2891 (exact for 0.086), table 1581.6 MB vs matrix 13.0 MB, per document 419 rows = 2.67 MB
+[   4.4 min] layer 2 vq1024: rel err 0.3470 (exact for 0.000), table 6.5 MB vs matrix 13.0 MB, per document 331 rows = 2.11 MB
+[   4.4 min] layer 2 vq4096: rel err 0.3170 (exact for 0.000), table 26.1 MB vs matrix 13.0 MB, per document 528 rows = 3.36 MB
+[   4.4 min] layer 2 vq16384: rel err 0.2875 (exact for 0.000), table 104.3 MB vs matrix 13.0 MB, per document 659 rows = 4.19 MB
+[   4.4 min] layer 2 pq16: rel err 0.2744 (exact for 0.000), table 26.1 MB vs matrix 13.0 MB, per document 4087 rows = 26.03 MB
+[   4.5 min] layer 2 pq256: rel err 0.1941 (exact for 0.000), table 417.4 MB vs matrix 13.0 MB, per document 58176 rows = 370.53 MB
+[   4.5 min] layer 3 tok: rel err 0.1312 (exact for 0.086), table 1180.0 MB vs matrix 9.7 MB, per document 419 rows = 1.99 MB
+[   4.5 min] layer 3 vq1024: rel err 0.1426 (exact for 0.000), table 4.9 MB vs matrix 9.7 MB, per document 358 rows = 1.70 MB
+[   4.5 min] layer 3 vq4096: rel err 0.1356 (exact for 0.000), table 19.5 MB vs matrix 9.7 MB, per document 549 rows = 2.61 MB
+[   4.5 min] layer 3 vq16384: rel err 0.1304 (exact for 0.000), table 77.9 MB vs matrix 9.7 MB, per document 676 rows = 3.21 MB
+[   4.5 min] layer 3 pq16: rel err 0.1013 (exact for 0.000), table 19.5 MB vs matrix 9.7 MB, per document 4089 rows = 19.43 MB
+[   4.6 min] layer 3 pq256: rel err 0.0705 (exact for 0.000), table 311.4 MB vs matrix 9.7 MB, per document 58896 rows = 279.87 MB
+[   4.8 min] end effect tok layers 0: held KL 0.0000, top-1 1.0000
+[   5.0 min] end effect tok layers 1: held KL 0.0130, top-1 0.9551
+[   5.3 min] end effect tok layers 2: held KL 0.0183, top-1 0.9459
+[   5.5 min] end effect tok layers 3: held KL 0.0101, top-1 0.9582
+[   5.8 min] end effect tok layers 0,1,2,3: held KL 0.0550, top-1 0.9121
+[   6.0 min] end effect vq1024 layers 0: held KL 0.2434, top-1 0.8458
+[   6.2 min] end effect vq1024 layers 1: held KL 0.0285, top-1 0.9384
+[   6.5 min] end effect vq1024 layers 2: held KL 0.0321, top-1 0.9345
+[   6.7 min] end effect vq1024 layers 3: held KL 0.0124, top-1 0.9537
+[   6.9 min] end effect vq1024 layers 0,1,2,3: held KL 0.5057, top-1 0.7628
+[   7.2 min] end effect vq4096 layers 0: held KL 0.2301, top-1 0.8506
+[   7.4 min] end effect vq4096 layers 1: held KL 0.0243, top-1 0.9443
+[   7.6 min] end effect vq4096 layers 2: held KL 0.0300, top-1 0.9384
+[   7.9 min] end effect vq4096 layers 3: held KL 0.0114, top-1 0.9565
+[   8.1 min] end effect vq4096 layers 0,1,2,3: held KL 0.4274, top-1 0.7829
+[   8.4 min] end effect vq16384 layers 0: held KL 0.1768, top-1 0.8726
+[   8.6 min] end effect vq16384 layers 1: held KL 0.0208, top-1 0.9482
+[   8.8 min] end effect vq16384 layers 2: held KL 0.0252, top-1 0.9439
+[   9.1 min] end effect vq16384 layers 3: held KL 0.0107, top-1 0.9568
+[   9.3 min] end effect vq16384 layers 0,1,2,3: held KL 0.3335, top-1 0.8141
+[   9.5 min] end effect pq16 layers 0: held KL 0.0970, top-1 0.8981
+[   9.8 min] end effect pq16 layers 1: held KL 0.0143, top-1 0.9552
+[  10.0 min] end effect pq16 layers 2: held KL 0.0191, top-1 0.9493
+[  10.3 min] end effect pq16 layers 3: held KL 0.0096, top-1 0.9569
+[  10.5 min] end effect pq16 layers 0,1,2,3: held KL 0.2460, top-1 0.8307
+[  10.7 min] end effect pq256 layers 0: held KL 0.0122, top-1 0.9568
+[  11.0 min] end effect pq256 layers 1: held KL 0.0071, top-1 0.9656
+[  11.2 min] end effect pq256 layers 2: held KL 0.0086, top-1 0.9636
+[  11.4 min] end effect pq256 layers 3: held KL 0.0060, top-1 0.9660
+[  11.7 min] end effect pq256 layers 0,1,2,3: held KL 0.0369, top-1 0.9301
+done: lut probe -> /content/qwen_lut.pt

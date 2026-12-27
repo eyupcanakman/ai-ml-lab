@@ -1,0 +1,32 @@
+temperature 0.6, 400 bytes, 3 seeds; self-score = next-byte nats/byte of the continuation
+prompt    bytes/step  self-score  broken chars  ms/byte
+en_wiki            1      0.5398        0.00%     18.6
+en_wiki            4      2.4988        0.00%      2.9
+tr_wiki            1      0.2594        0.00%     12.4
+tr_wiki            4      2.9076        0.67%      2.8
+code               1      0.0634        0.00%     10.8
+code               4      2.5025        0.00%      2.7
+
+=== en_wiki, 1 byte(s) per step, seed 0
+PROMPT: '5, 1845 - November 1, 1906) was a United States Marine and a recipient of the Am'
+GEN: 'erican Government of Democraps$ ``digligitaditaditaditaditaditaditaditaditaditaditaditaditaditaditaditaditaditaditaditaditaditaditaditaditaditaditaditaditaditaditaditaditaditaditaditaditaditaditaditaditaditaditaditaditaditaditaditaditaditaditaditaditaditaditaditaditaditaditaditaditaditaditaditaditad'
+
+=== en_wiki, 4 byte(s) per step, seed 0
+PROMPT: '5, 1845 - November 1, 1906) was a United States Marine and a recipient of the Am'
+GEN: 'erican Gooeah ahead of Quat`@a` `og```s` `aa` )zan$lanhgag` aa&a.  & a3hnj`i&  has a dead air  #ea`& a`g`ai  ieet `5p9(aa  aga aa  \x05`o$apa  @`i`  ghoeaa   hab De``i (    `                                                                                                                                 '
+
+=== tr_wiki, 1 byte(s) per step, seed 0
+PROMPT: 'n yıl.\n\nOlaylar\n\nOcak\n8 Ocak - İstanbul Sabiha Gökçen Uluslararası Havalimanı hi'
+GEN: 'zmeti(AGI)\n\nI) Xhowi` xhowi + ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` '
+
+=== tr_wiki, 4 byte(s) per step, seed 0
+PROMPT: 'n yıl.\n\nOlaylar\n\nOcak\n8 Ocak - İstanbul Sabiha Gökçen Uluslararası Havalimanı hi'
+GEN: 'zmetiirG��i$I)|ht a|tt%} \n0`3i` ``�``ls` `adqt)zizclanhgav` `a`a`  & y3hnj`i`Be4 cda&``ada`i`bi#ee&hka` `a`  `` `(`5`9 )                                                                                                                                                                                    '
+
+=== code, 1 byte(s) per step, seed 0
+PROMPT: 'tent=f.read(10) # it will read only first 10 character of file\nprint(content)\n\nc'
+GEN: 'ontent = content\ncontent = content\nprint(content)\n\ncontent = content\nprint(content)\n\ncontent = content\nprint(content)\n\ncontent = content\nprint(content)\n\ncontent = content\nprint(content)\n\ncontent = content\nprint(content)\n\ncontent = content\nprint(content)\n\ncontent = content\nprint(content)\n\ncontent = c'
+
+=== code, 4 byte(s) per step, seed 0
+PROMPT: 'tent=f.read(10) # it will read only first 10 character of file\nprint(content)\n\nc'
+GEN: 'ontent=)\n\nff.(ahm e|taah  i +i` ` i` ` fix  i )ziz$lanh `i                                                                                                                                                                                                                                                  '

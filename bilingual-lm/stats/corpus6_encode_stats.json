@@ -1,0 +1,207 @@
+{
+ "c5_code": {
+  "chars": 1300000920,
+  "tokens": 437817554
+ },
+ "c5_en_books": {
+  "chars": 995801464,
+  "tokens": 242064429
+ },
+ "c5_en_dclm": {
+  "chars": 2378071960,
+  "tokens": 584047399
+ },
+ "c5_en_dialogue": {
+  "chars": 382864635,
+  "tokens": 91422672
+ },
+ "c5_en_news": {
+  "chars": 682742188,
+  "tokens": 162143653
+ },
+ "c5_en_pdfs": {
+  "chars": 903041361,
+  "tokens": 224885182
+ },
+ "c5_en_phrase": {
+  "chars": 1519924690,
+  "tokens": 347733629
+ },
+ "c5_en_qa": {
+  "chars": 399779607,
+  "tokens": 114526578
+ },
+ "c5_en_se": {
+  "chars": 399997568,
+  "tokens": 92757823
+ },
+ "c5_en_simplestories": {
+  "chars": 500001646,
+  "tokens": 106512628
+ },
+ "c5_en_textbooks": {
+  "chars": 1994634564,
+  "tokens": 401501336
+ },
+ "c5_en_tinystories": {
+  "chars": 100000027,
+  "tokens": 22475957
+ },
+ "c5_en_web": {
+  "chars": 4456386276,
+  "tokens": 1025429558
+ },
+ "c5_en_wiki": {
+  "chars": 988353620,
+  "tokens": 265096578
+ },
+ "c5_math": {
+  "chars": 1123664586,
+  "tokens": 341072295
+ },
+ "c5_tr_akademik": {
+  "chars": 399320062,
+  "tokens": 78421060
+ },
+ "c5_tr_bilge": {
+  "chars": 487780849,
+  "tokens": 99577437
+ },
+ "c5_tr_cosmos": {
+  "chars": 35931905,
+  "tokens": 7927813
+ },
+ "c5_tr_court": {
+  "chars": 148583806,
+  "tokens": 37795648
+ },
+ "c5_tr_evrimagaci": {
+  "chars": 41496954,
+  "tokens": 8927152
+ },
+ "c5_tr_finepdfs": {
+  "chars": 1833233373,
+  "tokens": 460701409
+ },
+ "c5_tr_forum": {
+  "chars": 139995356,
+  "tokens": 33482692
+ },
+ "c5_tr_fw2hq": {
+  "chars": 1761821468,
+  "tokens": 392289904
+ },
+ "c5_tr_news": {
+  "chars": 197681481,
+  "tokens": 45884470
+ },
+ "c5_tr_ozenli": {
+  "chars": 389123059,
+  "tokens": 87831171
+ },
+ "c5_tr_stories": {
+  "chars": 241526090,
+  "tokens": 51085308
+ },
+ "c5_tr_synthetic": {
+  "chars": 299334645,
+  "tokens": 71036753
+ },
+ "c5_tr_wiki": {
+  "chars": 659190277,
+  "tokens": 168748036
+ },
+ "facts_kelm": {
+  "chars": 215000198,
+  "tokens": 63209456
+ },
+ "facts_tr_wiki": {
+  "chars": 5502386,
+  "tokens": 1394213
+ },
+ "facts_wikidata_en": {
+  "chars": 212543358,
+  "tokens": 59296907
+ },
+ "facts_wikidata_tr": {
+  "chars": 177306247,
+  "tokens": 46524641
+ },
+ "p2_arith": {
+  "chars": 300000463,
+  "tokens": 161006024
+ },
+ "p2_translate": {
+  "chars": 300000132,
+  "tokens": 73442504
+ },
+ "par_nllb": {
+  "chars": 414401913,
+  "tokens": 99469048
+ },
+ "par_opensubs_restricted": {
+  "chars": 692000056,
+  "tokens": 200015933
+ },
+ "par_ted_restricted": {
+  "chars": 63000466,
+  "tokens": 14435253
+ },
+ "par_wikimedia": {
+  "chars": 147000605,
+  "tokens": 40717798
+ },
+ "prose_tr_akademik": {
+  "chars": 504007303,
+  "tokens": 101461853
+ },
+ "prose_tr_finepdfs": {
+  "chars": 197279267,
+  "tokens": 49954781
+ },
+ "prose_tr_fw2hq": {
+  "chars": 262977106,
+  "tokens": 58798632
+ },
+ "prose_tr_ozenli": {
+  "chars": 221004256,
+  "tokens": 48235705
+ },
+ "puzzles": {
+  "chars": 270040702,
+  "tokens": 119084865
+ },
+ "refill_en_web": {
+  "chars": 1596719792,
+  "tokens": 363688106
+ },
+ "refill_tr_akademik": {
+  "chars": 659326291,
+  "tokens": 141286775
+ },
+ "refill_tr_finepdfs": {
+  "chars": 514852285,
+  "tokens": 128548498
+ },
+ "topic_adult_en_restricted": {
+  "chars": 5192834,
+  "tokens": 1252349
+ },
+ "topic_adult_en": {
+  "chars": 5485710,
+  "tokens": 1250147
+ },
+ "topic_adult_tr": {
+  "chars": 3690086,
+  "tokens": 857869
+ },
+ "topic_gambling_en": {
+  "chars": 10077636,
+  "tokens": 2427312
+ },
+ "topic_gambling_tr": {
+  "chars": 6481464,
+  "tokens": 1670432
+ },
+ "train_tokens": 7781225276
+}

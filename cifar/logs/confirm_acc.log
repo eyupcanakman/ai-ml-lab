@@ -1,0 +1,19 @@
+bn-lr 8                seed 0  0.9345  (from the screen)
+bn-lr 8                seed 1  0.9283  (116s wall)
+bn-lr 8                seed 2  0.9312  (115s wall)
+no freeze              seed 0  0.9345  (from the screen)
+no freeze              seed 1  0.9321  (126s wall)
+no freeze              seed 2  0.9306  (125s wall)
+bn-lr 8 + no freeze    seed 0  0.9327  (125s wall)
+bn-lr 8 + no freeze    seed 1  0.9282  (125s wall)
+bn-lr 8 + no freeze    seed 2  0.9337  (125s wall)
+bn-lr 16               seed 0  0.9260  (116s wall)
+
+==================================================================
+config                  n     mean     std  vs champ  verdict
+==================================================================
+CHAMPION                3   0.9310  0.0010        --
+bn-lr 8                 3   0.9313  0.0031   +0.0003  tie -- keep the cheaper one
+no freeze               3   0.9324  0.0020   +0.0014  tie -- keep the cheaper one
+bn-lr 8 + no freeze     3   0.9315  0.0029   +0.0005  tie -- keep the cheaper one
+bn-lr 16                1   0.9260     nan   -0.0050  loses

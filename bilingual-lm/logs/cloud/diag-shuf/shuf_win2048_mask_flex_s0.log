@@ -1,0 +1,50 @@
+/content/c2/build_token_model.py:109: DeprecationWarning: _compile flag on create_block_mask was originally added to work around a torch.compile limitation. That limitation has since been addressed. So, to compile create_block_mask, we suggest doing torch.compile(create_block_mask). This still works for now, but will be removed in the future.
+  self.block = _flex[1](mask_mod, B, None, T, T, device=doc.device,
+/usr/local/lib/python3.13/dist-packages/torch/_dynamo/utils.py:3895: UserWarning: Mismatch dtype between input and weight: input dtype = c10::BFloat16, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at /pytorch/aten/src/ATen/native/layer_norm.cpp:344.)
+  return node.target(*args, **kwargs)  # type: ignore[operator]
+/content/c2/build_token_model.py:109: DeprecationWarning: _compile flag on create_block_mask was originally added to work around a torch.compile limitation. That limitation has since been addressed. So, to compile create_block_mask, we suggest doing torch.compile(create_block_mask). This still works for now, but will be removed in the future.
+  self.block = _flex[1](mask_mod, B, None, T, T, device=doc.device,
+/content/c2/build_token_model.py:109: DeprecationWarning: _compile flag on create_block_mask was originally added to work around a torch.compile limitation. That limitation has since been addressed. So, to compile create_block_mask, we suggest doing torch.compile(create_block_mask). This still works for now, but will be removed in the future.
+  self.block = _flex[1](mask_mod, B, None, T, T, device=doc.device,
+corpus /content/c3s/tok32000: 1,621,483,304 tokens, vocab 32000   E 448, H 448, 9 blocks x 4 heads, win 2048, slots 4: 39,732,864 parameters
+ruler10: /content/c3s/ruler10.npz
+  adamw embed: 14,336,000 params, wd 0.0, betas (0.9, 0.999)
+  adamw matrix: 24,514,560 params, wd 0.1, betas (0.9, 0.999)
+  adamw adapter: 802,816 params, wd 0.0, betas (0.9, 0.999)
+  adamw scalar: 79,488 params, wd 0.0, betas (0.9, 0.999)
+step      0  lr  0.00001  train/tok 10.4028  val/char 2.2298  val/tok 10.4034
+/content/c2/build_token_model.py:109: DeprecationWarning: _compile flag on create_block_mask was originally added to work around a torch.compile limitation. That limitation has since been addressed. So, to compile create_block_mask, we suggest doing torch.compile(create_block_mask). This still works for now, but will be removed in the future.
+  self.block = _flex[1](mask_mod, B, None, T, T, device=doc.device,
+/content/c2/build_token_model.py:109: DeprecationWarning: _compile flag on create_block_mask was originally added to work around a torch.compile limitation. That limitation has since been addressed. So, to compile create_block_mask, we suggest doing torch.compile(create_block_mask). This still works for now, but will be removed in the future.
+  self.block = _flex[1](mask_mod, B, None, T, T, device=doc.device,
+/content/c2/build_token_model.py:109: DeprecationWarning: _compile flag on create_block_mask was originally added to work around a torch.compile limitation. That limitation has since been addressed. So, to compile create_block_mask, we suggest doing torch.compile(create_block_mask). This still works for now, but will be removed in the future.
+  self.block = _flex[1](mask_mod, B, None, T, T, device=doc.device,
+W1006 08:50:04.137000 7756 torch/_dynamo/convert_frame.py:1743] [6/8] torch._dynamo hit config.recompile_limit (8)
+W1006 08:50:04.137000 7756 torch/_dynamo/convert_frame.py:1743] [6/8]    function: 'flex_attention' (/usr/local/lib/python3.13/dist-packages/torch/nn/attention/flex_attention.py:1468)
+W1006 08:50:04.137000 7756 torch/_dynamo/convert_frame.py:1743] [6/8]    last reason: 6/1: tensor 'value' size mismatch at index 0. expected 8, actual 4
+W1006 08:50:04.137000 7756 torch/_dynamo/convert_frame.py:1743] [6/8] To log all recompilation reasons, use TORCH_LOGS="recompiles".
+W1006 08:50:04.137000 7756 torch/_dynamo/convert_frame.py:1743] [6/8] To diagnose recompilation issues, see https://docs.pytorch.org/docs/main/user_guide/torch_compiler/compile/programming_model.recompilation.html
+/usr/local/lib/python3.13/dist-packages/torch/nn/attention/flex_attention.py:1704: UserWarning: flex_attention called without torch.compile() - this will use an unfused implementation that materializes the full scores matrix instead of generating a fused kernel.
+
+SOLUTION: Use torch.compile(flex_attention)(...)
+
+If you want to debug your score_mod/mask_mod, you can set:
+torch.nn.attention.flex_attention._FLEX_ATTENTION_DISABLE_COMPILE_DEBUG = True
+
+This will allow you to use print statements or breakpoints. Note: This doesn't work with the backwards pass and may produce incorrect results.
+  _warn_once(
+/content/c2/build_token_model.py:109: DeprecationWarning: _compile flag on create_block_mask was originally added to work around a torch.compile limitation. That limitation has since been addressed. So, to compile create_block_mask, we suggest doing torch.compile(create_block_mask). This still works for now, but will be removed in the future.
+  self.block = _flex[1](mask_mod, B, None, T, T, device=doc.device,
+ruler10 2.5592  stories:2.2064 books:2.4486 code:2.7222 dialogue:2.5074 math:3.0665 news:2.1515 qa:2.6554 turkish:2.8123 web:2.4494 wiki:2.5722
+step    750  lr  0.00488  train/tok 7.3241  val/char 1.3757  val/tok 6.4184
+ruler10 1.7675  stories:1.3601 books:1.6731 code:1.7745 dialogue:1.4549 math:2.1596 news:1.5924 qa:1.7980 turkish:2.1854 web:1.7685 wiki:1.9080
+step   1500  lr  0.00327  train/tok 6.3544  val/char 1.1210  val/tok 5.2302
+ruler10 1.5513  stories:1.1215 books:1.4773 code:1.5626 dialogue:1.1995 math:1.9071 news:1.4366 qa:1.5818 turkish:1.9239 web:1.5983 wiki:1.7045
+step   2250  lr  0.00103  train/tok 6.0547  val/char 1.0267  val/tok 4.7901
+ruler10 1.4025  stories:1.0326 books:1.4021 code:1.3130 dialogue:1.0704 math:1.6237 news:1.3538 qa:1.4444 turkish:1.7376 web:1.4904 wiki:1.5574
+step   3000  lr  0.00000  train/tok 5.8162  val/char 0.9969  val/tok 4.6511
+ruler10 1.3578  stories:1.0049 books:1.3850 code:1.2304 dialogue:1.0342 math:1.5402 news:1.3284 qa:1.4099 turkish:1.6797 web:1.4549 wiki:1.5107
+3000 steps in 429.4s
+steady 108.02 ms/step (0.303M tok/s)
+peak GPU 10.22 GB
+saved shuf_win2048_mask_flex_s0.pt

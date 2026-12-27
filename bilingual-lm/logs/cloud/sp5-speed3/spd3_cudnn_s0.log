@@ -1,0 +1,70 @@
+corpus /content/c5/tok32000: 60,000,000 tokens, vocab 32000   E 512, H 512, 8 blocks x 4 heads, win 2048, slots 4: 51,355,072 parameters
+ruler10: NOT FOUND -- stories-only val/char
+  adamw embed: 16,384,000 params, wd 0.0, betas (0.9, 0.999)
+  adamw matrix: 33,816,576 params, wd 0.1, betas (0.9, 0.999)
+  adamw adapter: 1,048,576 params, wd 0.0, betas (0.9, 0.999)
+  adamw scalar: 104,896 params, wd 0.0, betas (0.9, 0.999)
+  adamw final_norm: 1,024 params, own group
+ENV torch 2.11.0+cu130, GPU NVIDIA RTX PRO 6000 Blackwell Server Edition, capability (12, 0)
+ENV liger 0.8.4, accum_dtype option: True
+/content/c2/build_token_model.py:804: UserWarning: Memory efficient kernel not used because: (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:986.)
+  o = F.scaled_dot_product_attention(qq, kk, vv, is_causal=True)
+/content/c2/build_token_model.py:804: UserWarning: Memory Efficient attention has been runtime disabled. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/sdp_utils_cpp.h:552.)
+  o = F.scaled_dot_product_attention(qq, kk, vv, is_causal=True)
+/content/c2/build_token_model.py:804: UserWarning: Flash attention kernel not used because: (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:988.)
+  o = F.scaled_dot_product_attention(qq, kk, vv, is_causal=True)
+/content/c2/build_token_model.py:804: UserWarning: Flash attention requires q,k,v to have the same last dimension and to be less than or equal to 256. Got Query.size(-1): 32, Key.size(-1): 32, Value.size(-1): 128 instead. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:180.)
+  o = F.scaled_dot_product_attention(qq, kk, vv, is_causal=True)
+/content/c2/build_token_model.py:804: UserWarning: cuDNN attention kernel not used because: (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:990.)
+  o = F.scaled_dot_product_attention(qq, kk, vv, is_causal=True)
+/content/c2/build_token_model.py:804: UserWarning: cuDNN attention has been runtime disabled. (Triggered internally at /pytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:706.)
+  o = F.scaled_dot_product_attention(qq, kk, vv, is_causal=True)
+ENV attention backends for A/B rows 32 wide, C rows 128 wide: EFFICIENT_ATTENTION: ok (reference); FLASH_ATTENTION: NO (No available kernel. Aborting execution.); CUDNN_ATTENTION: ok (max rel diff vs efficient: out 1.2e-03, grads A 6.0e-03 B 4.5e-03 C 3.5e-03); MATH: ok (max rel diff vs efficient: out 2.4e-03, grads A 6.0e-03 B 2.2e-03 C 3.5e-03)
+/usr/local/lib/python3.13/dist-packages/torch/_dynamo/utils.py:3895: UserWarning: Mismatch dtype between input and weight: input dtype = c10::BFloat16, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at /pytorch/aten/src/ATen/native/layer_norm.cpp:344.)
+  return node.target(*args, **kwargs)  # type: ignore[operator]
+step      0  lr  0.00000  train/tok 10.4849  val/char 2.6790  val/tok 10.4831  |g| med 0.884 max 0.884
+heads val/char A 2.6790  B 2.6791  C 2.6782  D 2.6783   train/tok A 10.4849  B 10.4761  C 10.4805  D 10.4750
+/usr/local/lib/python3.13/dist-packages/torch/profiler/profiler.py:224: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.
+  _warn_once(
+PROFILE: GPU kernel time per step 107.04 ms (over 10 steps)
+  matmul                              63.88 ms   59.7%
+  fused element-wise (compiled)       15.15 ms   14.2%
+  attention                           12.87 ms   12.0%
+  loss (Liger)                         5.13 ms    4.8%
+  other                                5.00 ms    4.7%
+  optimizer/EMA/clip                   2.88 ms    2.7%
+  copies/casts                         2.12 ms    2.0%
+PROFILE top kernels (ms/step, group, name):
+    19.586  matmul               void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_256x128_32x3_nt_align8>(cutlass_80_tensoro
+    16.633  matmul               void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_128x256_32x3_tn_align8>(cutlass_80_tensoro
+    13.606  matmul               void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_128x128_32x5_nn_align8>(cutlass_80_tensoro
+     7.743  attention            cudnn_generated_fort_native_sdpa_sm80_flash_bprop_wmma_f16_knob_2_64x64x128_1x4x1_cga1x1x1_kernel0_0
+     5.364  matmul               void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_256x128_32x3_tn_align8>(cutlass_80_tensoro
+     5.128  loss (Liger)         liger_cross_entropy_kernel
+     4.488  matmul               void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_256x128_32x3_nn_align8>(cutlass_80_tensoro
+     2.699  attention            cudnn_generated_fort_native_sdpa_sm120_flash_fprop_f16_knob_1_64x64x128_4x1x1_cga1x1x1_kernel0_0
+     2.392  fused element-wise (compiled) triton_poi_fused_mul_silu_silu_backward_view_34
+     2.268  matmul               void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_128x256_32x3_nn_align8>(cutlass_80_tensoro
+     1.844  matmul               void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_128x128_32x5_nt_align8>(cutlass_80_tensoro
+     1.647  fused element-wise (compiled) triton_poi_fused_mul_silu_view_18
+     1.496  other                void at::native::(anonymous namespace)::conv_depthwise2d_forward_kernel_generic<c10::BFloat16, int>(torch::hea
+     1.334  other                void at::native::(anonymous namespace)::conv_depthwise2d_backward_kernel<0, 1, c10::BFloat16, int>(torch::head
+     1.331  copies/casts         void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_
+     1.054  optimizer/EMA/clip   Optimizer.step#AdamW.step
+     1.027  optimizer/EMA/clip   void at::native::(anonymous namespace)::multi_tensor_apply_kernel<at::native::(anonymous namespace)::FusedOpti
+     0.960  fused element-wise (compiled) triton_per_fused__to_copy_add_native_layer_norm_native_layer_norm_backward_view_7
+     0.936  fused element-wise (compiled) triton_per_fused__to_copy_add_native_layer_norm_native_layer_norm_backward_view_13
+     0.839  other                element_mul_kernel
+     0.811  fused element-wise (compiled) triton_poi_fused_div_mul_silu_silu_backward_tanh_tanh_backward_view_30
+     0.771  attention            triton_poi_fused__scaled_dot_product_cudnn_attention_backward_transpose_view_23
+     0.567  fused element-wise (compiled) triton_red_fused_div_mul_silu_sum_tanh_tanh_backward_view_31
+     0.555  fused element-wise (compiled) triton_poi_fused__to_copy__unsafe_view_add_clone_mul_slice_backward_transpose_view_27
+     0.551  fused element-wise (compiled) triton_poi_fused_div_mul_silu_tanh_view_22
+ENV compiler graph breaks: 0 []
+step    300  lr  0.00038  train/tok 6.0649  val/char 1.7393  val/tok 6.8063  |g| med 0.720 max 2.099
+heads val/char A 1.7393  B 1.9035  C 1.9434  D 1.9621   train/tok A 6.0649  B 6.8616  C 7.0724  D 7.1759
+300 steps in 63.7s
+steady 138.04 ms/step (0.237M tok/s)
+peak GPU 8.58 GB
+saved spd3_cudnn_s0.ema.pt
+saved spd3_cudnn_s0.pt

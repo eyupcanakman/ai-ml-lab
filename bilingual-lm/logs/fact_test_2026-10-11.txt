@@ -1,0 +1,27 @@
+1496 facts x 10 choices (capital 388, continent 388, language 386, currency 334)
+models/c4_long_final/c4_long_512x8_fnorm_s0.pt: 8 blocks, swiglu ff4.0, nope_heads 1, win 2048, 45,826,048 params, data /content/c4/tok32000
+
+===== models/c4_long_final/c4_long_512x8_fnorm_s0.pt
+capital    en  accuracy  55.2% (n=194, chance 10%)  mean log P(right) -10.527
+capital    tr  accuracy  34.5% (n=194, chance 10%)  mean log P(right)  -9.768
+continent  en  accuracy  59.3% (n=194, chance 13%)  mean log P(right)  -6.159
+continent  tr  accuracy  33.5% (n=194, chance 13%)  mean log P(right)  -7.339
+language   en  accuracy  81.3% (n=193, chance 10%)  mean log P(right)  -5.153
+language   tr  accuracy  62.2% (n=193, chance 10%)  mean log P(right)  -7.621
+currency   en  accuracy  29.3% (n=167, chance 10%)  mean log P(right) -17.265
+currency   tr  accuracy  26.3% (n=167, chance 10%)  mean log P(right) -20.975
+ALL accuracy 48.4% (EN 57.2%, TR 39.6%); chance 10.7%
+{"model": "models/c4_long_final/c4_long_512x8_fnorm_s0.pt", "capital_en": 0.5515, "capital_tr": 0.3454, "continent_en": 0.5928, "continent_tr": 0.3351, "language_en": 0.8135, "language_tr": 0.6218, "currency_en": 0.2934, "currency_tr": 0.2635, "all": 0.484, "en": 0.5722, "tr": 0.3957}
+models/c5_4ep/final/c5_4ep_s0.pt: 8 blocks, swiglu ff4.0, nope_heads 1, win 2048, 51,355,072 params, data /content/c5/tok32000
+
+===== models/c5_4ep/final/c5_4ep_s0.pt
+capital    en  accuracy  55.7% (n=194, chance 10%)  mean log P(right)  -9.751
+capital    tr  accuracy  28.9% (n=194, chance 10%)  mean log P(right) -10.308
+continent  en  accuracy  54.1% (n=194, chance 13%)  mean log P(right)  -5.535
+continent  tr  accuracy  42.8% (n=194, chance 13%)  mean log P(right)  -6.351
+language   en  accuracy  80.3% (n=193, chance 10%)  mean log P(right)  -4.900
+language   tr  accuracy  55.4% (n=193, chance 10%)  mean log P(right)  -8.107
+currency   en  accuracy  34.1% (n=167, chance 10%)  mean log P(right) -16.945
+currency   tr  accuracy  19.8% (n=167, chance 10%)  mean log P(right) -20.424
+ALL accuracy 47.1% (EN 56.8%, TR 37.3%); chance 10.7%
+{"model": "models/c5_4ep/final/c5_4ep_s0.pt", "capital_en": 0.5567, "capital_tr": 0.2887, "continent_en": 0.5412, "continent_tr": 0.4278, "language_en": 0.8031, "language_tr": 0.5544, "currency_en": 0.3413, "currency_tr": 0.1976, "all": 0.4706, "en": 0.5682, "tr": 0.373}

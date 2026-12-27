@@ -1,0 +1,97 @@
+models/c4_long_final/c4_long_512x8_fnorm_s0.pt: 8 blocks, swiglu ff4.0, nope_heads 1, win 2048, 45,826,048 params, data /content/c4/tok32000
+
+===== models/c4_long_final/c4_long_512x8_fnorm_s0.pt
+'The capital of Turkey is'             P(Ankara)=  0.7% rank    16 | P(Istanbul)=  1.0% | greedy ' the capital of the Republic of Turkey.'
+"Türkiye'nin başkenti"                 P(Ankara)= 18.4% rank     1 | P(İstanbul)=  5.3% | greedy " Ankara'dır.\n\nTürkçe: Tom"
+"Türkiye Cumhuriyeti'nin başkenti"     P(Ankara)= 27.6% rank     1 | P(İstanbul)=  2.6% | greedy " Ankara'dır.\n\nTürkçe: Tom"
+"Ankara, Türkiye'nin"                  P(başkenti)=  0.3% rank    22 | P(en)= 47.2% | greedy ' en büyük ve en kalabalık şehri.\n'
+'Ankara is the capital of'             P(Turkey)=  6.4% rank     2 | P(the)= 32.7% | greedy ' the Turkish Republic of Northern Cyprus.'
+'The capital of France is'             P(Paris)=  0.4% rank    39 | P(Lyon)=  0.4% | greedy ' the city of Paris, which is located in'
+"Fransa'nın başkenti"                  P(Paris)=  9.0% rank     2 | P(Lyon)=  0.2% | greedy " Paris'te bulunan bir müzedir.\n\nMüz"
+'The capital of Germany is'            P(Berlin)=  0.3% rank    46 | P(Munich)=  0.1% | greedy ' the city of Württemberg.'
+"Almanya'nın başkenti"                 P(Berlin)= 30.8% rank     1 | P(Münih)=  2.3% | greedy " Berlin'de düzenlenen 2011"
+'The capital of Japan is'              P(Tokyo)=  1.1% rank    16 | P(Osaka)=  0.2% | greedy ' the capital of the Republic of Korea.'
+'The capital of Italy is'              P(Rome)=  0.9% rank    20 | P(Milan)=  0.5% | greedy ' the city of Milan. The capital of'
+"İtalya'nın başkenti"                  P(Roma)= 24.0% rank     1 | P(Milano)=  1.1% | greedy " Roma'da bulunan bir şehirdir.\n\n"
+'The largest city in Turkey is'        P(Istanbul)=  8.0% rank     1 | P(Ankara)=  1.1% | greedy ' Istanbul, which is the largest city'
+"Türkiye Cumhuriyeti'nin kurucusu"     P(Mustafa)= 33.0% rank     1 | P(İsmet)=  0.2% | greedy ' Mustafa Kemal Atatürk, 192'
+'Water is made of hydrogen and'        P(oxygen)= 43.7% rank     1 | P(carbon)=  4.8% | greedy ' oxygen.\nThe hydrogen and oxygen atoms'
+models/c5_mtp3/c5_mtp3_200k_presplit.pt: 8 blocks, swiglu ff4.0, nope_heads 1, win 2048, 51,355,072 params, data /content/c5/tok32000
+
+===== models/c5_mtp3/c5_mtp3_200k_presplit.pt
+'The capital of Turkey is'             P(Ankara)=  1.5% rank     5 | P(Istanbul)= 14.8% | greedy ' Istanbul.\nTürkçe: İstanbul'
+"Türkiye'nin başkenti"                 P(Ankara)= 12.9% rank     1 | P(İstanbul)=  2.3% | greedy " Ankara'nın 100 km güney"
+"Türkiye Cumhuriyeti'nin başkenti"     P(Ankara)= 19.7% rank     1 | P(İstanbul)=  2.4% | greedy " Ankara'nın 100 km güney"
+"Ankara, Türkiye'nin"                  P(başkenti)=  0.9% rank    15 | P(en)= 18.0% | greedy ' en büyük ve en büyük şehirlerinden biridir.'
+'Ankara is the capital of'             P(Turkey)=  4.8% rank     2 | P(the)= 22.6% | greedy ' the United States.\n\nTürkçe:'
+'The capital of France is'             P(Paris)=  0.8% rank    19 | P(Lyon)=  1.0% | greedy ' the city of Saint-Jean-de'
+"Fransa'nın başkenti"                  P(Paris)=  1.8% rank     7 | P(Lyon)=  0.1% | greedy " olan Berlin'de 1990"
+'The capital of Germany is'            P(Berlin)=  1.1% rank    18 | P(Munich)=  0.6% | greedy ' the city of Hamburg.\n'
+"Almanya'nın başkenti"                 P(Berlin)= 13.3% rank     1 | P(Münih)=  0.4% | greedy " Berlin'de düzenlenen 2022"
+'The capital of Japan is'              P(Tokyo)=  1.6% rank    16 | P(Osaka)=  0.3% | greedy ' Tokyo.\nJapanese language'
+'The capital of Italy is'              P(Rome)=  0.5% rank    32 | P(Milan)=  0.3% | greedy ' the city of Pisa and the capital'
+"İtalya'nın başkenti"                  P(Roma)=  2.1% rank     8 | P(Milano)=  0.1% | greedy ' ve en büyük şehridir.\n\nTürk'
+'The largest city in Turkey is'        P(Istanbul)= 18.9% rank     1 | P(Ankara)=  1.2% | greedy ' Istanbul. The city is located in'
+"Türkiye Cumhuriyeti'nin kurucusu"     P(Mustafa)= 39.2% rank     1 | P(İsmet)=  0.1% | greedy " Mustafa Kemal Atatürk'ün, 192"
+'Water is made of hydrogen and'        P(oxygen)= 45.7% rank     1 | P(carbon)=  3.0% | greedy ' oxygen. The water is heated to '
+models/c5_mtp3/c5_mtp3_s0.pt: 8 blocks, swiglu ff4.0, nope_heads 1, win 2048, 51,355,072 params, data /content/c5/tok32000
+
+===== models/c5_mtp3/c5_mtp3_s0.pt
+'The capital of Turkey is'             P(Ankara)=  1.6% rank     6 | P(Istanbul)= 14.1% | greedy ' Istanbul.\nTürkçe: '
+"Türkiye'nin başkenti"                 P(Ankara)= 12.3% rank     1 | P(İstanbul)=  2.3% | greedy " Ankara'nın 100 km güney"
+"Türkiye Cumhuriyeti'nin başkenti"     P(Ankara)= 19.0% rank     1 | P(İstanbul)=  2.4% | greedy " Ankara'nın 100 km güney"
+"Ankara, Türkiye'nin"                  P(başkenti)=  0.7% rank    17 | P(en)= 15.3% | greedy ' en büyük ve en büyük şehirlerinden biridir.'
+'Ankara is the capital of'             P(Turkey)=  4.9% rank     2 | P(the)= 21.8% | greedy ' the United States.\n\nTürkçe:'
+'The capital of France is'             P(Paris)=  0.7% rank    27 | P(Lyon)=  1.0% | greedy ' the city of Saint-Jean-de'
+"Fransa'nın başkenti"                  P(Paris)=  1.5% rank     8 | P(Lyon)=  0.1% | greedy " olan ve 1991'de"
+'The capital of Germany is'            P(Berlin)=  0.8% rank    23 | P(Munich)=  0.6% | greedy ' the city of Hamburg.\n'
+"Almanya'nın başkenti"                 P(Berlin)=  8.4% rank     1 | P(Münih)=  0.4% | greedy " Berlin'de düzenlenen 2022"
+'The capital of Japan is'              P(Tokyo)=  1.8% rank    16 | P(Osaka)=  0.4% | greedy ' Tokyo.\nJapanese language'
+'The capital of Italy is'              P(Rome)=  0.4% rank    37 | P(Milan)=  0.3% | greedy ' the city of Tusco.\n'
+"İtalya'nın başkenti"                  P(Roma)=  1.7% rank    10 | P(Milano)=  0.1% | greedy ' ve en büyük şehridir.\n\nTürk'
+'The largest city in Turkey is'        P(Istanbul)= 19.4% rank     1 | P(Ankara)=  1.3% | greedy ' Istanbul, which is the capital of'
+"Türkiye Cumhuriyeti'nin kurucusu"     P(Mustafa)= 33.2% rank     1 | P(İsmet)=  0.1% | greedy " Mustafa Kemal Atatürk'ün 19 Mayıs "
+'Water is made of hydrogen and'        P(oxygen)= 37.8% rank     1 | P(carbon)=  2.8% | greedy ' oxygen.\n\n### What is the'
+models/c5_lowlr/c5_200k_lr3e4_s1/c5_200k_lr3e4_s1.pt: 8 blocks, swiglu ff4.0, nope_heads 1, win 2048, 51,355,072 params, data /content/c5/tok32000
+
+===== models/c5_lowlr/c5_200k_lr3e4_s1/c5_200k_lr3e4_s1.pt
+'The capital of Turkey is'             P(Ankara)=  0.5% rank    37 | P(Istanbul)= 10.1% | greedy ' Istanbul.\n\nThe capital of'
+"Türkiye'nin başkenti"                 P(Ankara)=  7.0% rank     3 | P(İstanbul)=  2.3% | greedy ' ve en büyük şehridir.\n\nTürk'
+"Türkiye Cumhuriyeti'nin başkenti"     P(Ankara)= 15.1% rank     1 | P(İstanbul)=  2.8% | greedy " Ankara'nın 100 km güney"
+"Ankara, Türkiye'nin"                  P(başkenti)=  1.4% rank    10 | P(en)= 16.6% | greedy ' en büyük ve en kalabalık şehri. '
+'Ankara is the capital of'             P(Turkey)=  4.1% rank     2 | P(the)= 30.7% | greedy ' the United States.\n\nThe capital of'
+'The capital of France is'             P(Paris)=  0.4% rank    39 | P(Lyon)=  0.7% | greedy ' the capital of the United States.\n\n'
+"Fransa'nın başkenti"                  P(Paris)=  2.6% rank     6 | P(Lyon)=  0.2% | greedy " olan Paris'in 1990"
+'The capital of Germany is'            P(Berlin)=  0.6% rank    29 | P(Munich)=  0.3% | greedy ' the city of Bavaria.\n\n'
+"Almanya'nın başkenti"                 P(Berlin)= 13.1% rank     1 | P(Münih)=  0.3% | greedy " Berlin'de bulunan 1990"
+'The capital of Japan is'              P(Tokyo)=  1.1% rank    16 | P(Osaka)=  0.1% | greedy ' Tokyo.\nJapanese language'
+'The capital of Italy is'              P(Rome)=  0.5% rank    35 | P(Milan)=  0.3% | greedy ' the city of Pisa.\n\n'
+"İtalya'nın başkenti"                  P(Roma)=  3.0% rank     6 | P(Milano)=  0.1% | greedy ' ve en büyük şehridir.\n\nTarihi'
+'The largest city in Turkey is'        P(Istanbul)= 13.0% rank     1 | P(Ankara)=  0.4% | greedy ' Istanbul. The city is located in'
+"Türkiye Cumhuriyeti'nin kurucusu"     P(Mustafa)= 41.1% rank     1 | P(İsmet)=  0.1% | greedy ' Mustafa Kemal Atatürk, 192'
+'Water is made of hydrogen and'        P(oxygen)= 43.6% rank     1 | P(carbon)=  2.2% | greedy ' oxygen. The water is heated to '
+models/c5_4ep/final/c5_4ep_s0.pt: 8 blocks, swiglu ff4.0, nope_heads 1, win 2048, 51,355,072 params, data /content/c5/tok32000
+
+===== models/c5_4ep/final/c5_4ep_s0.pt
+'The capital of Turkey is'             P(Ankara)=  2.7% rank     4 | P(Istanbul)= 11.1% | greedy ' the city of Istanbul.\n\n'
+"Türkiye'nin başkenti"                 P(Ankara)=  4.0% rank     5 | P(İstanbul)=  4.0% | greedy " olan Londra'da 2018"
+"Türkiye Cumhuriyeti'nin başkenti"     P(Ankara)= 20.9% rank     1 | P(İstanbul)=  5.3% | greedy " Ankara'nın 1920'de"
+"Ankara, Türkiye'nin"                  P(başkenti)=  0.3% rank    45 | P(en)= 11.0% | greedy ' en büyük ikinci şehridir.\n\nTürk'
+'Ankara is the capital of'             P(Turkey)=  2.0% rank     2 | P(the)= 33.3% | greedy ' the United States.\n\nTürkçe:'
+'The capital of France is'             P(Paris)=  0.6% rank    23 | P(Lyon)=  0.5% | greedy ' the capital of the Republic of France.\n'
+"Fransa'nın başkenti"                  P(Paris)=  1.8% rank     8 | P(Lyon)=  0.9% | greedy " Londra'da bulunan ve 198"
+'The capital of Germany is'            P(Berlin)=  1.6% rank     8 | P(Munich)=  0.5% | greedy ' the capital of the Republic of Germany.\n'
+"Almanya'nın başkenti"                 P(Berlin)=  6.7% rank     2 | P(Münih)=  0.2% | greedy " Londra'da bulunan ve 198"
+'The capital of Japan is'              P(Tokyo)=  2.4% rank     8 | P(Osaka)=  0.1% | greedy ' the capital city of the Republic of Japan'
+'The capital of Italy is'              P(Rome)=  1.4% rank    12 | P(Milan)=  0.5% | greedy ' the capital of the Republic of Venice.'
+"İtalya'nın başkenti"                  P(Roma)=  1.0% rank    24 | P(Milano)=  0.1% | greedy ' ve en büyük şehri olan Tiflis'
+'The largest city in Turkey is'        P(Istanbul)= 11.4% rank     1 | P(Ankara)=  2.1% | greedy ' Istanbul.\n\nTürkçe:'
+"Türkiye Cumhuriyeti'nin kurucusu"     P(Mustafa)= 25.3% rank     1 | P(İsmet)=  0.5% | greedy ' Mustafa Kemal Atatürk, 192'
+'Water is made of hydrogen and'        P(oxygen)= 24.5% rank     2 | P(carbon)=  3.2% | greedy ' helium and is a mixture of two'
+
+===== summary: right answer more likely than the rival; mean log P(right answer)
+12/15   -3.096  models/c4_long_final/c4_long_512x8_fnorm_s0.pt
+11/15   -3.181  models/c5_mtp3/c5_mtp3_200k_presplit.pt
+11/15   -3.309  models/c5_mtp3/c5_mtp3_s0.pt
+11/15   -3.376  models/c5_lowlr/c5_200k_lr3e4_s1/c5_200k_lr3e4_s1.pt
+12/15   -3.441  models/c5_4ep/final/c5_4ep_s0.pt

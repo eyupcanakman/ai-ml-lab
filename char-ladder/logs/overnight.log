@@ -1,0 +1,407 @@
+[02:40:28] === PHASE A: re-score every 40k checkpoint on ONE instrument (no training)
+[02:40:28]     settles the open hole: E1's slice value was estimated, never measured
+checkpoint                         blocks  warmup      params  slice val
+------------------------------------------------------------------------
+E1_m5_b2_c4.pt                          2       -   1,211,420     0.7393
+E2_m5_b2_p2047_c4.pt                    2       -   1,306,460     0.7781
+E3_m5_b4_c4.pt                          4       -   2,004,508     0.6659
+E4_m5_b2_nomem_c4.pt                    2       -   1,120,284     0.7615
+SA_nba_c4.pt                            2       -   1,170,252     0.7395
+SB_k1_c4.pt                             2       -   1,002,620     0.8367
+SC_min_c4.pt                            2       -     984,492     0.8436
+WU_c4.pt                                4     500   2,004,508     0.6233
+[02:40:50] === PHASE B: parameter-reduction screen, 6 configs x 3
+[02:40:50] SHORT P0 rep1
+corpus merged5_data/char: 531,828,444 chars   mode attend, E 48, H 256, win 256, mem 256/stride 8, heads 1: 2,000,412 parameters
+step      0  lr  0.00002  train 5.4777  val 5.4180  ppl 225.43  gpu 1.55/2.14 GiB
+step    500  lr  0.01000  train 1.7552  val 1.2299  ppl 3.42  gpu 1.56/3.14 GiB
+step   1000  lr  0.00750  train 1.4239  val 1.0136  ppl 2.76  gpu 1.56/3.14 GiB
+step   1500  lr  0.00250  train 1.2134  val 0.8965  ppl 2.45  gpu 1.56/3.14 GiB
+step   2000  lr  0.00000  train 1.1370  val 0.8496  ppl 2.34  gpu 1.56/3.14 GiB
+2000 steps in 135.6s
+saved models/N_P0_1.pt
+[02:43:38] SHORT P1 rep1
+corpus merged5_data/char: 531,828,444 chars   mode attend, E 48, H 256, win 256, mem 256/stride 8, heads 1: 1,959,244 parameters
+step      0  lr  0.00002  train 5.5781  val 5.5295  ppl 252.02  gpu 1.55/3.13 GiB
+step    500  lr  0.01000  train 1.7585  val 1.2184  ppl 3.38  gpu 1.55/2.14 GiB
+step   1000  lr  0.00750  train 1.4426  val 1.0235  ppl 2.78  gpu 1.56/2.14 GiB
+step   1500  lr  0.00250  train 1.2158  val 0.9034  ppl 2.47  gpu 1.56/2.17 GiB
+step   2000  lr  0.00000  train 1.1296  val 0.8514  ppl 2.34  gpu 1.56/2.17 GiB
+2000 steps in 132.6s
+saved models/N_P1_1.pt
+[02:46:23] SHORT P2 rep1
+corpus merged5_data/char: 531,828,444 chars   mode attend, E 48, H 256, win 256, mem 256/stride 8, heads 1: 1,909,276 parameters
+step      0  lr  0.00002  train 5.5449  val 5.4890  ppl 242.02  gpu 1.53/2.08 GiB
+step    500  lr  0.01000  train 1.7659  val 1.2295  ppl 3.42  gpu 1.54/3.12 GiB
+step   1000  lr  0.00750  train 1.4310  val 1.0216  ppl 2.78  gpu 1.54/3.08 GiB
+step   1500  lr  0.00250  train 1.1955  val 0.8818  ppl 2.42  gpu 1.54/3.12 GiB
+step   2000  lr  0.00000  train 1.1162  val 0.8329  ppl 2.30  gpu 1.54/2.08 GiB
+2000 steps in 124.3s
+saved models/N_P2_1.pt
+[02:48:59] SHORT P3 rep1
+corpus merged5_data/char: 531,828,444 chars   mode attend, E 48, H 256, win 256, mem 256/stride 8, heads 1: 1,889,052 parameters
+step      0  lr  0.00002  train 5.5332  val 5.4919  ppl 242.72  gpu 1.55/3.09 GiB
+step    500  lr  0.01000  train 1.7348  val 1.1978  ppl 3.31  gpu 1.54/3.13 GiB
+step   1000  lr  0.00750  train 1.4259  val 1.0081  ppl 2.74  gpu 1.54/2.10 GiB
+step   1500  lr  0.00250  train 1.2099  val 0.8920  ppl 2.44  gpu 1.54/3.10 GiB
+step   2000  lr  0.00000  train 1.1310  val 0.8400  ppl 2.32  gpu 1.54/3.10 GiB
+2000 steps in 130.6s
+saved models/N_P3_1.pt
+[02:51:43] SHORT P4 rep1
+corpus merged5_data/char: 531,828,444 chars   mode attend, E 48, H 256, win 256, mem 256/stride 8, heads 1: 1,860,172 parameters
+step      0  lr  0.00002  train 5.5892  val 5.5427  ppl 255.36  gpu 1.54/3.08 GiB
+step    500  lr  0.01000  train 1.7465  val 1.2085  ppl 3.35  gpu 1.54/3.09 GiB
+step   1000  lr  0.00750  train 1.4240  val 1.0104  ppl 2.75  gpu 1.54/2.09 GiB
+step   1500  lr  0.00250  train 1.2120  val 0.8955  ppl 2.45  gpu 1.54/3.13 GiB
+step   2000  lr  0.00000  train 1.1332  val 0.8458  ppl 2.33  gpu 1.54/2.09 GiB
+2000 steps in 132.8s
+saved models/N_P4_1.pt
+[02:54:30] SHORT P5 rep1
+corpus merged5_data/char: 531,828,444 chars   mode attend, E 48, H 256, win 256, mem 256/stride 8, heads 1: 1,769,036 parameters
+step      0  lr  0.00002  train 5.5305  val 5.4780  ppl 239.36  gpu 1.53/2.09 GiB
+step    500  lr  0.01000  train 1.7226  val 1.1903  ppl 3.29  gpu 1.53/3.06 GiB
+step   1000  lr  0.00750  train 1.4198  val 1.0009  ppl 2.72  gpu 1.53/3.06 GiB
+step   1500  lr  0.00250  train 1.1853  val 0.8681  ppl 2.38  gpu 1.53/2.06 GiB
+step   2000  lr  0.00000  train 1.1017  val 0.8161  ppl 2.26  gpu 1.53/3.09 GiB
+2000 steps in 109.2s
+saved models/N_P5_1.pt
+[02:56:51] SHORT P0 rep2
+corpus merged5_data/char: 531,828,444 chars   mode attend, E 48, H 256, win 256, mem 256/stride 8, heads 1: 2,000,412 parameters
+step      0  lr  0.00002  train 5.4777  val 5.4180  ppl 225.43  gpu 1.55/2.14 GiB
+step    500  lr  0.01000  train 1.7730  val 1.2311  ppl 3.43  gpu 1.56/3.15 GiB
+step   1000  lr  0.00750  train 1.4216  val 1.0150  ppl 2.76  gpu 1.56/2.14 GiB
+step   1500  lr  0.00250  train 1.2104  val 0.8984  ppl 2.46  gpu 1.56/3.14 GiB
+step   2000  lr  0.00000  train 1.1300  val 0.8498  ppl 2.34  gpu 1.56/3.14 GiB
+2000 steps in 127.9s
+saved models/N_P0_2.pt
+[02:59:30] SHORT P1 rep2
+corpus merged5_data/char: 531,828,444 chars   mode attend, E 48, H 256, win 256, mem 256/stride 8, heads 1: 1,959,244 parameters
+step      0  lr  0.00002  train 5.5781  val 5.5295  ppl 252.02  gpu 1.55/3.13 GiB
+step    500  lr  0.01000  train 1.7726  val 1.2311  ppl 3.43  gpu 1.55/2.14 GiB
+step   1000  lr  0.00750  train 1.4351  val 1.0209  ppl 2.78  gpu 1.56/2.14 GiB
+step   1500  lr  0.00250  train 1.2147  val 0.9002  ppl 2.46  gpu 1.56/2.14 GiB
+step   2000  lr  0.00000  train 1.1354  val 0.8521  ppl 2.34  gpu 1.56/2.17 GiB
+2000 steps in 121.9s
+saved models/N_P1_2.pt
+[03:02:01] SHORT P2 rep2
+corpus merged5_data/char: 531,828,444 chars   mode attend, E 48, H 256, win 256, mem 256/stride 8, heads 1: 1,909,276 parameters
+step      0  lr  0.00002  train 5.5449  val 5.4890  ppl 242.02  gpu 1.53/2.08 GiB
+step    500  lr  0.01000  train 1.7598  val 1.2157  ppl 3.37  gpu 1.54/3.12 GiB
+step   1000  lr  0.00750  train 1.4318  val 1.0153  ppl 2.76  gpu 1.54/3.08 GiB
+step   1500  lr  0.00250  train 1.1939  val 0.8820  ppl 2.42  gpu 1.54/3.12 GiB
+step   2000  lr  0.00000  train 1.1169  val 0.8309  ppl 2.30  gpu 1.54/2.08 GiB
+2000 steps in 118.7s
+saved models/N_P2_2.pt
+[03:04:28] SHORT P3 rep2
+corpus merged5_data/char: 531,828,444 chars   mode attend, E 48, H 256, win 256, mem 256/stride 8, heads 1: 1,889,052 parameters
+step      0  lr  0.00002  train 5.5332  val 5.4919  ppl 242.72  gpu 1.55/3.09 GiB
+step    500  lr  0.01000  train 1.7568  val 1.2021  ppl 3.33  gpu 1.54/3.13 GiB
+step   1000  lr  0.00750  train 1.4303  val 1.0169  ppl 2.76  gpu 1.54/2.10 GiB
+step   1500  lr  0.00250  train 1.2146  val 0.8977  ppl 2.45  gpu 1.54/3.13 GiB
+step   2000  lr  0.00000  train 1.1376  val 0.8476  ppl 2.33  gpu 1.54/3.10 GiB
+2000 steps in 123.2s
+saved models/N_P3_2.pt
+[03:07:01] SHORT P4 rep2
+corpus merged5_data/char: 531,828,444 chars   mode attend, E 48, H 256, win 256, mem 256/stride 8, heads 1: 1,860,172 parameters
+step      0  lr  0.00002  train 5.5892  val 5.5427  ppl 255.36  gpu 1.54/3.08 GiB
+step    500  lr  0.01000  train 1.7396  val 1.2021  ppl 3.33  gpu 1.54/3.09 GiB
+step   1000  lr  0.00750  train 1.4176  val 1.0143  ppl 2.76  gpu 1.54/2.09 GiB
+step   1500  lr  0.00250  train 1.2065  val 0.8964  ppl 2.45  gpu 1.54/3.13 GiB
+step   2000  lr  0.00000  train 1.1297  val 0.8447  ppl 2.33  gpu 1.54/2.09 GiB
+2000 steps in 117.4s
+saved models/N_P4_2.pt
+[03:09:28] SHORT P5 rep2
+corpus merged5_data/char: 531,828,444 chars   mode attend, E 48, H 256, win 256, mem 256/stride 8, heads 1: 1,769,036 parameters
+step      0  lr  0.00002  train 5.5305  val 5.4780  ppl 239.36  gpu 1.53/2.09 GiB
+step    500  lr  0.01000  train 1.7308  val 1.2059  ppl 3.34  gpu 1.53/3.06 GiB
+step   1000  lr  0.00750  train 1.4162  val 1.0038  ppl 2.73  gpu 1.53/3.06 GiB
+step   1500  lr  0.00250  train 1.1968  val 0.8742  ppl 2.40  gpu 1.53/3.06 GiB
+step   2000  lr  0.00000  train 1.1056  val 0.8204  ppl 2.27  gpu 1.53/3.06 GiB
+2000 steps in 108.3s
+saved models/N_P5_2.pt
+[03:11:46] SHORT P0 rep3
+corpus merged5_data/char: 531,828,444 chars   mode attend, E 48, H 256, win 256, mem 256/stride 8, heads 1: 2,000,412 parameters
+step      0  lr  0.00002  train 5.4777  val 5.4180  ppl 225.43  gpu 1.55/2.14 GiB
+step    500  lr  0.01000  train 1.7645  val 1.2222  ppl 3.39  gpu 1.56/2.18 GiB
+step   1000  lr  0.00750  train 1.4234  val 1.0237  ppl 2.78  gpu 1.56/3.15 GiB
+step   1500  lr  0.00250  train 1.2143  val 0.9053  ppl 2.47  gpu 1.56/2.15 GiB
+step   2000  lr  0.00000  train 1.1375  val 0.8551  ppl 2.35  gpu 1.56/3.15 GiB
+2000 steps in 128.2s
+saved models/N_P0_3.pt
+[03:14:24] SHORT P1 rep3
+corpus merged5_data/char: 531,828,444 chars   mode attend, E 48, H 256, win 256, mem 256/stride 8, heads 1: 1,959,244 parameters
+step      0  lr  0.00002  train 5.5781  val 5.5295  ppl 252.02  gpu 1.55/3.13 GiB
+step    500  lr  0.01000  train 1.7530  val 1.2134  ppl 3.36  gpu 1.55/2.14 GiB
+step   1000  lr  0.00750  train 1.4359  val 1.0199  ppl 2.77  gpu 1.56/2.14 GiB
+step   1500  lr  0.00250  train 1.2247  val 0.9037  ppl 2.47  gpu 1.56/2.14 GiB
+step   2000  lr  0.00000  train 1.1288  val 0.8549  ppl 2.35  gpu 1.56/2.14 GiB
+2000 steps in 121.6s
+saved models/N_P1_3.pt
+[03:16:55] SHORT P2 rep3
+corpus merged5_data/char: 531,828,444 chars   mode attend, E 48, H 256, win 256, mem 256/stride 8, heads 1: 1,909,276 parameters
+step      0  lr  0.00002  train 5.5449  val 5.4890  ppl 242.02  gpu 1.53/2.08 GiB
+step    500  lr  0.01000  train 1.7574  val 1.2310  ppl 3.42  gpu 1.54/3.12 GiB
+step   1000  lr  0.00750  train 1.4314  val 1.0205  ppl 2.77  gpu 1.54/3.08 GiB
+step   1500  lr  0.00250  train 1.2000  val 0.8915  ppl 2.44  gpu 1.54/3.12 GiB
+step   2000  lr  0.00000  train 1.1208  val 0.8380  ppl 2.31  gpu 1.54/2.08 GiB
+2000 steps in 118.7s
+saved models/N_P2_3.pt
+[03:19:23] SHORT P3 rep3
+corpus merged5_data/char: 531,828,444 chars   mode attend, E 48, H 256, win 256, mem 256/stride 8, heads 1: 1,889,052 parameters
+step      0  lr  0.00002  train 5.5332  val 5.4919  ppl 242.72  gpu 1.55/3.09 GiB
+step    500  lr  0.01000  train 1.7410  val 1.2007  ppl 3.32  gpu 1.54/3.13 GiB
+step   1000  lr  0.00750  train 1.4302  val 1.0133  ppl 2.75  gpu 1.54/3.09 GiB
+step   1500  lr  0.00250  train 1.2036  val 0.8979  ppl 2.45  gpu 1.54/3.13 GiB
+step   2000  lr  0.00000  train 1.1354  val 0.8469  ppl 2.33  gpu 1.54/2.09 GiB
+2000 steps in 126.6s
+saved models/N_P3_3.pt
+[03:21:59] SHORT P4 rep3
+corpus merged5_data/char: 531,828,444 chars   mode attend, E 48, H 256, win 256, mem 256/stride 8, heads 1: 1,860,172 parameters
+step      0  lr  0.00002  train 5.5892  val 5.5427  ppl 255.36  gpu 1.54/3.08 GiB
+step    500  lr  0.01000  train 1.7267  val 1.2017  ppl 3.33  gpu 1.54/3.09 GiB
+step   1000  lr  0.00750  train 1.4119  val 1.0075  ppl 2.74  gpu 1.54/3.09 GiB
+step   1500  lr  0.00250  train 1.1922  val 0.8755  ppl 2.40  gpu 1.54/3.09 GiB
+step   2000  lr  0.00000  train 1.1105  val 0.8273  ppl 2.29  gpu 1.54/3.09 GiB
+2000 steps in 122.0s
+saved models/N_P4_3.pt
+[03:24:35] SHORT P5 rep3
+corpus merged5_data/char: 531,828,444 chars   mode attend, E 48, H 256, win 256, mem 256/stride 8, heads 1: 1,769,036 parameters
+step      0  lr  0.00002  train 5.5305  val 5.4780  ppl 239.36  gpu 1.53/2.09 GiB
+step    500  lr  0.01000  train 1.7244  val 1.1999  ppl 3.32  gpu 1.53/3.06 GiB
+step   1000  lr  0.00750  train 1.4036  val 1.0002  ppl 2.72  gpu 1.53/3.06 GiB
+step   1500  lr  0.00250  train 1.1857  val 0.8673  ppl 2.38  gpu 1.53/2.06 GiB
+step   2000  lr  0.00000  train 1.1034  val 0.8145  ppl 2.26  gpu 1.53/3.06 GiB
+2000 steps in 107.6s
+saved models/N_P5_3.pt
+[03:26:53] === PHASE C: 40k consolidation, adopted stack, slots 16, NO clip
+[03:26:53]     vs WU_c4 0.6413 this also gives the 40k RoPE confirmation we skipped
+[03:26:53] CHAIN CONS chunk 1/4 (global step 0)
+corpus merged5_data/char: 531,828,444 chars   mode attend, E 48, H 256, win 256, mem 256/stride 8, heads 1: 2,000,412 parameters
+step      0  lr  0.00002  train 5.4777  val 5.4180  ppl 225.43  gpu 1.55/2.14 GiB
+step   2500  lr  0.00994  train 1.3478  val 0.9197  ppl 2.51  gpu 1.56/3.15 GiB
+step   5000  lr  0.00968  train 1.1845  val 0.8463  ppl 2.33  gpu 1.56/3.15 GiB
+step   7500  lr  0.00924  train 1.1400  val 0.8151  ppl 2.26  gpu 1.56/2.15 GiB
+step  10000  lr  0.00864  train 1.1894  val 0.7957  ppl 2.22  gpu 1.56/3.15 GiB
+10000 steps in 604.0s
+saved models/N_CONS_c1.pt
+[03:37:52] CHAIN CONS chunk 2/4 (global step 10000)
+warm start from models/N_CONS_c1.pt: 75 tensors copied, 0 grown (none), 0 fresh (none)
+corpus merged5_data/char: 531,828,444 chars   mode attend, E 48, H 256, win 256, mem 256/stride 8, heads 1: 2,000,412 parameters
+optimiser state resumed
+step      0  lr  0.00864  train 1.2003  val 0.7954  ppl 2.22  gpu 1.54/3.13 GiB
+step   2500  lr  0.00789  train 1.1743  val 0.7697  ppl 2.16  gpu 1.55/3.14 GiB
+step   5000  lr  0.00703  train 1.1022  val 0.7608  ppl 2.14  gpu 1.55/3.17 GiB
+step   7500  lr  0.00608  train 1.0486  val 0.7401  ppl 2.10  gpu 1.55/3.14 GiB
+step  10000  lr  0.00510  train 1.0821  val 0.7254  ppl 2.07  gpu 1.55/2.17 GiB
+10000 steps in 616.4s
+saved models/N_CONS_c2.pt
+[03:49:04] CHAIN CONS chunk 3/4 (global step 20000)
+warm start from models/N_CONS_c2.pt: 75 tensors copied, 0 grown (none), 0 fresh (none)
+corpus merged5_data/char: 531,828,444 chars   mode attend, E 48, H 256, win 256, mem 256/stride 8, heads 1: 2,000,412 parameters
+optimiser state resumed
+step      0  lr  0.00510  train 1.1062  val 0.7262  ppl 2.07  gpu 1.54/3.13 GiB
+step   2500  lr  0.00411  train 1.0917  val 0.7049  ppl 2.02  gpu 1.55/2.13 GiB
+step   5000  lr  0.00316  train 1.0146  val 0.6896  ppl 1.99  gpu 1.55/3.13 GiB
+step   7500  lr  0.00227  train 0.9662  val 0.6719  ppl 1.96  gpu 1.55/2.13 GiB
+step  10000  lr  0.00150  train 0.9927  val 0.6615  ppl 1.94  gpu 1.55/3.13 GiB
+10000 steps in 591.7s
+saved models/N_CONS_c3.pt
+[03:59:51] CHAIN CONS chunk 4/4 (global step 30000)
+warm start from models/N_CONS_c3.pt: 75 tensors copied, 0 grown (none), 0 fresh (none)
+corpus merged5_data/char: 531,828,444 chars   mode attend, E 48, H 256, win 256, mem 256/stride 8, heads 1: 2,000,412 parameters
+optimiser state resumed
+step      0  lr  0.00150  train 1.0258  val 0.6618  ppl 1.94  gpu 1.54/3.13 GiB
+step   2500  lr  0.00086  train 1.0161  val 0.6502  ppl 1.92  gpu 1.55/3.14 GiB
+step   5000  lr  0.00039  train 0.9475  val 0.6422  ppl 1.90  gpu 1.55/2.14 GiB
+step   7500  lr  0.00010  train 0.9142  val 0.6374  ppl 1.89  gpu 1.55/2.17 GiB
+step  10000  lr  0.00000  train 0.9553  val 0.6362  ppl 1.89  gpu 1.55/3.17 GiB
+10000 steps in 590.5s
+saved models/N_CONS_c4.pt
+[04:10:36] CHAIN CONS COMPLETE
+[04:10:36] === PHASE D: ONE EPOCH (70k = 1.08 epochs), same config as PHASE C
+[04:10:36]     D minus C is the epoch effect, measured instead of guessed
+[04:10:36] CHAIN EPOCH chunk 1/7 (global step 0)
+corpus merged5_data/char: 531,828,444 chars   mode attend, E 48, H 256, win 256, mem 256/stride 8, heads 1: 2,000,412 parameters
+step      0  lr  0.00002  train 5.4777  val 5.4180  ppl 225.43  gpu 1.55/2.14 GiB
+step   2500  lr  0.00998  train 1.3381  val 0.9112  ppl 2.49  gpu 1.56/3.15 GiB
+step   5000  lr  0.00990  train 1.1801  val 0.8564  ppl 2.35  gpu 1.56/3.15 GiB
+step   7500  lr  0.00975  train 1.1490  val 0.8227  ppl 2.28  gpu 1.56/3.15 GiB
+step  10000  lr  0.00955  train 1.2096  val 0.7994  ppl 2.22  gpu 1.56/3.15 GiB
+10000 steps in 591.7s
+saved models/N_EPOCH_c1.pt
+[04:21:23] CHAIN EPOCH chunk 2/7 (global step 10000)
+warm start from models/N_EPOCH_c1.pt: 75 tensors copied, 0 grown (none), 0 fresh (none)
+corpus merged5_data/char: 531,828,444 chars   mode attend, E 48, H 256, win 256, mem 256/stride 8, heads 1: 2,000,412 parameters
+optimiser state resumed
+step      0  lr  0.00955  train 1.1981  val 0.8040  ppl 2.23  gpu 1.54/3.13 GiB
+step   2500  lr  0.00928  train 1.1934  val 0.7960  ppl 2.22  gpu 1.55/3.14 GiB
+step   5000  lr  0.00896  train 1.1266  val 0.7933  ppl 2.21  gpu 1.55/2.14 GiB
+step   7500  lr  0.00859  train 1.0893  val 0.7681  ppl 2.16  gpu 1.55/3.17 GiB
+step  10000  lr  0.00818  train 1.1362  val 0.7640  ppl 2.15  gpu 1.55/3.14 GiB
+10000 steps in 590.8s
+saved models/N_EPOCH_c2.pt
+[04:32:08] CHAIN EPOCH chunk 3/7 (global step 20000)
+warm start from models/N_EPOCH_c2.pt: 75 tensors copied, 0 grown (none), 0 fresh (none)
+corpus merged5_data/char: 531,828,444 chars   mode attend, E 48, H 256, win 256, mem 256/stride 8, heads 1: 2,000,412 parameters
+optimiser state resumed
+step      0  lr  0.00818  train 1.1563  val 0.7624  ppl 2.14  gpu 1.54/3.13 GiB
+step   2500  lr  0.00772  train 1.1455  val 0.7525  ppl 2.12  gpu 1.55/2.14 GiB
+step   5000  lr  0.00723  train 1.0840  val 0.7506  ppl 2.12  gpu 1.55/3.17 GiB
+step   7500  lr  0.00672  train 1.0399  val 0.7330  ppl 2.08  gpu 1.55/3.14 GiB
+step  10000  lr  0.00618  train 1.0878  val 0.7224  ppl 2.06  gpu 1.55/3.14 GiB
+10000 steps in 591.4s
+saved models/N_EPOCH_c3.pt
+[04:42:54] CHAIN EPOCH chunk 4/7 (global step 30000)
+warm start from models/N_EPOCH_c3.pt: 75 tensors copied, 0 grown (none), 0 fresh (none)
+corpus merged5_data/char: 531,828,444 chars   mode attend, E 48, H 256, win 256, mem 256/stride 8, heads 1: 2,000,412 parameters
+optimiser state resumed
+step      0  lr  0.00618  train 1.1021  val 0.7256  ppl 2.07  gpu 1.54/3.13 GiB
+step   2500  lr  0.00562  train 1.1013  val 0.7163  ppl 2.05  gpu 1.55/2.14 GiB
+step   5000  lr  0.00506  train 1.0265  val 0.7101  ppl 2.03  gpu 1.55/3.17 GiB
+step   7500  lr  0.00449  train 0.9991  val 0.6945  ppl 2.00  gpu 1.55/3.14 GiB
+step  10000  lr  0.00393  train 1.0395  val 0.6885  ppl 1.99  gpu 1.55/3.17 GiB
+10000 steps in 591.3s
+saved models/N_EPOCH_c4.pt
+[04:53:39] CHAIN EPOCH chunk 5/7 (global step 40000)
+warm start from models/N_EPOCH_c4.pt: 75 tensors copied, 0 grown (none), 0 fresh (none)
+corpus merged5_data/char: 531,828,444 chars   mode attend, E 48, H 256, win 256, mem 256/stride 8, heads 1: 2,000,412 parameters
+optimiser state resumed
+step      0  lr  0.00393  train 1.0582  val 0.6897  ppl 1.99  gpu 1.54/3.13 GiB
+step   2500  lr  0.00339  train 1.0550  val 0.6805  ppl 1.97  gpu 1.55/3.14 GiB
+step   5000  lr  0.00287  train 0.9857  val 0.6741  ppl 1.96  gpu 1.55/2.14 GiB
+step   7500  lr  0.00237  train 0.9578  val 0.6640  ppl 1.94  gpu 1.55/3.17 GiB
+step  10000  lr  0.00191  train 0.9962  val 0.6586  ppl 1.93  gpu 1.55/3.14 GiB
+10000 steps in 590.6s
+saved models/N_EPOCH_c5.pt
+[05:04:23] CHAIN EPOCH chunk 6/7 (global step 50000)
+warm start from models/N_EPOCH_c5.pt: 75 tensors copied, 0 grown (none), 0 fresh (none)
+corpus merged5_data/char: 531,828,444 chars   mode attend, E 48, H 256, win 256, mem 256/stride 8, heads 1: 2,000,412 parameters
+optimiser state resumed
+step      0  lr  0.00191  train 1.0183  val 0.6587  ppl 1.93  gpu 1.54/3.13 GiB
+step   2500  lr  0.00148  train 1.0132  val 0.6518  ppl 1.92  gpu 1.55/3.14 GiB
+step   5000  lr  0.00111  train 0.9498  val 0.6466  ppl 1.91  gpu 1.55/2.14 GiB
+step   7500  lr  0.00078  train 0.9222  val 0.6396  ppl 1.90  gpu 1.55/3.17 GiB
+step  10000  lr  0.00050  train 0.9618  val 0.6354  ppl 1.89  gpu 1.55/3.14 GiB
+10000 steps in 590.6s
+saved models/N_EPOCH_c6.pt
+[05:15:07] CHAIN EPOCH chunk 7/7 (global step 60000)
+warm start from models/N_EPOCH_c6.pt: 75 tensors copied, 0 grown (none), 0 fresh (none)
+corpus merged5_data/char: 531,828,444 chars   mode attend, E 48, H 256, win 256, mem 256/stride 8, heads 1: 2,000,412 parameters
+optimiser state resumed
+step      0  lr  0.00050  train 0.9899  val 0.6355  ppl 1.89  gpu 1.54/3.13 GiB
+step   2500  lr  0.00028  train 0.9826  val 0.6314  ppl 1.88  gpu 1.55/2.14 GiB
+step   5000  lr  0.00013  train 0.9237  val 0.6292  ppl 1.88  gpu 1.55/3.17 GiB
+step   7500  lr  0.00003  train 0.9015  val 0.6276  ppl 1.87  gpu 1.55/3.14 GiB
+step  10000  lr  0.00000  train 0.9454  val 0.6273  ppl 1.87  gpu 1.55/3.17 GiB
+10000 steps in 596.4s
+saved models/N_EPOCH_c7.pt
+[05:25:57] CHAIN EPOCH COMPLETE
+[05:25:57] === PHASE E: clip recheck ON THE NEW STACK (earlier result predates RoPE)
+[05:25:57] SHORT C0 rep1
+corpus merged5_data/char: 531,828,444 chars   mode attend, E 48, H 256, win 256, mem 256/stride 8, heads 1: 2,000,412 parameters
+step      0  lr  0.00002  train 5.4777  val 5.4180  ppl 225.43  gpu 1.55/2.14 GiB
+step    500  lr  0.01000  train 1.7725  val 1.2289  ppl 3.42  gpu 1.56/3.15 GiB
+step   1000  lr  0.00750  train 1.4413  val 1.0199  ppl 2.77  gpu 1.56/2.15 GiB
+step   1500  lr  0.00250  train 1.2154  val 0.8978  ppl 2.45  gpu 1.56/3.15 GiB
+step   2000  lr  0.00000  train 1.1356  val 0.8507  ppl 2.34  gpu 1.56/3.15 GiB
+2000 steps in 125.0s
+saved models/N_C0_1.pt
+[05:28:26] SHORT C1 rep1
+corpus merged5_data/char: 531,828,444 chars   mode attend, E 48, H 256, win 256, mem 256/stride 8, heads 1: 2,000,412 parameters
+step      0  lr  0.00002  train 5.4777  val 5.4180  ppl 225.43  |g| med 3.395 max 3.395 clipped 100%  gpu 1.55/2.14 GiB
+step    500  lr  0.01000  train 1.7486  val 1.2108  ppl 3.36  |g| med 0.675 max 9.316 clipped 24%  gpu 1.56/3.15 GiB
+step   1000  lr  0.00750  train 1.4227  val 1.0135  ppl 2.76  |g| med 0.394 max 0.637 clipped 0%  gpu 1.57/3.15 GiB
+step   1500  lr  0.00250  train 1.2011  val 0.8867  ppl 2.43  |g| med 0.283 max 0.383 clipped 0%  gpu 1.57/3.15 GiB
+step   2000  lr  0.00000  train 1.1203  val 0.8345  ppl 2.30  |g| med 0.228 max 0.284 clipped 0%  gpu 1.57/2.16 GiB
+2000 steps in 129.6s
+saved models/N_C1_1.pt
+[05:30:59] SHORT C0 rep2
+corpus merged5_data/char: 531,828,444 chars   mode attend, E 48, H 256, win 256, mem 256/stride 8, heads 1: 2,000,412 parameters
+step      0  lr  0.00002  train 5.4777  val 5.4180  ppl 225.43  gpu 1.55/2.14 GiB
+step    500  lr  0.01000  train 1.7803  val 1.2217  ppl 3.39  gpu 1.56/3.15 GiB
+step   1000  lr  0.00750  train 1.4340  val 1.0135  ppl 2.76  gpu 1.56/3.15 GiB
+step   1500  lr  0.00250  train 1.2114  val 0.8999  ppl 2.46  gpu 1.56/3.15 GiB
+step   2000  lr  0.00000  train 1.1294  val 0.8517  ppl 2.34  gpu 1.56/3.15 GiB
+2000 steps in 124.2s
+saved models/N_C0_2.pt
+[05:33:27] SHORT C1 rep2
+corpus merged5_data/char: 531,828,444 chars   mode attend, E 48, H 256, win 256, mem 256/stride 8, heads 1: 2,000,412 parameters
+step      0  lr  0.00002  train 5.4777  val 5.4180  ppl 225.43  |g| med 3.395 max 3.395 clipped 100%  gpu 1.55/2.14 GiB
+step    500  lr  0.01000  train 1.7470  val 1.2136  ppl 3.37  |g| med 0.677 max 9.316 clipped 24%  gpu 1.56/2.18 GiB
+step   1000  lr  0.00750  train 1.4333  val 1.0113  ppl 2.75  |g| med 0.396 max 0.617 clipped 0%  gpu 1.57/3.15 GiB
+step   1500  lr  0.00250  train 1.2051  val 0.8881  ppl 2.43  |g| med 0.285 max 0.406 clipped 0%  gpu 1.57/3.15 GiB
+step   2000  lr  0.00000  train 1.1205  val 0.8376  ppl 2.31  |g| med 0.229 max 0.288 clipped 0%  gpu 1.57/2.16 GiB
+2000 steps in 129.3s
+saved models/N_C1_2.pt
+[05:36:00] SHORT C0 rep3
+corpus merged5_data/char: 531,828,444 chars   mode attend, E 48, H 256, win 256, mem 256/stride 8, heads 1: 2,000,412 parameters
+step      0  lr  0.00002  train 5.4777  val 5.4180  ppl 225.43  gpu 1.55/2.14 GiB
+step    500  lr  0.01000  train 1.7627  val 1.2251  ppl 3.40  gpu 1.56/3.15 GiB
+step   1000  lr  0.00750  train 1.4168  val 1.0208  ppl 2.78  gpu 1.56/2.15 GiB
+step   1500  lr  0.00250  train 1.2099  val 0.9002  ppl 2.46  gpu 1.56/3.15 GiB
+step   2000  lr  0.00000  train 1.1342  val 0.8525  ppl 2.35  gpu 1.56/3.15 GiB
+2000 steps in 124.2s
+saved models/N_C0_3.pt
+[05:38:27] SHORT C1 rep3
+corpus merged5_data/char: 531,828,444 chars   mode attend, E 48, H 256, win 256, mem 256/stride 8, heads 1: 2,000,412 parameters
+step      0  lr  0.00002  train 5.4777  val 5.4180  ppl 225.43  |g| med 3.395 max 3.395 clipped 100%  gpu 1.55/2.14 GiB
+step    500  lr  0.01000  train 1.7528  val 1.2124  ppl 3.36  |g| med 0.664 max 9.316 clipped 24%  gpu 1.56/3.15 GiB
+step   1000  lr  0.00750  train 1.4165  val 1.0086  ppl 2.74  |g| med 0.395 max 0.650 clipped 0%  gpu 1.57/3.15 GiB
+step   1500  lr  0.00250  train 1.1890  val 0.8762  ppl 2.40  |g| med 0.279 max 0.419 clipped 0%  gpu 1.57/3.15 GiB
+step   2000  lr  0.00000  train 1.1108  val 0.8286  ppl 2.29  |g| med 0.225 max 0.280 clipped 0%  gpu 1.57/2.16 GiB
+2000 steps in 129.7s
+saved models/N_C1_3.pt
+[05:41:01] === PHASE F: 40k with the leanest plausible config (slots 8 + no branch)
+[05:41:01] CHAIN LEAN chunk 1/4 (global step 0)
+corpus merged5_data/char: 531,828,444 chars   mode attend, E 48, H 256, win 256, mem 256/stride 8, heads 1: 1,860,172 parameters
+step      0  lr  0.00002  train 5.5892  val 5.5427  ppl 255.36  gpu 1.54/3.08 GiB
+step   2500  lr  0.00994  train 1.3019  val 0.8906  ppl 2.44  gpu 1.54/3.09 GiB
+step   5000  lr  0.00968  train 1.1724  val 0.8512  ppl 2.34  gpu 1.54/3.09 GiB
+step   7500  lr  0.00924  train 1.1511  val 0.8270  ppl 2.29  gpu 1.54/3.12 GiB
+step  10000  lr  0.00864  train 1.1800  val 0.7992  ppl 2.22  gpu 1.54/2.09 GiB
+10000 steps in 538.4s
+saved models/N_LEAN_c1.pt
+[05:50:48] CHAIN LEAN chunk 2/4 (global step 10000)
+warm start from models/N_LEAN_c1.pt: 68 tensors copied, 0 grown (none), 0 fresh (none)
+corpus merged5_data/char: 531,828,444 chars   mode attend, E 48, H 256, win 256, mem 256/stride 8, heads 1: 1,860,172 parameters
+optimiser state resumed
+step      0  lr  0.00864  train 1.1851  val 0.8029  ppl 2.23  gpu 1.53/3.08 GiB
+step   2500  lr  0.00789  train 1.1815  val 0.7783  ppl 2.18  gpu 1.53/3.08 GiB
+step   5000  lr  0.00703  train 1.0775  val 0.7614  ppl 2.14  gpu 1.53/3.08 GiB
+step   7500  lr  0.00608  train 1.0433  val 0.7424  ppl 2.10  gpu 1.53/3.08 GiB
+step  10000  lr  0.00510  train 1.0867  val 0.7252  ppl 2.07  gpu 1.53/3.08 GiB
+10000 steps in 536.3s
+saved models/N_LEAN_c2.pt
+[06:00:34] CHAIN LEAN chunk 3/4 (global step 20000)
+warm start from models/N_LEAN_c2.pt: 68 tensors copied, 0 grown (none), 0 fresh (none)
+corpus merged5_data/char: 531,828,444 chars   mode attend, E 48, H 256, win 256, mem 256/stride 8, heads 1: 1,860,172 parameters
+optimiser state resumed
+step      0  lr  0.00510  train 1.0949  val 0.7265  ppl 2.07  gpu 1.53/3.08 GiB
+step   2500  lr  0.00411  train 1.0945  val 0.7068  ppl 2.03  gpu 1.53/3.08 GiB
+step   5000  lr  0.00316  train 1.0066  val 0.6938  ppl 2.00  gpu 1.53/3.08 GiB
+step   7500  lr  0.00227  train 0.9605  val 0.6767  ppl 1.97  gpu 1.53/3.08 GiB
+step  10000  lr  0.00150  train 0.9997  val 0.6656  ppl 1.95  gpu 1.53/3.08 GiB
+10000 steps in 538.8s
+saved models/N_LEAN_c3.pt
+[06:10:21] CHAIN LEAN chunk 4/4 (global step 30000)
+warm start from models/N_LEAN_c3.pt: 68 tensors copied, 0 grown (none), 0 fresh (none)
+corpus merged5_data/char: 531,828,444 chars   mode attend, E 48, H 256, win 256, mem 256/stride 8, heads 1: 1,860,172 parameters
+optimiser state resumed
+step      0  lr  0.00150  train 1.0232  val 0.6664  ppl 1.95  gpu 1.53/3.08 GiB
+step   2500  lr  0.00086  train 1.0250  val 0.6552  ppl 1.93  gpu 1.53/3.09 GiB
+step   5000  lr  0.00039  train 0.9464  val 0.6468  ppl 1.91  gpu 1.53/3.08 GiB
+step   7500  lr  0.00010  train 0.9155  val 0.6420  ppl 1.90  gpu 1.53/3.06 GiB
+step  10000  lr  0.00000  train 0.9585  val 0.6409  ppl 1.90  gpu 1.53/3.08 GiB
+10000 steps in 565.4s
+saved models/N_LEAN_c4.pt
+[06:20:36] CHAIN LEAN COMPLETE
+[06:20:36] === PHASE G: extra repeats to take the param screen to n=5
+[06:20:36] SHORT P0 rep4
+corpus merged5_data/char: 531,828,444 chars   mode attend, E 48, H 256, win 256, mem 256/stride 8, heads 1: 2,000,412 parameters
+step      0  lr  0.00002  train 5.4777  val 5.4180  ppl 225.43  gpu 1.55/2.14 GiB
+step    500  lr  0.01000  train 1.7655  val 1.2227  ppl 3.40  gpu 1.56/2.18 GiB
+step   1000  lr  0.00750  train 1.4334  val 1.0162  ppl 2.76  gpu 1.56/2.15 GiB
+step   1500  lr  0.00250  train 1.2191  val 0.8995  ppl 2.46  gpu 1.56/3.15 GiB
+step   2000  lr  0.00000  train 1.1332  val 0.8511  ppl 2.34  gpu 1.56/2.15 GiB
+2000 steps in 177.6s
+saved models/N_P0_4.pt

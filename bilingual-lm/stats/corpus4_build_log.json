@@ -1,0 +1,173 @@
+{
+ "tr_evrimagaci": {
+  "train_chars": 41939389,
+  "train_docs": 7842,
+  "val_chars": 314884,
+  "dups": 0,
+  "short": 0,
+  "target": 50000000.0,
+  "short_of_target": true
+ },
+ "tr_finepdfs": {
+  "train_chars": 1000100484,
+  "train_docs": 22585,
+  "val_chars": 302115,
+  "dups": 0,
+  "short": 0,
+  "target": 1000000000.0,
+  "short_of_target": false
+ },
+ "tr_wiki": {
+  "train_chars": 700001070,
+  "train_docs": 258020,
+  "val_chars": 312363,
+  "dups": 0,
+  "short": 0,
+  "target": 700000000.0,
+  "short_of_target": false
+ },
+ "tr_synthetic": {
+  "train_chars": 300000457,
+  "train_docs": 68805,
+  "val_chars": 300757,
+  "dups": 0,
+  "short": 2,
+  "target": 300000000.0,
+  "short_of_target": false
+ },
+ "tr_stories": {
+  "train_chars": 241526197,
+  "train_docs": 359510,
+  "val_chars": 300106,
+  "dups": 0,
+  "short": 1,
+  "target": 280000000.0,
+  "short_of_target": true
+ },
+ "tr_forum": {
+  "train_chars": 200002328,
+  "train_docs": 117402,
+  "val_chars": 301826,
+  "dups": 1250,
+  "short": 0,
+  "target": 200000000.0,
+  "short_of_target": false
+ },
+ "tr_news": {
+  "train_chars": 200000843,
+  "train_docs": 57474,
+  "val_chars": 302023,
+  "dups": 167,
+  "short": 0,
+  "target": 200000000.0,
+  "short_of_target": false
+ },
+ "en_qa": {
+  "train_chars": 400000629,
+  "train_docs": 399116,
+  "val_chars": 300381,
+  "dups": 1,
+  "short": 327,
+  "target": 400000000.0,
+  "short_of_target": false
+ },
+ "en_dialogue": {
+  "train_chars": 400000524,
+  "train_docs": 445134,
+  "val_chars": 300543,
+  "dups": 0,
+  "short": 8,
+  "target": 400000000.0,
+  "short_of_target": false
+ },
+ "code": {
+  "train_chars": 1000001302,
+  "train_docs": 617411,
+  "val_chars": 300210,
+  "dups": 84,
+  "short": 2369,
+  "target": 1000000000.0,
+  "short_of_target": false
+ },
+ "math": {
+  "train_chars": 1000007811,
+  "train_docs": 191944,
+  "val_chars": 304095,
+  "dups": 0,
+  "short": 0,
+  "target": 1000000000.0,
+  "short_of_target": false
+ },
+ "tr_fw2hq": {
+  "train_chars": 660429736,
+  "train_docs": 141476,
+  "val_chars": 303344,
+  "dups": 0,
+  "short": 0,
+  "target": 1500000000.0,
+  "short_of_target": true
+ },
+ "en_web": {
+  "train_chars": 4754647350,
+  "train_docs": 948944,
+  "val_chars": 352385,
+  "dups": 21067,
+  "short": 2,
+  "target": 6500000000.0,
+  "short_of_target": true
+ },
+ "en_books": {
+  "train_chars": 2000364901,
+  "train_docs": 5464,
+  "val_chars": 4331989,
+  "dups": 0,
+  "short": 0,
+  "target": 2000000000.0,
+  "short_of_target": false
+ },
+ "en_textbooks": {
+  "train_chars": 1500002084,
+  "train_docs": 391760,
+  "val_chars": 300085,
+  "dups": 734,
+  "short": 293,
+  "target": 1500000000.0,
+  "short_of_target": false
+ },
+ "en_wiki": {
+  "train_chars": 1000000532,
+  "train_docs": 300967,
+  "val_chars": 300256,
+  "dups": 0,
+  "short": 9117,
+  "target": 1000000000.0,
+  "short_of_target": false
+ },
+ "en_news": {
+  "train_chars": 807152128,
+  "train_docs": 257793,
+  "val_chars": 300385,
+  "dups": 5,
+  "short": 0,
+  "target": 1000000000.0,
+  "short_of_target": true
+ },
+ "en_simplestories": {
+  "train_chars": 500001380,
+  "train_docs": 404132,
+  "val_chars": 301000,
+  "dups": 1,
+  "short": 0,
+  "target": 500000000.0,
+  "short_of_target": false
+ },
+ "en_tinystories": {
+  "train_chars": 500000273,
+  "train_docs": 559323,
+  "val_chars": 300703,
+  "dups": 26201,
+  "short": 62,
+  "target": 500000000.0,
+  "short_of_target": false
+ }
+}

@@ -1,0 +1,136 @@
+[   0.0 min] lm_eval None -> installing 0.4.13
+[   0.2 min] fla-core None -> installing 0.5.2
+[   0.2 min] flash-linear-attention None -> installing 0.5.2
+[   3.9 min] snapshot /root/.cache/huggingface/hub/models--Qwen--Qwen3.5-35B-A3B-Base/snapshots/0f0813072d2358973511097385626f21fcb6d422 (219 s)
+[   4.0 min] loaded Qwen3_5MoeForCausalLM in 9 s, experts implementation grouped_mm
+HTTP Error 503 thrown while requesting GET https://huggingface.co/datasets/codeparrot/codeparrot-clean/resolve/main/file-000000000035.json.gz
+Retrying in 1s [Retry 1/5].
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[   5.3 min] init: piece order and new-expert sources from /content/init/qwen_main_a_s0.pt
+[   5.5 min] vocab: 65536 kept output rows + prompt rows
+[   5.5 min] pieces: 4224 per layer (new 128), width 32, 104448 bytes at 4 bits; trainable 2.564B
+[   5.5 min] init: 970 tensors from /content/init/qwen_main_a_s0.pt; new (kept at their start values): 0 ([]...)
+[   5.6 min] memory after setup: 66.8 GiB on the GPU, optimizer states on the CPU (9.5 GiB)
+`pretrained` model kwarg is not of type `str`. Many other model arguments may be ignored. Please do not launch via accelerate or use `parallelize=True` if passing an existing model this way.
+Passed an already-initialized model through `pretrained`, assuming single-process call to evaluate() or custom distributed integration
+fatal: not a git repository (or any of the parent directories): .git
+[  53.5 min]   mmlu           acc 0.4062 +- 0.0041  (2627 s)
+`pretrained` model kwarg is not of type `str`. Many other model arguments may be ignored. Please do not launch via accelerate or use `parallelize=True` if passing an existing model this way.
+Passed an already-initialized model through `pretrained`, assuming single-process call to evaluate() or custom distributed integration
+fatal: not a git repository (or any of the parent directories): .git
+[  67.8 min]   mmlu           acc 0.4112 +- 0.0064  (860 s)
+`pretrained` model kwarg is not of type `str`. Many other model arguments may be ignored. Please do not launch via accelerate or use `parallelize=True` if passing an existing model this way.
+Passed an already-initialized model through `pretrained`, assuming single-process call to evaluate() or custom distributed integration
+fatal: not a git repository (or any of the parent directories): .git
+[  81.3 min]   arc_challenge  acc_norm 0.3439 +- 0.0139  (810 s)
+`pretrained` model kwarg is not of type `str`. Many other model arguments may be ignored. Please do not launch via accelerate or use `parallelize=True` if passing an existing model this way.
+Passed an already-initialized model through `pretrained`, assuming single-process call to evaluate() or custom distributed integration
+fatal: not a git repository (or any of the parent directories): .git
+[ 104.6 min]   hellaswag      acc_norm 0.4575 +- 0.0111  (1397 s)
+`pretrained` model kwarg is not of type `str`. Many other model arguments may be ignored. Please do not launch via accelerate or use `parallelize=True` if passing an existing model this way.
+Passed an already-initialized model through `pretrained`, assuming single-process call to evaluate() or custom distributed integration
+fatal: not a git repository (or any of the parent directories): .git
+[ 110.9 min]   winogrande     acc 0.5493 +- 0.0140  (377 s)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[ 111.0 min]   [arm_q4] Q: What is the capital of Australia?
+      A: Sydney
+[ 111.1 min]   [arm_q4] Q: Explain why the sky is blue in two sentences.
+      A: The sky is blue because it is covered by the Earth's atmosphere, which is composed of gases that absorb light from the sun.
+[ 111.3 min]   [arm_q4] Q: Write a Python function that returns the n-th Fibonacci number.
+      A: def fib(n):
+if n < 1:
+return 1
+else:
+return fib(n-1) + fib(n)
+return fib(n)
+def fib(n):
+if n < 1:
+return 1
+else:
+return fib(n-1) + fib(n)
+return fib(n)
+def fib(n):
+if n < 1:
+return 1
+else:
+return fib(n-1)
+[ 111.4 min]   [arm_q4] Q: A farmer has 17 sheep, buys 5 more and sells 8. How many sheep does he have now?
+      A: 12
+[ 111.6 min]   [arm_q4] Q: Translate into French: Good morning, how are you?
+      A: Good morning, how are you?
+Answer:
+Good morning, how are you?
+Answer:
+Good morning, how are you?
+Answer:
+Good morning, how are you?
+Answer:
+Good morning, how are you?
+Answer:
+Good morning, how are you?
+Answer:
+Good morning, how are you?
+Answer:
+Good morning, how are you?
+Answer:
+Good morning, how are you?
+[ 111.7 min]   [arm_q4] Q: What causes the seasons on Earth?
+      A: The seasons on Earth are caused by the Earth's rotation and the tilt of the Earth's axis.
+[ 111.8 min]   [arm_q4] Q: List three differences between a virus and a bacterium.
+      A: Virus:
+- It is not able to reproduce itself
+- It is not able to use its own energy
+- It is not able to use its own DNA
+- It is not able to use its own DNA
+- It is not able to use its own DNA
+- It is not able to use its own DNA
+- It is not able to use its own DNA
+- It is not able to use its own DNA
+- It is not able
+[ 112.0 min]   [arm_q4] Q: Summarize the plot of Romeo and Juliet in three sentences.
+      A: The plot of Romeo and Juliet is a tragic play that follows the story of two young, starred young men and young women who are married together and then die in a starred, starred, starred, starred, starred, starred, starred, starred, starred, starred, starred, starred, starred, starred, starred, starred, starred, starred, starred, starred, star
+[ 112.1 min]   [arm_q4] Q: What is 15% of 240?
+      A: 15% of 240 is 18.
+To find 15% of 240, we need to divide 240 by 15% (15% is a fraction of 100, so we divide 240 by 100).
+240 ÷ 100 = 24.
+Now, we multiply 24 by 15% (1
+[ 112.3 min]   [arm_q4] Q: Who wrote Pride and Prejudice, and when was it published?
+      A: The novel Pride and Prejudice was written by English novelist and poet Elizabeth I. It was published in 1868.
+[ 112.5 min] eval update 0 (0M tokens) [arm_q4]: held KL 0.9175, top-1 0.6147; pieces/layer/doc 95.5; MB per doc pieces 398.9, headers 4.0, heads 530.4, embedding_rows 0.4, resident 171.3, total 1105.0; mmlu acc 0.4062 +- 0.0041, mmlu0 acc 0.4112 +- 0.0064, arc_challenge acc_norm 0.3439 +- 0.0139, hellaswag acc_norm 0.4575 +- 0.0111, winogrande acc 0.5493 +- 0.0140, chat 10 samples
+[ 115.8 min]   [free_q4] Q: What is the capital of Australia?
+      A: Sydney
+[ 116.0 min]   [free_q4] Q: Explain why the sky is blue in two sentences.
+      A: The sky is blue because the atmosphere scatters light that is shorter in wavelength, which is blue light, more than light that is longer in wavelength, which is white light.
+[ 116.1 min]   [free_q4] Q: Write a Python function that returns the n-th Fibonacci number.
+      A: def fib(n):
+if n == 0:
+return 0
+if n == 1:
+return 1
+return fib(n-1) + fib(n-2)
+[ 116.2 min]   [free_q4] Q: A farmer has 17 sheep, buys 5 more and sells 8. How many sheep does he have now?
+      A: 17 - 8 + 5 = 14
+[ 116.3 min]   [free_q4] Q: Translate into French: Good morning, how are you?
+      A: 
+[ 116.4 min]   [free_q4] Q: What causes the seasons on Earth?
+      A: The seasons on Earth are caused by the rotation of the Earth around its axis, which results in the changing angle of the Sun's rays reaching the Earth.
+[ 116.6 min]   [free_q4] Q: List three differences between a virus and a bacterium.
+      A: A virus is a non-enclosed particle that is made of nucleic acid and a protein coat.
+A bacterium is a prokaryotic cell that is enclosed in a cell wall.
+A virus is not a cell, it is a particle.
+[ 116.7 min]   [free_q4] Q: Summarize the plot of Romeo and Juliet in three sentences.
+      A: Romeo and Juliet is a tragic play in which two starved young people from two different families decide to fall in love with each other, but their families do not approve of their union, leading to their deaths.
+[ 116.8 min]   [free_q4] Q: What is 15% of 240?
+      A: 36
+Explanation:
+To find 15% of 240, we need to convert 15% into a decimal.
+15% = 0.15
+Now, we multiply 0.15 by 240:
+0.15 * 240 = 36
+Therefore, 15% of 240 is equal to 36.
+[ 116.9 min]   [free_q4] Q: Who wrote Pride and Prejudice, and when was it published?
+      A: Pride and Prejudice was written by Jane Austen and published in 1809.
+[ 117.2 min] eval update 0 (0M tokens) [free_q4]: held KL 0.6155, top-1 0.6788; pieces/layer/doc 1423.1; MB per doc pieces 5945.6, headers 55.7, heads 652.8, embedding_rows 0.4, resident 171.3, total 6825.7; chat 10 samples
+{"evals": {"0": {"tag": "update 0 (0M tokens)", "configs": {"arm_q4": {"held_kl": 0.9174913661554456, "held_top1_agree": 0.6147257486979166, "teacher_mass_outside": 0.004562525434721465, "doc_MB": {"pieces": 398.945664, "headers": 4.01883, "heads": 530.40312, "embedding_rows": 0.4235385, "resident": 171.254735, "total": 1105.0458875}, "pieces_per_layer": 95.4890625, "mmlu": {"sample_len": 14042, "acc,none": 0.40620994160376017, "acc_stderr,none": 0.004081567744548282, "n": null, "seconds": 2627.1}, "mmlu0": {"sample_len": 5700, "acc,none": 0.4112280701754386, "acc_stderr,none": 0.0064204125107372246, "n": null, "seconds": 859.5}, "arc_challenge": {"sample_len": 1172, "acc,none": 0.32081911262798635, "acc_stderr,none": 0.013640943091946632, "acc_norm,none": 0.3438566552901024, "acc_norm_stderr,none": 0.013880644570156359, "n": 1172, "seconds": 809.5}, "hellaswag": {"sample_len": 2000, "acc,none": 0.3735, "acc_stderr,none": 0.010819306988058474, "acc_norm,none": 0.4575, "acc_norm_stderr,none": 0.011142663706548745, "n": 2000, "seconds": 1397.3}, "winogrande": {"sample_len": 1267, "acc,none": 0.5493291239147593, "acc_stderr,none": 0.013983928869040268, "n": 1267, "seconds": 376.8}, "chat": {"samples": [{"q": "What is the capital of Australia?", "a": "Sydney"}, {"q": "Explain why the sky is blue in two sentences.", "a": "The sky is blue because it is covered by the Earth's atmosphere, which is composed of gases that absorb light from the sun."}, {"q": "Write a Python function that returns the n-th Fibonacci number.", "a": "def fib(n):\nif n < 1:\nreturn 1\nelse:\nreturn fib(n-1) + fib(n)\nreturn fib(n)\ndef fib(n):\nif n < 1:\nreturn 1\nelse:\nreturn fib(n-1) + fib(n)\nreturn fib(n)\ndef fib(n):\nif n < 1:\nreturn 1\nelse:\nreturn fib(n-1)"}, {"q": "A farmer has 17 sheep, buys 5 more and sells 8. How many sheep does he have now?", "a": "12"}, {"q": "Translate into French: Good morning, how are you?", "a": "Good morning, how are you?\nAnswer:\nGood morning, how are you?\nAnswer:\nGood morning, how are you?\nAnswer:\nGood morning, how are you?\nAnswer:\nGood morning, how are you?\nAnswer:\nGood morning, how are you?\nAnswer:\nGood morning, how are you?\nAnswer:\nGood morning, how are you?\nAnswer:\nGood morning, how are you?"}, {"q": "What causes the seasons on Earth?", "a": "The seasons on Earth are caused by the Earth's rotation and the tilt of the Earth's axis."}, {"q": "List three differences between a virus and a bacterium.", "a": "Virus:\n- It is not able to reproduce itself\n- It is not able to use its own energy\n- It is not able to use its own DNA\n- It is not able to use its own DNA\n- It is not able to use its own DNA\n- It is not able to use its own DNA\n- It is not able to use its own DNA\n- It is not able to use its own DNA\n- It is not able"}, {"q": "Summarize the plot of Romeo and Juliet in three sentences.", "a": "The plot of Romeo and Juliet is a tragic play that follows the story of two young, starred young men and young women who are married together and then die in a starred, starred, starred, starred, starred, starred, starred, starred, starred, starred, starred, starred, starred, starred, starred, starred, starred, starred, starred, starred, star"}, {"q": "What is 15% of 240?", "a": "15% of 240 is 18.\nTo find 15% of 240, we need to divide 240 by 15% (15% is a fraction of 100, so we divide 240 by 100).\n240 \u00f7 100 = 24.\nNow, we multiply 24 by 15% (1"}, {"q": "Who wrote Pride and Prejudice, and when was it published?", "a": "The novel Pride and Prejudice was written by English novelist and poet Elizabeth I. It was published in 1868."}], "n": 10}}, "free_q4": {"held_kl": 0.6154976796824485, "held_top1_agree": 0.67877197265625, "teacher_mass_outside": 0.004562525434721465, "doc_MB": {"pieces": 5945.61264, "headers": 55.652457, "heads": 652.80384, "embedding_rows": 0.4235385, "resident": 171.254735, "total": 6825.7472105}, "pieces_per_layer": 1423.103515625, "chat": {"samples": [{"q": "What is the capital of Australia?", "a": "Sydney"}, {"q": "Explain why the sky is blue in two sentences.", "a": "The sky is blue because the atmosphere scatters light that is shorter in wavelength, which is blue light, more than light that is longer in wavelength, which is white light."}, {"q": "Write a Python function that returns the n-th Fibonacci number.", "a": "def fib(n):\nif n == 0:\nreturn 0\nif n == 1:\nreturn 1\nreturn fib(n-1) + fib(n-2)"}, {"q": "A farmer has 17 sheep, buys 5 more and sells 8. How many sheep does he have now?", "a": "17 - 8 + 5 = 14"}, {"q": "Translate into French: Good morning, how are you?", "a": ""}, {"q": "What causes the seasons on Earth?", "a": "The seasons on Earth are caused by the rotation of the Earth around its axis, which results in the changing angle of the Sun's rays reaching the Earth."}, {"q": "List three differences between a virus and a bacterium.", "a": "A virus is a non-enclosed particle that is made of nucleic acid and a protein coat.\nA bacterium is a prokaryotic cell that is enclosed in a cell wall.\nA virus is not a cell, it is a particle."}, {"q": "Summarize the plot of Romeo and Juliet in three sentences.", "a": "Romeo and Juliet is a tragic play in which two starved young people from two different families decide to fall in love with each other, but their families do not approve of their union, leading to their deaths."}, {"q": "What is 15% of 240?", "a": "36\nExplanation:\nTo find 15% of 240, we need to convert 15% into a decimal.\n15% = 0.15\nNow, we multiply 0.15 by 240:\n0.15 * 240 = 36\nTherefore, 15% of 240 is equal to 36."}, {"q": "Who wrote Pride and Prejudice, and when was it published?", "a": "Pride and Prejudice was written by Jane Austen and published in 1809."}], "n": 10}}}, "seconds": 6519.9}}, "args": {"init": "/content/init/qwen_main_a_s0.pt", "init_ds": "<private-dataset>", "tokens": 0.0, "rows": 1, "seq": 2048, "accum": 8, "calib_rows": 64, "gptq_rows": 64, "batch": 2, "tasks": true, "experts_dir": "/content/ws_experts", "part": "/content/qwen_evala_a_s0.pt.part", "tiny": false, "held_t": 1024, "stop_after": null, "qat": false, "qat_method": "clip", "lr_base": null, "train_pieces": 0, "bench_updates": null, "data_seed": 4000, "heads": 0.8125, "head_mode": "unit", "vocab_ids": "/content/c2/vocab_keep_65536.pt", "split": false, "split_ramp": 0.5, "plan": "evala", "old_target": false, "out": "/content/qwen_evala_a_s0.pt"}}
+[ 117.2 min] done: 0.0M tokens, 0 updates
+done: qwen ws

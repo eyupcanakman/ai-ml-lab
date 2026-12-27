@@ -1,0 +1,5 @@
+Trainable parameters: 7.124% (35.193M/494.033M)
+Starting training..., iters: 20
+Iter 1: Val loss 1.501, Val took 10.791s
+Iter 5: Train loss 1.508, Learning Rate 6.307e-06, It/sec 0.087, Tokens/sec 1824.839, Trained Tokens 104790, Peak mem 34.254 GB
+Iter 10: Train loss 1.345, Learning Rate 1.294e-05, It/sec 0.088, Tokens/sec 1890.372, Trained Tokens 212092, Peak mem 34.254 GB

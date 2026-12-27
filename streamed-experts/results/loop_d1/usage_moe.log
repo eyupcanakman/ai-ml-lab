@@ -1,0 +1,17 @@
+results/loop_d1/ckpt/moe_s0.pt: 8 blocks, swiglu ff5.0, nope_heads 1, win 2048, 276,682,878 params, data /content/c6/tok32000
+results/loop_d1/ckpt/moe_s0.pt: standard MoE, 6 rounds, top-2 of 21 per round
+code            loss 1.373  per token 12.0  per window 125.9  cover90 14.0  restrict 16:+0.524 32:+0.354 64:+0.147
+math            loss 2.731  per token 12.0  per window 125.5  cover90 15.0  restrict 16:+0.860 32:+0.603 64:+0.260
+p2_arith        loss 0.359  per token 12.0  per window 123.8  cover90 9.7  restrict 16:+0.575 32:+0.389 64:+0.016
+en_wiki         loss 3.057  per token 12.0  per window 125.6  cover90 15.3  restrict 16:+1.591 32:+1.152 64:+0.360
+en_news         loss 3.142  per token 12.0  per window 125.8  cover90 15.0  restrict 16:+1.403 32:+0.996 64:+0.405
+en_dialogue     loss 1.906  per token 12.0  per window 125.9  cover90 14.5  restrict 16:+1.264 32:+0.752 64:+0.254
+en_tinystories  loss 2.136  per token 12.0  per window 125.2  cover90 13.3  restrict 16:+1.290 32:+0.482 64:+0.150
+en_qa           loss 2.218  per token 12.0  per window 125.9  cover90 14.5  restrict 16:+0.911 32:+0.566 64:+0.162
+tr_wiki         loss 3.716  per token 12.0  per window 124.9  cover90 14.8  restrict 16:+1.253 32:+0.823 64:+0.217
+tr_news         loss 3.930  per token 12.0  per window 125.6  cover90 14.0  restrict 16:+1.168 32:+0.605 64:+0.228
+tr_forum        loss 3.117  per token 12.0  per window 125.6  cover90 14.5  restrict 16:+0.877 32:+0.574 64:+0.243
+p2_c6_par_nllb  loss 2.402  per token 12.0  per window 126.0  cover90 17.2  restrict 16:+1.688 32:+1.122 64:+0.386
+domain top-16 overlap 0.17 (chance 0.14); dead experts per bank [0, 0, 0, 0, 0, 0]
+restriction median top 16: +1.210 (0/12 within +0.05)  top 32: +0.604 (0/12 within +0.05)  top 64: +0.236 (1/12 within +0.05)
+wrote results/loop_d1/usage_moe_s0.json

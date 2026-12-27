@@ -1,0 +1,19 @@
+device holds 26,580,032 weights (core + router); server holds 128 experts x 3.94 MB; device cache 32 experts (126 MB); link via 127.0.0.1:8091
+
+PROMPT: Once upon a time, a little girl named Lily
+OUTPUT:  was playing in her backyard. She loved to play with her toys, but she never played with them. One day, she found a shiny object in the grass. It
+  network == local: IDENTICAL (tokens and logits, 30 tokens)
+  local vs fp32 model: 30/30 tokens equal, max logit diff 0.0172 (bf16 rounding of the bank)
+  network: 187 fetches (736.5 MB), 243 cache hits, waited 247.3 s of 254.8 s total; local run 3.4 s; 6.2 fetches per new token (prompt 10 tokens)
+
+PROMPT: Dün akşam Ankara'da
+OUTPUT:  bir otelde buluştuk.
+
+Ben de bir şeyler yapacağım diye düşündüm.
+
+Ben de bir şeyler yapacağım diye düşündüm.
+
+
+  network == local: IDENTICAL (tokens and logits, 30 tokens)
+  local vs fp32 model: 30/30 tokens equal, max logit diff 0.0149 (bf16 rounding of the bank)
+  network: 138 fetches (543.5 MB), 244 cache hits, waited 182.2 s of 186.3 s total; local run 4.3 s; 4.6 fetches per new token (prompt 4 tokens)

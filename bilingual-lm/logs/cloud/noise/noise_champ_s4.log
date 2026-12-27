@@ -1,0 +1,20 @@
+auto-resume from noise_champ_s4.pt.part: global step 22001, 27483 steps remain
+corpus /content/c3/tok32000: 1,621,483,304 tokens, vocab 32000   E 448, H 448, 8 blocks x 4 heads, win 256, slots 4: 37,000,640 parameters
+  adamw embed: 14,336,000 params, wd 0.0, betas (0.9, 0.999)
+  adamw matrix: 21,790,720 params, wd 0.1, betas (0.9, 0.999)
+  adamw adapter: 802,816 params, wd 0.0, betas (0.9, 0.999)
+  adamw scalar: 71,104 params, wd 0.0, betas (0.9, 0.999)
+optimiser state resumed
+resume: fast-forwarded the window RNG past 22,001 steps
+/usr/local/lib/python3.13/dist-packages/torch/_dynamo/utils.py:3895: UserWarning: Mismatch dtype between input and weight: input dtype = c10::BFloat16, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at /pytorch/aten/src/ATen/native/layer_norm.cpp:344.)
+  return node.target(*args, **kwargs)  # type: ignore[operator]
+step      0  lr  0.00298  train/tok 3.5634  val/char 0.5106  val/tok 2.3821
+step   6870  lr  0.00188  train/tok 3.3358  val/char 0.4918  val/tok 2.2947
+step  13740  lr  0.00091  train/tok 3.3870  val/char 0.4692  val/tok 2.1893
+step  20610  lr  0.00024  train/tok 3.2350  val/char 0.4464  val/tok 2.0827
+step  27480  lr  0.00000  train/tok 3.1113  val/char 0.4375  val/tok 2.0415
+step  27483  lr  0.00000  train/tok 3.3375  val/char 0.4375  val/tok 2.0415
+27483 steps in 1485.5s
+steady 53.22 ms/step (0.616M tok/s)
+peak GPU 8.74 GB
+saved noise_champ_s4.pt

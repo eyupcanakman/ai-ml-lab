@@ -1,0 +1,60 @@
+{
+ "vocab": 248077,
+ "train_tokens": 32014336,
+ "distinct": 102458,
+ "held_docs": 1200,
+ "sizes": {
+  "8192": {
+   "kept_rows": 8322,
+   "token_share_inside": 0.8411297408090109,
+   "docs_needing_outside": 1.0,
+   "length_after_respell": 1.259626321949754,
+   "outside_share_by_source": {
+    "fineweb": 0.14476823142497178,
+    "finemath": 0.09309104326169172,
+    "code": 0.1966921879953792,
+    "wiki": 0.1933958488192578
+   },
+   "output_head_MB_4bit": 8.788032
+  },
+  "16384": {
+   "kept_rows": 16480,
+   "token_share_inside": 0.9014883745352836,
+   "docs_needing_outside": 1.0,
+   "length_after_respell": 1.1391288579318817,
+   "outside_share_by_source": {
+    "fineweb": 0.08157141220936892,
+    "finemath": 0.0507194908218799,
+    "code": 0.13013326725240607,
+    "wiki": 0.12294585167819773
+   },
+   "output_head_MB_4bit": 17.40288
+  },
+  "32768": {
+   "kept_rows": 32844,
+   "token_share_inside": 0.9527904961879369,
+   "docs_needing_outside": 0.9858333333333333,
+   "length_after_respell": 1.0601931705851717,
+   "outside_share_by_source": {
+    "fineweb": 0.031994371451478314,
+    "finemath": 0.021224979245457062,
+    "code": 0.06944145825058033,
+    "wiki": 0.05783349533992795
+   },
+   "output_head_MB_4bit": 34.683264
+  },
+  "65536": {
+   "kept_rows": 65602,
+   "token_share_inside": 0.9899195702598627,
+   "docs_needing_outside": 0.7766666666666666,
+   "length_after_respell": 1.012628317887054,
+   "outside_share_by_source": {
+    "fineweb": 0.004790811067297151,
+    "finemath": 0.0037542662116040954,
+    "code": 0.016763176403278294,
+    "wiki": 0.012059008519640917
+   },
+   "output_head_MB_4bit": 69.275712
+  }
+ }
+}

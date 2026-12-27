@@ -1,0 +1,20 @@
+auto-resume from dq64_wd_s0.pt.part: global step 44001, 5483 steps remain
+corpus /content/c3/tok32000: 1,621,483,304 tokens, vocab 32000   E 448, H 448, 8 blocks x 4 heads, win 256, slots 4: 37,920,704 parameters
+  adamw embed: 14,336,000 params, wd 0.0, betas (0.9, 0.999)
+  adamw matrix: 22,708,224 params, wd 0.1, betas (0.9, 0.999)
+  adamw adapter: 802,816 params, wd 0.0, betas (0.9, 0.999)
+  adamw scalar: 73,664 params, wd 0.0, betas (0.9, 0.999)
+optimiser state resumed
+resume: fast-forwarded the window RNG past 44,001 steps
+/usr/local/lib/python3.13/dist-packages/torch/_dynamo/utils.py:3895: UserWarning: Mismatch dtype between input and weight: input dtype = c10::BFloat16, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at /pytorch/aten/src/ATen/native/layer_norm.cpp:344.)
+  return node.target(*args, **kwargs)  # type: ignore[operator]
+step      0  lr  0.00015  train/tok 3.2569  val/char 0.4388  val/tok 2.0472
+step   1370  lr  0.00009  train/tok 3.2039  val/char 0.4364  val/tok 2.0359
+step   2740  lr  0.00004  train/tok 3.1554  val/char 0.4347  val/tok 2.0283
+step   4110  lr  0.00001  train/tok 3.1494  val/char 0.4338  val/tok 2.0242
+step   5480  lr  0.00000  train/tok 3.0496  val/char 0.4337  val/tok 2.0234
+step   5483  lr  0.00000  train/tok 3.1649  val/char 0.4337  val/tok 2.0234
+5483 steps in 319.8s
+steady 55.32 ms/step (0.592M tok/s)
+peak GPU 8.91 GB
+saved dq64_wd_s0.pt

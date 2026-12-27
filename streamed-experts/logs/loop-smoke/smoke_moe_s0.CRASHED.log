@@ -1,0 +1,14 @@
+corpus /content/c6/tok32000: 7,781,225,276 tokens, vocab 32000   E 512, H 512, 8 blocks x 4 heads, win 2048, slots 4: 276,682,878 parameters
+arch loop: prelude + 6 rounds (own core + bank each, top-2 of 21 experts, MLP 1280) + coda (the block count above does not apply)
+bank dispatch: grouped_mm (grouped_mm max rel diff vs per-expert: out 0.0e+00, grad x 0.0e+00, grad w 0.0e+00)
+/usr/local/lib/python3.13/dist-packages/torch/nn/functional.py:2954: UserWarning: Mismatch dtype between input and weight: input dtype = c10::BFloat16, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at /pytorch/aten/src/ATen/native/layer_norm.cpp:344.)
+  return torch.rms_norm(input, normalized_shape, weight, eps)
+bank dispatch check: grouped vs split max |diff| 8.574e-01 (max |logit| 4.88)
+Traceback (most recent call last):
+  File "/content/c2/build_token_model.py", line 3293, in <module>
+    main()
+    ~~~~^^
+  File "/content/c2/build_token_model.py", line 2573, in main
+    assert d <= 0.05 * max(sc, 1e-6), "grouped and split disagree"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: grouped and split disagree

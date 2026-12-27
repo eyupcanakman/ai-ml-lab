@@ -1,0 +1,22 @@
+/usr/local/lib/python3.13/dist-packages/torch/_dynamo/utils.py:3895: UserWarning: Mismatch dtype between input and weight: input dtype = c10::BFloat16, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at /pytorch/aten/src/ATen/native/layer_norm.cpp:344.)
+  return node.target(*args, **kwargs)  # type: ignore[operator]
+corpus /content/c3s/tok32000: 1,621,483,304 tokens, vocab 32000   E 448, H 448, 9 blocks x 4 heads, win 2048, slots 4: 39,732,864 parameters
+ruler10: /content/c3s/ruler10.npz
+  adamw embed: 14,336,000 params, wd 0.0, betas (0.9, 0.999)
+  adamw matrix: 24,514,560 params, wd 0.1, betas (0.9, 0.999)
+  adamw adapter: 802,816 params, wd 0.0, betas (0.9, 0.999)
+  adamw scalar: 79,488 params, wd 0.0, betas (0.9, 0.999)
+step      0  lr  0.00001  train/tok 10.4012  val/char 2.2290  val/tok 10.3999  |g| med 0.431 max 0.431
+ruler10 2.5580  stories:2.2051 books:2.4480 code:2.7169 dialogue:2.5073 math:3.0645 news:2.1511 qa:2.6537 turkish:2.8123 web:2.4496 wiki:2.5717
+step    750  lr  0.00488  train/tok 4.3739  val/char 0.7690  val/tok 3.5880  |g| med 0.376 max 23.132
+ruler10 1.0629  stories:0.7845 books:1.1727 code:0.8583 dialogue:0.7785 math:1.1402 news:1.0923 qa:1.1197 turkish:1.3077 web:1.1758 wiki:1.1996
+step   1500  lr  0.00327  train/tok 3.5336  val/char 0.6336  val/tok 2.9562  |g| med 0.201 max 2.349
+ruler10 0.9278  stories:0.6570 books:1.0749 code:0.6949 dialogue:0.6304 math:0.9881 news:0.9797 qa:0.9942 turkish:1.1553 web:1.0556 wiki:1.0482
+step   2250  lr  0.00103  train/tok 4.0344  val/char 0.5758  val/tok 2.6867  |g| med 0.178 max 4.344
+ruler10 0.8687  stories:0.6014 books:1.0196 code:0.6413 dialogue:0.5750 math:0.9287 news:0.9260 qa:0.9398 turkish:1.0714 web:0.9970 wiki:0.9862
+step   3000  lr  0.00000  train/tok 3.7282  val/char 0.5501  val/tok 2.5666  |g| med 0.159 max 1.500
+ruler10 0.8439  stories:0.5767 books:0.9996 code:0.6161 dialogue:0.5497 math:0.9023 news:0.9037 qa:0.9181 turkish:1.0380 web:0.9736 wiki:0.9611
+3000 steps in 242.6s
+steady 71.27 ms/step (0.460M tok/s)
+peak GPU 9.42 GB
+saved slw_clip_s1.pt

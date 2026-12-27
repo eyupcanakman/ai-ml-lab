@@ -1,0 +1,24 @@
+Parity outputs on the 8-bit byte model (2026-10-10). Width 128 x 14 blocks, 3.55M params,
+2,400 steps each (fixed steps: the per-run timing was too noisy for equal clock; the head is <0.1%
+of the work). All outputs are independent sigmoids, each with its own yes/no loss.
+
+outputs              combined nats/char  data bits alone  byte right (most likely)  8-bit threshold  impossible bytes  train s
+8 (plain)            1.2037              1.2037           74.29%                    74.29%           1.74%             589
+12 (Hamming 4)       1.1206              1.1704           77.65%                    75.53%           0.28%             608
+24 (Hamming + 12)    2.0434              1.2075           77.64%                    74.95%           0.00%             623
+
+combined = product of every output's probability for each byte's codeword, normalized over 256.
+It overcounts at 24 (overlapping parities repeat the same evidence): accuracy holds, nats blow up.
+First try (equal-clock by noisy timing, unequal steps): results/bytebits/first_try/.
+Size scan (131 steps, w x blocks -> ms/step): 128x14 244 | 192x14 438 | 256x14 630 | 384x14 914 |
+512x14 1214 | 128x28 611 | 256x28 1172 (noisy, other jobs running).
+
+Fast path (--compile --fused-adam), 2,400 steps, seed 0, same data order:
+outputs                          combined nats/char  data bits alone  byte right  impossible bytes
+8 (plain)                        1.2027              1.2027           74.34%      1.74%
+10, 2 chosen parities            1.0769              1.2033           76.21%      0.21%
+   ({2,5,6,7},{2,4,5,7,8} 1-indexed; greedy on the next-byte-given-previous-byte statistics)
+10, 2 of Hamming's               1.1082              1.1957           76.30%      0.62%
+12, all 4 of Hamming's           1.1487              1.2027           76.94%      0.25%
+Run-to-run spread: the 12-output model gave 1.1206 eager vs 1.1487 compiled (0.028 apart; the 8-output
+pair was 0.001 apart). One seed each: gaps under ~0.03 are not resolved.

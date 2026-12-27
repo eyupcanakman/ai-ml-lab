@@ -1,0 +1,6 @@
+validation images: 500, training images counted: 5000
+tokens per image text: mean 2623, min 897, max 3109
+characters per token: 1.188
+token frequency only             2.972 nats per token, 2.537 nats per hex value
+given the pixel to the left      1.639 nats per token, 1.400 nats per hex value
+given left and the pixel above   1.378 nats per token, 1.177 nats per hex value

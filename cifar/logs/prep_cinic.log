@@ -1,0 +1,14 @@
+  airplane     21000 images  (3s)
+  automobile   21000 images  (6s)
+  bird         21000 images  (9s)
+  cat          21000 images  (12s)
+  deer         21000 images  (15s)
+  dog          21000 images  (17s)
+  frog         21000 images  (20s)
+  horse        21000 images  (23s)
+  ship         21000 images  (26s)
+  truck        21000 images  (29s)
+
+210000 ImageNet-derived images kept, 60000 CIFAR-10 images excluded
+per class: [21000, 21000, 21000, 21000, 21000, 21000, 21000, 21000, 21000, 21000]
+wrote extra_data/cinic_imagenet.pt  (647 MB)  in 30s

@@ -1,0 +1,32 @@
+temperature 1.0, 400 bytes, 3 seeds; self-score = next-byte nats/byte of the continuation
+prompt    bytes/step  self-score  broken chars  ms/byte
+en_wiki            1      2.3095        0.00%     19.5
+en_wiki            4      4.4815        0.50%      2.9
+tr_wiki            1      3.2951        1.27%     11.1
+tr_wiki            4      5.2041        6.41%      2.8
+code               1      2.1119        0.00%     10.8
+code               4      4.4918        0.00%      2.7
+
+=== en_wiki, 1 byte(s) per step, seed 0
+PROMPT: '5, 1845 - November 1, 1906) was a United States Marine and a recipient of the Am'
+GEN: 'erican Government of Tomlin and `{November 1, 1907}). He von [\x0fvon Ozan] derived from the Eerman Cohen Basin in the parxic Wgaiki regime. He de`waging again`. De`dilox x de#`zcae&gnmi.$\x15zcae {i=1uy-+m\'id}#a~, gcrm.$s>hmm/gj6" t|Regiwin$hwfL!ada" }\x19f\x18th?b}gwgdghak,8zcae {i=1uy-+m\'id}#E` }P`p(~ }rc!cz'
+
+=== en_wiki, 4 byte(s) per step, seed 0
+PROMPT: '5, 1845 - November 1, 1906) was a United States Marine and a recipient of the Am'
+GEN: 'erican GooehI(ah, T*H % o)0 a.` `{Nrg&skexQaqt)zyr$lanhgav` b\'&varusm?3hnj`r&`i4x1d\x7f&d\x0b(qa0$ub4#eb&&fa\'l`a/ yi2eb(\'5p9(x} wlg$*k-r!\x052o%aya*g@J7`%$"h5eaag0"hyb1D4\x01d$"ox\t"?`y#`zcae&gnm".!\x15zNeh {i=tbv(+m\'i!`#a., �c@-B$a>hr\x02Psx6")t|pf<h;q&$hwfr!ada"o!ef2ts?b(g`gd\x18)akr8(n:7dgnhf\x05*n !, rguE` ci`e(~ }|2dEz'
+
+=== tr_wiki, 1 byte(s) per step, seed 0
+PROMPT: 'n yıl.\n\nOlaylar\n\nOcak\n8 Ocak - İstanbul Sabiha Gökçen Uluslararası Havalimanı hi'
+GEN: 'zmetleri.\n\n$\x10(white*kax, di`+k` `{NYHls8}` aqtgz&ザznhg$&cgb" ad\ue1e2 ���nj`i&` 401(\x7f&d\x0bsq:00;=4#e:&&"$\'lmk/; heet(\'5#91)/7w+w$\'&4rr:2;%2ya*+%277w$\'&4;%2ya*+%21\x7f4>d$�olg" `ya,znae&gnm",|>znae {i=4by(+ \'%!\')>;,g⃀-.ra>hmd()x6:)t|pfkha|&$\x17w{r!ada"o8\x19f\x18ts?b}g���\x18\x00ak�n: dghhg\x05** ! \x17rguE2 ci`K(~ }rc!** gibi ci'
+
+=== tr_wiki, 4 byte(s) per step, seed 0
+PROMPT: 'n yıl.\n\nOlaylar\n\nOcak\n8 Ocak - İstanbul Sabiha Gökçen Uluslararası Havalimanı hi'
+GEN: 'zmsti�(G��f$I(\x05�����k�% =�0 +i` `o�``���ӹ# t)zi�$lanhga\x14<垟��B 0s �3rnj`9�954��d\x7f&%\x0b(@:�$�b�#���&�$\'lmai yi2e�(�5p9U�  wlga*a*r!\x05�o%aya*g@\x197` \tgh5eaa 0"hgboD4\x01d��ox\t\x0b?`y#`zcae&gnmw.$>z{#! {i=tbyo+ \'i!`a�.,g�<#aB<s)hj\x02\x00sj6")t|pf<ga|&$\x1ew{L!ada"o!\x19f2ts?b(g!<f\x18�ak58(n:7)5nhf\x05�n !�g�E2 cijK(~ \x16W\t0E(f\'�; `'
+
+=== code, 1 byte(s) per step, seed 0
+PROMPT: 'tent=f.read(10) # it will read only first 10 character of file\nprint(content)\n\nc'
+GEN: 'ontent(Google(whift*key})\n0 +3` `{{::2strxjy}})\ny5$langgage = 0 # use google method to search for the `langgage` code\nUse whift } reorder 7 @Ji7wugh5eaag0" Exception x8 ? y# zcae&gnm"""\nz1 = {i=1<6(+3)4!=# ~, /<0<.$*) # y3 6 {t|if<7}\n\x01# whift aho! for s|(googleake8(n:7))% for {n:quguE` code(& }(goog'
+
+=== code, 4 byte(s) per step, seed 0
+PROMPT: 'tent=f.read(10) # it will read only first 10 character of file\nprint(content)\n\nc'
+GEN: 'ontpo7(G\x10mf$I(\x05hh \x0b*\x10 % o`0 +3` ` irrlsf `jaqt)zyr$lanhg$g` b" varu&za3hnj`r&m54 cd\x7f&d\x0b(qaai)= #ee&&fa\'l` / yi2et(h5p9()  plgaik*r!\x05ho%aya*g@\x197` c"h5eaa 0"hyb1D4\x01d$lox\t"?`ya`zcae&gnm".$\x15z(k! {i=tby(+ \'i!`)a.,3/<r-.<s>h0\x02\x00gx6")t|pf<g\\|&$\x17wfrvada"o!ef2ts?b(gy<d\x18)ak,8(n:7)ghhf\x05*$ !,\x17rguE` caje(~ \x16||0Ez'

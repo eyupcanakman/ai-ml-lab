@@ -1,0 +1,10 @@
+features: train 768,000 positions, val 99,840, width 256
+original trained head on these features: 0.5769 nats/char
+head           params  val nats/char  next char right  decoded = no char
+softmax        17,476         0.5830           81.56%              0.00%
+bits            1,799         1.6451           56.51%              0.00%
+bits_mlp64      3,087         1.3964           66.27%              0.00%
+bits_mlp512   135,175         0.9905           78.23%              0.00%
+mix4            8,224         0.9418           72.30%              0.00%
+mix16          32,896         0.6478           79.75%              0.00%
+mix64         131,584         0.5910           81.09%              0.00%

@@ -1,0 +1,35 @@
+[   0.0 min] lm_eval None -> installing 0.4.13
+[   0.2 min] fla-core None -> installing 0.5.2
+[   0.2 min] flash-linear-attention None -> installing 0.5.2
+[   3.8 min] snapshot /root/.cache/huggingface/hub/models--Qwen--Qwen3.5-35B-A3B-Base/snapshots/0f0813072d2358973511097385626f21fcb6d422 (216 s)
+[   4.0 min] loaded Qwen3_5MoeForCausalLM in 9 s, experts implementation grouped_mm
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[   5.2 min] init: piece order and new-expert sources from /content/init/qwen_main_a_s0.pt
+[   5.4 min] vocab: 65536 kept output rows + prompt rows
+[   5.4 min] pieces: 4224 per layer (new 128), width 32, 104448 bytes at 4 bits; trainable 2.564B
+[   5.4 min] init: 970 tensors from /content/init/qwen_main_a_s0.pt; new (kept at their start values): 0 ([]...)
+[   5.4 min] memory after setup: 66.8 GiB on the GPU, optimizer states on the CPU (9.5 GiB)
+[   8.6 min] fq: compiled rounding, 4.45e-04 of weights one step apart from eager (ties)
+`pretrained` model kwarg is not of type `str`. Many other model arguments may be ignored. Please do not launch via accelerate or use `parallelize=True` if passing an existing model this way.
+Passed an already-initialized model through `pretrained`, assuming single-process call to evaluate() or custom distributed integration
+fatal: not a git repository (or any of the parent directories): .git
+[  13.8 min]   mmlu           acc 0.3596 +- 0.0141  (267 s)
+[  14.0 min] eval update 0 (0M tokens) [qf_rtn]: held KL 0.9273, top-1 0.6132; pieces/layer/doc 95.5; MB per doc pieces 399.0, headers 4.0, heads 530.4, embedding_rows 0.4, resident 171.3, total 1105.1; mmlu acc 0.3596 +- 0.0141
+`pretrained` model kwarg is not of type `str`. Many other model arguments may be ignored. Please do not launch via accelerate or use `parallelize=True` if passing an existing model this way.
+Passed an already-initialized model through `pretrained`, assuming single-process call to evaluate() or custom distributed integration
+fatal: not a git repository (or any of the parent directories): .git
+[  18.5 min]   mmlu           acc 0.3974 +- 0.0144  (224 s)
+[  18.8 min] eval update 0 (0M tokens) [qf_rtn_h8]: held KL 0.9046, top-1 0.6216; pieces/layer/doc 95.5; MB per doc pieces 399.0, headers 4.0, heads 530.4, embedding_rows 0.4, resident 238.4, total 1172.2; mmlu acc 0.3974 +- 0.0144
+`pretrained` model kwarg is not of type `str`. Many other model arguments may be ignored. Please do not launch via accelerate or use `parallelize=True` if passing an existing model this way.
+Passed an already-initialized model through `pretrained`, assuming single-process call to evaluate() or custom distributed integration
+fatal: not a git repository (or any of the parent directories): .git
+[  23.3 min]   mmlu           acc 0.4211 +- 0.0143  (223 s)
+[  23.6 min] eval update 0 (0M tokens) [qf_clip]: held KL 0.9169, top-1 0.6127; pieces/layer/doc 95.5; MB per doc pieces 399.0, headers 4.0, heads 530.4, embedding_rows 0.4, resident 171.3, total 1105.1; mmlu acc 0.4211 +- 0.0143
+`pretrained` model kwarg is not of type `str`. Many other model arguments may be ignored. Please do not launch via accelerate or use `parallelize=True` if passing an existing model this way.
+Passed an already-initialized model through `pretrained`, assuming single-process call to evaluate() or custom distributed integration
+fatal: not a git repository (or any of the parent directories): .git
+[  28.1 min]   mmlu           acc 0.4202 +- 0.0143  (223 s)
+[  28.4 min] eval update 0 (0M tokens) [qf_clip_h8]: held KL 0.8948, top-1 0.6266; pieces/layer/doc 95.5; MB per doc pieces 399.0, headers 4.0, heads 530.4, embedding_rows 0.4, resident 238.4, total 1172.2; mmlu acc 0.4202 +- 0.0143
+{"evals": {"0": {"tag": "update 0 (0M tokens)", "configs": {"qf_rtn": {"held_kl": 0.9273139233700931, "held_top1_agree": 0.6131998697916666, "teacher_mass_outside": 0.004562525434721465, "doc_MB": {"pieces": 399.01584, "headers": 3.9836775, "heads": 530.40312, "embedding_rows": 0.4235385, "resident": 171.254735, "total": 1105.080911}, "pieces_per_layer": 95.505859375, "mmlu": {"sample_len": 1140, "acc,none": 0.35964912280701755, "acc_stderr,none": 0.014095553040204755, "n": null, "seconds": 266.6}}, "qf_rtn_h8": {"held_kl": 0.9045862294733524, "held_top1_agree": 0.6216227213541666, "teacher_mass_outside": 0.004562525434721465, "doc_MB": {"pieces": 399.01584, "headers": 3.9836775, "heads": 530.40312, "embedding_rows": 0.4235385, "resident": 238.364591, "total": 1172.190767}, "pieces_per_layer": 95.505859375, "mmlu": {"sample_len": 1140, "acc,none": 0.3973684210526316, "acc_stderr,none": 0.014389849260518839, "n": null, "seconds": 223.9}}, "qf_clip": {"held_kl": 0.916869699023664, "held_top1_agree": 0.6126505533854166, "teacher_mass_outside": 0.004562525434721465, "doc_MB": {"pieces": 398.965248, "headers": 4.0170315, "heads": 530.40312, "embedding_rows": 0.4235385, "resident": 171.254735, "total": 1105.063673}, "pieces_per_layer": 95.49375, "mmlu": {"sample_len": 1140, "acc,none": 0.42105263157894735, "acc_stderr,none": 0.014315074303646912, "n": null, "seconds": 222.9}}, "qf_clip_h8": {"held_kl": 0.8948451085016131, "held_top1_agree": 0.6266072591145834, "teacher_mass_outside": 0.004562525434721465, "doc_MB": {"pieces": 398.965248, "headers": 4.0170315, "heads": 530.40312, "embedding_rows": 0.4235385, "resident": 238.364591, "total": 1172.173529}, "pieces_per_layer": 95.49375, "mmlu": {"sample_len": 1140, "acc,none": 0.4201754385964912, "acc_stderr,none": 0.014268318356304367, "n": null, "seconds": 222.9}}}, "seconds": 1197.7}}, "args": {"init": "/content/init/qwen_main_a_s0.pt", "init_ds": "<private-dataset>", "tokens": 0.0, "rows": 1, "seq": 2048, "accum": 8, "calib_rows": 64, "gptq_rows": 64, "batch": 2, "tasks": true, "experts_dir": "/content/ws_experts", "part": "/content/qwen_qfix_a_s0.pt.part", "tiny": false, "held_t": 1024, "stop_after": null, "qat": false, "lr_base": null, "train_pieces": 0, "bench_updates": null, "data_seed": 4000, "heads": 0.8125, "head_mode": "unit", "vocab_ids": "/content/c2/vocab_keep_65536.pt", "split": false, "split_ramp": 0.5, "plan": "qfix", "old_target": false, "out": "/content/qwen_qfix_a_s0.pt"}}
+[  28.4 min] done: 0.0M tokens, 0 updates
+done: qwen ws

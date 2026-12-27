@@ -1,0 +1,39 @@
+[   0.0 min] lm_eval None -> installing 0.4.13
+[   0.2 min] fla-core None -> installing 0.5.2
+[   0.2 min] flash-linear-attention None -> installing 0.5.2
+[   3.8 min] snapshot /root/.cache/huggingface/hub/models--Qwen--Qwen3.5-35B-A3B-Base/snapshots/0f0813072d2358973511097385626f21fcb6d422 (215 s)
+[   4.0 min] loaded Qwen3_5MoeForCausalLM in 9 s, experts implementation grouped_mm
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[   5.3 min] init: piece order and new-expert sources from /content/init/qwen_main_a_s0.pt
+[   5.5 min] vocab: 65536 kept output rows + prompt rows
+[   5.5 min] pieces: 4224 per layer (new 128), width 32, 104448 bytes at 4 bits; trainable 2.564B
+[   5.5 min] init: 970 tensors from /content/init/qwen_main_a_s0.pt; new (kept at their start values): 0 ([]...)
+[   5.5 min] memory after setup: 66.8 GiB on the GPU, optimizer states on the CPU (9.5 GiB)
+`pretrained` model kwarg is not of type `str`. Many other model arguments may be ignored. Please do not launch via accelerate or use `parallelize=True` if passing an existing model this way.
+Passed an already-initialized model through `pretrained`, assuming single-process call to evaluate() or custom distributed integration
+fatal: not a git repository (or any of the parent directories): .git
+[  28.9 min]   mmlu           acc 0.4212 +- 0.0064  (1154 s)
+[  29.2 min] eval update 0 (0M tokens) [arm_q4]: held KL 0.9175, top-1 0.6147; pieces/layer/doc 95.5; MB per doc pieces 398.9, headers 4.0, heads 530.4, embedding_rows 0.4, resident 171.3, total 1105.0; mmlu acc 0.4212 +- 0.0064
+`pretrained` model kwarg is not of type `str`. Many other model arguments may be ignored. Please do not launch via accelerate or use `parallelize=True` if passing an existing model this way.
+Passed an already-initialized model through `pretrained`, assuming single-process call to evaluate() or custom distributed integration
+fatal: not a git repository (or any of the parent directories): .git
+[  48.5 min]   mmlu           acc 0.4216 +- 0.0065  (1097 s)
+[  48.8 min] eval update 0 (0M tokens) [arm_q4_p8]: held KL 0.9178, top-1 0.6134; pieces/layer/doc 95.8; MB per doc pieces 400.3, headers 4.0, heads 530.4, embedding_rows 0.4, resident 171.3, total 1106.4; mmlu acc 0.4216 +- 0.0065
+`pretrained` model kwarg is not of type `str`. Many other model arguments may be ignored. Please do not launch via accelerate or use `parallelize=True` if passing an existing model this way.
+Passed an already-initialized model through `pretrained`, assuming single-process call to evaluate() or custom distributed integration
+fatal: not a git repository (or any of the parent directories): .git
+[  67.9 min]   mmlu           acc 0.4649 +- 0.0065  (1084 s)
+[  68.2 min] eval update 0 (0M tokens) [arm_q4_f8]: held KL 0.8991, top-1 0.6121; pieces/layer/doc 95.9; MB per doc pieces 400.8, headers 4.0, heads 530.4, embedding_rows 0.4, resident 171.3, total 1107.0; mmlu acc 0.4649 +- 0.0065
+`pretrained` model kwarg is not of type `str`. Many other model arguments may be ignored. Please do not launch via accelerate or use `parallelize=True` if passing an existing model this way.
+Passed an already-initialized model through `pretrained`, assuming single-process call to evaluate() or custom distributed integration
+fatal: not a git repository (or any of the parent directories): .git
+[  91.7 min]   mmlu           acc 0.4705 +- 0.0065  (1341 s)
+[  92.0 min] eval update 0 (0M tokens) [arm_q4_p8f8]: held KL 0.8814, top-1 0.6163; pieces/layer/doc 96.0; MB per doc pieces 401.0, headers 4.0, heads 530.4, embedding_rows 0.4, resident 171.3, total 1107.2; mmlu acc 0.4705 +- 0.0065
+`pretrained` model kwarg is not of type `str`. Many other model arguments may be ignored. Please do not launch via accelerate or use `parallelize=True` if passing an existing model this way.
+Passed an already-initialized model through `pretrained`, assuming single-process call to evaluate() or custom distributed integration
+fatal: not a git repository (or any of the parent directories): .git
+[ 109.5 min]   mmlu           acc 0.4298 +- 0.0065  (994 s)
+[ 109.8 min] eval update 0 (0M tokens) [arm_q4_lpall]: held KL 0.9175, top-1 0.6147; pieces/layer/doc 95.5; MB per doc pieces 398.9, headers 4.0, heads 530.4, embedding_rows 0.4, resident 171.3, total 1105.0; mmlu acc 0.4298 +- 0.0065
+{"evals": {"0": {"tag": "update 0 (0M tokens)", "configs": {"arm_q4": {"held_kl": 0.9174913661554456, "held_top1_agree": 0.6147257486979166, "teacher_mass_outside": 0.004562525434721465, "doc_MB": {"pieces": 398.945664, "headers": 4.01883, "heads": 530.40312, "embedding_rows": 0.4235385, "resident": 171.254735, "total": 1105.0458875}, "pieces_per_layer": 95.4890625, "mmlu": {"sample_len": 5700, "acc,none": 0.4212280701754386, "acc_stderr,none": 0.006433690907726644, "n": null, "seconds": 1154.1}}, "arm_q4_p8": {"held_kl": 0.9177926196716726, "held_top1_agree": 0.6134440104166666, "teacher_mass_outside": 0.004562525434721465, "doc_MB": {"pieces": 400.332864, "headers": 4.014252, "heads": 530.40312, "embedding_rows": 0.4235385, "resident": 171.254735, "total": 1106.4285095}, "pieces_per_layer": 95.82109375, "mmlu": {"sample_len": 5700, "acc,none": 0.42157894736842105, "acc_stderr,none": 0.0064536174947305595, "n": null, "seconds": 1096.7}}, "arm_q4_f8": {"held_kl": 0.8990531358867884, "held_top1_agree": 0.61212158203125, "teacher_mass_outside": 0.004562525434721465, "doc_MB": {"pieces": 400.84368, "headers": 4.0399215, "heads": 530.40312, "embedding_rows": 0.4235385, "resident": 171.254735, "total": 1106.964995}, "pieces_per_layer": 95.943359375, "mmlu": {"sample_len": 5700, "acc,none": 0.4649122807017544, "acc_stderr,none": 0.006451714344775, "n": null, "seconds": 1083.7}}, "arm_q4_p8f8": {"held_kl": 0.8813772508874536, "held_top1_agree": 0.6163330078125, "teacher_mass_outside": 0.004562525434721465, "doc_MB": {"pieces": 401.042784, "headers": 4.036488, "heads": 530.40312, "embedding_rows": 0.4235385, "resident": 171.254735, "total": 1107.1606655}, "pieces_per_layer": 95.991015625, "mmlu": {"sample_len": 5700, "acc,none": 0.4705263157894737, "acc_stderr,none": 0.006482481379038615, "n": null, "seconds": 1341.4}}, "arm_q4_lpall": {"held_kl": 0.9174913661554456, "held_top1_agree": 0.6147257486979166, "teacher_mass_outside": 0.004562525434721465, "doc_MB": {"pieces": 398.945664, "headers": 4.01883, "heads": 530.40312, "embedding_rows": 0.4235385, "resident": 171.254735, "total": 1105.0458875}, "pieces_per_layer": 95.4890625, "mmlu": {"sample_len": 5700, "acc,none": 0.4298245614035088, "acc_stderr,none": 0.0064691349243659515, "n": null, "seconds": 994.2}}}, "seconds": 6077.3}}, "args": {"init": "/content/init/qwen_main_a_s0.pt", "init_ds": "<private-dataset>", "tokens": 0.0, "rows": 1, "seq": 2048, "accum": 8, "calib_rows": 64, "gptq_rows": 64, "batch": 2, "tasks": true, "experts_dir": "/content/ws_experts", "part": "/content/qwen_evalb1_a_s0.pt.part", "tiny": false, "held_t": 1024, "stop_after": null, "qat": false, "qat_method": "clip", "lr_base": null, "train_pieces": 0, "bench_updates": null, "data_seed": 4000, "heads": 0.8125, "head_mode": "unit", "vocab_ids": "/content/c2/vocab_keep_65536.pt", "split": false, "split_ramp": 0.5, "plan": "evalb1", "old_target": false, "out": "/content/qwen_evalb1_a_s0.pt"}}
+[ 109.8 min] done: 0.0M tokens, 0 updates
+done: qwen ws

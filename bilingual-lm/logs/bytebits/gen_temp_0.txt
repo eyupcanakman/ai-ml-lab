@@ -1,0 +1,32 @@
+temperature 0.0, 400 bytes, 1 seeds; self-score = next-byte nats/byte of the continuation
+prompt    bytes/step  self-score  broken chars  ms/byte
+en_wiki            1      0.0663        0.00%     39.0
+en_wiki            4      0.2766        0.00%      3.5
+tr_wiki            1      0.0628        0.00%     13.2
+tr_wiki            4      0.4381        0.00%      3.0
+code               1      0.0099        0.00%     12.1
+code               4      0.2345        0.00%      3.0
+
+=== en_wiki, 1 byte(s) per step, seed 0
+PROMPT: '5, 1845 - November 1, 1906) was a United States Marine and a recipient of the Am'
+GEN: 'erican Colonial Community in Queensland. He was a community community community community community community community community community community community community community community community community community community community community community community community community community '
+
+=== en_wiki, 4 byte(s) per step, seed 0
+PROMPT: '5, 1845 - November 1, 1906) was a United States Marine and a recipient of the Am'
+GEN: 'erican Comient and a taagiai ia aaaa  aaaa  aaaa  aaaa  aaaa  aaaa  aaaa  aaaa  aaaa  aaaa  aaaa  aaaa  aaaa  aaaa  aaaa  aaaa  aaaa  aaaa  aaaa  aaaa  aaaa  aaaa  aaaa  aaaa  aaaa  aaaa  aaaa  aaaa  aaaa  aaaa  aaaa  aaaa  aaaa  aaaa  aaaa  aaaa  aaaa  aaaa  aaaa  aaaa  aaaa  aaaa  aaaa  aaaa  aaaa'
+
+=== tr_wiki, 1 byte(s) per step, seed 0
+PROMPT: 'n yıl.\n\nOlaylar\n\nOcak\n8 Ocak - İstanbul Sabiha Gökçen Uluslararası Havalimanı hi'
+GEN: 'zmetine giren yıl.\n\nOlaylar\n\nOcak\n8 Ocak\n8 Ocak\n9 Ocak\n9 Ocak\n9 Ocak\n9 Ocak\n9 Ocak\n9 Ocak\n9 Ocak\n9 Ocak\n9 Ocak\n9 Ocak\n9 Ocak\n9 Ocak\n9 Ocak\n9 Ocak\n9 Ocak\n9 Ocak\n9 Ocak\n9 Ocak\n9 Ocak\n9 Ocak\n9 Ocak\n9 Ocak\n9 Ocak\n9 Ocak\n9 Ocak\n9 Ocak\n9 Ocak\n9 Ocak\n9 Ocak\n9 Ocak\n9 Ocak\n9 Ocak\n9 Ocak\n9 Ocak\n9 Ocak\n9 Ocak\n'
+
+=== tr_wiki, 4 byte(s) per step, seed 0
+PROMPT: 'n yıl.\n\nOlaylar\n\nOcak\n8 Ocak - İstanbul Sabiha Gökçen Uluslararası Havalimanı hi'
+GEN: 'zmeti&riza``haaa` aataaa`aaa` aataliza` aataliia`  aataaaa`aaaaa` aataliia` aataliia`  `aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
+
+=== code, 1 byte(s) per step, seed 0
+PROMPT: 'tent=f.read(10) # it will read only first 10 character of file\nprint(content)\n\nc'
+GEN: 'ontent=f.read(10) # it will read only first 10 character of file\nprint(content)\n\ncontent=f.read(10) # it will read only first 10 character of file\nprint(content)\n\ncontent=f.read(10) # it will read only first 10 character of file\nprint(content)\n\ncontent=f.read(10) # it will read only first 10 charact'
+
+=== code, 4 byte(s) per step, seed 0
+PROMPT: 'tent=f.read(10) # it will read only first 10 character of file\nprint(content)\n\nc'
+GEN: 'ontent= ci`a`eia( ianaia( ianaia( ianaia( ianaia( ianaia( ianaia( ianaia( ianaia( ianaia( ianaia( ianaia( ianaia( ianaia( ianaia( ianaia( ianaia( ianaia( ianaia( ianaia( ianaia( ianaia( ianaia( ianaia( ianaia( ianaia( ianaia( ianaia( ianaia( ianaia( ianaia( ianaia( ianaia( ianaia( ianaia( ianaia( ia'

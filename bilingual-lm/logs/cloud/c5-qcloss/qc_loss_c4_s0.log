@@ -1,0 +1,42 @@
+/content/c5/init_long512.pt: 8 blocks, win 2048, 45,826,048 params
+/usr/local/lib/python3.13/dist-packages/torch/nn/functional.py:2954: UserWarning: Mismatch dtype between input and weight: input dtype = c10::BFloat16, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at /pytorch/aten/src/ATen/native/layer_norm.cpp:344.)
+  return torch.rms_norm(input, normalized_shape, weight, eps)
+causal check bf16=False: max change before the edit 0.00e+00
+causal check bf16=True: max change before the edit 0.00e+00
+mean CE fp32 2.1320  bf16 2.1322  mean |diff| 0.0245  max 0.566
+6,031,914,184 tokens, 7,472,726 documents (4s)
+/content/c5/init_long512.pt: 8 blocks, win 2048, 45,826,048 params
+19:17:25 window 96,768/3,141,622 (3.08%) 618,791 tok/s, eta 2.62 h
+19:22:25 window 193,536/3,141,622 (6.16%) 618,932 tok/s, eta 2.54 h
+19:27:25 window 290,304/3,141,622 (9.24%) 618,955 tok/s, eta 2.46 h
+19:32:25 window 387,072/3,141,622 (12.32%) 618,986 tok/s, eta 2.37 h
+19:37:25 window 483,904/3,141,622 (15.40%) 619,013 tok/s, eta 2.29 h
+19:42:25 window 580,672/3,141,622 (18.48%) 619,020 tok/s, eta 2.21 h
+19:47:26 window 677,440/3,141,622 (21.56%) 619,019 tok/s, eta 2.12 h
+19:52:26 window 774,272/3,141,622 (24.65%) 619,059 tok/s, eta 2.04 h
+19:57:26 window 871,104/3,141,622 (27.73%) 619,096 tok/s, eta 1.96 h
+20:02:26 window 967,936/3,141,622 (30.81%) 619,124 tok/s, eta 1.87 h
+20:07:26 window 1,064,704/3,141,622 (33.89%) 619,119 tok/s, eta 1.79 h
+20:12:26 window 1,161,472/3,141,622 (36.97%) 619,108 tok/s, eta 1.71 h
+20:17:27 window 1,258,240/3,141,622 (40.05%) 619,102 tok/s, eta 1.62 h
+20:22:27 window 1,355,008/3,141,622 (43.13%) 619,096 tok/s, eta 1.54 h
+20:27:27 window 1,451,776/3,141,622 (46.21%) 619,094 tok/s, eta 1.46 h
+20:32:27 window 1,548,544/3,141,622 (49.29%) 619,088 tok/s, eta 1.37 h
+20:37:27 window 1,645,312/3,141,622 (52.37%) 619,087 tok/s, eta 1.29 h
+20:42:27 window 1,742,080/3,141,622 (55.45%) 619,084 tok/s, eta 1.21 h
+20:47:27 window 1,838,848/3,141,622 (58.53%) 619,081 tok/s, eta 1.12 h
+20:52:28 window 1,935,616/3,141,622 (61.61%) 619,076 tok/s, eta 1.04 h
+20:57:28 window 2,032,384/3,141,622 (64.69%) 619,071 tok/s, eta 0.96 h
+21:02:28 window 2,129,152/3,141,622 (67.77%) 619,066 tok/s, eta 0.87 h
+21:07:28 window 2,225,920/3,141,622 (70.85%) 619,064 tok/s, eta 0.79 h
+21:12:28 window 2,322,688/3,141,622 (73.93%) 619,063 tok/s, eta 0.71 h
+21:17:28 window 2,419,456/3,141,622 (77.01%) 619,060 tok/s, eta 0.62 h
+21:22:29 window 2,516,288/3,141,622 (80.10%) 619,065 tok/s, eta 0.54 h
+21:27:29 window 2,613,056/3,141,622 (83.18%) 619,065 tok/s, eta 0.46 h
+21:32:29 window 2,709,824/3,141,622 (86.26%) 619,063 tok/s, eta 0.37 h
+21:37:29 window 2,806,592/3,141,622 (89.34%) 619,059 tok/s, eta 0.29 h
+21:42:29 window 2,903,296/3,141,622 (92.41%) 619,042 tok/s, eta 0.21 h
+21:47:29 window 3,000,128/3,141,622 (95.50%) 619,045 tok/s, eta 0.12 h
+21:52:30 window 3,096,960/3,141,622 (98.58%) 619,053 tok/s, eta 0.04 h
+scored 6,024,441,458 content tokens in 7,472,726 documents; mean 2.8528 nats/token
+done: 3,141,622 windows, 6,031,914,183 targets this session at 619,053 tok/s, wall 9748s

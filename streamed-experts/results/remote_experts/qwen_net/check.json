@@ -1,0 +1,32 @@
+[
+ {
+  "g4_doc": 0,
+  "pick_overlap": 0.963623046875,
+  "pick_overlap_layer0": 0.99755859375,
+  "next_token_agree": 0.94140625
+ },
+ {
+  "g4_doc": 1,
+  "pick_overlap": 0.9696289300918579,
+  "pick_overlap_layer0": 0.9970703125,
+  "next_token_agree": 0.9453125
+ },
+ {
+  "g4_doc": 2,
+  "pick_overlap": 0.9677368402481079,
+  "pick_overlap_layer0": 0.9951171875,
+  "next_token_agree": 0.96875
+ },
+ {
+  "g4_doc": 3,
+  "pick_overlap": 0.9756103754043579,
+  "pick_overlap_layer0": 0.99658203125,
+  "next_token_agree": 0.9765625
+ },
+ {
+  "g4_doc": 4,
+  "pick_overlap": 0.970458984375,
+  "pick_overlap_layer0": 0.99755859375,
+  "next_token_agree": 0.9609375
+ }
+]

@@ -1,0 +1,18 @@
+corpus /content/c5/tok32000: 60,000,000 tokens, vocab 32000   E 512, H 512, 8 blocks x 4 heads, win 2048, slots 4: 51,355,072 parameters
+ruler10: NOT FOUND -- stories-only val/char
+  adamw embed: 16,384,000 params, wd 0.0, betas (0.9, 0.999)
+  adamw matrix: 33,816,576 params, wd 0.1, betas (0.9, 0.999)
+  adamw adapter: 1,048,576 params, wd 0.0, betas (0.9, 0.999)
+  adamw scalar: 104,896 params, wd 0.0, betas (0.9, 0.999)
+  adamw final_norm: 1,024 params, own group
+/usr/local/lib/python3.13/dist-packages/torch/_dynamo/utils.py:3895: UserWarning: Mismatch dtype between input and weight: input dtype = c10::BFloat16, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at /pytorch/aten/src/ATen/native/layer_norm.cpp:344.)
+  return node.target(*args, **kwargs)  # type: ignore[operator]
+step      0  lr  0.00000  train/tok 10.4831  val/char 2.6790  val/tok 10.4831  |g| med 1.092 max 1.092
+heads val/char A 2.6790  B 2.6791  C 2.6782  D 2.6783   train/tok A 10.4831  B 10.4795  C 10.4773  D 10.4758
+step    300  lr  0.00038  train/tok 5.8372  val/char 1.7416  val/tok 6.8151  |g| med 0.749 max 1.968
+heads val/char A 1.7416  B 1.9049  C 1.9438  D 1.9620   train/tok A 5.8372  B 6.6353  C 6.8510  D 6.9735
+300 steps in 158.9s
+steady 405.93 ms/step (0.081M tok/s)
+peak GPU 8.58 GB
+saved a100_c5run_s0.ema.pt
+saved a100_c5run_s0.pt

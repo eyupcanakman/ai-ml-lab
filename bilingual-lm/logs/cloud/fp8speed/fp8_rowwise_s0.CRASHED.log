@@ -1,0 +1,283 @@
+fp8 mlp enabled (rowwise): 16 layers, e.g. ['blocks.0.ff12', 'blocks.0.ff2']
+/usr/local/lib/python3.13/dist-packages/torch/_dynamo/utils.py:3895: UserWarning: Mismatch dtype between input and weight: input dtype = c10::BFloat16, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at /pytorch/aten/src/ATen/native/layer_norm.cpp:344.)
+  return node.target(*args, **kwargs)  # type: ignore[operator]
+corpus /content/c3/tok32000: 1,621,483,304 tokens, vocab 32000   E 448, H 448, 8 blocks x 4 heads, win 256, slots 4: 37,000,640 parameters
+  adamw embed: 14,336,000 params, wd 0.0, betas (0.9, 0.999)
+  adamw matrix: 21,790,720 params, wd 0.1, betas (0.9, 0.999)
+  adamw adapter: 802,816 params, wd 0.0, betas (0.9, 0.999)
+  adamw scalar: 71,104 params, wd 0.0, betas (0.9, 0.999)
+Traceback (most recent call last):
+  File "/content/c2/build_token_model.py", line 997, in <module>
+    main()
+    ~~~~^^
+  File "/content/c2/build_token_model.py", line 932, in main
+    pred = train_model(x)          # logits, or h when --chunk-ce
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/eval_frame.py", line 472, in __call__
+    return super().__call__(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/eval_frame.py", line 1024, in compile_wrapper
+    return fn(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/convert_frame.py", line 2316, in __call__
+    result = self._torchdynamo_orig_backend(
+        frame, cache_entry, self.hooks, frame_state, skip=1
+    )
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/convert_frame.py", line 2052, in __call__
+    result = self._inner_convert(
+        frame, cache_entry, hooks, frame_state, skip=skip + 1
+    )
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/convert_frame.py", line 729, in __call__
+    result = _compile(
+        frame.f_code,
+    ...<16 lines>...
+        convert_frame_box=self._box,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/convert_frame.py", line 1827, in _compile
+    guarded_code, tracer_output = compile_inner(code, one_graph, hooks)
+                                  ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_utils_internal.py", line 96, in wrapper_function
+    return function(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/convert_frame.py", line 1500, in compile_inner
+    return _compile_inner(code, one_graph, hooks)
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/convert_frame.py", line 1534, in _compile_inner
+    dynamo_output = compile_frame(
+        code,
+    ...<11 lines>...
+        package=package,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/convert_frame.py", line 1408, in compile_frame
+    bytecode, tracer_output = transform_code_object(code, transform)
+                              ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/bytecode_transformation.py", line 1608, in transform_code_object
+    tracer_output = transformations(instructions, code_options)
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/convert_frame.py", line 1380, in transform
+    tracer_output = trace_frame(
+        code,
+    ...<14 lines>...
+        package=package,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/convert_frame.py", line 341, in _fn
+    return fn(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/convert_frame.py", line 863, in trace_frame
+    run_tracer()
+    ~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/convert_frame.py", line 844, in run_tracer
+    tracer.run()
+    ~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/symbolic_convert.py", line 1794, in run
+    while self.step():
+          ~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/symbolic_convert.py", line 1459, in step
+    self.dispatch_table[inst.opcode](self, inst)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/symbolic_convert.py", line 1001, in wrapper
+    return inner_fn(self, inst)
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/symbolic_convert.py", line 4093, in CALL
+    self._call(inst)
+    ~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/symbolic_convert.py", line 4084, in _call
+    self.call_function(fn, args, kwargs)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/symbolic_convert.py", line 1360, in call_function
+    self.push(fn.call_function(self, args, kwargs))  # type: ignore[arg-type]
+              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/variables/lazy.py", line 294, in realize_and_forward
+    return getattr(self.realize(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/variables/nn_module.py", line 1146, in call_function
+    return variables.UserFunctionVariable(fn, source=source).call_function(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        tx, [self] + list(args), kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/variables/functions.py", line 691, in call_function
+    return super().call_function(tx, args, kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/variables/functions.py", line 403, in call_function
+    return tx.inline_user_function_return(self, [*self.self_args(), *args], kwargs)  # type: ignore[attr-defined]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/symbolic_convert.py", line 1387, in inline_user_function_return
+    return InliningInstructionTranslator.inline_call(self, fn, args, kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/symbolic_convert.py", line 5668, in inline_call
+    return tracer.inline_call_()
+           ~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/symbolic_convert.py", line 5882, in inline_call_
+    self.run()
+    ~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/symbolic_convert.py", line 1794, in run
+    while self.step():
+          ~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/symbolic_convert.py", line 1459, in step
+    self.dispatch_table[inst.opcode](self, inst)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/symbolic_convert.py", line 1001, in wrapper
+    return inner_fn(self, inst)
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/symbolic_convert.py", line 4093, in CALL
+    self._call(inst)
+    ~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/symbolic_convert.py", line 4084, in _call
+    self.call_function(fn, args, kwargs)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/symbolic_convert.py", line 1360, in call_function
+    self.push(fn.call_function(self, args, kwargs))  # type: ignore[arg-type]
+              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/variables/functions.py", line 1510, in call_function
+    return super().call_function(tx, args, kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/variables/functions.py", line 691, in call_function
+    return super().call_function(tx, args, kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/variables/functions.py", line 403, in call_function
+    return tx.inline_user_function_return(self, [*self.self_args(), *args], kwargs)  # type: ignore[attr-defined]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/symbolic_convert.py", line 1387, in inline_user_function_return
+    return InliningInstructionTranslator.inline_call(self, fn, args, kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/symbolic_convert.py", line 5668, in inline_call
+    return tracer.inline_call_()
+           ~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/symbolic_convert.py", line 5882, in inline_call_
+    self.run()
+    ~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/symbolic_convert.py", line 1794, in run
+    while self.step():
+          ~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/symbolic_convert.py", line 1459, in step
+    self.dispatch_table[inst.opcode](self, inst)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/symbolic_convert.py", line 1001, in wrapper
+    return inner_fn(self, inst)
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/symbolic_convert.py", line 4093, in CALL
+    self._call(inst)
+    ~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/symbolic_convert.py", line 4084, in _call
+    self.call_function(fn, args, kwargs)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/symbolic_convert.py", line 1360, in call_function
+    self.push(fn.call_function(self, args, kwargs))  # type: ignore[arg-type]
+              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/variables/lazy.py", line 294, in realize_and_forward
+    return getattr(self.realize(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/variables/nn_module.py", line 1146, in call_function
+    return variables.UserFunctionVariable(fn, source=source).call_function(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        tx, [self] + list(args), kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/variables/functions.py", line 691, in call_function
+    return super().call_function(tx, args, kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/variables/functions.py", line 403, in call_function
+    return tx.inline_user_function_return(self, [*self.self_args(), *args], kwargs)  # type: ignore[attr-defined]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/symbolic_convert.py", line 1387, in inline_user_function_return
+    return InliningInstructionTranslator.inline_call(self, fn, args, kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/symbolic_convert.py", line 5668, in inline_call
+    return tracer.inline_call_()
+           ~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/symbolic_convert.py", line 5882, in inline_call_
+    self.run()
+    ~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/symbolic_convert.py", line 1794, in run
+    while self.step():
+          ~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/symbolic_convert.py", line 1459, in step
+    self.dispatch_table[inst.opcode](self, inst)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/symbolic_convert.py", line 1001, in wrapper
+    return inner_fn(self, inst)
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/symbolic_convert.py", line 4093, in CALL
+    self._call(inst)
+    ~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/symbolic_convert.py", line 4084, in _call
+    self.call_function(fn, args, kwargs)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/symbolic_convert.py", line 1360, in call_function
+    self.push(fn.call_function(self, args, kwargs))  # type: ignore[arg-type]
+              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/variables/misc.py", line 1340, in call_function
+    return self.obj.call_method(tx, self.name, list(args), kwargs)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/variables/misc.py", line 1014, in call_method
+    return wrap_fx_proxy(
+        tx=tx,
+    ...<4 lines>...
+        ),
+    )
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/variables/builder.py", line 3032, in wrap_fx_proxy
+    return wrap_fx_proxy_cls(target_cls=TensorVariable, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/variables/builder.py", line 3107, in wrap_fx_proxy_cls
+    out: VTTypeAlias = _wrap_fx_proxy(
+                       ~~~~~~~~~~~~~~^
+        target_cls, tx, proxy, example_value, subclass_type, **options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/variables/builder.py", line 3231, in _wrap_fx_proxy
+    example_value = get_fake_value(proxy.node, tx, allow_non_graph_fake=True)
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/utils.py", line 3627, in get_fake_value
+    return _get_fake_value_impl(node, tx, allow_non_graph_fake)
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/utils.py", line 3818, in _get_fake_value_impl
+    _wrap_graph_break_with_torch_runtime_err(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        lambda: unimplemented(
+        ^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+        )
+        ^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/utils.py", line 3616, in _wrap_graph_break_with_torch_runtime_err
+    raise exc.with_traceback(e.__traceback__) from None
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/utils.py", line 3613, in _wrap_graph_break_with_torch_runtime_err
+    gb_fn()
+    ~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/utils.py", line 3819, in <lambda>
+    lambda: unimplemented(
+            ~~~~~~~~~~~~~^
+        gb_type="RuntimeError when making fake tensor call",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        from_exc=cause,
+        ^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/exc.py", line 631, in unimplemented
+    raise Unsupported(
+        msg, gb_type, skip_frame, real_stack=past_real_stack
+    ) from from_exc
+torch._dynamo.exc.TorchRuntimeError: RuntimeError when making fake tensor call
+  Explanation: Dynamo failed to run FX node with fake tensors: call_function <function produce_trampoline_autograd_apply.<locals>.trampoline_autograd_apply at 0x7f1e1c294f40>(*(FakeTensor(..., device='cuda:0', size=(128, 256, 448), dtype=torch.bfloat16,
+               grad_fn=<ToCopyBackward0>), FakeTensor(..., device='cuda:0', size=(448, 3584), grad_fn=<TBackward0>), LinearMMConfig(output=ScaledMMConfig(emulate=False, use_fast_accum=True, fp8_output=False, pad_inner_dim=False), grad_input=ScaledMMConfig(emulate=False, use_fast_accum=False, fp8_output=False, pad_inner_dim=False), grad_weight=ScaledMMConfig(emulate=False, use_fast_accum=False, fp8_output=False, pad_inner_dim=False)), Float8LinearConfig(cast_config_input=CastConfig(scaling_type=<ScalingType.DYNAMIC: 'dynamic'>, scaling_granularity=<ScalingGranularity.AXISWISE: 'axiswise'>, target_dtype=torch.float8_e4m3fn), cast_config_input_for_grad_weight=CastConfig(scaling_type=<ScalingType.DYNAMIC: 'dynamic'>, scaling_granularity=<ScalingGranularity.AXISWISE: 'axiswise'>, target_dtype=torch.float8_e4m3fn), cast_config_weight=CastConfig(scaling_type=<ScalingType.DYNAMIC: 'dynamic'>, scaling_granularity=<ScalingGranularity.AXISWISE: 'axiswise'>, target_dtype=torch.float8_e4m3fn), cast_config_weight_for_grad_input=CastConfig(scaling_type=<ScalingType.DYNAMIC: 'dynamic'>, scaling_granularity=<ScalingGranularity.AXISWISE: 'axiswise'>, target_dtype=torch.float8_e4m3fn), cast_config_grad_output=CastConfig(scaling_type=<ScalingType.DYNAMIC: 'dynamic'>, scaling_granularity=<ScalingGranularity.AXISWISE: 'axiswise'>, target_dtype=torch.float8_e4m3fn), cast_config_grad_output_for_grad_weight=CastConfig(scaling_type=<ScalingType.DYNAMIC: 'dynamic'>, scaling_granularity=<ScalingGranularity.AXISWISE: 'axiswise'>, target_dtype=torch.float8_e4m3fn), gemm_config_output=Float8GemmConfig(use_fast_accum=True), gemm_config_grad_input=Float8GemmConfig(use_fast_accum=False), gemm_config_grad_weight=Float8GemmConfig(use_fast_accum=False), enable_fsdp_float8_all_gather=False, pad_inner_dim=False, emulate=False, force_recompute_fp8_weight_in_bwd=False, round_scales_to_power_of_2=True)), **{}): got AssertionError('aten._to_copy.default with axiswise scaling is not supported yet')
+  Hint: Your code may result in an error when running in eager. Please double check that your code doesn't contain a similar error when actually running eager/uncompiled. You can do this by removing the `torch.compile` call, or by using `torch.compiler.set_stance("force_eager")`. 
+
+  Developer debug context: 
+
+ For more details about this graph break, please visit: https://meta-pytorch.github.io/compile-graph-break-site/gb/gb4315.html
+
+from user code:
+   File "/content/c2/build_token_model.py", line 304, in forward
+    h, v = b(h, v1)
+  File "/content/c2/build_token_model.py", line 226, in forward
+    m = self.mlp(self.n2(x))
+  File "/content/c2/build_token_model.py", line 206, in mlp
+    z = self.ff12(x)
+  File "/usr/local/lib/python3.13/dist-packages/torchao/float8/float8_linear.py", line 352, in forward
+    output = matmul_with_hp_or_float8_args.apply(
+
+Set TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS="+dynamo"
+

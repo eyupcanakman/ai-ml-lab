@@ -1,0 +1,32 @@
+temperature 0.8, 400 bytes, 3 seeds; self-score = next-byte nats/byte of the continuation
+prompt    bytes/step  self-score  broken chars  ms/byte
+en_wiki            1      0.7561        0.00%     21.6
+en_wiki            4      4.1423        0.00%      4.0
+tr_wiki            1      0.9846        0.43%     11.6
+tr_wiki            4      4.4883        2.10%      2.7
+code               1      0.1007        0.00%     11.2
+code               4      4.1403        0.08%      2.8
+
+=== en_wiki, 1 byte(s) per step, seed 0
+PROMPT: '5, 1845 - November 1, 1906) was a United States Marine and a recipient of the Am'
+GEN: 'erican Government of Tomlin and `{November 1, 1907}). He von [&@Barxman] derived from the Education of Barxman et al. (T} was a&Q revolution in which a group of their grandfathers were azcited rebely given the conbench and finally ga|\n\nHe read a`!\x19f\x18th by Robert @8(\x11:71)% gathered guidecije(~ } cooz'
+
+=== en_wiki, 4 byte(s) per step, seed 0
+PROMPT: '5, 1845 - November 1, 1906) was a United States Marine and a recipient of the Am'
+GEN: 'erican Gooeah \x05hifv*& %d `0 +i` `{g``lsfe`jaqt)zyr$lanhgag` b\'&varus`a3hnj`r&`iffcda&`radaai`b #ee& Ea`laai yieet h5p9(x} plgaikar!\x05ho%apa*g@Ji` cgh5eaa 0"hgb1D4\x01d$loxga?dy#`zcae&gnm". \x15z(k! {g=tuve+ \'i!`)a., ga@lBaa)hrdpgxf"{t|pf1ga|&$hwfrwada"`!efDtsgbdgagfghake8(n:7dgnh`\x05*t !, rguE` cg`e(~ }||!Ez'
+
+=== tr_wiki, 1 byte(s) per step, seed 0
+PROMPT: 'n yıl.\n\nOlaylar\n\nOcak\n8 Ocak - İstanbul Sabiha Gökçen Uluslararası Havalimanı hi'
+GEN: "zmetleri.\n\nGIJİLET HAREKETLERİ\n\nNagas奥 Ba䰃�ザzihgavcılarBa��ı300 `ramifc䤸&de(queen'j#en&headless'ye(et(hareket wawa*karaquo%aya*g@de`)))\n\nGcagon Ebo\x7f4 del x\t\x0bcolf`z ae&gnCwu| z(karaquo) (+mat!!#ae, ⛀-...)/:\n\nIjan) Mafia Jabiwar! del }\x19fDehab gax��.\n\n\x13000                                               "
+
+=== tr_wiki, 4 byte(s) per step, seed 0
+PROMPT: 'n yıl.\n\nOlaylar\n\nOcak\n8 Ocak - İstanbul Sabiha Gökçen Uluslararası Havalimanı hi'
+GEN: 'zmstia(GÏi$I(\x05hh �*H)%0 <0 +3` `o�``�s�ӹ#q*)zi�$lanhgav` w\'&v. 0s �3rnj`9&  4` dp&idadaai`b4#e:&&"$3lani yi2e\n(`5p9&)  wlgnia*rr\x05)o%apa*g@#i`%cgh5eaa 0bhyboD4\x01`$loxgf?dy#`zcae&gnm". \x15z(#! {i=tby(+ \'i!`)a., �craBra>hra\x00(j6:)t&if<g;|& hwfr!ada"o!ef2ts?b(g) f\x18.akr8(n: )ghhf\x05*t !, rgu\x7f` cije(~ \x16| !E(f\'i'
+
+=== code, 1 byte(s) per step, seed 0
+PROMPT: 'tent=f.read(10) # it will read only first 10 character of file\nprint(content)\n\nc'
+GEN: 'ontent = content\ncontent = content\nprint(content)\n\ncontent = content\nprint(content)\n\ncontent = content\nprint(content)\n\ncontent = content\nprint(content)\n\ncontent = content\nprint(content)\n\ncontent = content\nprint(content)\n\ncontent = content\nprint(content)\n\ncontent = content\nprint(content)\n\ncontent = c'
+
+=== code, 4 byte(s) per step, seed 0
+PROMPT: 'tent=f.read(10) # it will read only first 10 character of file\nprint(content)\n\nc'
+GEN: 'ontpoa(Gomf$I(|hh]e|th%ho<0 +.` ``i``&sf}`jaqt)zar$lanhgag` b"&varu&za3hnj`r&`iffcdp&idadaai`b #ee`&fa`lani yieet `5p9()  plgaia*ba\x05ho%aya*g@d7`%agh5eaa 0bhEboD4\x01`$loxga?dy#`zcae&gnm". az(#! {i=tbye+ \'i!`:a., garaara)hrde(cfc)t|pf<ga|&$hofr!ada"`!efDts?b`gagfghakra(n: dgnhg\x05*n ! qrguE` ciop(& }|2!o('

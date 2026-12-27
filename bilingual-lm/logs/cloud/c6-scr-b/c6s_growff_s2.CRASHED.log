@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/content/c2/build_token_model.py", line 3044, in <module>
+    main()
+    ~~~~^^
+  File "/content/c2/build_token_model.py", line 2076, in main
+    meta = json.load(open(f"{args.data}_meta.json"))
+                     ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/content/c5/tok32000_meta.json'

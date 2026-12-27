@@ -1,0 +1,27 @@
+1496 facts x 10 choices (capital 388, continent 388, language 386, currency 334)
+models/c6scr_2026-10-12/c6s_combo_s2/c6s_combo_s2.pt: 9 blocks, swiglu ff5.0, nope_heads 1, win 2048, 56,461,633 params, data /content/c5/tok32000
+
+===== models/c6scr_2026-10-12/c6s_combo_s2/c6s_combo_s2.pt
+capital    en  accuracy  52.1% (n=194, chance 10%)  mean log P(right) -10.393
+capital    tr  accuracy  30.9% (n=194, chance 10%)  mean log P(right) -10.298
+continent  en  accuracy  56.7% (n=194, chance 13%)  mean log P(right)  -5.260
+continent  tr  accuracy  27.3% (n=194, chance 13%)  mean log P(right)  -7.056
+language   en  accuracy  82.9% (n=193, chance 10%)  mean log P(right)  -5.001
+language   tr  accuracy  58.0% (n=193, chance 10%)  mean log P(right)  -7.888
+currency   en  accuracy  29.9% (n=167, chance 10%)  mean log P(right) -17.610
+currency   tr  accuracy  24.6% (n=167, chance 10%)  mean log P(right) -20.424
+ALL accuracy 45.9% (EN 56.3%, TR 35.6%); chance 10.7%
+{"model": "models/c6scr_2026-10-12/c6s_combo_s2/c6s_combo_s2.pt", "capital_en": 0.5206, "capital_tr": 0.3093, "continent_en": 0.567, "continent_tr": 0.2732, "language_en": 0.829, "language_tr": 0.5803, "currency_en": 0.2994, "currency_tr": 0.2455, "all": 0.4592, "en": 0.5628, "tr": 0.3556}
+models/c6scr_2026-10-12/c6s_combo_s3/c6s_combo_s3.pt: 9 blocks, swiglu ff5.0, nope_heads 1, win 2048, 56,461,633 params, data /content/c5/tok32000
+
+===== models/c6scr_2026-10-12/c6s_combo_s3/c6s_combo_s3.pt
+capital    en  accuracy  53.6% (n=194, chance 10%)  mean log P(right) -10.072
+capital    tr  accuracy  29.9% (n=194, chance 10%)  mean log P(right) -10.468
+continent  en  accuracy  53.6% (n=194, chance 13%)  mean log P(right)  -5.521
+continent  tr  accuracy  43.3% (n=194, chance 13%)  mean log P(right)  -5.701
+language   en  accuracy  81.9% (n=193, chance 10%)  mean log P(right)  -4.759
+language   tr  accuracy  58.0% (n=193, chance 10%)  mean log P(right)  -8.443
+currency   en  accuracy  32.9% (n=167, chance 10%)  mean log P(right) -17.299
+currency   tr  accuracy  25.7% (n=167, chance 10%)  mean log P(right) -20.697
+ALL accuracy 48.0% (EN 56.3%, TR 39.7%); chance 10.7%
+{"model": "models/c6scr_2026-10-12/c6s_combo_s3/c6s_combo_s3.pt", "capital_en": 0.5361, "capital_tr": 0.299, "continent_en": 0.5361, "continent_tr": 0.433, "language_en": 0.8187, "language_tr": 0.5803, "currency_en": 0.3293, "currency_tr": 0.2575, "all": 0.4799, "en": 0.5628, "tr": 0.3971}

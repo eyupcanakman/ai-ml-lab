@@ -1,0 +1,13 @@
+w128 b14: 3,546,504 params timing: 244.4 ms/step
+w192 b14: 7,948,936 params timing: 438.2 ms/step
+w256 b14: 14,104,456 params timing: 629.5 ms/step
+w384 b14: 31,674,760 params timing: 913.7 ms/step
+w512 b14: 56,257,416 params timing: 1213.6 ms/step
+w128 b28: 7,023,880 params timing: 610.7 ms/step
+w256 b28: 27,939,592 params timing: 1171.6 ms/step
+outputs 8: Binary file results/bytebits/par8.log matches
+outputs 12: step   2644  lr 0.00000  train bit-loss/byte 2.2609  val nats/byte 1.1077  nats/char 1.1079  byte right 78.03% (data-bit threshold 75.81%)  output right 92.10%  unseen byte 0.28%
+outputs 24: Binary file results/bytebits/par24.log matches
+BATCH_DONE
+RERUN_DONE
+PAR10_DONE

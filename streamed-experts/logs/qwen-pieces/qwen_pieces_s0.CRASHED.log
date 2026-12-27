@@ -1,0 +1,91 @@
+[   0.0 min] lm_eval None -> installing 0.4.13
+[   0.1 min] fla-core None -> installing 0.5.2
+[   0.1 min] flash-linear-attention None -> installing 0.5.2
+[   3.7 min] snapshot /root/.cache/huggingface/hub/models--Qwen--Qwen3.5-35B-A3B-Base/snapshots/0f0813072d2358973511097385626f21fcb6d422 (215 s)
+[   3.9 min] loaded Qwen3_5MoeForCausalLM in 10 s, experts implementation grouped_mm
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[   5.1 min] split: activation profiles from 131072 tokens (32 s)
+[   5.7 min] split: balanced k-means done (33 s); mean within-piece similarity 0.4069 (index order 0.3953)
+[   5.9 min] pieces: 1024 per layer, width 128; 406 KB each at 4-bit; student top-8; trainable 1.494B
+[   8.9 min] checks: split vs released max logit diff 4.945; step-0 student vs top-2 33.38; best 8 of the 32 candidate pieces carry 0.517 of their summed output length
+[   9.0 min] fq: compiled rounding differs, using eager
+`pretrained` model kwarg is not of type `str`. Many other model arguments may be ignored. Please do not launch via accelerate or use `parallelize=True` if passing an existing model this way.
+Passed an already-initialized model through `pretrained`, assuming single-process call to evaluate() or custom distributed integration
+Combined length of context (3119) and continuation (1) exceeds model's maximum length (2048). Truncating 1073 tokens from the left.
+Combined length of context (3105) and continuation (1) exceeds model's maximum length (2048). Truncating 1059 tokens from the left.
+Combined length of context (3090) and continuation (1) exceeds model's maximum length (2048). Truncating 1044 tokens from the left.
+[  13.4 min]   mmlu           ERROR OutOfMemoryError: CUDA out of memory. Tried to allocate 10.19 GiB. GPU 0 has a total capacity of 94.97 GiB of which 10.14 GiB is free. Including non-PyTorch memory, this process has 84.83 GiB memory in use. Of the allocated memory 84.00 GiB is allocated by PyTorch, and 185.47 MiB is reserved by PyTorch but unallocate  (214 s)
+[  13.6 min]   gsm8k          ERROR OutOfMemoryError: CUDA out of memory. Tried to allocate 186.00 MiB. GPU 0 has a total capacity of 94.97 GiB of which 35.88 MiB is free. Including non-PyTorch memory, this process has 94.93 GiB memory in use. Of the allocated memory 94.17 GiB is allocated by PyTorch, and 121.40 MiB is reserved by PyTorch but unallocat  (13 s)
+[  13.9 min] eval update 0 (0M tokens): held KL 0.6121, top-1 agree 0.6662; distinct pieces per doc per layer @128 248.3 @512 448.5 (7275 MB per doc @512 tokens, 4-bit); next-layer guess 0.686, next-token guess (layer 30) 0.011; mmlu ERROR OutOfMemoryError: CUDA out of memory. Tried to allocate 10.19 GiB. GPU 0 has a total capacity of 94.97 GiB of which 10.14 GiB is free. Including non-PyTorch memory, this process has 84.83 GiB memory in use. Of the allocated memory 84.00 GiB is allocated by PyTorch, and 185.47 MiB is reserved by PyTorch but unallocate, gsm8k ERROR OutOfMemoryError: CUDA out of memory. Tried to allocate 186.00 MiB. GPU 0 has a total capacity of 94.97 GiB of which 35.88 MiB is free. Including non-PyTorch memory, this process has 94.93 GiB memory in use. Of the allocated memory 94.17 GiB is allocated by PyTorch, and 121.40 MiB is reserved by PyTorch but unallocat
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+/content/c2/qwen_pieces.py:570: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  return float(kl), float(ce), float(mi)
+[  14.9 min] OOM: 1 rows x 8 micro-batches per update
+[  15.5 min] update 1/6104 tokens 0.02M kl 0.5833 ce 5.440 mi 0.022 lam 0.0000 gnorm 6.924 lr x0.020 scale 4.00-4.00 41 tok/s peak 94.2 GB
+[  25.4 min] update 20/6104 tokens 0.33M kl 0.5273 ce 5.428 mi 0.020 lam 0.0001 gnorm 4.030 lr x0.210 scale 4.00-4.00 527 tok/s peak 94.2 GB
+Traceback (most recent call last):
+  File "/content/c2/qwen_pieces.py", line 979, in <module>
+    main()
+    ~~~~^^
+  File "/content/c2/qwen_pieces.py", line 929, in main
+    kl, ce, mi = train_step(model, swap, x, docs, accum, lam)
+                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/c2/qwen_pieces.py", line 564, in train_step
+    (loss / accum).backward()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_tensor.py", line 631, in backward
+    torch.autograd.backward(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        self, gradient, retain_graph, create_graph, inputs=inputs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/torch/autograd/__init__.py", line 381, in backward
+    _engine_run_backward(
+    ~~~~~~~~~~~~~~~~~~~~^
+        tensors,
+        ^^^^^^^^
+    ...<5 lines>...
+        accumulate_grad=True,
+        ^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/torch/autograd/graph.py", line 869, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        t_outputs, *args, **kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )  # Calls into the C++ engine to run the backward pass
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/checkpoint.py", line 1173, in unpack_hook
+    _run_fn_with_dynamo_disabled(frame.recompute_fn, *args)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_compile.py", line 54, in inner
+    return disable_fn(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/torch/_dynamo/eval_frame.py", line 1263, in _fn
+    return fn(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/checkpoint.py", line 1139, in _run_fn_with_dynamo_disabled
+    return fn(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/checkpoint.py", line 1607, in recompute_fn
+    fn(*args, **kwargs)
+    ~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/models/qwen3_5_moe/modeling_qwen3_5_moe.py", line 996, in forward
+    hidden_states = self.mlp(hidden_states)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/content/c2/qwen_pieces.py", line 252, in moe_forward
+    y = teacher_moe(self, x) if S.mode == "teacher" else student_moe(self, x)
+                                                         ~~~~~~~~~~~^^^^^^^^^
+  File "/content/c2/qwen_pieces.py", line 223, in student_moe
+    Y = torch.bmm(h, DN.transpose(1, 2)).reshape(n * C, H)[slot][inv]
+        ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 6.91 GiB. GPU 0 has a total capacity of 94.97 GiB of which 6.41 GiB is free. Including non-PyTorch memory, this process has 88.55 GiB memory in use. Of the allocated memory 87.48 GiB is allocated by PyTorch, and 128.05 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)

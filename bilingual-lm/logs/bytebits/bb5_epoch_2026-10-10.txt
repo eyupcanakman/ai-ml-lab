@@ -1,0 +1,16 @@
+Byte model on corpus5 (1B-byte mix A sample, build_bytes5.py), one epoch on G4, 2026-10-10.
+Width 128 x 14 blocks, 3,547,020 params, Hamming 12 outputs, batch 32 x 256 bytes, lr 0.004 cosine,
+122,070 steps (1B bytes of random windows). Session 14:48:45 -> 15:15:53 (27 min incl. setup).
+Speed: 10.6 ms/step at step 130; whole run 1,386 s training = 721k bytes/s (Mac fast path: 74.5k).
+
+step     nats/char  byte right  code     en       math     tr       (nats/char by group)
+15,258   2.0419     60.66%      1.7250   1.9421   2.0039   2.3058
+30,516   2.0231     61.51%      1.7701   1.9266   1.9950   2.2679
+45,774   1.9522     62.43%      1.6683   1.8580   1.9372   2.1951
+61,032   1.9018     63.36%      1.6048   1.8081   1.8790   2.1471
+76,290   1.8428     64.31%      1.5245   1.7592   1.8352   2.0678
+91,548   1.7877     65.66%      1.5012   1.7084   1.7899   1.9970
+106,806  1.7246     66.98%      1.4287   1.6514   1.7287   1.9224
+122,070  1.6914     67.53%      1.4071   1.6200   1.7011   1.8826
+data bits alone at the end 1.7393; impossible bytes 0.01%. Greedy generation loops
+("Colonial Colonial ...", "adı altında adı altında ...").

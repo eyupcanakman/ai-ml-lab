@@ -1,0 +1,124 @@
+Trainable parameters: 0.876% (4.325M/494.033M)
+Starting training..., iters: 1000
+Iter 1: Val loss 1.516, Val took 6.256s
+Iter 10: Train loss 1.474, Learning Rate 1.000e-05, It/sec 0.583, Tokens/sec 1660.756, Trained Tokens 28487, Peak mem 5.527 GB
+Iter 20: Train loss 1.630, Learning Rate 1.000e-05, It/sec 0.998, Tokens/sec 2516.342, Trained Tokens 53704, Peak mem 5.527 GB
+Iter 30: Train loss 1.358, Learning Rate 1.000e-05, It/sec 0.925, Tokens/sec 2593.651, Trained Tokens 81744, Peak mem 5.747 GB
+Iter 40: Train loss 1.341, Learning Rate 1.000e-05, It/sec 0.945, Tokens/sec 2683.950, Trained Tokens 110137, Peak mem 5.747 GB
+Iter 50: Train loss 1.149, Learning Rate 1.000e-05, It/sec 0.909, Tokens/sec 2466.559, Trained Tokens 137265, Peak mem 5.747 GB
+Iter 60: Train loss 1.500, Learning Rate 1.000e-05, It/sec 0.959, Tokens/sec 2601.445, Trained Tokens 164393, Peak mem 5.747 GB
+Iter 70: Train loss 1.129, Learning Rate 1.000e-05, It/sec 0.980, Tokens/sec 2635.150, Trained Tokens 191279, Peak mem 5.747 GB
+Iter 80: Train loss 1.308, Learning Rate 1.000e-05, It/sec 1.007, Tokens/sec 2613.249, Trained Tokens 217231, Peak mem 5.804 GB
+Iter 90: Train loss 1.311, Learning Rate 1.000e-05, It/sec 0.997, Tokens/sec 2678.859, Trained Tokens 244107, Peak mem 5.804 GB
+Iter 100: Val loss 1.177, Val took 4.329s
+Iter 100: Train loss 1.105, Learning Rate 1.000e-05, It/sec 0.956, Tokens/sec 2564.657, Trained Tokens 270946, Peak mem 5.804 GB
+Iter 100: Saved adapter weights to adapters/adapters.safetensors and adapters/0000100_adapters.safetensors.
+Iter 110: Train loss 1.150, Learning Rate 1.000e-05, It/sec 1.055, Tokens/sec 2740.931, Trained Tokens 296919, Peak mem 5.804 GB
+Iter 120: Train loss 1.112, Learning Rate 1.000e-05, It/sec 0.992, Tokens/sec 2679.672, Trained Tokens 323924, Peak mem 5.804 GB
+Iter 130: Train loss 1.044, Learning Rate 1.000e-05, It/sec 0.909, Tokens/sec 2633.615, Trained Tokens 352889, Peak mem 5.804 GB
+Iter 140: Train loss 1.178, Learning Rate 1.000e-05, It/sec 0.988, Tokens/sec 2669.224, Trained Tokens 379901, Peak mem 5.804 GB
+Iter 150: Train loss 1.188, Learning Rate 1.000e-05, It/sec 0.994, Tokens/sec 2658.754, Trained Tokens 406640, Peak mem 5.804 GB
+Iter 160: Train loss 1.249, Learning Rate 1.000e-05, It/sec 0.970, Tokens/sec 2678.667, Trained Tokens 434258, Peak mem 5.804 GB
+Iter 170: Train loss 1.314, Learning Rate 1.000e-05, It/sec 1.138, Tokens/sec 2772.666, Trained Tokens 458624, Peak mem 5.821 GB
+Iter 180: Train loss 1.283, Learning Rate 1.000e-05, It/sec 0.977, Tokens/sec 2677.813, Trained Tokens 486042, Peak mem 5.821 GB
+Iter 190: Train loss 1.097, Learning Rate 1.000e-05, It/sec 0.909, Tokens/sec 2538.422, Trained Tokens 513972, Peak mem 5.821 GB
+Iter 200: Val loss 1.194, Val took 4.209s
+Iter 200: Train loss 1.021, Learning Rate 1.000e-05, It/sec 0.938, Tokens/sec 2650.037, Trained Tokens 542220, Peak mem 5.821 GB
+Iter 200: Saved adapter weights to adapters/adapters.safetensors and adapters/0000200_adapters.safetensors.
+Iter 210: Train loss 1.219, Learning Rate 1.000e-05, It/sec 0.997, Tokens/sec 2726.906, Trained Tokens 569569, Peak mem 5.821 GB
+Iter 220: Train loss 0.888, Learning Rate 1.000e-05, It/sec 1.025, Tokens/sec 2761.133, Trained Tokens 596497, Peak mem 5.821 GB
+Iter 230: Train loss 1.208, Learning Rate 1.000e-05, It/sec 0.983, Tokens/sec 2650.752, Trained Tokens 623476, Peak mem 5.821 GB
+Iter 240: Train loss 1.119, Learning Rate 1.000e-05, It/sec 1.066, Tokens/sec 2698.437, Trained Tokens 648784, Peak mem 5.821 GB
+Iter 250: Train loss 1.202, Learning Rate 1.000e-05, It/sec 1.177, Tokens/sec 2780.496, Trained Tokens 672400, Peak mem 5.821 GB
+Iter 260: Train loss 1.033, Learning Rate 1.000e-05, It/sec 0.957, Tokens/sec 2652.671, Trained Tokens 700133, Peak mem 5.821 GB
+Iter 270: Train loss 1.053, Learning Rate 1.000e-05, It/sec 1.015, Tokens/sec 2728.814, Trained Tokens 727020, Peak mem 5.821 GB
+Iter 280: Train loss 1.121, Learning Rate 1.000e-05, It/sec 1.055, Tokens/sec 2762.428, Trained Tokens 753209, Peak mem 5.821 GB
+Iter 290: Train loss 1.030, Learning Rate 1.000e-05, It/sec 0.920, Tokens/sec 2653.322, Trained Tokens 782036, Peak mem 5.821 GB
+Iter 300: Val loss 1.158, Val took 4.123s
+Iter 300: Train loss 0.910, Learning Rate 1.000e-05, It/sec 0.919, Tokens/sec 2613.053, Trained Tokens 810470, Peak mem 5.821 GB
+Iter 300: Saved adapter weights to adapters/adapters.safetensors and adapters/0000300_adapters.safetensors.
+Iter 310: Train loss 0.983, Learning Rate 1.000e-05, It/sec 0.930, Tokens/sec 2621.056, Trained Tokens 838647, Peak mem 5.821 GB
+Iter 320: Train loss 1.141, Learning Rate 1.000e-05, It/sec 0.949, Tokens/sec 2549.399, Trained Tokens 865521, Peak mem 5.821 GB
+Iter 330: Train loss 1.120, Learning Rate 1.000e-05, It/sec 0.991, Tokens/sec 2690.837, Trained Tokens 892672, Peak mem 5.821 GB
+Iter 340: Train loss 1.059, Learning Rate 1.000e-05, It/sec 1.047, Tokens/sec 2722.382, Trained Tokens 918663, Peak mem 5.821 GB
+Iter 350: Train loss 1.097, Learning Rate 1.000e-05, It/sec 1.008, Tokens/sec 2728.408, Trained Tokens 945742, Peak mem 5.821 GB
+Iter 360: Train loss 1.092, Learning Rate 1.000e-05, It/sec 0.934, Tokens/sec 2632.598, Trained Tokens 973915, Peak mem 5.821 GB
+Iter 370: Train loss 1.144, Learning Rate 1.000e-05, It/sec 1.009, Tokens/sec 2674.822, Trained Tokens 1000434, Peak mem 5.821 GB
+Iter 380: Train loss 0.981, Learning Rate 1.000e-05, It/sec 0.968, Tokens/sec 2579.405, Trained Tokens 1027083, Peak mem 5.821 GB
+Iter 390: Train loss 0.901, Learning Rate 1.000e-05, It/sec 0.861, Tokens/sec 2548.471, Trained Tokens 1056687, Peak mem 5.821 GB
+Iter 400: Val loss 0.957, Val took 4.636s
+Iter 400: Train loss 0.914, Learning Rate 1.000e-05, It/sec 0.962, Tokens/sec 2663.687, Trained Tokens 1084389, Peak mem 5.821 GB
+Iter 400: Saved adapter weights to adapters/adapters.safetensors and adapters/0000400_adapters.safetensors.
+Iter 410: Train loss 1.059, Learning Rate 1.000e-05, It/sec 0.987, Tokens/sec 2711.029, Trained Tokens 1111851, Peak mem 5.821 GB
+Iter 420: Train loss 1.073, Learning Rate 1.000e-05, It/sec 1.010, Tokens/sec 2697.572, Trained Tokens 1138563, Peak mem 5.821 GB
+Iter 430: Train loss 1.048, Learning Rate 1.000e-05, It/sec 0.998, Tokens/sec 2716.292, Trained Tokens 1165769, Peak mem 5.821 GB
+Iter 440: Train loss 1.024, Learning Rate 1.000e-05, It/sec 1.102, Tokens/sec 2764.713, Trained Tokens 1190847, Peak mem 5.821 GB
+Iter 450: Train loss 0.943, Learning Rate 1.000e-05, It/sec 0.965, Tokens/sec 2660.753, Trained Tokens 1218407, Peak mem 5.821 GB
+Iter 460: Train loss 1.191, Learning Rate 1.000e-05, It/sec 1.005, Tokens/sec 2647.453, Trained Tokens 1244739, Peak mem 5.821 GB
+Iter 470: Train loss 1.095, Learning Rate 1.000e-05, It/sec 0.990, Tokens/sec 2656.404, Trained Tokens 1271574, Peak mem 5.821 GB
+Iter 480: Train loss 1.033, Learning Rate 1.000e-05, It/sec 0.899, Tokens/sec 2579.854, Trained Tokens 1300256, Peak mem 5.821 GB
+Iter 490: Train loss 1.109, Learning Rate 1.000e-05, It/sec 1.012, Tokens/sec 2692.525, Trained Tokens 1326857, Peak mem 5.821 GB
+Iter 500: Val loss 1.117, Val took 4.122s
+Iter 500: Train loss 1.015, Learning Rate 1.000e-05, It/sec 0.939, Tokens/sec 2627.168, Trained Tokens 1354838, Peak mem 5.821 GB
+Iter 500: Saved adapter weights to adapters/adapters.safetensors and adapters/0000500_adapters.safetensors.
+Iter 510: Train loss 1.050, Learning Rate 1.000e-05, It/sec 1.040, Tokens/sec 2784.509, Trained Tokens 1381620, Peak mem 5.821 GB
+Iter 520: Train loss 1.037, Learning Rate 1.000e-05, It/sec 1.033, Tokens/sec 2767.715, Trained Tokens 1408420, Peak mem 5.821 GB
+Iter 530: Train loss 0.945, Learning Rate 1.000e-05, It/sec 0.943, Tokens/sec 2687.859, Trained Tokens 1436930, Peak mem 5.821 GB
+Iter 540: Train loss 1.081, Learning Rate 1.000e-05, It/sec 1.007, Tokens/sec 2694.178, Trained Tokens 1463674, Peak mem 5.821 GB
+Iter 550: Train loss 1.052, Learning Rate 1.000e-05, It/sec 1.011, Tokens/sec 2739.257, Trained Tokens 1490761, Peak mem 5.821 GB
+Iter 560: Train loss 1.018, Learning Rate 1.000e-05, It/sec 1.092, Tokens/sec 2813.969, Trained Tokens 1516523, Peak mem 5.821 GB
+Iter 570: Train loss 0.883, Learning Rate 1.000e-05, It/sec 0.885, Tokens/sec 2623.897, Trained Tokens 1546170, Peak mem 5.821 GB
+Iter 580: Train loss 1.260, Learning Rate 1.000e-05, It/sec 1.090, Tokens/sec 2819.816, Trained Tokens 1572042, Peak mem 5.860 GB
+Iter 590: Train loss 1.031, Learning Rate 1.000e-05, It/sec 1.048, Tokens/sec 2798.045, Trained Tokens 1598749, Peak mem 5.860 GB
+Iter 600: Val loss 1.105, Val took 3.834s
+Iter 600: Train loss 1.094, Learning Rate 1.000e-05, It/sec 1.012, Tokens/sec 2761.689, Trained Tokens 1626029, Peak mem 5.860 GB
+Iter 600: Saved adapter weights to adapters/adapters.safetensors and adapters/0000600_adapters.safetensors.
+Iter 610: Train loss 1.091, Learning Rate 1.000e-05, It/sec 0.949, Tokens/sec 2704.236, Trained Tokens 1654518, Peak mem 5.860 GB
+Iter 620: Train loss 1.048, Learning Rate 1.000e-05, It/sec 1.079, Tokens/sec 2772.429, Trained Tokens 1680221, Peak mem 5.860 GB
+Iter 630: Train loss 1.142, Learning Rate 1.000e-05, It/sec 1.034, Tokens/sec 2763.936, Trained Tokens 1706961, Peak mem 5.860 GB
+Iter 640: Train loss 0.892, Learning Rate 1.000e-05, It/sec 0.948, Tokens/sec 2676.888, Trained Tokens 1735199, Peak mem 5.860 GB
+Iter 650: Train loss 1.347, Learning Rate 1.000e-05, It/sec 1.065, Tokens/sec 2744.118, Trained Tokens 1760972, Peak mem 5.860 GB
+Iter 660: Train loss 1.125, Learning Rate 1.000e-05, It/sec 1.139, Tokens/sec 2824.451, Trained Tokens 1785759, Peak mem 5.860 GB
+Iter 670: Train loss 0.907, Learning Rate 1.000e-05, It/sec 0.925, Tokens/sec 2663.017, Trained Tokens 1814536, Peak mem 5.860 GB
+Iter 680: Train loss 1.085, Learning Rate 1.000e-05, It/sec 0.995, Tokens/sec 2760.781, Trained Tokens 1842289, Peak mem 5.860 GB
+Iter 690: Train loss 0.983, Learning Rate 1.000e-05, It/sec 0.977, Tokens/sec 2783.598, Trained Tokens 1870766, Peak mem 5.860 GB
+Iter 700: Val loss 1.065, Val took 4.057s
+Iter 700: Train loss 1.133, Learning Rate 1.000e-05, It/sec 1.054, Tokens/sec 2796.091, Trained Tokens 1897294, Peak mem 5.860 GB
+Iter 700: Saved adapter weights to adapters/adapters.safetensors and adapters/0000700_adapters.safetensors.
+Iter 710: Train loss 1.205, Learning Rate 1.000e-05, It/sec 1.113, Tokens/sec 2754.109, Trained Tokens 1922050, Peak mem 5.860 GB
+Iter 720: Train loss 0.928, Learning Rate 1.000e-05, It/sec 0.955, Tokens/sec 2692.191, Trained Tokens 1950235, Peak mem 5.860 GB
+Iter 730: Train loss 0.855, Learning Rate 1.000e-05, It/sec 0.960, Tokens/sec 2720.091, Trained Tokens 1978576, Peak mem 5.860 GB
+Iter 740: Train loss 1.073, Learning Rate 1.000e-05, It/sec 1.145, Tokens/sec 2871.684, Trained Tokens 2003651, Peak mem 5.860 GB
+Iter 750: Train loss 0.958, Learning Rate 1.000e-05, It/sec 0.908, Tokens/sec 2654.383, Trained Tokens 2032870, Peak mem 5.860 GB
+Iter 760: Train loss 1.005, Learning Rate 1.000e-05, It/sec 0.988, Tokens/sec 2746.133, Trained Tokens 2060657, Peak mem 5.860 GB
+Iter 770: Train loss 0.970, Learning Rate 1.000e-05, It/sec 0.919, Tokens/sec 2681.514, Trained Tokens 2089842, Peak mem 5.860 GB
+Iter 780: Train loss 1.077, Learning Rate 1.000e-05, It/sec 1.042, Tokens/sec 2787.957, Trained Tokens 2116602, Peak mem 5.860 GB
+Iter 790: Train loss 0.973, Learning Rate 1.000e-05, It/sec 0.994, Tokens/sec 2721.392, Trained Tokens 2143984, Peak mem 5.860 GB
+Iter 800: Val loss 1.070, Val took 3.827s
+Iter 800: Train loss 1.083, Learning Rate 1.000e-05, It/sec 1.005, Tokens/sec 2742.791, Trained Tokens 2171268, Peak mem 5.860 GB
+Iter 800: Saved adapter weights to adapters/adapters.safetensors and adapters/0000800_adapters.safetensors.
+Iter 810: Train loss 1.090, Learning Rate 1.000e-05, It/sec 1.073, Tokens/sec 2873.562, Trained Tokens 2198061, Peak mem 5.860 GB
+Iter 820: Train loss 1.016, Learning Rate 1.000e-05, It/sec 1.053, Tokens/sec 2853.752, Trained Tokens 2225173, Peak mem 5.860 GB
+Iter 830: Train loss 0.954, Learning Rate 1.000e-05, It/sec 1.027, Tokens/sec 2790.307, Trained Tokens 2252347, Peak mem 5.860 GB
+Iter 840: Train loss 0.932, Learning Rate 1.000e-05, It/sec 0.974, Tokens/sec 2724.376, Trained Tokens 2280308, Peak mem 5.860 GB
+Iter 850: Train loss 1.069, Learning Rate 1.000e-05, It/sec 1.123, Tokens/sec 2860.183, Trained Tokens 2305775, Peak mem 5.860 GB
+Iter 860: Train loss 1.018, Learning Rate 1.000e-05, It/sec 1.031, Tokens/sec 2790.760, Trained Tokens 2332832, Peak mem 5.860 GB
+Iter 870: Train loss 1.045, Learning Rate 1.000e-05, It/sec 0.979, Tokens/sec 2730.090, Trained Tokens 2360726, Peak mem 5.860 GB
+Iter 880: Train loss 0.864, Learning Rate 1.000e-05, It/sec 0.900, Tokens/sec 2628.372, Trained Tokens 2389940, Peak mem 5.860 GB
+Iter 890: Train loss 1.005, Learning Rate 1.000e-05, It/sec 0.955, Tokens/sec 2701.015, Trained Tokens 2418225, Peak mem 5.860 GB
+Iter 900: Val loss 0.886, Val took 3.941s
+Iter 900: Train loss 1.024, Learning Rate 1.000e-05, It/sec 1.011, Tokens/sec 2764.349, Trained Tokens 2445559, Peak mem 5.860 GB
+Iter 900: Saved adapter weights to adapters/adapters.safetensors and adapters/0000900_adapters.safetensors.
+Iter 910: Train loss 1.262, Learning Rate 1.000e-05, It/sec 1.104, Tokens/sec 2889.223, Trained Tokens 2471720, Peak mem 5.860 GB
+Iter 920: Train loss 1.054, Learning Rate 1.000e-05, It/sec 1.087, Tokens/sec 2840.563, Trained Tokens 2497864, Peak mem 5.860 GB
+Iter 930: Train loss 1.055, Learning Rate 1.000e-05, It/sec 1.024, Tokens/sec 2771.120, Trained Tokens 2524920, Peak mem 5.860 GB
+Iter 940: Train loss 1.017, Learning Rate 1.000e-05, It/sec 1.075, Tokens/sec 2793.296, Trained Tokens 2550912, Peak mem 5.860 GB
+Iter 950: Train loss 0.926, Learning Rate 1.000e-05, It/sec 1.035, Tokens/sec 2815.145, Trained Tokens 2578112, Peak mem 5.860 GB
+Iter 960: Train loss 1.100, Learning Rate 1.000e-05, It/sec 1.056, Tokens/sec 2857.332, Trained Tokens 2605159, Peak mem 5.860 GB
+Iter 970: Train loss 0.959, Learning Rate 1.000e-05, It/sec 1.006, Tokens/sec 2805.207, Trained Tokens 2633035, Peak mem 5.860 GB
+Iter 980: Train loss 0.972, Learning Rate 1.000e-05, It/sec 0.988, Tokens/sec 2731.482, Trained Tokens 2660679, Peak mem 5.860 GB
+Iter 990: Train loss 1.021, Learning Rate 1.000e-05, It/sec 1.020, Tokens/sec 2741.052, Trained Tokens 2687563, Peak mem 5.860 GB
+Iter 1000: Val loss 0.958, Val took 3.897s
+Iter 1000: Train loss 1.038, Learning Rate 1.000e-05, It/sec 1.000, Tokens/sec 2735.249, Trained Tokens 2714921, Peak mem 5.860 GB
+Iter 1000: Saved adapter weights to adapters/adapters.safetensors and adapters/0001000_adapters.safetensors.
+Saved final weights to adapters/adapters.safetensors.

@@ -1,0 +1,25 @@
+Ternary training options, measured on the G4 (RTX PRO 6000 Blackwell Server, sm_120, torch 2.11.0+cu130,
+torchao 0.10.0 as pip installed it), bench_ternary_g4.py, session, 2026-10-10. Full log: ternary_probe_s0.log.
+
+Raw matmul, TFLOPS (int8 TOPS):          bf16    int8    fp8     fp4
+  bit model MLP 8192x192x768             127.8   145.2   190.0   not reachable (torch._scaled_mm rejected MXFP4 config)
+  token model MLP 32768x512x2048         328.1   321.2   552.2   -
+  large 8192^3                           393.5   724.0   780.7   -
+
+One layer fwd+bwd vs bf16:               plain STE  +compile  int8 fwd  +compile  torchao bitnet  torchao int8 mixed
+  bit model MLP                          1.91x      1.80x     1.84x     1.62x     1.96x           2.49x
+  token model MLP                        1.16x      0.99x     2.59x     1.19x     1.11x           1.48x
+
+Multi-byte bit model step (w192, 1,024 window, 4 ahead, compiled, fused AdamW, data generated on the GPU unless noted):
+                                         ms/step  bytes/s   1B-byte epoch (training only)
+  float batch 8 (today)                  10.35    791k      21.1 min
+  float batch 8, trainer's CPU data      11.22    730k      22.8 min
+  float batch 8, CUDA graphs              9.75    840k      19.8 min
+  float batch 32                         25.46   1287k      13.0 min
+  float batch 128                       108.40   1209k      13.8 min
+  ternary plain, batch 8                 12.22    670k      24.9 min
+  ternary plain, batch 32                26.15   1253k      13.3 min
+  ternary plain, batch 128              110.55   1186k      14.1 min
+  ternary int8 fwd, batch 8/32/128       12.40 / 30.13 / 128.79   661k / 1087k / 1018k
+  ternary torchao bitnet, b 8/32/128     15.50 / 76.07 / 366.18   529k / 431k / 358k
+  ternary plain, batch 8, CUDA graphs    33.19    247k      (broke: 3x slower)

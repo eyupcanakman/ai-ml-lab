@@ -1,0 +1,89 @@
+[07:44:29] === PHASE J: LEANMAX seed 1 (confirm the 0.6314)
+[07:44:29] CHAIN LEANMAX2 chunk 1/4 (global step 0)
+corpus merged5_data/char: 531,828,444 chars   mode attend, E 48, H 256, win 256, mem 256/stride 8, heads 1: 1,769,036 parameters
+step      0  lr  0.00002  train 5.5944  val 5.5567  ppl 258.97  gpu 1.53/2.09 GiB
+step   2500  lr  0.00994  train 1.1484  val 0.8903  ppl 2.44  gpu 1.53/3.06 GiB
+step   5000  lr  0.00968  train 1.1428  val 0.8416  ppl 2.32  gpu 1.53/3.06 GiB
+step   7500  lr  0.00924  train 1.0734  val 0.8150  ppl 2.26  gpu 1.53/3.06 GiB
+step  10000  lr  0.00864  train 1.0961  val 0.7992  ppl 2.22  gpu 1.53/3.06 GiB
+10000 steps in 493.3s
+saved models/N_LEANMAX2_c1.pt
+[07:53:34] CHAIN LEANMAX2 chunk 2/4 (global step 10000)
+warm start from models/N_LEANMAX2_c1.pt: 64 tensors copied, 0 grown (none), 0 fresh (none)
+corpus merged5_data/char: 531,828,444 chars   mode attend, E 48, H 256, win 256, mem 256/stride 8, heads 1: 1,769,036 parameters
+optimiser state resumed
+step      0  lr  0.00864  train 1.1070  val 0.7988  ppl 2.22  gpu 1.53/2.09 GiB
+step   2500  lr  0.00789  train 1.0167  val 0.7788  ppl 2.18  gpu 1.53/3.06 GiB
+step   5000  lr  0.00703  train 1.0400  val 0.7593  ppl 2.14  gpu 1.53/3.06 GiB
+step   7500  lr  0.00608  train 0.9934  val 0.7426  ppl 2.10  gpu 1.53/3.06 GiB
+step  10000  lr  0.00510  train 1.0086  val 0.7264  ppl 2.07  gpu 1.53/3.06 GiB
+10000 steps in 496.3s
+saved models/N_LEANMAX2_c2.pt
+[08:02:41] CHAIN LEANMAX2 chunk 3/4 (global step 20000)
+warm start from models/N_LEANMAX2_c2.pt: 64 tensors copied, 0 grown (none), 0 fresh (none)
+corpus merged5_data/char: 531,828,444 chars   mode attend, E 48, H 256, win 256, mem 256/stride 8, heads 1: 1,769,036 parameters
+optimiser state resumed
+step      0  lr  0.00510  train 1.0122  val 0.7256  ppl 2.07  gpu 1.53/2.09 GiB
+step   2500  lr  0.00411  train 0.9369  val 0.7073  ppl 2.03  gpu 1.53/3.06 GiB
+step   5000  lr  0.00316  train 0.9667  val 0.6926  ppl 2.00  gpu 1.53/3.06 GiB
+step   7500  lr  0.00227  train 0.9114  val 0.6769  ppl 1.97  gpu 1.53/3.06 GiB
+step  10000  lr  0.00150  train 0.9297  val 0.6643  ppl 1.94  gpu 1.53/3.06 GiB
+10000 steps in 492.0s
+saved models/N_LEANMAX2_c3.pt
+[08:11:44] CHAIN LEANMAX2 chunk 4/4 (global step 30000)
+warm start from models/N_LEANMAX2_c3.pt: 64 tensors copied, 0 grown (none), 0 fresh (none)
+corpus merged5_data/char: 531,828,444 chars   mode attend, E 48, H 256, win 256, mem 256/stride 8, heads 1: 1,769,036 parameters
+optimiser state resumed
+step      0  lr  0.00150  train 0.9394  val 0.6641  ppl 1.94  gpu 1.53/2.09 GiB
+step   2500  lr  0.00086  train 0.8716  val 0.6533  ppl 1.92  gpu 1.53/3.06 GiB
+step   5000  lr  0.00039  train 0.9074  val 0.6452  ppl 1.91  gpu 1.53/3.06 GiB
+step   7500  lr  0.00010  train 0.8627  val 0.6396  ppl 1.90  gpu 1.53/3.06 GiB
+step  10000  lr  0.00000  train 0.9032  val 0.6388  ppl 1.89  gpu 1.53/3.06 GiB
+10000 steps in 492.3s
+saved models/N_LEANMAX2_c4.pt
+[08:20:47] CHAIN LEANMAX2 COMPLETE
+[08:20:47] === PHASE K: CONS seed 1 (confirm the 0.6362, same noise conditions)
+[08:20:47] CHAIN CONS2 chunk 1/4 (global step 0)
+corpus merged5_data/char: 531,828,444 chars   mode attend, E 48, H 256, win 256, mem 256/stride 8, heads 1: 2,000,412 parameters
+step      0  lr  0.00002  train 5.5690  val 5.5157  ppl 248.56  gpu 1.55/2.14 GiB
+step   2500  lr  0.00994  train 1.1640  val 0.8992  ppl 2.46  gpu 1.56/3.16 GiB
+step   5000  lr  0.00968  train 1.1341  val 0.8468  ppl 2.33  gpu 1.56/3.18 GiB
+step   7500  lr  0.00924  train 1.0865  val 0.8192  ppl 2.27  gpu 1.56/3.18 GiB
+step  10000  lr  0.00864  train 1.0967  val 0.7980  ppl 2.22  gpu 1.56/3.15 GiB
+10000 steps in 584.5s
+saved models/N_CONS2_c1.pt
+[08:31:22] CHAIN CONS2 chunk 2/4 (global step 10000)
+warm start from models/N_CONS2_c1.pt: 75 tensors copied, 0 grown (none), 0 fresh (none)
+corpus merged5_data/char: 531,828,444 chars   mode attend, E 48, H 256, win 256, mem 256/stride 8, heads 1: 2,000,412 parameters
+optimiser state resumed
+step      0  lr  0.00864  train 1.1016  val 0.7938  ppl 2.21  gpu 1.54/3.13 GiB
+step   2500  lr  0.00789  train 1.0179  val 0.7801  ppl 2.18  gpu 1.55/2.14 GiB
+step   5000  lr  0.00703  train 1.0531  val 0.7618  ppl 2.14  gpu 1.55/3.17 GiB
+step   7500  lr  0.00608  train 1.0056  val 0.7427  ppl 2.10  gpu 1.55/3.14 GiB
+step  10000  lr  0.00510  train 1.0114  val 0.7210  ppl 2.06  gpu 1.55/3.17 GiB
+10000 steps in 576.9s
+saved models/N_CONS2_c2.pt
+[08:41:48] CHAIN CONS2 chunk 3/4 (global step 20000)
+warm start from models/N_CONS2_c2.pt: 75 tensors copied, 0 grown (none), 0 fresh (none)
+corpus merged5_data/char: 531,828,444 chars   mode attend, E 48, H 256, win 256, mem 256/stride 8, heads 1: 2,000,412 parameters
+optimiser state resumed
+step      0  lr  0.00510  train 1.0001  val 0.7238  ppl 2.06  gpu 1.54/3.13 GiB
+step   2500  lr  0.00411  train 0.9326  val 0.7049  ppl 2.02  gpu 1.55/2.14 GiB
+step   5000  lr  0.00316  train 0.9652  val 0.6926  ppl 2.00  gpu 1.55/3.17 GiB
+step   7500  lr  0.00227  train 0.9114  val 0.6792  ppl 1.97  gpu 1.55/3.14 GiB
+step  10000  lr  0.00150  train 0.9394  val 0.6624  ppl 1.94  gpu 1.55/3.17 GiB
+10000 steps in 576.7s
+saved models/N_CONS2_c3.pt
+[08:52:13] CHAIN CONS2 chunk 4/4 (global step 30000)
+warm start from models/N_CONS2_c3.pt: 75 tensors copied, 0 grown (none), 0 fresh (none)
+corpus merged5_data/char: 531,828,444 chars   mode attend, E 48, H 256, win 256, mem 256/stride 8, heads 1: 2,000,412 parameters
+optimiser state resumed
+step      0  lr  0.00150  train 0.9309  val 0.6624  ppl 1.94  gpu 1.54/3.13 GiB
+step   2500  lr  0.00086  train 0.8717  val 0.6521  ppl 1.92  gpu 1.55/2.14 GiB
+step   5000  lr  0.00039  train 0.9046  val 0.6436  ppl 1.90  gpu 1.55/3.17 GiB
+step   7500  lr  0.00010  train 0.8666  val 0.6390  ppl 1.89  gpu 1.55/3.14 GiB
+step  10000  lr  0.00000  train 0.9073  val 0.6382  ppl 1.89  gpu 1.55/3.17 GiB
+10000 steps in 576.8s
+saved models/N_CONS2_c4.pt
+[09:02:38] CHAIN CONS2 COMPLETE
+[09:02:38] === QUEUE2 COMPLETE ===

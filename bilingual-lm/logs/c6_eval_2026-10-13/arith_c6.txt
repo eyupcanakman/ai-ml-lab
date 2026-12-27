@@ -1,0 +1,52 @@
+models/c6_run/c6_cool_s1.pt: 8 blocks, swiglu ff5.0, nope_heads 1, win 2048, 52,125,696 params, data /content/c6/tok32000
+
+
+=== 4. arithmetic accuracy, held-out problems
+
+[sampled 0.8, 3 heads] 'Question: What is 13 × 27?\nSolution:\n'
+>>> '13 × 7 = 91\n13 × 20 = 260\n91 + 260 = 351\nAnswer: 351\n'  (true 351: right)
+
+[sampled 0.8, 3 heads] 'Soru: 73644 - 2 kaçtır?\nÇözüm:\n'
+>>> '73644 - 2 işleminde 2 sayısına ne eklersek 73644 olur? 2 + 73642 = 73644.\nCevap: 73642\n'  (true 73642: right)
+
+[sampled 0.8, 3 heads] 'Question: What is 11 ÷ 6?\nSolution:\n'
+>>> '6 × 2 = 12\n11 - 12 = 9\nAnswer: 2 remainder 9\n'  (true 1 remainder 5: WRONG)
+
+sampled 0.8, head A only (the model has no branches): 341/400 = 85.2% right, 1.00 tokens/pass; by operation: * 92% (n=84), + 99% (n=97), - 80% (n=87), / 44% (n=55), word 96% (n=77)
+wrong answers (first 6):
+'Question: What is 11 ÷ 6?\nSolution:\n'
+>>> '6 × 2 = 12\n11 - 12 = 9\nAnswer: 2 remainder 9\n'  (true 1 remainder 5)
+'Soru: 613 ÷ 7 kaçtır?\nÇözüm:\n'
+>>> '7 × 85 = 605\n613 - 605 = 8\nCevap: 85 kalan 8\n'  (true 87 kalan 4)
+'Soru: 60 ÷ 6 kaçtır?\nÇözüm:\n'
+>>> '6 × 9 = 54\n60 - 54 = 6\nCevap: 9 kalan 6\n'  (true 10 kalan 0)
+'Question: What is 23167 - 19661?\nSolution:\n'
+>>> 'In 23167 - 19661, what do we add to 19661 to get 23167? 19661 + 1400 = 23167.\nAnswer: 1400\n'  (true 3506)
+'Question: What is 5963 ÷ 4?\nSolution:\n'
+>>> '4 × 1394 = 5966\n5963 - 5966 = 7\nAnswer: 1394 remainder 7\n'  (true 1490 remainder 3)
+'Soru: 38982 - 88 kaçtır?\nÇözüm:\n'
+>>> '38982 - 88 işleminde 88 sayısına ne eklersek 38982 olur? 88 + 38994 = 38982.\nCevap: 38994\n'  (true 38894)
+
+[greedy, 4 heads (= 1-head greedy)] 'Question: What is 13 × 27?\nSolution:\n'
+>>> '13 × 7 = 91\n13 × 20 = 260\n91 + 260 = 351\nAnswer: 351\n'  (true 351: right)
+
+[greedy, 4 heads (= 1-head greedy)] 'Soru: 73644 - 2 kaçtır?\nÇözüm:\n'
+>>> '73644 - 2 işleminde 2 sayısına ne eklersek 73644 olur? 2 + 73642 = 73644.\nCevap: 73642\n'  (true 73642: right)
+
+[greedy, 4 heads (= 1-head greedy)] 'Question: What is 11 ÷ 6?\nSolution:\n'
+>>> '6 × 1 = 6\n11 - 6 = 5\nAnswer: 1 remainder 5\n'  (true 1 remainder 5: right)
+
+greedy, head A only (the model has no branches): 349/400 = 87.2% right, 1.00 tokens/pass; by operation: * 93% (n=84), + 100% (n=97), - 83% (n=87), / 47% (n=55), word 99% (n=77)
+wrong answers (first 6):
+'Soru: 613 ÷ 7 kaçtır?\nÇözüm:\n'
+>>> '7 × 86 = 602\n613 - 602 = 11\nCevap: 86 kalan 11\n'  (true 87 kalan 4)
+'Soru: 60 ÷ 6 kaçtır?\nÇözüm:\n'
+>>> '6 × 9 = 54\n60 - 54 = 6\nCevap: 9 kalan 6\n'  (true 10 kalan 0)
+'Question: What is 23167 - 19661?\nSolution:\n'
+>>> 'In 23167 - 19661, what do we add to 19661 to get 23167? 19661 + 1400 = 23167.\nAnswer: 1400\n'  (true 3506)
+'Question: What is 5963 ÷ 4?\nSolution:\n'
+>>> '4 × 1492 = 5968\n5963 - 5968 = 5\nAnswer: 1492 remainder 5\n'  (true 1490 remainder 3)
+'Soru: 38982 - 88 kaçtır?\nÇözüm:\n'
+>>> '38982 - 88 işleminde 88 sayısına ne eklersek 38982 olur? 88 + 38994 = 38982.\nCevap: 38994\n'  (true 38894)
+'Soru: 90175 - 70 kaçtır?\nÇözüm:\n'
+>>> '90175 - 70 işleminde 70 sayısına ne eklersek 90175 olur? 70 + 90005 = 90175.\nCevap: 90005\n'  (true 90105)

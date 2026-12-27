@@ -1,0 +1,27 @@
+Reading A test, 0.2 epoch (200M bytes, 24,414 steps, cosine to 0) of the 1B-byte corpus5 sample, G4, 2026-10-10.
+A: width 192 x 14 blocks (7.96M params), 1,024-byte window (batch 8), next 4 bytes per position, Hamming 12 each (48 sigmoids).
+CONTROL: width 128 x 14 (3.55M), 256-byte window (batch 32), next byte, Hamming 12. Same bytes per step, same schedule.
+
+                      next-byte nats/char  byte right  code    en      math    tr      bytes 2/3/4 nats/char   ms/step  train s
+A (2x, 4x ctx, 4 ahead)  1.7191           67.15%      1.3752  1.6458  1.6832  1.9327  2.4708 / 2.9961 / 3.3616  10.8     303
+CONTROL                  1.8048           65.04%      1.5108  1.7246  1.7992  2.0188  -                       11.7     302
+full epoch of CONTROL shape (earlier run): 1.6914
+
+A starts worse (2.24 vs 2.15 at 3k steps), passes the control by 6k. Size, context and 4-ahead are not separated (one run each).
+G4 speed is the same for both: the small model left the G4 idle. Sessions 15:43 -> 15:52 (about 1.3 CU each).
+
+SPLIT (one change each from CONTROL, same 0.2 epoch; 64-bit = reading A predicting 8 bytes):
+run                        nats/char  vs control  byte right  code    en      math    tr      later bytes nats/char
+CONTROL                    1.8048     -           65.04%      1.5108  1.7246  1.7992  2.0188
+width 192 only             1.7451     -0.060      66.33%      1.4440  1.6694  1.7460  1.9498
+1,024-byte window only     1.7231     -0.082      66.98%      1.3635  1.6501  1.6830  1.9393
+4 bytes ahead only         1.8578     +0.053      63.95%      1.5840  1.7703  1.8502  2.0838  2.63 3.15 3.52
+reading A (all three)      1.7191     -0.086      67.15%      1.3752  1.6458  1.6832  1.9327  2.47 3.00 3.36
+reading A, 8 ahead (64b)   1.7555     -0.049      66.44%      1.4145  1.6776  1.7070  1.9805  2.51 3.02 3.36 3.59 3.77 3.89 3.97
+All ~300 s training on G4. One run each (spread seen before: up to 0.028).
+
+NEXT PAIR (0.2 epoch, in parallel):
+run                                   nats/char  vs control  byte right  code    en      math    tr      bytes 2/3/4
+width 192 + 1,024 window, next byte   1.6730     -0.132      68.05%      1.3165  1.6040  1.6384  1.8793  -
+reading A, bytes 2-4 at weight 0.1    1.6776     -0.127      67.97%      1.3267  1.6079  1.6502  1.8833  2.55 3.15 3.55
+(reading A at equal weights: 1.7191; full epoch of the control shape: 1.6914)

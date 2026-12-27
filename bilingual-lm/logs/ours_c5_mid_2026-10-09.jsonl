@@ -1,0 +1,16 @@
+models/c5_mtp3/mid/v1/c5_mtp3_s0.pt.part: 8 blocks, swiglu ff4.0, nope_heads 1, win 2048, 51,355,072 params, data /content/c5/tok32000
+{"model": "OURS c5_mtp3_v1", "win": 256, "params": 45826048, "stories": 0.6058, "books": 1.0116, "code": 0.7515, "dialogue": 0.6142, "math": 0.9385, "news": 0.9047, "qa": 0.9545, "turkish": 0.934, "web": 0.9335, "wiki": 0.954, "freshen": 0.9481, "freshtr": 0.722}
+models/c5_mtp3/mid/v2/c5_mtp3_s0.pt.part: 8 blocks, swiglu ff4.0, nope_heads 1, win 2048, 51,355,072 params, data /content/c5/tok32000
+{"model": "OURS c5_mtp3_v2", "win": 256, "params": 45826048, "stories": 0.5913, "books": 1.0071, "code": 0.7346, "dialogue": 0.6041, "math": 0.9263, "news": 0.8928, "qa": 0.9452, "turkish": 0.9263, "web": 0.9263, "wiki": 0.9469, "freshen": 0.9421, "freshtr": 0.7181}
+models/c5_mtp3/mid/v4/c5_mtp3_s0.pt.part: 8 blocks, swiglu ff4.0, nope_heads 1, win 2048, 51,355,072 params, data /content/c5/tok32000
+{"model": "OURS c5_mtp3_v4", "win": 256, "params": 45826048, "stories": 0.589, "books": 0.9979, "code": 0.7287, "dialogue": 0.5872, "math": 0.9155, "news": 0.8853, "qa": 0.9352, "turkish": 0.9174, "web": 0.9222, "wiki": 0.9371, "freshen": 0.937, "freshtr": 0.7098}
+models/c5_mtp3/mid/v8/c5_mtp3_s0.pt.part: 8 blocks, swiglu ff4.0, nope_heads 1, win 2048, 51,355,072 params, data /content/c5/tok32000
+{"model": "OURS c5_mtp3_v8", "win": 256, "params": 45826048, "stories": 0.5996, "books": 1.002, "code": 0.7238, "dialogue": 0.5894, "math": 0.9158, "news": 0.881, "qa": 0.9295, "turkish": 0.9147, "web": 0.9148, "wiki": 0.9347, "freshen": 0.931, "freshtr": 0.7008}
+models/c5_mtp3/mid/v13/c5_mtp3_s0.pt.part: 8 blocks, swiglu ff4.0, nope_heads 1, win 2048, 51,355,072 params, data /content/c5/tok32000
+{"model": "OURS c5_mtp3_v13", "win": 256, "params": 45826048, "stories": 0.5909, "books": 0.9971, "code": 0.7145, "dialogue": 0.5883, "math": 0.9046, "news": 0.8757, "qa": 0.9278, "turkish": 0.9044, "web": 0.9101, "wiki": 0.9268, "freshen": 0.9257, "freshtr": 0.6946}
+models/c5_mtp3/mid/v21/c5_mtp3_s0.pt.part: 8 blocks, swiglu ff4.0, nope_heads 1, win 2048, 51,355,072 params, data /content/c5/tok32000
+{"model": "OURS c5_mtp3_v21", "win": 256, "params": 45826048, "stories": 0.5757, "books": 0.975, "code": 0.703, "dialogue": 0.5633, "math": 0.8902, "news": 0.8604, "qa": 0.9169, "turkish": 0.8905, "web": 0.8957, "wiki": 0.9124, "freshen": 0.9127, "freshtr": 0.6825}
+models/c5_mtp3/mid/v32/c5_mtp3_s0.pt.part: 8 blocks, swiglu ff4.0, nope_heads 1, win 2048, 51,355,072 params, data /content/c5/tok32000
+{"model": "OURS c5_mtp3_v32", "win": 256, "params": 45826048, "stories": 0.5487, "books": 0.9443, "code": 0.6707, "dialogue": 0.5349, "math": 0.8617, "news": 0.8335, "qa": 0.8913, "turkish": 0.8574, "web": 0.864, "wiki": 0.8794, "freshen": 0.8782, "freshtr": 0.658}
+models/c5_mtp3/c5_mtp3_s0.pt: 8 blocks, swiglu ff4.0, nope_heads 1, win 2048, 51,355,072 params, data /content/c5/tok32000
+{"model": "OURS c5_mtp3_final", "win": 256, "params": 45826048, "stories": 0.5388, "books": 0.9419, "code": 0.6437, "dialogue": 0.5174, "math": 0.833, "news": 0.8241, "qa": 0.8778, "turkish": 0.8371, "web": 0.8526, "wiki": 0.861, "freshen": 0.8667, "freshtr": 0.6344}

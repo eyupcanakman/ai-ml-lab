@@ -1,0 +1,18 @@
+auto-resume from muon_wd01_s0.pt.part: global step 18001, 31483 steps remain
+corpus /content/c3/tok32000: 1,621,483,304 tokens, vocab 32000   E 448, H 448, 9 blocks x 4 heads, win 256, slots 4: 39,732,864 parameters
+muon weight decay 0.1
+muon on 24,514,560 params (36 matrices), adam on 15,218,304
+optimiser state resumed
+resume: fast-forwarded the window RNG past 18,001 steps
+/usr/local/lib/python3.13/dist-packages/torch/_dynamo/utils.py:3895: UserWarning: Mismatch dtype between input and weight: input dtype = c10::BFloat16, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at /pytorch/aten/src/ATen/native/layer_norm.cpp:344.)
+  return node.target(*args, **kwargs)  # type: ignore[operator]
+step      0  lr  0.00358  train/tok 3.5806  val/char 0.5456  val/tok 2.5459
+step   7870  lr  0.00236  train/tok 3.6518  val/char 0.5243  val/tok 2.4462
+step  15740  lr  0.00117  train/tok 3.4945  val/char 0.4941  val/tok 2.3053
+step  23610  lr  0.00031  train/tok 3.1417  val/char 0.4586  val/tok 2.1397
+step  31480  lr  0.00000  train/tok 3.0688  val/char 0.4356  val/tok 2.0324
+step  31483  lr  0.00000  train/tok 3.1815  val/char 0.4356  val/tok 2.0324
+31483 steps in 2007.3s
+steady 62.96 ms/step (0.520M tok/s)
+peak GPU 9.19 GB
+saved muon_wd01_s0.pt

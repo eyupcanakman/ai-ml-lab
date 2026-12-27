@@ -1,0 +1,590 @@
+loop flags copied to the imported trainer module: cudnn attention True, canon taps True, attention impl flex
+corpus /content/c6/tok32000: 7,781,225,276 tokens, vocab 32000   E 512, H 512, 8 blocks x 4 heads, win 2048, slots 4: 278,631,488 parameters
+arch loop: prelude + 6 rounds (ONE shared core + bank, top-2 of 128 experts, MLP 1280) + coda (the block count above does not apply)
+bank dispatch: grouped_mm (grouped_mm max rel diff vs per-expert: out 0.0e+00, grad x 0.0e+00, grad w 0.0e+00); bf16 bank weights cast once per forward; cast outside the compiled graph
+/usr/local/lib/python3.13/dist-packages/torch/nn/functional.py:2954: UserWarning: Mismatch dtype between input and weight: input dtype = c10::BFloat16, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at /pytorch/aten/src/ATen/native/layer_norm.cpp:344.)
+  return torch.rms_norm(input, normalized_shape, weight, eps)
+bank dispatch check: one bank, same picks: max |diff| 4.39e-03 (max |y| 0.494); whole model: identical picks by round 100.0% 99.6% 99.0% 97.9% 97.7% 96.1%, logit gap mean 0.0109 max 2.027
+ruler10: /content/c6/ruler.npz
+  adamw embed: 16,384,000 params, wd 0.0, betas (0.9, 0.999)
+  adamw matrix: 260,767,744 params, wd 0.1, betas (0.9, 0.999)
+  adamw adapter: 1,048,576 params, wd 0.0, betas (0.9, 0.999)
+  adamw scalar: 430,144 params, wd 0.0, betas (0.9, 0.999)
+  adamw final_norm: 1,024 params, own group, wd 0.0
+sampler shuffle: 3,799,425 windows of 2048 per pass = 7,781,222,400 tokens (100.00% of train), 237,464.06 steps per pass at 16 windows/step; plain stream starts at pass 0
+WARNING sampler shuffle: plain steps 0..600 = 0.0025 passes: pass 0 is cut after 9,616 of 3,799,425 windows (3,789,809 unseen this run)
+E1016 16:18:41.056000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1] Exception No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help. for benchmark choice TritonTemplateCaller(/tmp/torchinductor_root/kq/ckq6t3fnwklwy7bxak45lhvdyufaobeqzf5jchzahcw4kmnqfj6f.py, ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=8)
+E1016 16:18:41.056000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1] Traceback (most recent call last):
+E1016 16:18:41.056000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]   File "/usr/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+E1016 16:18:41.056000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]     result = self.fn(*self.args, **self.kwargs)
+E1016 16:18:41.056000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]   File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/select_algorithm.py", line 3464, in precompile_with_captured_stdout
+E1016 16:18:41.056000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]     choice.precompile()
+E1016 16:18:41.056000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]     ~~~~~~~~~~~~~~~~~^^
+E1016 16:18:41.056000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]   File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/select_algorithm.py", line 2388, in precompile
+E1016 16:18:41.056000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]     self.bmreq.precompile()
+E1016 16:18:41.056000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]     ~~~~~~~~~~~~~~~~~~~~~^^
+E1016 16:18:41.056000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]   File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/autotune_process.py", line 714, in precompile
+E1016 16:18:41.056000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]     getattr(mod, self.kernel_name).precompile()
+E1016 16:18:41.056000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+E1016 16:18:41.056000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]   File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/runtime/triton_heuristics.py", line 503, in precompile
+E1016 16:18:41.056000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]     self._make_launchers()
+E1016 16:18:41.056000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]     ~~~~~~~~~~~~~~~~~~~~^^
+E1016 16:18:41.056000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]   File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/runtime/triton_heuristics.py", line 664, in _make_launchers
+E1016 16:18:41.056000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]     raise RuntimeError(f"No valid triton configs. {type(exc).__name__}: {exc}")
+E1016 16:18:41.056000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1] RuntimeError: No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.
+E1016 16:18:41.062000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1] Exception No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help. for benchmark choice TritonTemplateCaller(/tmp/torchinductor_root/ln/clnkizpzxho32wctzxspri4cxrvlvjetzzhwlnzgn22jpoeoqoub.py, ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=128, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=4)
+E1016 16:18:41.062000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1] Traceback (most recent call last):
+E1016 16:18:41.062000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]   File "/usr/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+E1016 16:18:41.062000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]     result = self.fn(*self.args, **self.kwargs)
+E1016 16:18:41.062000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]   File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/select_algorithm.py", line 3464, in precompile_with_captured_stdout
+E1016 16:18:41.062000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]     choice.precompile()
+E1016 16:18:41.062000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]     ~~~~~~~~~~~~~~~~~^^
+E1016 16:18:41.062000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]   File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/select_algorithm.py", line 2388, in precompile
+E1016 16:18:41.062000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]     self.bmreq.precompile()
+E1016 16:18:41.062000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]     ~~~~~~~~~~~~~~~~~~~~~^^
+E1016 16:18:41.062000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]   File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/autotune_process.py", line 714, in precompile
+E1016 16:18:41.062000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]     getattr(mod, self.kernel_name).precompile()
+E1016 16:18:41.062000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+E1016 16:18:41.062000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]   File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/runtime/triton_heuristics.py", line 503, in precompile
+E1016 16:18:41.062000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]     self._make_launchers()
+E1016 16:18:41.062000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]     ~~~~~~~~~~~~~~~~~~~~^^
+E1016 16:18:41.062000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]   File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/runtime/triton_heuristics.py", line 664, in _make_launchers
+E1016 16:18:41.062000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]     raise RuntimeError(f"No valid triton configs. {type(exc).__name__}: {exc}")
+E1016 16:18:41.062000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1] RuntimeError: No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.
+E1016 16:18:41.092000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1] Exception No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 147456 Hardware limit:101376 Reducing block sizes or `num_stages` may help. for benchmark choice TritonTemplateCaller(/tmp/torchinductor_root/55/c555ygw3etpjr3cfjc2dabt624ycxj6c2fq7av4upho5oixlp25l.py, ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=128, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=4)
+E1016 16:18:41.092000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1] Traceback (most recent call last):
+E1016 16:18:41.092000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]   File "/usr/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+E1016 16:18:41.092000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]     result = self.fn(*self.args, **self.kwargs)
+E1016 16:18:41.092000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]   File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/select_algorithm.py", line 3464, in precompile_with_captured_stdout
+E1016 16:18:41.092000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]     choice.precompile()
+E1016 16:18:41.092000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]     ~~~~~~~~~~~~~~~~~^^
+E1016 16:18:41.092000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]   File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/select_algorithm.py", line 2388, in precompile
+E1016 16:18:41.092000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]     self.bmreq.precompile()
+E1016 16:18:41.092000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]     ~~~~~~~~~~~~~~~~~~~~~^^
+E1016 16:18:41.092000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]   File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/autotune_process.py", line 714, in precompile
+E1016 16:18:41.092000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]     getattr(mod, self.kernel_name).precompile()
+E1016 16:18:41.092000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+E1016 16:18:41.092000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]   File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/runtime/triton_heuristics.py", line 503, in precompile
+E1016 16:18:41.092000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]     self._make_launchers()
+E1016 16:18:41.092000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]     ~~~~~~~~~~~~~~~~~~~~^^
+E1016 16:18:41.092000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]   File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/runtime/triton_heuristics.py", line 664, in _make_launchers
+E1016 16:18:41.092000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]     raise RuntimeError(f"No valid triton configs. {type(exc).__name__}: {exc}")
+E1016 16:18:41.092000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1] RuntimeError: No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 147456 Hardware limit:101376 Reducing block sizes or `num_stages` may help.
+E1016 16:18:41.114000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1] Exception No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 196608 Hardware limit:101376 Reducing block sizes or `num_stages` may help. for benchmark choice TritonTemplateCaller(/tmp/torchinductor_root/lt/cltexjp3l7jy3c6a7f4gq6rv5hxtmezitqnuykjuiuhde4cdhaq5.py, ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=128, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8)
+E1016 16:18:41.114000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1] Traceback (most recent call last):
+E1016 16:18:41.114000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]   File "/usr/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+E1016 16:18:41.114000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]     result = self.fn(*self.args, **self.kwargs)
+E1016 16:18:41.114000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]   File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/select_algorithm.py", line 3464, in precompile_with_captured_stdout
+E1016 16:18:41.114000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]     choice.precompile()
+E1016 16:18:41.114000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]     ~~~~~~~~~~~~~~~~~^^
+E1016 16:18:41.114000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]   File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/select_algorithm.py", line 2388, in precompile
+E1016 16:18:41.114000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]     self.bmreq.precompile()
+E1016 16:18:41.114000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]     ~~~~~~~~~~~~~~~~~~~~~^^
+E1016 16:18:41.114000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]   File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/autotune_process.py", line 714, in precompile
+E1016 16:18:41.114000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]     getattr(mod, self.kernel_name).precompile()
+E1016 16:18:41.114000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+E1016 16:18:41.114000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]   File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/runtime/triton_heuristics.py", line 503, in precompile
+E1016 16:18:41.114000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]     self._make_launchers()
+E1016 16:18:41.114000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]     ~~~~~~~~~~~~~~~~~~~~^^
+E1016 16:18:41.114000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]   File "/usr/local/lib/python3.13/dist-packages/torch/_inductor/runtime/triton_heuristics.py", line 664, in _make_launchers
+E1016 16:18:41.114000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1]     raise RuntimeError(f"No valid triton configs. {type(exc).__name__}: {exc}")
+E1016 16:18:41.114000 7294 torch/_inductor/select_algorithm.py:3541] [0/0_1] RuntimeError: No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 196608 Hardware limit:101376 Reducing block sizes or `num_stages` may help.
+/usr/local/lib/python3.13/dist-packages/torch/_inductor/select_algorithm.py:3686: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  current_out_size = out_base.storage().size()
+Autotune Choices Stats:
+{"num_choices": 18, "num_triton_choices": 16, "best_kernel": "bias_addmm", "best_time": 0.22115199267864227, "best_triton_pos": 1, "best_triton_time": 0.23270399868488312, "best_triton_kernel": "triton_mm_16", "best_triton_kernel_desc": "ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4"}
+AUTOTUNE addmm(32768x512, 32768x2048, 2048x512)
+strides: [0, 1], [2048, 1], [1, 2048]
+dtypes: torch.bfloat16, torch.bfloat16, torch.bfloat16
+  bias_addmm 0.2212 ms 100.0% 
+  triton_mm_16 0.2327 ms 95.0% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  addmm 0.2376 ms 93.1% 
+  triton_mm_17 0.2396 ms 92.3% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_9 0.2416 ms 91.5% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_11 0.2417 ms 91.5% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_13 0.2469 ms 89.6% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_10 0.2521 ms 87.7% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_14 0.2580 ms 85.7% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_15 0.2580 ms 85.7% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 0.7311 seconds and 0.5716 seconds precompiling for 18 choices
+E1016 16:18:47.379000 7294 torch/_inductor/select_algorithm.py:3924] [1/0_1] Runtime error during autotuning: 
+E1016 16:18:47.379000 7294 torch/_inductor/select_algorithm.py:3924] [1/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1016 16:18:47.379000 7294 torch/_inductor/select_algorithm.py:3924] [1/0_1] Ignoring this choice.
+E1016 16:18:47.477000 7294 torch/_inductor/select_algorithm.py:3924] [1/0_1] Runtime error during autotuning: 
+E1016 16:18:47.477000 7294 torch/_inductor/select_algorithm.py:3924] [1/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 147456 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1016 16:18:47.477000 7294 torch/_inductor/select_algorithm.py:3924] [1/0_1] Ignoring this choice.
+E1016 16:18:47.645000 7294 torch/_inductor/select_algorithm.py:3924] [1/0_1] Runtime error during autotuning: 
+E1016 16:18:47.645000 7294 torch/_inductor/select_algorithm.py:3924] [1/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1016 16:18:47.645000 7294 torch/_inductor/select_algorithm.py:3924] [1/0_1] Ignoring this choice.
+E1016 16:18:47.648000 7294 torch/_inductor/select_algorithm.py:3924] [1/0_1] Runtime error during autotuning: 
+E1016 16:18:47.648000 7294 torch/_inductor/select_algorithm.py:3924] [1/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 196608 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1016 16:18:47.648000 7294 torch/_inductor/select_algorithm.py:3924] [1/0_1] Ignoring this choice.
+Autotune Choices Stats:
+{"num_choices": 22, "num_triton_choices": 20, "best_kernel": "triton_mm_36", "best_kernel_desc": "ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4", "best_time": 0.10576000064611435, "best_triton_pos": 0}
+AUTOTUNE addmm(32768x768, 32768x512, 512x768)
+strides: [0, 1], [512, 1], [1, 512]
+dtypes: torch.bfloat16, torch.bfloat16, torch.bfloat16
+  triton_mm_36 0.1058 ms 100.0% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_29 0.1084 ms 97.5% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_30 0.1098 ms 96.3% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_31 0.1098 ms 96.3% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_33 0.1106 ms 95.7% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_34 0.1146 ms 92.3% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  bias_addmm 0.1167 ms 90.6% 
+  triton_mm_37 0.1168 ms 90.6% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_27 0.1249 ms 84.7% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=8
+  triton_mm_26 0.1413 ms 74.9% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=4
+SingleProcess AUTOTUNE benchmarking takes 0.6578 seconds and 0.0002 seconds precompiling for 22 choices
+E1016 16:18:48.091000 7294 torch/_inductor/select_algorithm.py:3924] [1/0_1] Runtime error during autotuning: 
+E1016 16:18:48.091000 7294 torch/_inductor/select_algorithm.py:3924] [1/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1016 16:18:48.091000 7294 torch/_inductor/select_algorithm.py:3924] [1/0_1] Ignoring this choice.
+E1016 16:18:48.229000 7294 torch/_inductor/select_algorithm.py:3924] [1/0_1] Runtime error during autotuning: 
+E1016 16:18:48.229000 7294 torch/_inductor/select_algorithm.py:3924] [1/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 147456 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1016 16:18:48.229000 7294 torch/_inductor/select_algorithm.py:3924] [1/0_1] Ignoring this choice.
+E1016 16:18:48.458000 7294 torch/_inductor/select_algorithm.py:3924] [1/0_1] Runtime error during autotuning: 
+E1016 16:18:48.458000 7294 torch/_inductor/select_algorithm.py:3924] [1/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1016 16:18:48.458000 7294 torch/_inductor/select_algorithm.py:3924] [1/0_1] Ignoring this choice.
+E1016 16:18:48.461000 7294 torch/_inductor/select_algorithm.py:3924] [1/0_1] Runtime error during autotuning: 
+E1016 16:18:48.461000 7294 torch/_inductor/select_algorithm.py:3924] [1/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 196608 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1016 16:18:48.461000 7294 torch/_inductor/select_algorithm.py:3924] [1/0_1] Ignoring this choice.
+Autotune Choices Stats:
+{"num_choices": 22, "num_triton_choices": 20, "best_kernel": "triton_mm_56", "best_kernel_desc": "ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4", "best_time": 0.2593280076980591, "best_triton_pos": 0}
+AUTOTUNE addmm(32768x2560, 32768x512, 512x2560)
+strides: [0, 1], [512, 1], [1, 512]
+dtypes: torch.bfloat16, torch.bfloat16, torch.bfloat16
+  triton_mm_56 0.2593 ms 100.0% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_49 0.2886 ms 89.8% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_53 0.2899 ms 89.4% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_50 0.2941 ms 88.2% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  bias_addmm 0.2949 ms 87.9% 
+  triton_mm_54 0.2959 ms 87.6% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_57 0.3188 ms 81.4% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_51 0.3195 ms 81.2% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_47 0.3645 ms 71.1% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=8
+  triton_mm_46 0.3660 ms 70.9% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=4
+SingleProcess AUTOTUNE benchmarking takes 0.8135 seconds and 0.0001 seconds precompiling for 22 choices
+E1016 16:18:48.896000 7294 torch/_inductor/select_algorithm.py:3924] [1/0_1] Runtime error during autotuning: 
+E1016 16:18:48.896000 7294 torch/_inductor/select_algorithm.py:3924] [1/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1016 16:18:48.896000 7294 torch/_inductor/select_algorithm.py:3924] [1/0_1] Ignoring this choice.
+E1016 16:18:49.029000 7294 torch/_inductor/select_algorithm.py:3924] [1/0_1] Runtime error during autotuning: 
+E1016 16:18:49.029000 7294 torch/_inductor/select_algorithm.py:3924] [1/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 147456 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1016 16:18:49.029000 7294 torch/_inductor/select_algorithm.py:3924] [1/0_1] Ignoring this choice.
+E1016 16:18:49.250000 7294 torch/_inductor/select_algorithm.py:3924] [1/0_1] Runtime error during autotuning: 
+E1016 16:18:49.250000 7294 torch/_inductor/select_algorithm.py:3924] [1/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1016 16:18:49.250000 7294 torch/_inductor/select_algorithm.py:3924] [1/0_1] Ignoring this choice.
+E1016 16:18:49.253000 7294 torch/_inductor/select_algorithm.py:3924] [1/0_1] Runtime error during autotuning: 
+E1016 16:18:49.253000 7294 torch/_inductor/select_algorithm.py:3924] [1/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 196608 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1016 16:18:49.253000 7294 torch/_inductor/select_algorithm.py:3924] [1/0_1] Ignoring this choice.
+Autotune Choices Stats:
+{"num_choices": 22, "num_triton_choices": 20, "best_kernel": "bias_addmm", "best_time": 0.2693119943141937, "best_triton_pos": 2, "best_triton_time": 0.2969599962234497, "best_triton_kernel": "triton_mm_97", "best_triton_kernel_desc": "ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4"}
+AUTOTUNE addmm(32768x512, 32768x2560, 2560x512)
+strides: [0, 1], [2560, 1], [1, 2560]
+dtypes: torch.bfloat16, torch.bfloat16, torch.bfloat16
+  bias_addmm 0.2693 ms 100.0% 
+  addmm 0.2962 ms 90.9% 
+  triton_mm_97 0.2970 ms 90.7% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_96 0.2990 ms 90.1% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_91 0.3004 ms 89.7% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_89 0.3062 ms 87.9% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_93 0.3085 ms 87.3% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_94 0.3166 ms 85.1% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_90 0.3195 ms 84.3% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_95 0.3439 ms 78.3% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 0.7916 seconds and 0.0001 seconds precompiling for 22 choices
+Autotune Choices Stats:
+{"num_choices": 17, "num_triton_choices": 16, "best_kernel": "triton_grouped_mm_155", "best_kernel_desc": "A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, B_IS_2D=False, B_IS_K_MAJOR=True, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=3, num_warps=8", "best_time": 0.36236798763275146, "best_triton_pos": 0}
+AUTOTUNE grouped_mm(65536x512, 128x512x1280, 128)
+strides: [512, 1], [655360, 1, 512], [1]
+dtypes: torch.bfloat16, torch.bfloat16, torch.int32
+  triton_grouped_mm_155 0.3624 ms 100.0% A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, B_IS_2D=False, B_IS_K_MAJOR=True, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=3, num_warps=8
+  triton_grouped_mm_154 0.3624 ms 100.0% A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, B_IS_2D=False, B_IS_K_MAJOR=True, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=3, num_warps=4
+  triton_grouped_mm_152 0.4209 ms 86.1% A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=64, B_IS_2D=False, B_IS_K_MAJOR=True, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=4, num_warps=4
+  triton_grouped_mm_149 0.4273 ms 84.8% A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, B_IS_2D=False, B_IS_K_MAJOR=True, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=4, num_warps=8
+  triton_grouped_mm_148 0.4301 ms 84.3% A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, B_IS_2D=False, B_IS_K_MAJOR=True, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=4, num_warps=4
+  triton_grouped_mm_153 0.4303 ms 84.2% A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=64, B_IS_2D=False, B_IS_K_MAJOR=True, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=4, num_warps=8
+  triton_grouped_mm_150 0.4321 ms 83.9% A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=64, B_IS_2D=False, B_IS_K_MAJOR=True, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=3, num_warps=4
+  triton_grouped_mm_147 0.4361 ms 83.1% A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, B_IS_2D=False, B_IS_K_MAJOR=True, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=3, num_warps=8
+  triton_grouped_mm_151 0.4362 ms 83.1% A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=64, B_IS_2D=False, B_IS_K_MAJOR=True, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=3, num_warps=8
+  triton_grouped_mm_146 0.4397 ms 82.4% A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, B_IS_2D=False, B_IS_K_MAJOR=True, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=3, num_warps=4
+SingleProcess AUTOTUNE benchmarking takes 0.8787 seconds and 0.2455 seconds precompiling for 17 choices
+Autotune Choices Stats:
+{"num_choices": 17, "num_triton_choices": 16, "best_kernel": "triton_grouped_mm_186", "best_kernel_desc": "A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, B_IS_2D=False, B_IS_K_MAJOR=True, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=3, num_warps=4", "best_time": 0.35737600922584534, "best_triton_pos": 0}
+AUTOTUNE grouped_mm(65536x1280, 128x1280x512, 128)
+strides: [1280, 1], [655360, 1, 1280], [1]
+dtypes: torch.bfloat16, torch.bfloat16, torch.int32
+  triton_grouped_mm_186 0.3574 ms 100.0% A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, B_IS_2D=False, B_IS_K_MAJOR=True, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=3, num_warps=4
+  triton_grouped_mm_187 0.3574 ms 100.0% A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, B_IS_2D=False, B_IS_K_MAJOR=True, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=3, num_warps=8
+  triton_grouped_mm_184 0.3892 ms 91.8% A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=64, B_IS_2D=False, B_IS_K_MAJOR=True, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=4, num_warps=4
+  triton_grouped_mm_185 0.3953 ms 90.4% A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=64, B_IS_2D=False, B_IS_K_MAJOR=True, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=4, num_warps=8
+  triton_grouped_mm_181 0.4004 ms 89.3% A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, B_IS_2D=False, B_IS_K_MAJOR=True, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=4, num_warps=8
+  triton_grouped_mm_180 0.4004 ms 89.3% A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, B_IS_2D=False, B_IS_K_MAJOR=True, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=4, num_warps=4
+  triton_grouped_mm_182 0.4129 ms 86.5% A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=64, B_IS_2D=False, B_IS_K_MAJOR=True, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=3, num_warps=4
+  triton_grouped_mm_183 0.4157 ms 86.0% A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=64, B_IS_2D=False, B_IS_K_MAJOR=True, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=3, num_warps=8
+  triton_grouped_mm_179 0.4170 ms 85.7% A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, B_IS_2D=False, B_IS_K_MAJOR=True, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=3, num_warps=8
+  triton_grouped_mm_178 0.4211 ms 84.9% A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, B_IS_2D=False, B_IS_K_MAJOR=True, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=3, num_warps=4
+SingleProcess AUTOTUNE benchmarking takes 0.7467 seconds and 0.2056 seconds precompiling for 17 choices
+E1016 16:19:12.183000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] Runtime error during autotuning: 
+E1016 16:19:12.183000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1016 16:19:12.183000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] Ignoring this choice.
+E1016 16:19:12.261000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] Runtime error during autotuning: 
+E1016 16:19:12.261000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 147456 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1016 16:19:12.261000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] Ignoring this choice.
+E1016 16:19:12.391000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] Runtime error during autotuning: 
+E1016 16:19:12.391000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1016 16:19:12.391000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] Ignoring this choice.
+E1016 16:19:12.394000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] Runtime error during autotuning: 
+E1016 16:19:12.394000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 196608 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1016 16:19:12.394000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] Ignoring this choice.
+Autotune Choices Stats:
+{"num_choices": 22, "num_triton_choices": 20, "best_kernel": "triton_mm_131", "best_kernel_desc": "ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4", "best_time": 0.04095999896526337, "best_triton_pos": 0}
+AUTOTUNE addmm(32768x128, 32768x512, 512x128)
+strides: [0, 1], [512, 1], [1, 512]
+dtypes: torch.bfloat16, torch.bfloat16, torch.bfloat16
+  triton_mm_131 0.0410 ms 100.0% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_127 0.0429 ms 95.5% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=8
+  bias_addmm 0.0440 ms 93.0% 
+  triton_mm_133 0.0442 ms 92.6% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_129 0.0443 ms 92.4% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_137 0.0462 ms 88.6% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_136 0.0463 ms 88.5% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_134 0.0464 ms 88.3% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_126 0.0464 ms 88.3% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=4
+  triton_mm_130 0.0464 ms 88.3% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 0.4703 seconds and 0.0001 seconds precompiling for 22 choices
+Autotune Choices Stats:
+{"num_choices": 17, "num_triton_choices": 16, "best_kernel": "triton_grouped_mm_883", "best_kernel_desc": "A_IS_2D=True, A_IS_K_MAJOR=False, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, B_IS_2D=True, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=3, num_warps=8", "best_time": 0.36793598532676697, "best_triton_pos": 0}
+AUTOTUNE grouped_mm(512x65536, 65536x1280, 128)
+strides: [1, 512], [1280, 1], [1]
+dtypes: torch.bfloat16, torch.bfloat16, torch.int32
+  triton_grouped_mm_883 0.3679 ms 100.0% A_IS_2D=True, A_IS_K_MAJOR=False, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, B_IS_2D=True, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=3, num_warps=8
+  triton_grouped_mm_882 0.3717 ms 99.0% A_IS_2D=True, A_IS_K_MAJOR=False, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, B_IS_2D=True, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=3, num_warps=4
+  triton_grouped_mm_877 0.4393 ms 83.8% A_IS_2D=True, A_IS_K_MAJOR=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, B_IS_2D=True, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=4, num_warps=8
+  triton_grouped_mm_881 0.4418 ms 83.3% A_IS_2D=True, A_IS_K_MAJOR=False, BLOCK_K=64, BLOCK_M=128, BLOCK_N=64, B_IS_2D=True, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=4, num_warps=8
+  triton_grouped_mm_875 0.4454 ms 82.6% A_IS_2D=True, A_IS_K_MAJOR=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, B_IS_2D=True, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=3, num_warps=8
+  triton_grouped_mm_879 0.4507 ms 81.6% A_IS_2D=True, A_IS_K_MAJOR=False, BLOCK_K=64, BLOCK_M=128, BLOCK_N=64, B_IS_2D=True, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=3, num_warps=8
+  triton_grouped_mm_880 0.4525 ms 81.3% A_IS_2D=True, A_IS_K_MAJOR=False, BLOCK_K=64, BLOCK_M=128, BLOCK_N=64, B_IS_2D=True, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=4, num_warps=4
+  triton_grouped_mm_874 0.4526 ms 81.3% A_IS_2D=True, A_IS_K_MAJOR=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, B_IS_2D=True, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=3, num_warps=4
+  triton_grouped_mm_876 0.4526 ms 81.3% A_IS_2D=True, A_IS_K_MAJOR=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, B_IS_2D=True, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=4, num_warps=4
+  triton_grouped_mm_878 0.4536 ms 81.1% A_IS_2D=True, A_IS_K_MAJOR=False, BLOCK_K=64, BLOCK_M=128, BLOCK_N=64, B_IS_2D=True, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=3, num_warps=4
+SingleProcess AUTOTUNE benchmarking takes 0.7546 seconds and 0.3744 seconds precompiling for 17 choices
+Autotune Choices Stats:
+{"num_choices": 17, "num_triton_choices": 16, "best_kernel": "triton_grouped_mm_899", "best_kernel_desc": "A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, B_IS_2D=False, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=3, num_warps=8", "best_time": 0.36342400312423706, "best_triton_pos": 0}
+AUTOTUNE grouped_mm(65536x512, 128x512x1280, 128)
+strides: [512, 1], [655360, 1280, 1], [1]
+dtypes: torch.bfloat16, torch.bfloat16, torch.int32
+  triton_grouped_mm_899 0.3634 ms 100.0% A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, B_IS_2D=False, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=3, num_warps=8
+  triton_grouped_mm_898 0.3637 ms 99.9% A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, B_IS_2D=False, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=3, num_warps=4
+  triton_grouped_mm_893 0.4220 ms 86.1% A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, B_IS_2D=False, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=4, num_warps=8
+  triton_grouped_mm_897 0.4280 ms 84.9% A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=64, B_IS_2D=False, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=4, num_warps=8
+  triton_grouped_mm_896 0.4314 ms 84.3% A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=64, B_IS_2D=False, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=4, num_warps=4
+  triton_grouped_mm_892 0.4342 ms 83.7% A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, B_IS_2D=False, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=4, num_warps=4
+  triton_grouped_mm_891 0.4362 ms 83.3% A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, B_IS_2D=False, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=3, num_warps=8
+  triton_grouped_mm_895 0.4415 ms 82.3% A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=64, B_IS_2D=False, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=3, num_warps=8
+  triton_grouped_mm_894 0.4465 ms 81.4% A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=64, B_IS_2D=False, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=3, num_warps=4
+  triton_grouped_mm_890 0.4479 ms 81.1% A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, B_IS_2D=False, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=3, num_warps=4
+SingleProcess AUTOTUNE benchmarking takes 0.7516 seconds and 0.2240 seconds precompiling for 17 choices
+Autotune Choices Stats:
+{"num_choices": 17, "num_triton_choices": 16, "best_kernel": "triton_grouped_mm_914", "best_kernel_desc": "A_IS_2D=True, A_IS_K_MAJOR=False, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, B_IS_2D=True, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=3, num_warps=4", "best_time": 0.35971200466156006, "best_triton_pos": 0}
+AUTOTUNE grouped_mm(1280x65536, 65536x512, 128)
+strides: [1, 1280], [512, 1], [1]
+dtypes: torch.bfloat16, torch.bfloat16, torch.int32
+  triton_grouped_mm_914 0.3597 ms 100.0% A_IS_2D=True, A_IS_K_MAJOR=False, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, B_IS_2D=True, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=3, num_warps=4
+  triton_grouped_mm_915 0.3679 ms 97.8% A_IS_2D=True, A_IS_K_MAJOR=False, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, B_IS_2D=True, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=3, num_warps=8
+  triton_grouped_mm_907 0.4322 ms 83.2% A_IS_2D=True, A_IS_K_MAJOR=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, B_IS_2D=True, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=3, num_warps=8
+  triton_grouped_mm_909 0.4352 ms 82.7% A_IS_2D=True, A_IS_K_MAJOR=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, B_IS_2D=True, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=4, num_warps=8
+  triton_grouped_mm_913 0.4403 ms 81.7% A_IS_2D=True, A_IS_K_MAJOR=False, BLOCK_K=64, BLOCK_M=128, BLOCK_N=64, B_IS_2D=True, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=4, num_warps=8
+  triton_grouped_mm_906 0.4444 ms 80.9% A_IS_2D=True, A_IS_K_MAJOR=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, B_IS_2D=True, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=3, num_warps=4
+  triton_grouped_mm_911 0.4465 ms 80.6% A_IS_2D=True, A_IS_K_MAJOR=False, BLOCK_K=64, BLOCK_M=128, BLOCK_N=64, B_IS_2D=True, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=3, num_warps=8
+  triton_grouped_mm_912 0.4465 ms 80.6% A_IS_2D=True, A_IS_K_MAJOR=False, BLOCK_K=64, BLOCK_M=128, BLOCK_N=64, B_IS_2D=True, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=4, num_warps=4
+  triton_grouped_mm_908 0.4484 ms 80.2% A_IS_2D=True, A_IS_K_MAJOR=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, B_IS_2D=True, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=4, num_warps=4
+  triton_grouped_mm_910 0.4499 ms 80.0% A_IS_2D=True, A_IS_K_MAJOR=False, BLOCK_K=64, BLOCK_M=128, BLOCK_N=64, B_IS_2D=True, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=3, num_warps=4
+SingleProcess AUTOTUNE benchmarking takes 0.7507 seconds and 0.3882 seconds precompiling for 17 choices
+Autotune Choices Stats:
+{"num_choices": 17, "num_triton_choices": 16, "best_kernel": "triton_grouped_mm_930", "best_kernel_desc": "A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, B_IS_2D=False, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=3, num_warps=4", "best_time": 0.34195199608802795, "best_triton_pos": 0}
+AUTOTUNE grouped_mm(65536x1280, 128x1280x512, 128)
+strides: [1280, 1], [655360, 512, 1], [1]
+dtypes: torch.bfloat16, torch.bfloat16, torch.int32
+  triton_grouped_mm_930 0.3420 ms 100.0% A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, B_IS_2D=False, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=3, num_warps=4
+  triton_grouped_mm_931 0.3420 ms 100.0% A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, B_IS_2D=False, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=3, num_warps=8
+  triton_grouped_mm_929 0.3893 ms 87.8% A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=64, B_IS_2D=False, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=4, num_warps=8
+  triton_grouped_mm_925 0.3912 ms 87.4% A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, B_IS_2D=False, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=4, num_warps=8
+  triton_grouped_mm_928 0.3953 ms 86.5% A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=64, B_IS_2D=False, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=4, num_warps=4
+  triton_grouped_mm_924 0.3994 ms 85.6% A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, B_IS_2D=False, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=4, num_warps=4
+  triton_grouped_mm_923 0.4075 ms 83.9% A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, B_IS_2D=False, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=3, num_warps=8
+  triton_grouped_mm_927 0.4116 ms 83.1% A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=64, B_IS_2D=False, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=3, num_warps=8
+  triton_grouped_mm_926 0.4159 ms 82.2% A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=128, BLOCK_N=64, B_IS_2D=False, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=3, num_warps=4
+  triton_grouped_mm_922 0.4178 ms 81.9% A_IS_2D=True, A_IS_K_MAJOR=True, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, B_IS_2D=False, B_IS_K_MAJOR=False, NUM_CONSUMER_GROUPS=1, NUM_SMS=188, SCALED=False, USE_EXPERIMENTAL_MAKE_TENSOR_DESCRIPTOR=False, USE_FAST_ACCUM=False, USE_TMA_LOAD=True, num_stages=3, num_warps=4
+SingleProcess AUTOTUNE benchmarking takes 0.7342 seconds and 0.2085 seconds precompiling for 17 choices
+E1016 16:20:16.905000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] Runtime error during autotuning: 
+E1016 16:20:16.905000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1016 16:20:16.905000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] Ignoring this choice.
+E1016 16:20:17.035000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] Runtime error during autotuning: 
+E1016 16:20:17.035000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 147456 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1016 16:20:17.035000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] Ignoring this choice.
+E1016 16:20:17.251000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] Runtime error during autotuning: 
+E1016 16:20:17.251000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1016 16:20:17.251000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] Ignoring this choice.
+E1016 16:20:17.254000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] Runtime error during autotuning: 
+E1016 16:20:17.254000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 196608 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1016 16:20:17.254000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] Ignoring this choice.
+Autotune Choices Stats:
+{"num_choices": 21, "num_triton_choices": 20, "best_kernel": "mm", "best_time": 0.2662400007247925, "best_triton_pos": 1, "best_triton_time": 0.34406399726867676, "best_triton_kernel": "triton_mm_738", "best_triton_kernel_desc": "ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8"}
+AUTOTUNE mm(512x32768, 32768x2560)
+strides: [1, 512], [2560, 1]
+dtypes: torch.bfloat16, torch.bfloat16
+  mm 0.2662 ms 100.0% 
+  triton_mm_738 0.3441 ms 77.4% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_739 0.3542 ms 75.2% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_742 0.3583 ms 74.3% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_735 0.3925 ms 67.8% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=8
+  triton_mm_741 0.4413 ms 60.3% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_737 0.4628 ms 57.5% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_745 0.5386 ms 49.4% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_744 0.5693 ms 46.8% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_732 0.5796 ms 45.9% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=128, BLOCK_M=64, BLOCK_N=32, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=4
+SingleProcess AUTOTUNE benchmarking takes 0.7560 seconds and 0.0001 seconds precompiling for 21 choices
+E1016 16:20:17.943000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] Runtime error during autotuning: 
+E1016 16:20:17.943000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1016 16:20:17.943000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] Ignoring this choice.
+E1016 16:20:18.072000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] Runtime error during autotuning: 
+E1016 16:20:18.072000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 147456 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1016 16:20:18.072000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] Ignoring this choice.
+E1016 16:20:18.288000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] Runtime error during autotuning: 
+E1016 16:20:18.288000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1016 16:20:18.288000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] Ignoring this choice.
+E1016 16:20:18.290000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] Runtime error during autotuning: 
+E1016 16:20:18.290000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 196608 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1016 16:20:18.290000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] Ignoring this choice.
+Autotune Choices Stats:
+{"num_choices": 21, "num_triton_choices": 20, "best_kernel": "mm", "best_time": 0.2662400007247925, "best_triton_pos": 1, "best_triton_time": 0.3399679958820343, "best_triton_kernel": "triton_mm_778", "best_triton_kernel_desc": "ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8"}
+AUTOTUNE mm(2560x32768, 32768x512)
+strides: [1, 2560], [512, 1]
+dtypes: torch.bfloat16, torch.bfloat16
+  mm 0.2662 ms 100.0% 
+  triton_mm_778 0.3400 ms 78.3% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_779 0.3418 ms 77.9% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_782 0.3584 ms 74.3% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_775 0.3843 ms 69.3% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=8
+  triton_mm_781 0.4454 ms 59.8% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_777 0.4517 ms 58.9% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_785 0.5407 ms 49.2% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_784 0.5663 ms 47.0% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_772 0.5870 ms 45.4% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=128, BLOCK_M=64, BLOCK_N=32, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=4
+SingleProcess AUTOTUNE benchmarking takes 0.7391 seconds and 0.0001 seconds precompiling for 21 choices
+E1016 16:20:21.229000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] Runtime error during autotuning: 
+E1016 16:20:21.229000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1016 16:20:21.229000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] Ignoring this choice.
+E1016 16:20:21.362000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] Runtime error during autotuning: 
+E1016 16:20:21.362000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 147456 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1016 16:20:21.362000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] Ignoring this choice.
+E1016 16:20:21.581000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] Runtime error during autotuning: 
+E1016 16:20:21.581000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1016 16:20:21.581000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] Ignoring this choice.
+E1016 16:20:21.584000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] Runtime error during autotuning: 
+E1016 16:20:21.584000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 196608 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1016 16:20:21.584000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] Ignoring this choice.
+Autotune Choices Stats:
+{"num_choices": 26, "num_triton_choices": 20, "best_kernel": "mm", "best_time": 0.10780800133943558, "best_triton_pos": 6, "best_triton_time": 0.25305598974227905, "best_triton_kernel": "triton_mm_855", "best_triton_kernel_desc": "ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=8"}
+AUTOTUNE mm(768x32768, 32768x512)
+strides: [1, 768], [512, 1]
+dtypes: torch.bfloat16, torch.bfloat16
+  mm 0.1078 ms 100.0% 
+  decompose_k_mm_8_split_2 0.1392 ms 77.4% k_split=8
+  decompose_k_mm_4_split_1 0.1393 ms 77.4% k_split=4
+  decompose_k_mm_16_split_3 0.1434 ms 75.2% k_split=16
+  decompose_k_mm_2_split_0 0.1434 ms 75.2% k_split=2
+  decompose_k_mm_32_split_4 0.1597 ms 67.5% k_split=32
+  triton_mm_855 0.2531 ms 42.6% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=8
+  triton_mm_849 0.2673 ms 40.3% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=128, BLOCK_M=32, BLOCK_N=32, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=4
+  triton_mm_852 0.2696 ms 40.0% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=128, BLOCK_M=64, BLOCK_N=32, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=4
+  triton_mm_851 0.2765 ms 39.0% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=32, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 3.0948 seconds and 0.0001 seconds precompiling for 26 choices
+Autotune Choices Stats:
+{"num_choices": 7, "num_triton_choices": 0, "best_kernel": "mm", "best_time": 0.05257600173354149}
+AUTOTUNE mm(128x32768, 32768x512)
+strides: [1, 128], [512, 1]
+dtypes: torch.bfloat16, torch.bfloat16
+  mm 0.0526 ms 100.0% 
+  decompose_k_mm_16_split_63 0.0532 ms 98.8% k_split=16
+  decompose_k_mm_32_split_64 0.0572 ms 91.9% k_split=32
+  decompose_k_mm_64_split_65 0.0573 ms 91.7% k_split=64
+  decompose_k_mm_8_split_62 0.0583 ms 90.1% k_split=8
+  decompose_k_mm_4_split_61 0.0675 ms 77.9% k_split=4
+  decompose_k_mm_2_split_60 0.0962 ms 54.6% k_split=2
+SingleProcess AUTOTUNE benchmarking takes 2.8208 seconds and 0.0001 seconds precompiling for 7 choices
+E1016 16:20:26.440000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] Runtime error during autotuning: 
+E1016 16:20:26.440000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1016 16:20:26.440000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] Ignoring this choice.
+E1016 16:20:26.576000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] Runtime error during autotuning: 
+E1016 16:20:26.576000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 147456 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1016 16:20:26.576000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] Ignoring this choice.
+E1016 16:20:26.802000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] Runtime error during autotuning: 
+E1016 16:20:26.802000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1016 16:20:26.802000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] Ignoring this choice.
+E1016 16:20:26.805000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] Runtime error during autotuning: 
+E1016 16:20:26.805000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 196608 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1016 16:20:26.805000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] Ignoring this choice.
+Autotune Choices Stats:
+{"num_choices": 21, "num_triton_choices": 20, "best_kernel": "triton_mm_724", "best_kernel_desc": "ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4", "best_time": 0.2542079985141754, "best_triton_pos": 0}
+AUTOTUNE mm(32768x512, 512x2560)
+strides: [512, 1], [2560, 1]
+dtypes: torch.bfloat16, torch.bfloat16
+  triton_mm_724 0.2542 ms 100.0% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_717 0.2816 ms 90.3% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_721 0.2826 ms 90.0% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  mm 0.2907 ms 87.5% 
+  triton_mm_723 0.2908 ms 87.4% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=8
+  triton_mm_722 0.2911 ms 87.3% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_718 0.2949 ms 86.2% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_725 0.3091 ms 82.2% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_719 0.3113 ms 81.7% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_714 0.3645 ms 69.7% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=4
+SingleProcess AUTOTUNE benchmarking takes 0.7599 seconds and 0.0001 seconds precompiling for 21 choices
+E1016 16:20:27.192000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] Runtime error during autotuning: 
+E1016 16:20:27.192000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1016 16:20:27.192000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] Ignoring this choice.
+E1016 16:20:27.324000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] Runtime error during autotuning: 
+E1016 16:20:27.324000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 147456 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1016 16:20:27.324000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] Ignoring this choice.
+E1016 16:20:27.542000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] Runtime error during autotuning: 
+E1016 16:20:27.542000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1016 16:20:27.542000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] Ignoring this choice.
+E1016 16:20:27.545000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] Runtime error during autotuning: 
+E1016 16:20:27.545000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 196608 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1016 16:20:27.545000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] Ignoring this choice.
+Autotune Choices Stats:
+{"num_choices": 21, "num_triton_choices": 20, "best_kernel": "mm", "best_time": 0.26345598697662354, "best_triton_pos": 1, "best_triton_time": 0.29417601227760315, "best_triton_kernel": "triton_mm_759", "best_triton_kernel_desc": "ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4"}
+AUTOTUNE mm(32768x2560, 2560x512)
+strides: [2560, 1], [512, 1]
+dtypes: torch.bfloat16, torch.bfloat16
+  mm 0.2635 ms 100.0% 
+  triton_mm_759 0.2942 ms 89.6% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_765 0.2980 ms 88.4% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_757 0.2980 ms 88.4% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_764 0.2980 ms 88.4% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_761 0.3082 ms 85.5% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_758 0.3092 ms 85.2% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_762 0.3174 ms 83.0% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_763 0.3338 ms 78.9% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=8
+  triton_mm_755 0.3666 ms 71.9% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 0.7388 seconds and 0.0001 seconds precompiling for 21 choices
+E1016 16:20:27.883000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] Runtime error during autotuning: 
+E1016 16:20:27.883000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1016 16:20:27.883000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] Ignoring this choice.
+E1016 16:20:27.977000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] Runtime error during autotuning: 
+E1016 16:20:27.977000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 147456 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1016 16:20:27.977000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] Ignoring this choice.
+E1016 16:20:28.134000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] Runtime error during autotuning: 
+E1016 16:20:28.134000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1016 16:20:28.134000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] Ignoring this choice.
+E1016 16:20:28.137000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] Runtime error during autotuning: 
+E1016 16:20:28.137000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 196608 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1016 16:20:28.137000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] Ignoring this choice.
+Autotune Choices Stats:
+{"num_choices": 21, "num_triton_choices": 20, "best_kernel": "mm", "best_time": 0.09827200323343277, "best_triton_pos": 1, "best_triton_time": 0.10358399897813797, "best_triton_kernel": "triton_mm_837", "best_triton_kernel_desc": "ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4"}
+AUTOTUNE mm(32768x768, 768x512)
+strides: [768, 1], [512, 1]
+dtypes: torch.bfloat16, torch.bfloat16
+  mm 0.0983 ms 100.0% 
+  triton_mm_837 0.1036 ms 94.9% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_839 0.1056 ms 93.0% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_844 0.1063 ms 92.4% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_841 0.1065 ms 92.3% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_838 0.1079 ms 91.1% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_842 0.1098 ms 89.5% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_845 0.1119 ms 87.8% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_843 0.1198 ms 82.0% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=8
+  triton_mm_835 0.1249 ms 78.7% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 0.5900 seconds and 0.0001 seconds precompiling for 21 choices
+E1016 16:20:28.605000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] Runtime error during autotuning: 
+E1016 16:20:28.605000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1016 16:20:28.605000 7294 torch/_inductor/select_algorithm.py:3924] [3/0] Ignoring this choice.
+Autotune Choices Stats:
+{"num_choices": 21, "num_triton_choices": 20, "best_kernel": "triton_mm_975", "best_kernel_desc": "ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4", "best_time": 0.0326399989426136, "best_triton_pos": 0}
+AUTOTUNE mm(32768x128, 128x512)
+strides: [128, 1], [512, 1]
+dtypes: torch.bfloat16, torch.bfloat16
+  triton_mm_975 0.0326 ms 100.0% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_973 0.0327 ms 99.7% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_976 0.0328 ms 99.6% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=128, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=4
+  triton_mm_980 0.0340 ms 96.1% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_971 0.0340 ms 95.9% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=8
+  triton_mm_977 0.0348 ms 93.8% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  mm 0.0367 ms 88.9% 
+  triton_mm_981 0.0369 ms 88.5% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_974 0.0380 ms 85.8% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_979 0.0408 ms 79.9% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 0.4911 seconds and 0.0001 seconds precompiling for 21 choices
+E1016 16:22:11.685000 7294 torch/_inductor/select_algorithm.py:3924] [0/0_1] Runtime error during autotuning: 
+E1016 16:22:11.685000 7294 torch/_inductor/select_algorithm.py:3924] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1016 16:22:11.685000 7294 torch/_inductor/select_algorithm.py:3924] [0/0_1] Ignoring this choice.
+E1016 16:22:11.815000 7294 torch/_inductor/select_algorithm.py:3924] [0/0_1] Runtime error during autotuning: 
+E1016 16:22:11.815000 7294 torch/_inductor/select_algorithm.py:3924] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 147456 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1016 16:22:11.815000 7294 torch/_inductor/select_algorithm.py:3924] [0/0_1] Ignoring this choice.
+E1016 16:22:12.031000 7294 torch/_inductor/select_algorithm.py:3924] [0/0_1] Runtime error during autotuning: 
+E1016 16:22:12.031000 7294 torch/_inductor/select_algorithm.py:3924] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1016 16:22:12.031000 7294 torch/_inductor/select_algorithm.py:3924] [0/0_1] Ignoring this choice.
+E1016 16:22:12.034000 7294 torch/_inductor/select_algorithm.py:3924] [0/0_1] Runtime error during autotuning: 
+E1016 16:22:12.034000 7294 torch/_inductor/select_algorithm.py:3924] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 196608 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1016 16:22:12.034000 7294 torch/_inductor/select_algorithm.py:3924] [0/0_1] Ignoring this choice.
+Autotune Choices Stats:
+{"num_choices": 21, "num_triton_choices": 20, "best_kernel": "mm", "best_time": 0.2314240038394928, "best_triton_pos": 1, "best_triton_time": 0.32688000798225403, "best_triton_kernel": "triton_mm_1994", "best_triton_kernel_desc": "ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8"}
+AUTOTUNE mm(512x32768, 32768x2048)
+strides: [1, 512], [2048, 1]
+dtypes: torch.bfloat16, torch.bfloat16
+  mm 0.2314 ms 100.0% 
+  triton_mm_1994 0.3269 ms 70.8% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_1995 0.3297 ms 70.2% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_1998 0.3481 ms 66.5% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_1991 0.3604 ms 64.2% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=8
+  triton_mm_1997 0.4411 ms 52.5% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_1993 0.4475 ms 51.7% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_1988 0.4608 ms 50.2% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=128, BLOCK_M=64, BLOCK_N=32, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=4
+  triton_mm_1986 0.4772 ms 48.5% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=32, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=8
+  triton_mm_1987 0.4774 ms 48.5% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=32, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 0.7347 seconds and 0.1696 seconds precompiling for 21 choices
+E1016 16:22:12.838000 7294 torch/_inductor/select_algorithm.py:3924] [0/0_1] Runtime error during autotuning: 
+E1016 16:22:12.838000 7294 torch/_inductor/select_algorithm.py:3924] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1016 16:22:12.838000 7294 torch/_inductor/select_algorithm.py:3924] [0/0_1] Ignoring this choice.
+E1016 16:22:12.975000 7294 torch/_inductor/select_algorithm.py:3924] [0/0_1] Runtime error during autotuning: 
+E1016 16:22:12.975000 7294 torch/_inductor/select_algorithm.py:3924] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 147456 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1016 16:22:12.975000 7294 torch/_inductor/select_algorithm.py:3924] [0/0_1] Ignoring this choice.
+E1016 16:22:13.199000 7294 torch/_inductor/select_algorithm.py:3924] [0/0_1] Runtime error during autotuning: 
+E1016 16:22:13.199000 7294 torch/_inductor/select_algorithm.py:3924] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1016 16:22:13.199000 7294 torch/_inductor/select_algorithm.py:3924] [0/0_1] Ignoring this choice.
+E1016 16:22:13.202000 7294 torch/_inductor/select_algorithm.py:3924] [0/0_1] Runtime error during autotuning: 
+E1016 16:22:13.202000 7294 torch/_inductor/select_algorithm.py:3924] [0/0_1] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 196608 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1016 16:22:13.202000 7294 torch/_inductor/select_algorithm.py:3924] [0/0_1] Ignoring this choice.
+Autotune Choices Stats:
+{"num_choices": 21, "num_triton_choices": 20, "best_kernel": "triton_mm_1980", "best_kernel_desc": "ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4", "best_time": 0.21296000480651855, "best_triton_pos": 0}
+AUTOTUNE mm(32768x512, 512x2048)
+strides: [512, 1], [2048, 1]
+dtypes: torch.bfloat16, torch.bfloat16
+  triton_mm_1980 0.2130 ms 100.0% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  mm 0.2232 ms 95.4% 
+  triton_mm_1973 0.2266 ms 94.0% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_1977 0.2313 ms 92.1% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_1978 0.2367 ms 90.0% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_1974 0.2396 ms 88.9% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_1975 0.2470 ms 86.2% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_1979 0.2518 ms 84.6% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=8
+  triton_mm_1981 0.2529 ms 84.2% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_1971 0.2908 ms 73.2% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 0.7591 seconds and 0.0001 seconds precompiling for 21 choices
+step      0  lr  0.00003  train/tok 10.4960  val/char 2.6715  val/tok 10.4737  |g| med 0.760 max 0.760
+diag final-norm gain |g| 22.627 (mean |g| 1.000), mean |bias| 0.000; head A log Z mean 10.48, max logit mean 1.9; z-loss term 0.0110 (inside train/tok)
+bank balance 1.0066 (x0.01 in the loss); per bank max/min share, under 0.1%: 0.0133/0.00388, 0
+ruler10@256 2.5440  code:3.3655 en_books:2.5243 en_dclm:2.7754 en_dialogue:2.4812 en_news:2.5179 en_pdfs:2.5132 en_phrase:2.3519 en_qa:3.3204 en_se:2.2993 en_simplestories:2.2215 en_textbooks:2.1681 en_tinystories:2.3609 en_web:2.5232 en_wiki:2.7916 math:3.1902 tr_akademik:2.1216 tr_bilge:2.0920 tr_cosmos:2.3469 tr_court:2.9369 tr_popsci:2.2348 tr_finepdfs:2.7579 tr_forum:2.4555 tr_fw2hq:2.3875 tr_news:2.4667 tr_ozenli:2.4014 tr_stories:2.2211 tr_synthetic:2.5038 tr_wiki:2.9020 p2_arith:5.6314 p2_c6_facts_kelm:3.1020 p2_c6_facts_tr_wiki:2.7362 p2_c6_facts_wikidata_en:2.8858 p2_c6_facts_wikidata_tr:2.7318 p2_c6_par_nllb:2.6214 p2_c6_par_opensubs_restricted:3.0145 p2_c6_par_ted_restricted:2.4107 p2_c6_par_wikimedia:2.8748 p2_c6_prose_tr_akademik:1.8758 p2_c6_prose_tr_finepdfs:2.6898 p2_c6_prose_tr_fw2hq:2.3126 p2_c6_prose_tr_ozenli:2.3266 p2_c6_topic_adult_en_restricted:2.5605 p2_c6_topic_adult_en:2.4084 p2_c6_topic_adult_tr:2.4585 p2_c6_topic_gambling_en:2.5138 p2_c6_topic_gambling_tr:2.5906 p2_translate:2.4961
+ruler10@2048 2.5449  code:3.3752 en_books:2.5243 en_dclm:2.7752 en_dialogue:2.4840 en_news:2.5179 en_pdfs:2.5230 en_phrase:2.3513 en_qa:3.3189 en_se:2.3000 en_simplestories:2.2216 en_textbooks:2.1700 en_tinystories:2.3601 en_web:2.5220 en_wiki:2.7909 math:3.1980 tr_akademik:2.1236 tr_bilge:2.0945 tr_cosmos:2.3449 tr_court:2.9358 tr_popsci:2.2360 tr_finepdfs:2.7588 tr_forum:2.4562 tr_fw2hq:2.3826 tr_news:2.4683 tr_ozenli:2.3944 tr_stories:2.2213 tr_synthetic:2.5056 tr_wiki:2.9022 p2_arith:5.6333 p2_c6_facts_kelm:3.1036 p2_c6_facts_tr_wiki:2.7352 p2_c6_facts_wikidata_en:2.8857 p2_c6_facts_wikidata_tr:2.7330 p2_c6_par_nllb:2.6210 p2_c6_par_opensubs_restricted:3.0130 p2_c6_par_ted_restricted:2.4121 p2_c6_par_wikimedia:2.8754 p2_c6_prose_tr_akademik:1.8737 p2_c6_prose_tr_finepdfs:2.6899 p2_c6_prose_tr_fw2hq:2.3113 p2_c6_prose_tr_ozenli:2.3229 p2_c6_topic_adult_en_restricted:2.5625 p2_c6_topic_adult_en:2.4030 p2_c6_topic_adult_tr:2.4566 p2_c6_topic_gambling_en:2.5138 p2_c6_topic_gambling_tr:2.5701 p2_translate:2.4960
+step    600  lr  0.00000  train/tok 4.7911  val/char 1.2542  val/tok 4.9170  |g| med 0.259 max 1.541
+diag final-norm gain |g| 21.899 (mean |g| 0.964), mean |bias| 0.030; head A log Z mean 13.18, max logit mean 11.1; z-loss term 0.0175 (inside train/tok)
+bank balance 0.9467 (x0.01 in the loss); per bank max/min share, under 0.1%: 0.0237/0.00206, 0
+ruler10@256 1.2127  code:1.1387 en_books:1.2986 en_dclm:1.3689 en_dialogue:0.9345 en_news:1.2917 en_pdfs:1.1932 en_phrase:0.9941 en_qa:1.3180 en_se:1.1252 en_simplestories:0.9426 en_textbooks:1.0331 en_tinystories:0.9485 en_web:1.2174 en_wiki:1.2930 math:1.2864 tr_akademik:1.1014 tr_bilge:1.0521 tr_cosmos:1.2863 tr_court:1.2837 tr_popsci:1.2164 tr_finepdfs:1.3130 tr_forum:1.3618 tr_fw2hq:1.3120 tr_news:1.4117 tr_ozenli:1.3697 tr_stories:1.0751 tr_synthetic:1.3870 tr_wiki:1.4015 p2_arith:0.4410 p2_c6_facts_kelm:1.0404 p2_c6_facts_tr_wiki:1.3853 p2_c6_facts_wikidata_en:0.8643 p2_c6_facts_wikidata_tr:0.8808 p2_c6_par_nllb:1.1144 p2_c6_par_opensubs_restricted:1.3538 p2_c6_par_ted_restricted:1.2112 p2_c6_par_wikimedia:1.2945 p2_c6_prose_tr_akademik:0.9334 p2_c6_prose_tr_finepdfs:1.3018 p2_c6_prose_tr_fw2hq:1.2347 p2_c6_prose_tr_ozenli:1.3603 p2_c6_topic_adult_en_restricted:1.2628 p2_c6_topic_adult_en:1.1722 p2_c6_topic_adult_tr:1.3497 p2_c6_topic_gambling_en:1.2080 p2_c6_topic_gambling_tr:1.4915 p2_translate:1.1840
+ruler10@2048 1.1869  code:1.0801 en_books:1.2776 en_dclm:1.3318 en_dialogue:0.9324 en_news:1.2628 en_pdfs:1.1675 en_phrase:0.9767 en_qa:1.2931 en_se:1.1126 en_simplestories:0.9381 en_textbooks:1.0062 en_tinystories:0.9458 en_web:1.1937 en_wiki:1.2566 math:1.2473 tr_akademik:1.0859 tr_bilge:1.0293 tr_cosmos:1.2551 tr_court:1.2293 tr_popsci:1.1904 tr_finepdfs:1.2729 tr_forum:1.3344 tr_fw2hq:1.2825 tr_news:1.3940 tr_ozenli:1.3324 tr_stories:1.0725 tr_synthetic:1.3636 tr_wiki:1.3675 p2_arith:0.4427 p2_c6_facts_kelm:1.0243 p2_c6_facts_tr_wiki:1.3453 p2_c6_facts_wikidata_en:0.8654 p2_c6_facts_wikidata_tr:0.8815 p2_c6_par_nllb:1.1092 p2_c6_par_opensubs_restricted:1.3409 p2_c6_par_ted_restricted:1.1960 p2_c6_par_wikimedia:1.2536 p2_c6_prose_tr_akademik:0.9241 p2_c6_prose_tr_finepdfs:1.2713 p2_c6_prose_tr_fw2hq:1.2078 p2_c6_prose_tr_ozenli:1.3304 p2_c6_topic_adult_en_restricted:1.2410 p2_c6_topic_adult_en:1.1477 p2_c6_topic_adult_tr:1.3437 p2_c6_topic_gambling_en:1.1856 p2_c6_topic_gambling_tr:1.4615 p2_translate:1.1734
+ema ruler10@256 1.2169  code:1.1463 en_books:1.3012 en_dclm:1.3722 en_dialogue:0.9392 en_news:1.2954 en_pdfs:1.1970 en_phrase:0.9983 en_qa:1.3229 en_se:1.1273 en_simplestories:0.9462 en_textbooks:1.0375 en_tinystories:0.9527 en_web:1.2212 en_wiki:1.2977 math:1.2920 tr_akademik:1.1048 tr_bilge:1.0565 tr_cosmos:1.2905 tr_court:1.2885 tr_popsci:1.2197 tr_finepdfs:1.3177 tr_forum:1.3661 tr_fw2hq:1.3159 tr_news:1.4152 tr_ozenli:1.3732 tr_stories:1.0800 tr_synthetic:1.3915 tr_wiki:1.4080 p2_arith:0.4463 p2_c6_facts_kelm:1.0484 p2_c6_facts_tr_wiki:1.3912 p2_c6_facts_wikidata_en:0.8731 p2_c6_facts_wikidata_tr:0.8889 p2_c6_par_nllb:1.1164 p2_c6_par_opensubs_restricted:1.3578 p2_c6_par_ted_restricted:1.2140 p2_c6_par_wikimedia:1.2981 p2_c6_prose_tr_akademik:0.9368 p2_c6_prose_tr_finepdfs:1.3057 p2_c6_prose_tr_fw2hq:1.2385 p2_c6_prose_tr_ozenli:1.3636 p2_c6_topic_adult_en_restricted:1.2649 p2_c6_topic_adult_en:1.1759 p2_c6_topic_adult_tr:1.3532 p2_c6_topic_gambling_en:1.2110 p2_c6_topic_gambling_tr:1.4948 p2_translate:1.1877
+ema ruler10@2048 1.1915  code:1.0874 en_books:1.2805 en_dclm:1.3353 en_dialogue:0.9372 en_news:1.2669 en_pdfs:1.1716 en_phrase:0.9812 en_qa:1.2980 en_se:1.1151 en_simplestories:0.9418 en_textbooks:1.0110 en_tinystories:0.9501 en_web:1.1976 en_wiki:1.2615 math:1.2536 tr_akademik:1.0899 tr_bilge:1.0344 tr_cosmos:1.2603 tr_court:1.2351 tr_popsci:1.1945 tr_finepdfs:1.2785 tr_forum:1.3392 tr_fw2hq:1.2869 tr_news:1.3978 tr_ozenli:1.3366 tr_stories:1.0776 tr_synthetic:1.3685 tr_wiki:1.3738 p2_arith:0.4484 p2_c6_facts_kelm:1.0323 p2_c6_facts_tr_wiki:1.3510 p2_c6_facts_wikidata_en:0.8742 p2_c6_facts_wikidata_tr:0.8893 p2_c6_par_nllb:1.1114 p2_c6_par_opensubs_restricted:1.3451 p2_c6_par_ted_restricted:1.1990 p2_c6_par_wikimedia:1.2577 p2_c6_prose_tr_akademik:0.9283 p2_c6_prose_tr_finepdfs:1.2760 p2_c6_prose_tr_fw2hq:1.2123 p2_c6_prose_tr_ozenli:1.3345 p2_c6_topic_adult_en_restricted:1.2439 p2_c6_topic_adult_en:1.1517 p2_c6_topic_adult_tr:1.3476 p2_c6_topic_gambling_en:1.1888 p2_c6_topic_gambling_tr:1.4653 p2_translate:1.1770
+600 steps in 419.6s
+steady 85.39 ms/step (0.384M tok/s)
+peak GPU 27.97 GB
+saved smoke_shared128_mat3_s0.ema.pt
+saved smoke_shared128_mat3_s0.pt

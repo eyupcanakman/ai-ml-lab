@@ -1,0 +1,10 @@
+models/c4_long_final/c4_long_512x8_fnorm_s0.pt
+  top logit 18.4  loss fp32 3.2699 -> bf16 3.2699  per-token |error| 0.0172  KL 0.0003
+models/c5_4ep/final/c5_4ep_s0.pt
+  top logit 321.6  loss fp32 3.5112 -> bf16 3.6340  per-token |error| 0.4150  KL 0.1271
+models/screen_2026-10-11/scr_ctrl_s2/scr_ctrl_s2.pt
+  top logit 321.7  loss fp32 3.5344 -> bf16 3.6449  per-token |error| 0.4131  KL 0.1284
+models/screen_2026-10-11/scr_wdfn_s2/scr_wdfn_s2.pt
+  top logit 243.6  loss fp32 3.5292 -> bf16 3.5609  per-token |error| 0.2103  KL 0.0354
+models/screen_2026-10-11/scr_zloss_s2/scr_zloss_s2.pt
+  top logit -0.7  loss fp32 3.5337 -> bf16 3.5333  per-token |error| 0.0105  KL 0.0001

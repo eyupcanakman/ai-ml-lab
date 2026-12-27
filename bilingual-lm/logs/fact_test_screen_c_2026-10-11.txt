@@ -1,0 +1,27 @@
+1496 facts x 10 choices (capital 388, continent 388, language 386, currency 334)
+models/screen_2026-10-11/scr_zloss_s2/scr_zloss_s2.pt: 8 blocks, swiglu ff4.0, nope_heads 1, win 2048, 51,355,072 params, data /content/c5/tok32000
+
+===== models/screen_2026-10-11/scr_zloss_s2/scr_zloss_s2.pt
+capital    en  accuracy  49.5% (n=194, chance 10%)  mean log P(right) -10.649
+capital    tr  accuracy  29.4% (n=194, chance 10%)  mean log P(right) -10.479
+continent  en  accuracy  50.5% (n=194, chance 13%)  mean log P(right)  -5.215
+continent  tr  accuracy  28.9% (n=194, chance 13%)  mean log P(right)  -6.701
+language   en  accuracy  79.8% (n=193, chance 10%)  mean log P(right)  -4.979
+language   tr  accuracy  62.2% (n=193, chance 10%)  mean log P(right)  -7.681
+currency   en  accuracy  30.5% (n=167, chance 10%)  mean log P(right) -17.565
+currency   tr  accuracy  25.1% (n=167, chance 10%)  mean log P(right) -20.641
+ALL accuracy 45.1% (EN 53.3%, TR 36.8%); chance 10.7%
+{"model": "models/screen_2026-10-11/scr_zloss_s2/scr_zloss_s2.pt", "capital_en": 0.4948, "capital_tr": 0.2938, "continent_en": 0.5052, "continent_tr": 0.2887, "language_en": 0.7979, "language_tr": 0.6218, "currency_en": 0.3054, "currency_tr": 0.2515, "all": 0.4505, "en": 0.5334, "tr": 0.3676}
+models/screen_2026-10-11/scr_untie_s2/scr_untie_s2.pt: 8 blocks, swiglu ff4.0, nope_heads 1, win 2048, 67,771,072 params, data /content/c5/tok32000
+
+===== models/screen_2026-10-11/scr_untie_s2/scr_untie_s2.pt
+capital    en  accuracy  51.0% (n=194, chance 10%)  mean log P(right) -10.414
+capital    tr  accuracy  29.4% (n=194, chance 10%)  mean log P(right) -10.475
+continent  en  accuracy  56.2% (n=194, chance 13%)  mean log P(right)  -5.229
+continent  tr  accuracy  43.3% (n=194, chance 13%)  mean log P(right)  -6.938
+language   en  accuracy  80.8% (n=193, chance 10%)  mean log P(right)  -4.939
+language   tr  accuracy  61.7% (n=193, chance 10%)  mean log P(right)  -7.763
+currency   en  accuracy  31.1% (n=167, chance 10%)  mean log P(right) -17.426
+currency   tr  accuracy  25.1% (n=167, chance 10%)  mean log P(right) -20.620
+ALL accuracy 48.0% (EN 55.6%, TR 40.4%); chance 10.7%
+{"model": "models/screen_2026-10-11/scr_untie_s2/scr_untie_s2.pt", "capital_en": 0.5103, "capital_tr": 0.2938, "continent_en": 0.5619, "continent_tr": 0.433, "language_en": 0.8083, "language_tr": 0.6166, "currency_en": 0.3114, "currency_tr": 0.2515, "all": 0.4799, "en": 0.5561, "tr": 0.4037}

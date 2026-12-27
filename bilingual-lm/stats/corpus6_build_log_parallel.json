@@ -1,0 +1,107 @@
+{
+ "par_opensubs_restricted": {
+  "train_chars": 692000056,
+  "train_docs": 993365,
+  "val_chars": 300555,
+  "val_docs": 420,
+  "dups": 972,
+  "short": 0,
+  "target": 692000000.0,
+  "short_of_target": false,
+  "train_tokens": 200015983,
+  "val_tokens": 86527,
+  "chars_per_token": 3.4597,
+  "included": true,
+  "restricted_licence": true
+ },
+ "par_ted_restricted": {
+  "train_chars": 63000466,
+  "train_docs": 14623,
+  "val_chars": 303085,
+  "val_docs": 77,
+  "dups": 0,
+  "short": 0,
+  "target": 63000000.0,
+  "short_of_target": false,
+  "train_tokens": 14435256,
+  "val_tokens": 69775,
+  "chars_per_token": 4.3643,
+  "included": true,
+  "restricted_licence": true
+ },
+ "par_nllb": {
+  "train_chars": 414401913,
+  "train_docs": 257425,
+  "val_chars": 300882,
+  "val_docs": 226,
+  "dups": 11,
+  "short": 0,
+  "target": 414400000.0,
+  "short_of_target": false,
+  "spam_pairs_dropped": {
+   "sex_ad": 650,
+   "bonus": 400,
+   "cta": 384,
+   "casino_ad": 336,
+   "url": 317,
+   "promo_voice": 267,
+   "caps": 211,
+   "pharma": 151,
+   "injected": 98,
+   "phone": 13
+  },
+  "train_tokens": 99469379,
+  "val_tokens": 75376,
+  "chars_per_token": 4.1661,
+  "included": true,
+  "restricted_licence": false,
+  "spam_filter": "2026-10-12: spam() in build_corpus6_parallel.py; dropped pairs refilled from the same margin band (1.06-1.16), same seed and order"
+ },
+ "par_wikimedia": {
+  "train_chars": 147000605,
+  "train_docs": 97454,
+  "val_chars": 311097,
+  "val_docs": 205,
+  "dups": 35,
+  "short": 0,
+  "target": 147000000.0,
+  "short_of_target": false,
+  "train_tokens": 40717804,
+  "val_tokens": 85384,
+  "chars_per_token": 3.6102,
+  "included": true,
+  "restricted_licence": false
+ },
+ "par_dochplt": {
+  "train_chars": 21990109,
+  "train_docs": 6184,
+  "val_chars": 300136,
+  "val_docs": 85,
+  "dups": 6,
+  "short": 0,
+  "target": 420000000.0,
+  "short_of_target": true,
+  "excluded": true,
+  "train_tokens": 5202322,
+  "val_tokens": 71851,
+  "chars_per_token": 4.227,
+  "included": false,
+  "restricted_licence": false,
+  "excluded_reason": "decided 2026-10-12: what passes the filters reads machine-translated commercial pages; only 22M chars from 8 of 263 shards; budget moved to OpenSubtitles and NLLB. Files kept on disk, not used in training."
+ },
+ "_translation_total": {
+  "included": [
+   "par_opensubs_restricted",
+   "par_ted_restricted",
+   "par_nllb",
+   "par_wikimedia"
+  ],
+  "excluded": [
+   "par_dochplt"
+  ],
+  "train_chars": 1316403040,
+  "train_tokens": 354638422,
+  "train_tokens_without_restricted": 140187183,
+  "tokens_measured": "2026-10-12, full encode of every file with the corpus5 tokenizer (corpus5_data/tok32000_meta.json, build_tok4.Fold + build_tokenizer.make_encoder) by count_par_tokens.py; one token per document separator included"
+ }
+}

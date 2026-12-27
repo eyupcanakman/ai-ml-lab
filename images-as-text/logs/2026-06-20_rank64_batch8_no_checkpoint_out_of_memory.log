@@ -1,0 +1,4 @@
+Trainable parameters: 7.124% (35.193M/494.033M)
+Starting training..., iters: 3000
+Iter 1: Val loss 1.532, Val took 58.317s
+libc++abi: terminating due to uncaught exception of type std::runtime_error: [METAL] Command buffer execution failed: Insufficient Memory (00000008:kIOGPUCommandBufferCallbackErrorOutOfMemory)

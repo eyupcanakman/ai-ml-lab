@@ -1,0 +1,86 @@
+{
+ "code_train.txt": {
+  "chars": 999289323,
+  "tokens": 336574425
+ },
+ "en_books_train.txt": {
+  "chars": 2000359543,
+  "tokens": 488278695
+ },
+ "en_dialogue_train.txt": {
+  "chars": 399997010,
+  "tokens": 95470771
+ },
+ "en_news_train.txt": {
+  "chars": 807100756,
+  "tokens": 192267800
+ },
+ "en_qa_train.txt": {
+  "chars": 399688111,
+  "tokens": 123852975
+ },
+ "en_simplestories_train.txt": {
+  "chars": 500001380,
+  "tokens": 106512144
+ },
+ "en_textbooks_train.txt": {
+  "chars": 1499964485,
+  "tokens": 302017879
+ },
+ "en_tinystories_train.txt": {
+  "chars": 500000267,
+  "tokens": 112563488
+ },
+ "en_web_train.txt": {
+  "chars": 4754180854,
+  "tokens": 1094649892
+ },
+ "en_wiki_train.txt": {
+  "chars": 999828681,
+  "tokens": 270928927
+ },
+ "math_train.txt": {
+  "chars": 998920775,
+  "tokens": 315461592
+ },
+ "tr_evrimagaci_train.txt": {
+  "chars": 41938406,
+  "tokens": 9070965
+ },
+ "tr_finepdfs_train.txt": {
+  "chars": 1000030164,
+  "tokens": 253428475
+ },
+ "tr_forum_train.txt": {
+  "chars": 199989973,
+  "tokens": 51738706
+ },
+ "tr_fw2hq_train.txt": {
+  "chars": 660399021,
+  "tokens": 149039151
+ },
+ "tr_news_train.txt": {
+  "chars": 200000157,
+  "tokens": 46527480
+ },
+ "tr_stories_train.txt": {
+  "chars": 241526180,
+  "tokens": 51085960
+ },
+ "tr_synthetic_train.txt": {
+  "chars": 299946072,
+  "tokens": 71234462
+ },
+ "tr_wiki_train.txt": {
+  "chars": 699779435,
+  "tokens": 183870542
+ },
+ "p2_arith_train.txt": {
+  "chars": 300000463,
+  "tokens": 161006024
+ },
+ "p2_translate_train.txt": {
+  "chars": 300000441,
+  "tokens": 73442504
+ }
+}

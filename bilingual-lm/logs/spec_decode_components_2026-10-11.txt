@@ -1,0 +1,14 @@
+--- mps
+len   100: trunk    6.05 ms | head A on 4 positions  0.51 | one branch + its head   1.37 ms (23% of trunk)
+len   160: trunk    7.54 ms | head A on 4 positions  0.43 | one branch + its head   1.05 ms (14% of trunk)
+len   224: trunk    8.51 ms | head A on 4 positions  0.49 | one branch + its head   1.34 ms (16% of trunk)
+len   512: trunk   10.59 ms | head A on 4 positions  0.44 | one branch + its head   1.51 ms (14% of trunk)
+len  1024: trunk   23.08 ms | head A on 4 positions  0.45 | one branch + its head   3.18 ms (14% of trunk)
+len  2048: trunk   59.43 ms | head A on 4 positions  0.53 | one branch + its head   7.45 ms (13% of trunk)
+--- cpu
+len   100: trunk  100.12 ms | head A on 4 positions  1.59 | one branch + its head  11.46 ms (11% of trunk)
+len   160: trunk   98.25 ms | head A on 4 positions  1.61 | one branch + its head  11.70 ms (12% of trunk)
+len   224: trunk  101.13 ms | head A on 4 positions  1.65 | one branch + its head  12.35 ms (12% of trunk)
+len   512: trunk  144.95 ms | head A on 4 positions  3.22 | one branch + its head  28.82 ms (20% of trunk)
+len  1024: trunk  362.21 ms | head A on 4 positions  1.71 | one branch + its head  22.66 ms (6% of trunk)
+len  2048: trunk  383.84 ms | head A on 4 positions  4.35 | one branch + its head  71.34 ms (19% of trunk)

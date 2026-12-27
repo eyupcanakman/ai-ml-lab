@@ -1,0 +1,31 @@
+auto-resume from c5_splitin_s0.pt.part: global step 200001, 7711 steps remain
+ema resumed (200001 updates)
+corpus /content/c5/tok32000: 6,031,914,184 tokens, vocab 32000   E 512, H 512, 8 blocks x 4 heads, win 2048, slots 4: 51,355,072 parameters
+ruler10: /content/c5/ruler.npz
+  adamw embed: 16,384,000 params, wd 0.0, betas (0.9, 0.999)
+  adamw matrix: 33,816,576 params, wd 0.1, betas (0.9, 0.999)
+  adamw adapter: 1,048,576 params, wd 0.0, betas (0.9, 0.999)
+  adamw scalar: 104,896 params, wd 0.0, betas (0.9, 0.999)
+optimiser state resumed
+resume: fast-forwarded the window RNG past 200,001 steps
+/usr/local/lib/python3.13/dist-packages/torch/_dynamo/utils.py:3895: UserWarning: Mismatch dtype between input and weight: input dtype = c10::BFloat16, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at /pytorch/aten/src/ATen/native/layer_norm.cpp:344.)
+  return node.target(*args, **kwargs)  # type: ignore[operator]
+step      0  lr  0.00001  train/tok 2.3686  val/char 0.6963  val/tok 2.7248  |g| med 0.504 max 0.504
+heads val/char A 0.6963  B 0.8247  C 0.8467  D 0.8565   train/tok A 2.3686  B 2.7473  C 2.8277  D 2.8638
+split val/char 0.9732 (p 0.1, split training off)
+split-input val/char 0.7524 (split input, original targets)
+ruler10@256 0.7014  code:0.5241 en_books:0.8923 en_dclm:0.9149 en_dialogue:0.4522 en_news:0.8094 en_pdfs:0.7860 en_phrase:0.5403 en_qa:0.7218 en_se:0.7806 en_simplestories:0.4899 en_textbooks:0.5221 en_tinystories:0.4677 en_web:0.7546 en_wiki:0.7985 math:0.7175 tr_akademik:0.6675 tr_bilge:0.5349 tr_cosmos:0.7350 tr_court:0.5660 tr_evrimagaci:0.7661 tr_finepdfs:0.7389 tr_forum:0.8039 tr_fw2hq:0.7882 tr_news:0.9273 tr_ozenli:0.8565 tr_stories:0.4968 tr_synthetic:0.7883 tr_wiki:0.7969 p2_arith:0.1828 p2_translate:0.6269
+ruler10@2048 0.6751  code:0.4646 en_books:0.8665 en_dclm:0.8823 en_dialogue:0.4491 en_news:0.7798 en_pdfs:0.7534 en_phrase:0.5228 en_qa:0.7062 en_se:0.7603 en_simplestories:0.4853 en_textbooks:0.4863 en_tinystories:0.4634 en_web:0.7356 en_wiki:0.7618 math:0.6655 tr_akademik:0.6560 tr_bilge:0.5093 tr_cosmos:0.6605 tr_court:0.5337 tr_evrimagaci:0.7405 tr_finepdfs:0.6927 tr_forum:0.7852 tr_fw2hq:0.7637 tr_news:0.9148 tr_ozenli:0.8228 tr_stories:0.4999 tr_synthetic:0.7613 tr_wiki:0.7788 p2_arith:0.1810 p2_translate:0.6242
+step   7711  lr  0.00000  train/tok 2.4520  val/char 0.6969  val/tok 2.7271  |g| med 0.534 max 1.788
+heads val/char A 0.6969  B 0.8251  C 0.8473  D 0.8572   train/tok A 2.4520  B 2.8563  C 2.9394  D 2.9654
+split val/char 0.9786 (p 0.1, split training ON)
+split-input val/char 0.7387 (split input, original targets)
+ruler10@256 0.7018  code:0.5245 en_books:0.8931 en_dclm:0.9160 en_dialogue:0.4527 en_news:0.8101 en_pdfs:0.7865 en_phrase:0.5403 en_qa:0.7217 en_se:0.7809 en_simplestories:0.4903 en_textbooks:0.5218 en_tinystories:0.4682 en_web:0.7549 en_wiki:0.7987 math:0.7177 tr_akademik:0.6680 tr_bilge:0.5348 tr_cosmos:0.7362 tr_court:0.5673 tr_evrimagaci:0.7670 tr_finepdfs:0.7393 tr_forum:0.8042 tr_fw2hq:0.7887 tr_news:0.9283 tr_ozenli:0.8570 tr_stories:0.4969 tr_synthetic:0.7885 tr_wiki:0.7974 p2_arith:0.1826 p2_translate:0.6263
+ruler10@2048 0.6756  code:0.4652 en_books:0.8673 en_dclm:0.8833 en_dialogue:0.4497 en_news:0.7805 en_pdfs:0.7539 en_phrase:0.5229 en_qa:0.7064 en_se:0.7608 en_simplestories:0.4858 en_textbooks:0.4861 en_tinystories:0.4644 en_web:0.7360 en_wiki:0.7621 math:0.6657 tr_akademik:0.6566 tr_bilge:0.5092 tr_cosmos:0.6615 tr_court:0.5353 tr_evrimagaci:0.7411 tr_finepdfs:0.6931 tr_forum:0.7857 tr_fw2hq:0.7643 tr_news:0.9159 tr_ozenli:0.8233 tr_stories:0.5003 tr_synthetic:0.7618 tr_wiki:0.7793 p2_arith:0.1808 p2_translate:0.6237
+ema ruler10@256 0.7014  code:0.5240 en_books:0.8924 en_dclm:0.9153 en_dialogue:0.4521 en_news:0.8095 en_pdfs:0.7861 en_phrase:0.5401 en_qa:0.7215 en_se:0.7806 en_simplestories:0.4898 en_textbooks:0.5217 en_tinystories:0.4677 en_web:0.7545 en_wiki:0.7984 math:0.7174 tr_akademik:0.6676 tr_bilge:0.5347 tr_cosmos:0.7355 tr_court:0.5661 tr_evrimagaci:0.7665 tr_finepdfs:0.7389 tr_forum:0.8038 tr_fw2hq:0.7883 tr_news:0.9277 tr_ozenli:0.8565 tr_stories:0.4965 tr_synthetic:0.7881 tr_wiki:0.7970 p2_arith:0.1826 p2_translate:0.6264
+ema ruler10@2048 0.6751  code:0.4646 en_books:0.8666 en_dclm:0.8826 en_dialogue:0.4491 en_news:0.7799 en_pdfs:0.7536 en_phrase:0.5227 en_qa:0.7061 en_se:0.7604 en_simplestories:0.4853 en_textbooks:0.4860 en_tinystories:0.4637 en_web:0.7355 en_wiki:0.7617 math:0.6654 tr_akademik:0.6562 tr_bilge:0.5090 tr_cosmos:0.6607 tr_court:0.5340 tr_evrimagaci:0.7407 tr_finepdfs:0.6927 tr_forum:0.7852 tr_fw2hq:0.7638 tr_news:0.9153 tr_ozenli:0.8228 tr_stories:0.4998 tr_synthetic:0.7613 tr_wiki:0.7789 p2_arith:0.1808 p2_translate:0.6238
+7711 steps in 1049.2s
+steady 126.68 ms/step (0.259M tok/s)
+peak GPU 21.13 GB
+saved c5_splitin_s0.ema.pt
+saved c5_splitin_s0.pt

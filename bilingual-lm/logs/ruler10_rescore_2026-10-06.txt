@@ -1,0 +1,14 @@
+champ80_9b_s0.pt old=0.4210 ruler10 0.7186  stories:0.4513 books:0.8776 code:0.5414 dialogue:0.4040 math:0.8322 news:0.7744 qa:0.7916 turkish:0.8489 web:0.8445 wiki:0.8203
+MISSING /tmp/ck/d20_ff15_eq80_s0.pt
+C3CH80_s1.pt old=0.4332 ruler10 0.7332  stories:0.4643 books:0.8939 code:0.5559 dialogue:0.4160 math:0.8502 news:0.7887 qa:0.8053 turkish:0.8616 web:0.8616 wiki:0.8342
+wd_mat_01_s0.pt old=0.4352 ruler10 0.7357  stories:0.4632 books:0.8938 code:0.5574 dialogue:0.4216 math:0.8514 news:0.7916 qa:0.8063 turkish:0.8710 web:0.8628 wiki:0.8374
+wd_mat_01_s1.pt old=0.4355 ruler10 0.7352  stories:0.4639 books:0.8937 code:0.5571 dialogue:0.4201 math:0.8491 news:0.7910 qa:0.8068 turkish:0.8716 web:0.8622 wiki:0.8368
+noise_champ_s4.pt old=0.4375 ruler10 0.7361  stories:0.4663 books:0.8939 code:0.5599 dialogue:0.4213 math:0.8491 news:0.7918 qa:0.8076 turkish:0.8719 web:0.8628 wiki:0.8369
+dq128_s0.pt old=0.4371 ruler10 0.7383  stories:0.4673 books:0.8991 code:0.5591 dialogue:0.4212 math:0.8539 news:0.7931 qa:0.8104 turkish:0.8715 web:0.8676 wiki:0.8402
+d16_ff2_s0.pt old=0.4475 ruler10 0.7488  stories:0.4750 books:0.9022 code:0.5687 dialogue:0.4357 math:0.8627 news:0.8034 qa:0.8218 turkish:0.8887 web:0.8769 wiki:0.8527
+d20_ff15_s1_s1.pt old=0.4284 ruler10 0.7260  stories:0.4586 books:0.8828 code:0.5458 dialogue:0.4138 math:0.8380 news:0.7815 qa:0.7989 turkish:0.8603 web:0.8526 wiki:0.8272
+d28_ff09375_s0.pt old=0.4279 ruler10 0.7270  stories:0.4576 books:0.8827 code:0.5449 dialogue:0.4159 math:0.8387 news:0.7837 qa:0.7993 turkish:0.8639 web:0.8541 wiki:0.8291
+slots2_s0.pt old=0.4355 ruler10 0.7359  stories:0.4649 books:0.8934 code:0.5578 dialogue:0.4215 math:0.8526 news:0.7898 qa:0.8071 turkish:0.8709 web:0.8629 wiki:0.8378
+blocks9_slots2_s0.pt old=0.4567 ruler10 0.7588  stories:0.4840 books:0.9139 code:0.5796 dialogue:0.4432 math:0.8750 news:0.8116 qa:0.8289 turkish:0.9022 web:0.8877 wiki:0.8617
+warmup100_s1.pt old=0.4624 ruler10 0.7678  stories:0.4902 books:0.9225 code:0.5879 dialogue:0.4494 math:0.8882 news:0.8201 qa:0.8381 turkish:0.9125 web:0.8977 wiki:0.8713
+d20_ff15_eq80_s0.pt old=0.4226 ruler10 0.7200

@@ -1,0 +1,23 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+models/c4_long_final/c4_long_512x8_fnorm_s0.pt: 8 blocks, swiglu ff4.0, nope_heads 1, win 2048, 45,826,048 params, data /content/c4/tok32000
+models/c4_long_final/c4_long_512x8_fnorm_s0.pt  en->tr: chrF 29.44 (400 sentences)
+   SRC They put them on a slot where no one was ever going to watch them.
+   OUT Onlar onları bir saat boyunca izlediler.
+   REF Bunları kimsenin hiçbir zaman izlemeyeceği boşluklara koyuyorlar.
+   SRC He stated, "The ball is in your court now."
+   OUT O, bu oyunu oynadığınızda övdü.
+   REF "Artık top sizde" ifadelerini kullandı.
+   SRC "I just wanted you to make sure you were aware because it's such an unusual high visibility event," the commander of HMX-1 emailed his superior, the M
+   OUT HMX-1 sözcüsü ve Aviyonik için görevdeki komutan, HMX-1'in Aviyonik için olağanüstü bir yüksek çözünürlük etkinliğinin olduğunu söyledi.
+   REF HMX-1'in komutanı, üstü olan Deniz Piyadesi Havacılık Komutan Vekili'ne organizasyondan bir gün önce, "Sadece farkında olduğunuzdan emin olmak istedim
+models/c4_long_final/c4_long_512x8_fnorm_s0.pt  tr->en: chrF 30.94 (400 sentences)
+   SRC Bunları kimsenin hiçbir zaman izlemeyeceği boşluklara koyuyorlar.
+   OUT They put them in the gaps where nobody can see them.
+   REF They put them on a slot where no one was ever going to watch them.
+   SRC "Artık top sizde" ifadelerini kullandı.
+   OUT "We are not in the top," he said.
+   REF He stated, "The ball is in your court now."
+   SRC HMX-1'in komutanı, üstü olan Deniz Piyadesi Havacılık Komutan Vekili'ne organizasyondan bir gün önce, "Sadece farkında olduğunuzdan emin olmak istedim
+   OUT The commanding officer of the HMX-1, who was in the command of the Command of the Fleet Command and was not aware of the command, wrote a e-mail to th
+   REF "I just wanted you to make sure you were aware because it's such an unusual high visibility event," the commander of HMX-1 emailed his superior, the M
+{"model": "models/c4_long_final/c4_long_512x8_fnorm_s0.pt", "en->tr": 29.44, "tr->en": 30.94}

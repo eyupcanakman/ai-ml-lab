@@ -1,0 +1,32 @@
+temperature 0.4, 400 bytes, 3 seeds; self-score = next-byte nats/byte of the continuation
+prompt    bytes/step  self-score  broken chars  ms/byte
+en_wiki            1      0.0961        0.00%     18.4
+en_wiki            4      0.7504        0.00%      2.6
+tr_wiki            1      0.1680        0.00%     10.5
+tr_wiki            4      0.9096        0.00%      2.6
+code               1      0.0633        0.00%     10.5
+code               4      1.0436        0.00%      2.7
+
+=== en_wiki, 1 byte(s) per step, seed 0
+PROMPT: '5, 1845 - November 1, 1906) was a United States Marine and a recipient of the Am'
+GEN: 'erican Government of Democraps and recognized the constitution of the American Government of Democraps. In 1842, he described the constitution of the American Government of Democraps and recognized the constitution of the American Government of Democraps. In 1842, he described the constitution of th'
+
+=== en_wiki, 4 byte(s) per step, seed 0
+PROMPT: '5, 1845 - November 1, 1906) was a United States Marine and a recipient of the Am'
+GEN: 'erican Goeer  ahead of Quat`La`a` i` `a` `aa` )za`eaz hg i   ``a`  a`a hg `i`   `` a`` a`a i`   ``   `            `                                                                                                                                                                                         '
+
+=== tr_wiki, 1 byte(s) per step, seed 0
+PROMPT: 'n yıl.\n\nOlaylar\n\nOcak\n8 Ocak - İstanbul Sabiha Gökçen Uluslararası Havalimanı hi'
+GEN: 'zmeti(AGI)\n\nI``de Tablo 100 ji` ` ji` sadece tablo 100 ji` ve ` ji` ` ji` ` ji` ` ji` ` ji` ` ji` ` ji` ` ji` ` ji` ` ji` ` ji` ` ji` ` ji` ` ji` ` ji` ` ji` ` ji` ` ji` ` ji` ` ji` ` ji` ` ji` ` ji` ` ji` ` ji` ` ji` ` ji` ` ji` ` ji` ` ji` ` ji` ` ji` ` ji` ` ji` ` ji` ` ji` ` ji` ` ji` ` ji` ` ji'
+
+=== tr_wiki, 4 byte(s) per step, seed 0
+PROMPT: 'n yıl.\n\nOlaylar\n\nOcak\n8 Ocak - İstanbul Sabiha Gökçen Uluslararası Havalimanı hi'
+GEN: 'zmetiiriz\nf$0(4 + a + x + 0 + ` + 0 + s(x)j + pz ( l n                                                                                                                                                                                                                                                      '
+
+=== code, 1 byte(s) per step, seed 0
+PROMPT: 'tent=f.read(10) # it will read only first 10 character of file\nprint(content)\n\nc'
+GEN: 'ontent = content\ncontent = content\ncontent = content\ncontent = content\ncontent = content\ncontent = content\ncontent = content\ncontent = content\ncontent = content\ncontent = content\ncontent = content\ncontent = content\ncontent = content\ncontent = content\ncontent = content\ncontent = content\ncontent = con'
+
+=== code, 4 byte(s) per step, seed 0
+PROMPT: 'tent=f.read(10) # it will read only first 10 character of file\nprint(content)\n\nc'
+GEN: 'ontent=)\n\nff. ihtoe|` ` `     ` `                                                                                                                                                                                                                                                                           '
