@@ -2,10 +2,11 @@
 Build compact training data using hex encoding.
 
 Each pixel value (0-15) becomes a single hex character (0-9, a-f).
-This ensures 1 token per pixel in the LLM tokenizer.
+The tokenizer covers about 1.2 of these characters per token, so one pixel
+(3 characters) takes about 2.5 tokens.
 
-Before: "<row>14 12 8 0 3 15 7 2</row>"  → 24 tokens
-After:  "ec803f72"                         → ~8 tokens
+Before: "<row>14 12 8 0 3 15 7 2</row>"
+After:  "ec803f72"
 """
 
 

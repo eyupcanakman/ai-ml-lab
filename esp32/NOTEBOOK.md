@@ -1,12 +1,12 @@
 # Working notebook, 2026-12-25 to 2026-12-27
 
-This is the log kept while the project ran, lightly edited (network names and addresses removed). Numbers in it are the measured ones; the write-up is at https://lab.eyupcanakman.com/esp32llm/.
+This is the log kept while the project ran, lightly edited (network names and addresses removed). Numbers in it are the measured ones. The write-up is at https://lab.eyupcanakman.com/esp32llm/.
 
 ## 2026-12-25, overnight
 
 ## Main run (single pass, 256 experts per token) finished
 Full val at window 128, all 72,839 windows: **0.9869**.
-For comparison: dense 520K 1.1157, dense 260K 1.3325, stories260K 1.3028.
+For comparison (the model called dense 520K here has 557,088 parameters): dense 520K 1.1157, dense 260K 1.3325, stories260K 1.3028.
 Final weights: runs/colab_experts/experts65k_last.pt. Checkpoints from every 5K steps: runs/colab_experts/ckpts/.
 
 ## Multi-pass screens (100K schedule, stopped at 10K, val window 128, 2,000 windows)
@@ -51,7 +51,6 @@ ESP32-WROOM-32 (D0WD-V3, 240 MHz, flash DIO 80 MHz; QIO does not boot on these m
 43/43 tokens match the reference, 55.4 ms per token = 17.9 tok/s.
 Per token: routing 23.4 ms (42%), attention 11.3, dense feed-forward 9.4, row lookup from flash 4.3, output head 3.6, expert math 3.4.
 Chip work without the lookup: 51 ms. With 4 network round trips of 5 ms WiFi + 3.4 ms transfer + 1 ms server: about 89 ms = 11.3 tok/s (network part not yet measured).
-Board flash backups: fw/backup/board0001_full_flash.bin, fw/backup/board5_full_flash.bin. Board 5 runs the model firmware; board 0001 needs a replug (USB serial stopped answering after a failed QIO write).
 
 ## Same-board comparison incl. ESP32_LLM itself (2026-12-25 ~17:45)
 Board: ESP32-D0WD-V3 rev 3.1, flash maker 0xC4, 4 MB. QIO 80 MHz WORKS when flashed the IDF way (bootloader header DIO; the bootloader switches to QIO). The earlier QIO boot loop came from passing --flash_mode qio to esptool by hand.

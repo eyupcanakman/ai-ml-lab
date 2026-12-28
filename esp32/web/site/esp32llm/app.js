@@ -85,7 +85,7 @@ function drawRig(dev) {
     fill: "none", stroke: "#d6ae52", "stroke-width": 2.2 }, svg);
   el("rect", { x: 68, y: 100, width: 174, height: 236, rx: 3, fill: "#b9bdb5" }, svg);
   el("text", { x: 155, y: 124, "text-anchor": "middle", class: "silk", style: "fill:#2a2f2a" }, svg, "ESP32-WROOM-32");
-  el("text", { x: 155, y: 141, "text-anchor": "middle", class: "small", style: "fill:#4a524a" }, svg, "222K numbers, 128 pieces");
+  el("text", { x: 155, y: 141, "text-anchor": "middle", class: "small", style: "fill:#4a524a" }, svg, "189K numbers, 128 pieces");
   // the model's five layers, run in order on the chip
   for (let l = 0; l < dev.L; l++) {
     const y = 154 + l * 35, f = dev.isFetch(l);
@@ -427,7 +427,7 @@ async function run(promptText, temp) {
 // tooltips for the board and the server: both are simulated here, and the tip says how
 const TIPS = [
   [{ x: 20, y: 30, width: 270, height: 338 }, "This ESP32 is simulated in your browser. It runs the firmware's own steps in " +
-    "JavaScript, with the same int8 weights, int8 keys and 4-bit rows as the real board, and writes the same tokens. " +
+    "JavaScript, with the same int8 weights, int8 keys and 4-bit rows as the real board, and for the same settings and seed writes the same tokens as the board. " +
     "Each token takes 30.7 ms of chip time, the speed measured on the board."],
   [{ x: SV.x, y: SV.y, width: SV.w, height: SV.h }, "The row server is simulated in your browser too. The four expert " +
     "banks (17.8 MB) were downloaded once and saved here. A lookup copies the requested rows out of them, and each reply " +

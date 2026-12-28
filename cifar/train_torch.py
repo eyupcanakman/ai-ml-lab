@@ -1,5 +1,5 @@
 """
-The SAME CNN as train_cnn.py, ported to PyTorch. STEP 13.
+The SAME CNN as train_cnn.py, ported to PyTorch.
 
 Architecture, unchanged:
   image -> [conv -> BN -> ReLU -> pool] x2 -> conv -> BN -> ReLU -> flatten

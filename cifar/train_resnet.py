@@ -1,5 +1,5 @@
 """
-A real ResNet for CIFAR-10. STEP 14.
+A real ResNet for CIFAR-10.
 
 "ResNet" = Residual Network. It is a CNN, plus ONE addition per block:
 

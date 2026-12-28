@@ -1,22 +1,31 @@
-# A 33.8M-parameter language model on a plain ESP32 at 29 tokens per second, with 222K on the chip and 33.5M of experts over WiFi
+# A 33.7M-parameter language model on a plain ESP32 at 29 tokens per second, with 189K on the chip and 33.5M of experts over WiFi
 
 This is a TinyStories model for the basic ESP32-WROOM-32, a chip with 4 MB of flash and no PSRAM.
-It runs 221,892 numbers itself, while another 33,554,432 sit on a server on the same home WiFi as 262,144 one-unit experts.
+It holds 189,124 parameters itself, while another 33,554,432 sit on a server on the same home WiFi as 262,144 one-unit experts (each a single hidden neuron).
 
-For every word piece the chip routes, sends one request for 256 experts and folds their rows into its own math, and all the server does is look those rows up.
+For every word piece the chip picks 256 experts, sends one request for them and does all the math on their stored numbers (their rows) itself. The server only looks the rows up, and each word piece ends up using 221,892 parameters.
 
 The write-up and the browser demo share one page at https://lab.eyupcanakman.com/esp32llm/
 
-| Model, TinyStories val, window 128 | On the chip | Loss | Board int8 | Board fp32 |
+| Model | On the chip | Loss | Board int8 | Board fp32 |
 |---|---:|---:|---:|---:|
 | stories260K, in this firmware | 260K | 1.303 | 28.04 tok/s | 16.77 tok/s |
-| our dense model, twice the size | 557K | 1.116 | 15.75 tok/s | |
-| this model (4 expert layers x 64 per token, one request) | 222K | 0.845 | 29.05 tok/s | 18.12 tok/s |
+| our dense model, about twice the size of stories260K | 557K | 1.116 | 15.75 tok/s | |
+| this model (4 expert layers x 64 per token, one request) | 189K | 0.835 float, 0.845 board | 29.05 tok/s | 18.12 tok/s |
 
-Loss is per word piece from a 512-piece vocabulary, measured over all 72,839 validation windows.
-The 0.845 already includes the board's number formats (the float model scores 0.835).
+Loss is per word piece from a 512-piece vocabulary over all 72,839 windows of the validation file (llama2.c's shard 0), and each prediction sees the last 128 word pieces.
+The board figure includes the chip's smaller number formats.
 
-Board speeds are means of five alternating 256-token rounds, and every board run wrote exactly the reference tokens.
+Board speeds of the final model are means of five alternating 256-token rounds on a night-time network, and every run wrote exactly the reference tokens.
+The per-round numbers are in `NOTEBOOK.md`, but the raw serial logs of those rounds aren't in the repository.
+An earlier 20,000-step version averaged 27.32 tok/s with int8 weights in the daytime, slightly below stories260K.
+
+On the chip the attention cache takes 80 KB of RAM and the int8 model file is 253 KB (801 KB with fp32 weights).
+The server's bank is 17.8 MB. There is no GGUF or llama.cpp support.
+
+This is the start of the text the board has to write with greedy sampling (always the most likely piece) after "Once upon a time".
+
+> Once upon a time, there was a little girl named Lily. She loved to play outside in the sunshine. One day, she saw a big, scary dog. She was scared and didn't know what to do.
 
 ## Layout
 
@@ -33,21 +42,38 @@ Board speeds are means of five alternating 256-token rounds, and every board run
 | `web_export.py`, `web/` | the browser demo, with device file, banks, JS port (`web/site/esp32llm`), Node check against the reference. `WEB_OUT=dense.bin` exports the dense 557K rival for the side-by-side race |
 | `analyze_ckpt.py` | routing health of a checkpoint (expert use, gate sizes, key norms) |
 | `cloud/` | Colab and Kaggle launch, resume and watcher scripts used for every run |
-| `logs/` | training logs, eval lines and watcher logs of every run, plus a full board run in `logs/board/` |
+| `logs/` | training logs, eval lines and watcher logs of most runs. `logs/board/` has one serial log from the next, larger model, which ends in a network error |
 | `NOTEBOOK.md` | the working notebook kept during the project |
 
 ## Reproduce
 
+You need Python with `torch`, `numpy` and `sentencepiece`, plus ESP-IDF 5.5 for the board.
+Run these from this folder to get the data and the tokenizer, train and export.
+
 ```
+mkdir -p data/raw/shards data/ref
+curl -L -o data/raw/all.tar.gz https://huggingface.co/datasets/roneneldan/TinyStories/resolve/main/TinyStories_all_data.tar.gz
+tar -xzf data/raw/all.tar.gz -C data/raw/shards
+curl -L -o data/ref/tok512.model https://huggingface.co/eyupcanakman/esp32-experts-33m/resolve/main/tok512.model
 python prep.py                                   # data/tok512/data00.bin ... data49.bin
-python train.py train --out runs/g1 --hidden 64 \
-  --fetch-layers 1,2,3,4 --fetch-k 64 --route-from 1 --iters 100000      # the final model (209K tok/s on a T4)
+python train.py train --out runs/g1 --hidden 64 --compile 1 \
+  --fetch-layers 1,2,3,4 --fetch-k 64 --route-from 1 --iters 100000      # the final model
 FW_ROW_TOKENS=1 FW_ROWS4=1 FW_BANK4_DIR=banks FW_KEYS8=1 FW_KV_BF16=1 \
-  FW_OUT=g1.bin python fw_export.py runs/g1/last.pt 256                  # firmware file + 4-bit banks
+  FW_OUT=g1.bin python fw_export.py runs/g1/last.pt 256                  # fw/g1.bin and banks/
 ```
 
-The firmware builds with ESP-IDF 5.5.
-Set `SERVER_IP` in `firmware/main/main.c`, then `ESP_NET=1 ESP_NET_UDP=1 idf.py build flash`, write the model file at 0x110000, store WiFi credentials once with `wifitest`, and run `ROWBITS=4 BANKDIR=banks python rowsrv_lan.py` on the server.
+On the board, first store your WiFi name and password with `wifitest`, then build the firmware and write the model file.
+Replace `PORT` with the board's serial port, and set `SERVER_IP` in `firmware/main/main.c` to your server's address (for example 192.168.0.100).
+
+```
+cd wifitest && idf.py -p PORT flash monitor      # type WIFI, a space, the name, a TAB, the password
+cd ../firmware
+ESP_NET=1 ESP_NET_UDP=1 idf.py -p PORT build flash
+esptool.py --chip esp32 -p PORT write_flash 0x110000 ../fw/g1.bin
+idf.py -p PORT monitor
+```
+
+On the server, run `ROWBITS=4 BANKDIR=banks python rowsrv_lan.py` from this folder.
 Once it's running, the board prints its tokens with a per-token profile, and it also says whether they match the reference.
 
 You can download the weights, firmware files and 4-bit expert banks from https://huggingface.co/eyupcanakman/esp32-experts-33m
@@ -56,8 +82,8 @@ You can download the weights, firmware files and 4-bit expert banks from https:/
 
 | What | Used for |
 |---|---|
-| Google Colab, NVIDIA T4 | most training, including the final run (about 209K tokens per second) |
-| Google Colab, NVIDIA A100 40 GB | the Goal 2 screening run |
+| Google Colab, NVIDIA T4 | most training, including the final run (about 186K tokens per second after a restart on a second machine) |
+| Google Colab, NVIDIA A100 40 GB | the 10,000-step test run of the next, larger model |
 | Kaggle notebooks (free), NVIDIA T4 | the first expert run, the 557K dense baseline, the multi-layer screens, the 4 x 64 run |
 | Mac, Apple M5 Pro | no training: data checks, scoring the board formats on CPU, firmware builds, the row server |
 | ESP32-WROOM-32 dev boards (two) | every speed number |

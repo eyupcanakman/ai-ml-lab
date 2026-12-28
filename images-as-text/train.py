@@ -3,7 +3,7 @@ Fine-tune Qwen2.5-0.5B to generate images using MLX LoRA.
 
 This script:
   1. Loads Qwen2.5-0.5B-Instruct (already downloaded)
-  2. Applies LoRA rank 32 adapters to all 24 layers
+  2. Applies LoRA rank 16 adapters to all 24 layers
   3. Trains on CIFAR-10 token sequences
   4. Saves the fine-tuned adapter
 """

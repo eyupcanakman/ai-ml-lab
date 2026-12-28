@@ -3,6 +3,7 @@ Token-id routing: each token id is mapped to 4 of the E experts per block
 (fixed table, no learned router). Cache = the most-used experts, a fraction c
 of all experts. Hit rate = share of expert uses that land in the cache."""
 import numpy as np
+# REPO_DIR is a placeholder. Point it at a folder with your own token file.
 v = np.load("REPO_DIR/corpus6_data/tok32000_val.npy", mmap_mode="r")
 n = min(len(v), 50_000_000)
 f = np.bincount(np.asarray(v[:n], dtype=np.int64), minlength=32000).astype(np.float64)

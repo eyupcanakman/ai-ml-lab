@@ -82,7 +82,28 @@ line("labels with every fix", "wave3g/te_labels_fixall.log", ("lr 0.01,",), F)
 line("dense 5 x 288, same multiply-adds as the loop", "wave3g/te_dense_eqmac.log", ("lr 0.01,",), F)
 print("  16 large experts, top-2, one pass: see logs/wave3h/RESULTS.md (EMA 0.9999, equal to 0.999 at 4,000 steps)")
 
-print("\n## 4. Tokens, product keys, equal inference size: see logs/wave4a/RESULTS.md")
+def ema_bits(path):
+    """Bits per byte of the averaged (EMA) weights, one per model. The log stores
+    them in nats per token, so scale by the raw model's bits-per-byte ratio."""
+    return [r["val_ema0.999"] * r["val_bits_per_byte"] / r["val_nats_per_byte"]
+            for r in results(f"wave4a/{path}.log")]
+
+
+print("\n## 4. TinyStories tokens, tiny experts vs dense, same weights per token, bits per byte")
+print("| experts per layer | with bank (best) | dense (best) | gap on best | with bank (mean) | dense (mean) | gap on means |")
+for label, bank, dense in (("no bank", "pk_zero", None), ("64", "pk_E64", "pk_dense_h60"),
+                           ("1,024", "pk_E1K", "pk_dense_h64"), ("4,096", "pk_E4K", "pk_dense_h69"),
+                           ("16,384", "pk_E16K", "pk_dense_h80"), ("65,536", "pk_E65K", "pk_dense_h101"),
+                           ("262,144", "pk_E262K", "pk_dense_h144"),
+                           ("1,048,576, shorter search vectors", "pk_E1M_dk16", "pk_dense_h123")):
+    b = ema_bits(bank)
+    bm = sum(b) / len(b)
+    if dense is None:
+        print(f"| {label} | {min(b):.4f} | | | {bm:.4f} | | |")
+        continue
+    d = ema_bits(dense)
+    dm = sum(d) / len(d)
+    print(f"| {label} | {min(b):.4f} | {min(d):.4f} | {min(d) - min(b):.4f} | {bm:.4f} | {dm:.4f} | {dm - bm:.4f} |")
 
 print("\n## 5. FineWeb-Edu, 16K BPE, context 1,024, bits per byte")
 B = "val_bits_per_byte"
@@ -112,3 +133,18 @@ for f in sorted(glob.glob(os.path.join(ROOT, "wave7/g4/bench_*.json"))) + [os.pa
     d = json.load(open(f))
     if "blimp" in d and "accuracy" in d["blimp"]:
         print(f"| {os.path.relpath(f, ROOT)} | {d['blimp']['accuracy']:.4f} |")
+with open(os.path.join(ROOT, "wave6/evals_dense224.log"), errors="replace") as f:
+    for ln in f:
+        if ln.startswith("BLIMP "):
+            print(f"| wave6/evals_dense224.log | {float(ln.split()[1]):.4f} |")
+
+print("\n## 7. Paloma, 20B-token runs, first 100 documents per source, bits per byte")
+print("| source | one pass, 4.19M experts | dense MLP 224 | experts minus dense |")
+with open(os.path.join(ROOT, "wave6/evals_pk4m.json")) as f:
+    pk = json.load(f)["paloma"]
+with open(os.path.join(ROOT, "wave6/evals_dense224_paloma.json")) as f:
+    dn = json.load(f)["paloma"]
+for name in pk:
+    if "bits_per_byte" in pk[name] and "bits_per_byte" in dn.get(name, {}):
+        a, b = pk[name]["bits_per_byte"], dn[name]["bits_per_byte"]
+        print(f"| {name} | {a:.4f} | {b:.4f} | {a - b:+.4f} |")

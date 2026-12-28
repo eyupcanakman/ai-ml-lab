@@ -2,7 +2,7 @@
 
 A character model reads text one character at a time (spaces and punctuation count too) and gives a probability to every character that could come next.
 
-Between August 10 and 22, 2026, I built a series of them where each one adds a single idea to the last, and I've been calling those steps rungs.
+Between August 10 and 22, 2026, I built a series of them and called each step a rung. The early rungs add a single idea to the model before them, while the later ones change several things at once.
 
 [Write-up](https://lab.eyupcanakman.com/char-ladder/), [weights](https://huggingface.co/eyupcanakman/char-ladder-tinystories).
 
@@ -10,7 +10,7 @@ I score them in nats per character.
 That means taking minus the natural logarithm of the probability the model gave the real next character and averaging it over the text.
 Lower is better.
 
-A blind guess among the 68 symbols (67 characters and an end-of-story mark) scores 4.22.
+A blind guess among the 68 symbols (67 characters and an end-of-story mark) scores 4.22. The later models train on mixed text with 236 different symbols, so they give a score to each of those 236.
 
 The last rungs trained on much more text than the first ones, so the whole drop does not come from design alone.
 
@@ -22,12 +22,14 @@ The last rungs trained on much more text than the first ones, so the whole drop 
 4. A hidden layer, an inner list of 256 numbers with the negative ones set to zero.
 5. An embedding, one short list of learned numbers per character, shared by every position.
 6. The last 16 characters as they are, plus the average of every character in the window so far (those 16 included).
-7. Attention, where each position holds learned lists of numbers. Multiplying and summing two of them, then dividing by a fixed number, scores the current and every earlier position. Softmax (raise the number e to each score, divide by the total) turns the scores into shares, which weight a sum of a third list.
+7. Attention, where three learned grids of numbers turn each position in the text into three lists, A, B and C. To score an earlier position, the current position's A list is multiplied by that position's B list number by number, summed and divided by a fixed number. The current position is scored the same way. Softmax (raise the number e to each score, divide by the total) turns the scores into shares, and the C lists are added up in those shares.
 8. Blocks of attention plus a small network, stacked.
 
 ## Results
 
 Every score here comes from the first 500,000 characters of TinyStories text that I held out from training.
+The 17M training characters are the first 90% of the stories in the official TinyStories validation file, and the held-out text is the other 10%.
+Guessing each character only from how common it is scores 3.05 on the whole held-out set.
 Where I mention seeds, I mean the number that fixes a run's random draws.
 
 | Model, trained on 17M characters of TinyStories | Parameters | Nats per character |
@@ -83,10 +85,33 @@ The next two comparisons score a different set of positions from the tables abov
 Removing the extra attention over raw characters changed almost nothing (0.7393 to 0.7395 on 2 blocks).
 Cutting the recent characters handed to the first layer from 16 to 1 cost about 0.1 (0.7393 to 0.8367).
 
-Most rungs are a single run, so small gaps deserve care, given that two seeds of the trimmed 4-block model on the Mac differed by 0.0074 and the Kaggle pairs differ by 0.006 to 0.008.
+Most rungs are a single run, so small gaps deserve care.
+On my Mac, two seeds of the trimmed 4-block design scored 0.6314 and 0.6388, while two seeds of the version that kept the memory, the extra attention and 16 recent characters scored 0.6362 and 0.6382, which I call a tie.
+Later I ran pairs of seeds on Kaggle, a service with free machines for running code, and each pair differed by 0.006 to 0.008.
+
 There is also no row with a single attention layer on its own, and I picked learning rates on the held-out text.
 
 I stopped at the 8-block model and switched that same day to word pieces (chunks of text, often several characters long) for my next project.
+
+## Samples
+
+Each model got the words "Once upon a time, " and the same random seed.
+These are the first lines only.
+
+```
+count table, 1 character
+  Once upon a time, wa awishegr ber binn arisex'some goorupoy wang
+
+count table, 3 characters
+  Once upon a time, it always, ever find the rubble the whis in the time
+
+hidden layer, 4 characters
+  Once upon a time, there was a baby went she kids loud now worked to plane sun
+
+8 blocks
+  Once upon a time, there was a bear. He saw all his friends on the tree.
+  They all loved to mix treats.
+```
 
 ## What I learned
 
@@ -118,8 +143,17 @@ The table and hidden-layer rungs need NumPy, and PyTorch from the shared-feature
 python prep_stories.py
 python build_count_model.py --order 1
 python build_count_model.py --order 2
+python build_count_model.py --order 3
 python test_count_model.py --model models/count_order2.npz
+python build_bigram_model.py
+python build_charpos_model.py --lr 150
+python build_additive_model.py --ctx 2
+python build_additive_model.py --ctx 3
+python build_additive_model.py --ctx 4
+python build_ngram_model.py --order 3 --lr 6000
 python build_mlp_model.py --ctx 2 --no-pos --opt adam --lr 0.03
+python build_mlp_model.py --ctx 4 --opt adam --lr 0.03
+python build_mlp_torch.py --ctx 4
 python build_mlp_torch.py --ctx 8 --steps 30000
 ```
 
@@ -148,6 +182,8 @@ python build_block_model.py --data merged5_data/char --blocks 8 --lr 0.005 --ste
 `prep_code.py` collects Python files from your own `.venv`, so the mix will differ from mine.
 
 The command above trains the 8-block model, and `--blocks 4 --lr 0.01` or `--blocks 6 --lr 0.01` gives the smaller trimmed ones.
+Long runs on my Mac leaked graphics memory, so there I trained in four chunks of 10,000 steps, using `--start-step`, `--total-steps` and `--init-from` as shown at the top of `build_block_model.py`.
+
 After the five-source preparation, `bash runs/wu40k.sh` trains the 4-block model with memory (0.6413).
 The other scripts in `runs/` are kept as a record, and this folder has no script for the part-removal runs.
 
@@ -168,8 +204,8 @@ Because the licences differ, none of the text is included here.
 
 ## Credit
 
-Eyüp Can Akman directed the project, and the code and experiments were done with Claude Code.
+I directed the project, and the code and experiments were done with Claude Code.
 
-Prior work this stands on includes [Shannon 1951](https://ieeexplore.ieee.org/document/6773263), [Bengio et al. 2003](https://www.jmlr.org/papers/v3/bengio03a.html), [Cho et al. 2014](https://arxiv.org/abs/1406.1078), [Adam](https://arxiv.org/abs/1412.6980), [Vaswani et al. 2017](https://arxiv.org/abs/1706.03762), [RoFormer](https://arxiv.org/abs/2104.09864) and [makemore](https://github.com/karpathy/makemore), which climbs a very similar ladder.
+Prior work this stands on includes [TinyStories](https://arxiv.org/abs/2305.07759), [nanoGPT](https://github.com/karpathy/nanoGPT), [Shannon 1951](https://ieeexplore.ieee.org/document/6773263), [Bengio et al. 2003](https://www.jmlr.org/papers/v3/bengio03a.html), [Cho et al. 2014](https://arxiv.org/abs/1406.1078), [Adam](https://arxiv.org/abs/1412.6980), [Vaswani et al. 2017](https://arxiv.org/abs/1706.03762), [RoFormer](https://arxiv.org/abs/2104.09864) and [makemore](https://github.com/karpathy/makemore), which climbs a very similar ladder.
 
-MIT licence.
+My code and weights are under the [MIT license](../LICENSE).

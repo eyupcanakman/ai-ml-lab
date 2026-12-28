@@ -14,7 +14,7 @@
 <header>
   <a class="me" href="/">Eyüp Can Akman · Lab</a>
   <h1>A character model built one rung at a time, from a count table at 2.29 nats per character to an 8-block attention model at 0.57</h1>
-  <p class="lede">A character model reads text one character at a time, spaces and punctuation included, and gives a probability to every character that could come next. I built a row of them where each one adds a single idea to the model before it, and I call each of those steps a rung.</p>
+  <p class="lede">A character model reads text one character at a time, spaces and punctuation included, and gives a probability to every character that could come next. I built a row of them and call each step a rung. The early rungs add a single idea to the model before them, while the later ones change several things at once.</p>
   <p class="lede">I score them in nats per character. You take the probability the model gave to the character that really came next, take minus its natural logarithm, and average that over the text, so a lower number is a better model.</p>
 <p class="lede">My text was TinyStories, a public set of children's stories with 68 different symbols (67 characters and an end-of-story mark). If you give all of them the same chance, you score 4.22.</p>
   <p class="lede">The whole drop from 2.29 to 0.57 doesn't come from design alone, because the last rungs also trained on much more text than the first ones. You'll find each model's training text in the results tables.</p>
@@ -59,7 +59,7 @@
 
 <h2>The result</h2>
 <p>I scored everything on the same text, the first 500,000 characters of a held-out set of TinyStories kept out of training. Each row below is one run unless it says otherwise. A training step is one batch and one parameter update, and a run's seed is the number that fixes its random picks.</p>
-<p>The first group trained on 17 million characters of TinyStories. Apart from the counts and the 8-character model, the table models, the added rows and the hidden layer trained for 8,000 steps of 8,192 characters.</p>
+<p>The first group trained on 17 million characters, the first 90% of the stories in the official TinyStories validation file. The other 10% is the held-out set. Guessing each character only from how common it is, with no look at earlier characters, scores 3.05 on that whole set. Apart from the counts and the 8-character model, the table models, the added rows and the hidden layer trained for 8,000 steps of 8,192 characters.</p>
 <div class="tw"><table>
   <thead><tr><th>Model, trained on 17M characters</th><th>Parameters</th><th>Nats per character</th></tr></thead>
   <tbody>
@@ -95,7 +95,7 @@
   </tbody>
 </table></div>
 <p>A row that says 2 runs shows their average. The final 0.5741, for example, stands for 0.5711 and 0.5771.</p>
-<h3>One sample per rung</h3>
+<h3>Samples from four of the models</h3>
 <p>I ran saved models again, giving each one the words "Once upon a time, " and the same random seed. Characters were drawn from the model's probabilities as they are. You're seeing only the first lines.</p>
 <pre class="fig">
 count table, 1 character
@@ -109,7 +109,7 @@ hidden layer, 4 characters
 
 8 blocks
   Once upon a time, there was a bear. He saw all his friends on the tree.
-  They all loved to mix treats. He packed flour, old macock and became friends.
+  They all loved to mix treats.
 </pre>
 
 <h2>What the measurements showed</h2>
@@ -119,7 +119,7 @@ hidden layer, 4 characters
 <p>At three earlier characters the table has 21.4 million cells. The three characters for 302,494 of its 314,432 rows don't occur anywhere in the training text. All of its counts sit in just 52,937 cells.</p>
 <p>I gave a hidden layer with 104,772 parameters four characters and the position, and it scored 1.1342 against the table's 1.3025. Part of that gap comes from the extra character and the position.</p>
 <h3>Warmup helped at no cost in parameters</h3>
-<p>Warmup took the 4-block model from 0.6837 to 0.6413 with no extra parameters. Those two runs appear again in the last table as 0.6659 and 0.6233, where they're scored on a different set of positions.</p>
+<p>Warmup took the 4-block model from 0.6837 to 0.6413 with no extra parameters. Those two runs appear again as 0.6659 and 0.6233 in the table further down, where I took parts out and scored a different set of positions.</p>
 <p>Every parameter has a gradient, which says which way and how strongly the loss (the score training tries to lower) changes when that parameter moves.</p>
 <p>Adam, the rule I used to turn gradients into updates, divides by the recent size of each gradient. So on its first step a parameter with a nonzero gradient moves by almost exactly the learning rate, however small the gradient is.</p>
 <h3>Depth helped, and so did a smaller learning rate at 8 blocks</h3>
@@ -157,6 +157,7 @@ hidden layer, 4 characters
     <tr><td><a href="https://arxiv.org/abs/2104.09864">RoFormer</a> (Su et al., 2021)</td><td>the rotation that carries distance</td></tr>
     <tr><td><a href="https://arxiv.org/abs/2305.07759">TinyStories</a> (Eldan and Li, 2023)</td><td>the stories and the finding that small models can produce fluent ones</td></tr>
     <tr><td><a href="https://github.com/karpathy/makemore">makemore</a> (Karpathy)</td><td>a teaching repository that climbs a very similar ladder</td></tr>
+    <tr><td><a href="https://github.com/karpathy/nanoGPT">nanoGPT</a> (Karpathy)</td><td>compact code for training transformers, with a character-level example</td></tr>
   </tbody>
 </table></div>
 <p>I didn't invent any of these parts, and there's probably related work I've missed.</p>
@@ -170,17 +171,17 @@ hidden layer, 4 characters
   <li><span class="when">Aug 19 to 20</span>I trained 2 and 4 blocks on the five-source mix and then added warmup.</li>
   <li><span class="when">Aug 21</span>Scripts ran overnight and into the morning, re-scoring the part-removal models and training the trimmed design, then repeating it with a second seed.</li>
   <li><span class="when">Aug 21 to 22</span>I moved to Kaggle for depth and learning rate. The character models closed at 8 blocks and 0.5741.</li>
-  <li><span class="when">Aug 22</span>That same day I moved the model from characters to word pieces. A piece is a chunk of text, often several characters long.<br><br>On 2,048 pieces, a 3,888,128-parameter model scored 0.4685 nats per character on the same text (the average of two runs). The next project begins there, and two days later it got a cap of 40 million parameters.</li>
+  <li><span class="when">Aug 22</span>That same day I moved the model from characters to word pieces. A piece is a chunk of text, often several characters long.<br><br>On 2,048 pieces, a 3,888,128-parameter model scored 0.4685 nats per character on the same text (the average of two runs). The <a href="/bilingual-lm/">next project</a> begins there, and two days later it got a cap of 40 million parameters.</li>
 </ol>
 
-<h2>Problems on the road</h2>
+<h2>Problems</h2>
 <ul class="plain">
   <li>I kept no log for the early rungs, which only printed their scores to the screen. I scored the saved models again for this page, on the CPU in December 2026. One of the two 8-block runs gave 0.5711, the same as its August record.</li>
   <li>With Adam, the learned one-character table was slow to match counting. All I've got from that sweep is a note in the code that puts the gap at 0.0385 with Adam and 0.0003 with plain gradient descent.</li>
   <li>I've also lost the scores for the average-only model and the learned-weight average, so you'll find their code in the repository but no numbers here.</li>
-  <li>Comments in the code record that a hand-written loop for the memory cell ran at 0.44 seconds per step, against 0.08 for PyTorch's built-in version. The memory's steps can't run side by side because each one needs the result of the one before it.</li>
-  <li>I left the running memory in 32-bit, because half precision (16-bit numbers) inside it cost 0.057 nats per character when it was computed for all positions at once.</li>
-  <li>Code comments also record two silent failures. One was on the Mac's GPU, where running the whole model through torch.compile to get faster GPU programs made one gradient 32 times too large without any error.<br><br>The other came from holding the number codes of all the training characters as 64-bit numbers, which took 5 GB and silently corrupted results. The trainer now stops if the loss collapses to zero or stops being a number.</li>
+  <li>A note I left in the code says that a hand-written loop for the memory cell ran at 0.44 seconds per step, against 0.08 for PyTorch's built-in version. The memory's steps can't run side by side because each one needs the result of the one before it.</li>
+  <li>Running the memory's long chain of multiplications in 16-bit numbers made the score 0.057 nats per character worse than in 32-bit, so I left that part in 32-bit.</li>
+  <li>My code notes also describe two silent failures. One was on the Mac's GPU. PyTorch's torch.compile is meant to speed up a model, but on the whole model it made one gradient 32 times too large, with no error.<br><br>The other came from holding the number codes of all the training characters as 64-bit numbers, which took 5 GB and silently corrupted results. The trainer now stops if the loss collapses to zero or stops being a number.</li>
   <li>Long runs on the Mac leaked graphics resources. I got around it by training in chunks of 10,000 steps, each in a fresh process.</li>
   <li>Kaggle had its own problems. Its default GPU was too old for the PyTorch version, and at first when I asked for a GPU it silently gave me a CPU. Later on, two runs that loaded the data at once ran out of memory until I started them 240 seconds apart.</li>
 </ul>
@@ -197,11 +198,11 @@ hidden layer, 4 characters
 <h2>What I learned</h2>
 <p>On the full held-out set the learned table lands within 0.0003 of the counted one. That let me trust the training loop before it had to do anything counting can't.</p>
 <p>Added rows kept improving as I gave them more characters, but even with 4 they were still behind the count table for 2. After seeing that gap, it made sense to me that a hidden layer works as a detector for two things at once.</p>
-<p>The embedding was my suggestion, to give each character a few features and reuse them at every distance. I tested a version with 24, which had half the parameters of the NumPy hidden layer and scored 0.017 worse.</p>
+<p>Giving each character a few features and reusing them at every distance was an idea I had before I knew it as the embedding. I tested a version with 24, which had half the parameters of the NumPy hidden layer and scored 0.017 worse.</p>
 <p>Several ideas of mine turned out to be known parts under my own names. My list that keeps and updates information as the text goes by was a gated memory, and a weighted average of the past with learned weights leads toward attention.</p>
-<p>When the memory was slow, I proposed computing importance at every position independently so that nothing has to wait. Attention took me the longest to understand. Warmup made sense once I saw that Adam's first step moves every parameter by the same amount.</p>
+<p>When the memory was slow, my idea was to compute importance at every position independently so that nothing has to wait. Attention took me the longest to understand. Warmup made sense once I saw that Adam's first step moves every parameter by the same amount.</p>
 
-<h2>What is real here</h2>
+<h2>Where the numbers come from</h2>
 <p>I used eval_ladder.py to score saved models again for the table rows up to 1.0266, the 0.9785 row, the 0.6413 row and one 8-block run. Its log is in the repository.</p>
 <p>You can download the <a href="https://huggingface.co/eyupcanakman/char-ladder-tinystories">weights</a> (each model's stored numbers) for the 13 models trained on TinyStories alone (the table rows up to 1.0266). The averaging model and the attention models aren't included because they also saw other text.</p>
 <p>Everything else comes from the August training logs and from a results table I kept then for the Kaggle runs, whose raw logs are gone.</p>
@@ -215,6 +216,7 @@ hidden layer, 4 characters
 <h2>Credit</h2>
 <p>I directed the project. The code and experiments were done with Claude Code.</p>
 <p>TinyStories is by Ronen Eldan and Yuanzhi Li, shared under <a href="https://cdla.dev/sharing-1-0/">CDLA-Sharing-1.0</a>. The mixed text also used <a href="https://mattmahoney.net/dc/textdata.html">enwik8</a> from Wikipedia, <a href="https://github.com/mhjabreel/CharCnn_Keras">AG News</a>, books from <a href="https://www.gutenberg.org/">Project Gutenberg</a> and Python files from installed packages. Because the sources carry different licences, the repository has the scripts that build the text and none of the text itself.</p>
+<p>My code and weights are under the <a href="https://github.com/eyupcanakman/ai-ml-lab/blob/main/LICENSE">MIT license</a>.</p>
 </main>
 
 <footer>© 2026 Eyüp Can Akman <a href="https://eyupcanakman.com/">eyupcanakman.com</a><a href="/">Lab</a><a href="https://github.com/eyupcanakman/ai-ml-lab">GitHub</a></footer>

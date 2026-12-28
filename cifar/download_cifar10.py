@@ -1,5 +1,5 @@
 """
-Download CIFAR-10 and save as organized PNG files + training tokens.
+Download CIFAR-10 and save as organized PNG files.
 """
 
 import os

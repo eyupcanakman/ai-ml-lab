@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A 52M-weight English and Turkish model trained from scratch has lower loss on new Turkish Wikipedia than Qwen2.5-0.5B, and higher loss than GPT-2 on English</title>
+<title>A 52M-weight English and Turkish model trained from scratch, scored on new Wikipedia articles against models not built for Turkish</title>
 <meta name="description" content="An English and Turkish language model trained from scratch, with 52.1 million learned numbers. Its last run read 7.8 billion word pieces once, then 1.6 billion more while the learning rate fell to zero. On new Wikipedia articles its loss is 0.613 per character in Turkish and 0.834 in English. Its facts and arithmetic are weak.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,21 +13,19 @@
 <body>
 <header>
   <a class="me" href="/">Eyüp Can Akman · Lab</a>
-  <h1>A 52M-weight English and Turkish model trained from scratch has lower loss on new Turkish Wikipedia than Qwen2.5-0.5B, and higher loss than GPT-2 on English</h1>
-  <p class="lede">A language model reads text and, at every position, gives a probability to each possible next piece.</p>
-<p class="lede">I spent August to October 2026 on one model. I wrote its training code and collected its training text (the corpus), then trained it again each time either of them changed.</p>
+  <h1>A 52M-weight English and Turkish model trained from scratch, scored on new Wikipedia articles against models not built for Turkish</h1>
+<p class="lede">I spent August to October 2026 on one language model, a program that gives a probability to each possible next piece of a text. I wrote its training code and collected its training text (the corpus), then trained it again each time either of them changed.</p>
 <p class="lede">It now has 52,125,696 weights (learned numbers). Its last run read 7.8 billion tokens (words or pieces of words) once, then 1.6 billion more while the updates shrank to zero. With the earlier runs its weights came from, that is about 48 billion.</p>
   <p class="lede">The score is called loss. It takes the probability the model gave to the text that really came next, applies the natural logarithm, flips the sign and divides by the number of characters.</p>
 <p class="lede">So lower is better, and the unit is nats per character. On Wikipedia articles newer than anything in its Wikipedia dumps, my model scores 0.834 in English and 0.613 in Turkish.</p>
-  <p class="lede">It's a small model, so while the samples I saved do read as sentences in both languages, the facts in them are often wrong. I stopped working on it in mid October, and the questions I left open are at the end.</p>
+  <p class="lede">It's a small model, and its facts and arithmetic are often wrong. I stopped working on it in mid October, and the questions I left open are at the end.</p>
   <p class="meta">August to October 2026 · <a href="https://github.com/eyupcanakman/ai-ml-lab/tree/main/bilingual-lm">Code and logs</a> · <a href="https://huggingface.co/eyupcanakman/bilingual-lm-52m">Weights</a> · <a href="#path">How it went</a></p>
 </header>
 
 <main>
 <h2>The result</h2>
 <p>The model is a stack of blocks, which are layers of the same design. In each block, attention lets a position (a token's place in the text) take information from earlier ones, and an MLP (a small two-layer network) then works on each position.</p>
-<p>A tokenizer cuts the text into tokens, and the embedding table holds one row of numbers for each. Softmax turns a list of scores into probabilities.</p>
-<p>The test text is 53 English and 56 Turkish Wikipedia articles created between September 5 and October 5, 2026, 200,000 characters per language. They are newer than the public models and than the Wikipedia dumps I trained on. The Wikidata facts added for the last run were fetched after them.</p>
+<p>The test text is 53 English and 56 Turkish Wikipedia articles created between September 5 and October 5, 2026, 200,000 characters per language. They are newer than the public models and than the Wikipedia dumps I trained on. Wikidata (a public database of facts) is the exception. I fetched sentences from it for the last run after these articles appeared, and at least 9 of the 56 Turkish articles have a short fact entry about their subject in the training text. I found no such case for the English ones. The model before that run had none of those sentences and already scored 0.623 in Turkish.</p>
 <p>All models get the same text, and in each window (what a model reads at once) they all see the same number of characters.</p>
 <div class="tw"><table>
   <thead><tr><th>Model</th><th class="n">Weights</th><th class="n">English</th><th class="n">Turkish</th></tr></thead>
@@ -45,9 +43,9 @@
     <tr><td>TinyStories-33M</td><td class="n">68.5M</td><td class="n">2.231</td><td class="n">5.016</td></tr>
   </tbody>
 </table></div>
-<p class="note">Loss is in nats per character, and lower is better. My model reads windows of 256 tokens here.</p>
-<p>Seven of these models have lower English loss than mine, and none has lower Turkish loss. I wouldn't read much into my Turkish lead, since none of these models was built mainly for Turkish and I never compared mine with one that was.</p>
-<p>My training text also held a large share of Turkish Wikipedia (258,569 articles in corpus5, the fifth version of the corpus), all older than the test articles.</p>
+<p class="note">Loss is in nats per character, and lower is better. My model reads windows of 256 tokens here. The weight counts include the word tables. Pythia keeps a second table for its output, while my model and GPT-2 reuse one, and the 33M in TinyStories-33M leaves the table out.</p>
+<p>Seven of these models have lower English loss than mine, and none has lower Turkish loss. I wouldn't read much into my Turkish lead, since none of these models was built mainly for Turkish. I have not scored a Turkish model yet, and I plan to add one.</p>
+<p>My training text also held a large share of Turkish Wikipedia (258,531 articles in corpus5, the fifth version of the corpus), all older than the test articles.</p>
 <p>Longer windows help the other models too. With four times the context the best of them reach 0.622 in English (SmolLM2-360M) and 0.739 in Turkish (Qwen2.5-0.5B). I did not score my last model that way.</p>
 <p>I also used these articles to choose between my own later versions, so for my models they are no longer an untouched test.</p>
 
@@ -65,10 +63,10 @@
 </table></div>
 <p class="note">The corpus6 model started from the four-pass model's weights with a wider MLP. Weights count what the model uses to predict the next token. The extra heads (small added blocks that guess further ahead) added 5.5M during training.</p>
 <p class="note">The first corpus5 row is a saved copy from 200,000 steps. The finished run scored 0.867 and 0.634. A short run of 20,000 steps came between that copy and the four passes. The last run also had 0.27B tokens of steps with randomly split words.</p>
-<p>From the corpus4 model to the last one, English loss on the new articles only went from 0.841 to 0.834, over about 44 billion more tokens.</p>
+<p>From the corpus4 model to the last one, English loss on the new articles only went from 0.841 to 0.834, over about 44 billion more tokens. The 48 billion total starts at corpus4, so adding up every row of the table gives a larger number, because corpus3 is not part of it.</p>
 
 <h3>Tasks beside the loss</h3>
-<p>Loss says little about single skills, so before the corpus6 run I wrote a few tests and ran them on the model before and after that run. Held out means a fact was kept out of the sentences I generated for training.</p>
+<p>Loss says little about single skills, so before the corpus6 run I wrote a few tests and ran them on the model before and after that run. Held out means a fact was kept out of the sentences I generated for training. The fact tests offer 10 choices, so guessing gets about 10%. Translation uses 400 sentences in each direction from the WMT news test sets of 2016 to 2018.</p>
 <div class="tw"><table>
   <thead><tr><th>Test</th><th class="n">Before</th><th class="n">After</th></tr></thead>
   <tbody>
@@ -84,10 +82,11 @@
 </table></div>
 <p class="note">chrF compares short character sequences with one reference translation, from 0 to 100. The older model had never seen the puzzle format and was tested on 25 problems per kind. The newer one was tested on up to 100.</p>
 <p class="note">The corpus6 training text held 119M tokens of puzzles from the same generator, with the test problems kept apart. I have no test of reasoning outside those 16 kinds.</p>
-<p>Behind the puzzle average, syllogisms reach 100% and Tower of Hanoi 0%. Translation is still poor in absolute terms, and the samples in the log often miss the meaning.</p>
+<p class="note">My first country fact test fed Turkish prompts wrongly (see Problems on the road). The table shows the rerun, and the saved output of the test still holds the old values.</p>
+<p>Behind the puzzle average, syllogisms reach 100% and Tower of Hanoi 0%. Translation is still poor in absolute terms, and <a href="https://github.com/eyupcanakman/ai-ml-lab/blob/main/bilingual-lm/logs/c6_eval_2026-10-13/translate.txt">the saved translations</a> often miss the meaning.</p>
 
 <h2>Samples</h2>
-<p>These are unedited outputs of the last version on held-out arithmetic problems, copied from its evaluation log. It always took the most likely token.</p>
+<p>These are unedited outputs of the last version on held-out arithmetic problems, copied from its evaluation log. It always took the most likely token. I have not added ordinary prose samples yet.</p>
 <p>I picked one right and one wrong answer per language. In Turkish, "Soru" means question, "Çözüm" solution, "Cevap" answer and "kalan" remainder.</p>
 <p>English, right</p>
 <pre class="fig">Question: What is 13 × 27?
@@ -117,14 +116,14 @@ Cevap: 86 kalan 11</pre>
 
 <h3>Tokens beat characters by a wide margin</h3>
 <p>The first models read one character at a time. Moving the same blocks to a 2,048-token vocabulary took the loss from 0.574 to 0.469. Both were measured on the same validation text (text kept aside for scoring).</p>
-<p>No earlier change had gained as much. Using the embedding table for the output scores too later gained another 0.025 on a new corpus.</p>
+<p>No earlier change had gained as much. Later I also used the embedding table (one row of numbers for each token) to produce the output scores, which gained another 0.025 on a new corpus.</p>
 
 <h3>A lucky pair of runs set the noise floor seven times too low</h3>
 <p>A random seed is the number that starts a run's random choices.</p>
 <p>Two runs of my best model that differed only in the seed came out 0.0003 apart, so for a while I took any larger gap to be real, until five seeds spanned 0.4352 to 0.4375 and showed that a gap of up to 0.0023 could come from chance alone.</p>
-<p>About one run in seven also ended far worse for no visible reason, and the ones I repeated came back normal.</p>
+<p>About one run in eight also ended far worse for no visible reason, and the ones I repeated came back normal.</p>
 
-<h3>Under a fixed size, depth helps until the MLP gets too narrow</h3>
+<h3>Under a fixed size, more depth helped up to about 18 blocks</h3>
 <p>With the weight count held near 39.7M, I traded MLP width for more blocks. The width factor is the MLP's inner width divided by the row size, which was 448 then.</p>
 <div class="tw"><table>
   <thead><tr><th>Blocks</th><th class="n">MLP width factor</th><th class="n">Loss</th><th class="n">Time per step</th></tr></thead>
@@ -143,7 +142,7 @@ Cevap: 86 kalan 11</pre>
 
 <h3>Long runs diverged until I normalised the last row</h3>
 <p>The corpus4 run diverged (its loss shot up) three times, after about 150,000 steps or more. Its last row went straight into the embedding table, so the row's length set the size of every score, and that length had crept from 1.8 up to 62.</p>
-<p>With a normalisation added there, the run resumed from step 174,000 and finished all 519,357 steps. It also kept a halved learning rate and two limits I had added earlier, on the score norm's scaling and on some MLP outputs.</p>
+<p>With a normalisation added there, the run resumed from step 174,000 and finished all 519,357 steps. It also kept a halved learning rate and two caps I had added earlier against values that had grown too large, one inside attention and one inside the last two MLPs.</p>
 <p>I had missed it because all my earlier comparisons were short runs made without the normalisation, and at 10,000 steps adding it even makes the loss about 0.0025 worse.</p>
 
 <h3>Restarting a finished model cost English on old and new data</h3>
@@ -159,7 +158,7 @@ Cevap: 86 kalan 11</pre>
 <p>A from-scratch test showed the training price. The heads made a step 1.89 times slower, and at an equal number of steps they did not improve the main output. At equal GPU time the model without them was lower by 0.021 on new English, so I dropped them.</p>
 
 <h3>The output scores drifted to 320 and 16-bit numbers broke</h3>
-<p>Softmax gives the same probabilities if you add one constant to all 32,000 scores, so nothing stopped mine from drifting, and they ended up near 320.</p>
+<p>Softmax, which turns the scores into probabilities, gives the same result if you add one constant to all 32,000 scores, so nothing stopped mine from drifting, and they ended up near 320.</p>
 <p>Training used a 16-bit number format (bf16) that can hold only every second whole number near 320. The training loss came out wrong by 0.42 nats per token on average.</p>
 <p>A small penalty that pulls the scores back toward zero (z-loss, from the PaLM paper) reduced that error to 0.01. Scoring had always used 32-bit numbers, so the reported results were not affected.</p>
 
@@ -167,10 +166,10 @@ Cevap: 86 kalan 11</pre>
 <p>After corpus6, subtraction fell from 94% to 83% and division from 55% to 47%. Addition and word problems didn't move. The loss rose only on the calculated digits. The model still wrote the steps in the right layout but made more calculation mistakes.</p>
 <p>My best explanation is the last, low-learning-rate stretch of training, where the weights settle. The older run had 566M arithmetic tokens there and the new one 32M. The new run had also dropped the extra heads, which is a second possible cause.</p>
 
-<h3>English and Turkish are partly shared, and new facts stuck to spellings</h3>
+<h3>English and Turkish are partly shared, and new facts did not always cross over</h3>
 <p>I asked the same 390 facts in both languages. When the model was right in English it was right in Turkish 66% of the time, against 17% when it was wrong in English.</p>
 <p>I also took the difference between the model's numbers for two country names in Turkish sentences and added it inside an English prompt. In the first five blocks this moved the answer to the other country about as much as in Turkish.</p>
-<p>Then I taught a copy invented birthplaces in one language only. With an invented city spelled the same in both, it answered in the other language 58 to 73% of the time.</p>
+<p>Then I trained a copy of the model a little further on birthplaces of invented people, each written in one language only. With an invented city spelled the same in both, it answered in the other language 58 to 73% of the time.</p>
 <p>With a city whose name changes, such as Vienna and Viyana, that fell to 8 to 30%, where guessing gives 10%.</p>
 <p>Those changing names were real cities and the matching ones were invented, so spelling is not the only difference between the two cases. Each case had 40 questions, and the scripts were kept in a temporary folder and are now lost.</p>
 
@@ -203,19 +202,19 @@ Cevap: 86 kalan 11</pre>
 <p>Two more details matter for the numbers. From the second block on, each block averages its C rows with the first block's C rows (value residual). The A and B rows are also rescaled to a fixed length before they are multiplied (score norm).</p>
 
 <h2>A side branch on bytes, paused</h2>
-<p>I wanted a model with no character table at all. Most characters take one byte, which is eight bits, so this model reads the bits and predicts the next byte with a handful of yes-or-no outputs.</p>
-<p>Predicting each bit on its own hit a floor. I kept the rest of an earlier character model fixed and trained only the output part. Even a large MLP there only reached 0.99. The best any set of independent bits could reach was 0.955, and a normal output layer got 0.583.</p>
-<p>I then tried extra outputs that say whether a chosen set of bits has an odd or even number of ones. A longer window and a wider model both helped.</p>
-<p>Predicting four bytes at once made the next byte worse, until the later three were given a tenth of the weight in the loss and cost almost nothing.</p>
-<p>The best version, 7.96M weights, reached 1.549 nats per character on its own validation text, far behind the token model. I set it aside on October 10 with that gap still open.</p>
+<p>The character models kept a list of every character they knew. I wanted to drop that list and work on bytes, the eight-bit units that computers store text in. Most characters in my text take one byte. This model reads the eight bits and predicts the eight bits of the next byte, using a few yes-or-no outputs.</p>
+<p>My first version guessed each bit separately, and it could not get far. I froze an earlier character model and replaced only its last part, the one that turns the model's numbers into a guess. Separate bit guesses stopped at a loss of 0.955 even when I made that part large, while the usual choice among all characters reached 0.583.</p>
+<p>Extra outputs helped. Each one says whether a chosen group of bits holds an odd or even number of ones. A longer window and a wider model helped too.</p>
+<p>I also tried predicting four bytes at once. That made the first of them worse until I let the other three count only a tenth as much in training.</p>
+<p>The best version, with 7.96M weights, reached 1.549 nats per character on text set aside from its own data, far behind the token model. I set it aside on October 10 with that gap still open.</p>
 
 <h2>How the training text was built</h2>
 <p>After September I mostly worked on data, cleaning each source separately to remove duplicates, emails and phone numbers. The validation slice was set aside before any training saw it.</p>
 <p>For corpus6 I made a quality cut of 500M tokens, the weakest documents. Claude Haiku graded the writing quality of about 30,000 sampled documents from 0 to 3, and a small scorer learned from those grades to rank the rest.</p>
 <p>When Claude Sonnet read 150 of the cut documents afterwards, it judged 63% rightly cut, which leaves 37% that were probably worth keeping.</p>
 <p>To refill the gap I added 634M tokens of new documents (364M English web, 270M Turkish), and then, on top of that, 355M tokens of translation pairs and 119M of puzzles with worked steps.</p>
-<p>About 170M tokens of fact sentences came mostly from Wikidata (a public database of facts) and KELM (sentences generated from it). I also added more Turkish prose, and about 7M tokens of adult and gambling writing filtered for spam and for any sign of minors.</p>
-<p>I filtered for writing quality, never for topic, so the model also saw real prose on sex education, relationships and gambling, in both languages.</p>
+<p>About 170M tokens of fact sentences came mostly from Wikidata (a public database of facts) and KELM (sentences generated from it). I also added more Turkish prose, and about 7M tokens of adult and gambling writing filtered for spam and for any sign of minors. The adult part includes erotic fiction from Literotica.</p>
+<p>I filtered for writing quality, never for topic, so the model also saw adult fiction and real prose on sex education, relationships and gambling.</p>
 <p>If you count only the files that are entirely Turkish, leaving out the translation pairs, they come to 27% of all the tokens.</p>
 
 <h2>What existed before</h2>
@@ -225,6 +224,7 @@ Cevap: 86 kalan 11</pre>
   <tbody>
     <tr><td><a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a> (Vaswani et al., 2017)</td><td>the attention block</td></tr>
     <tr><td><a href="https://arxiv.org/abs/2104.09864">RoFormer</a> (Su et al., 2021)</td><td>rotating rows by position (RoPE)</td></tr>
+    <tr><td><a href="https://arxiv.org/abs/2305.19466">NoPE</a> (Kazemnejad et al., 2023)</td><td>attention that works without position information</td></tr>
     <tr><td><a href="https://arxiv.org/abs/2002.05202">GLU Variants Improve Transformer</a> (Shazeer, 2020)</td><td>the gated MLP</td></tr>
     <tr><td><a href="https://arxiv.org/abs/1608.05859">Using the Output Embedding</a> (Press and Wolf, 2016)</td><td>one table for input and output</td></tr>
     <tr><td><a href="https://arxiv.org/abs/2010.04245">Query-Key Normalization</a> (Henry et al., 2020)</td><td>the score norm</td></tr>
@@ -259,11 +259,11 @@ Cevap: 86 kalan 11</pre>
 
 <h2>Problems on the road</h2>
 <ul class="plain">
-  <li>A run resumed after a lost session replayed its training data from the start. It finished cleanly and read as a failed idea. Three results were thrown out, and a test now guards the resume path.</li>
+  <li>A run resumed after a lost session replayed its training data from the start. It finished without errors and looked as if the idea under test had failed. Three results were thrown out, and a test now guards the resume path.</li>
   <li>PyTorch 2.13 on the Mac GPU let a position see later tokens, the very thing it should predict, in one attention setting with 16-bit inputs. I added a check that changing later tokens leaves earlier outputs alone.</li>
-  <li>Because of that bug, the character-output baseline of the byte experiment logged 0.483 nats per character, and without it scored 0.577, while cloud training on NVIDIA GPUs had been exact all along.</li>
+  <li>That bug had made one reference run of the byte experiment report a loss of 0.483 when its real value was 0.577. Training on NVIDIA GPUs in the cloud was not affected.</li>
   <li>My country fact test left out the marker that starts a document, which split the first Turkish word into odd pieces. It had shown Turkish going from 37.3% to 44.0% when the real values were 48.9% and 52.8%.</li>
-  <li>Loading the model on a Google TPU chip silently broke the shared embedding table and built a 51M model under a 40M limit.</li>
+  <li>Loading the model on a TPU, Google's machine learning chip, silently broke the shared embedding table and built a 51M model under a 40M limit.</li>
   <li>Colab sessions died often (once three at the same time), and some kept billing while I couldn't see them from the command line, so I changed training to save parts every ten minutes and had a script restart whatever was lost.</li>
   <li>And one night I ran out of Colab compute units, the service's credits, which cost me two runs.</li>
 </ul>
@@ -276,30 +276,31 @@ Cevap: 86 kalan 11</pre>
     <tr><td>Colab A100</td><td>some short runs and a price probe that found it 3.2 to 3.6 times slower than the G4 on this model</td></tr>
     <tr><td>Mac, Apple M5 Pro, 64 GB</td><td>building the corpora, unit tests, scoring, decoding experiments and early small runs</td></tr>
     <tr><td>Kaggle</td><td>private datasets for the training data, checkpoints and logs, and some early runs</td></tr>
+    <tr><td>Google TPU</td><td>a trial that I did not continue</td></tr>
     <tr><td>Modal, Lightning, vast.ai</td><td>a few early runs and speed probes</td></tr>
   </tbody>
 </table></div>
 
 <h2>What I learned</h2>
-<p>One idea of mine, a head without position rotation, gained about 0.005 on the early token models and stayed.</p>
+<p>A head without position rotation, an idea already studied as NoPE, gained about 0.005 on the early token models and stayed.</p>
 <p>Getting a measurement I could trust took more work than changing the model. A single seed cannot confirm a small gain, and a single bad run can be a fluke. The model also looked better on the corpus I trained it on than it was, which showed once I scored it on outside text.</p>
 <p>I tried StochasTok, which replaces some tokens with the two pieces they were merged from. I split only what the model reads and kept the original tokens as the thing to predict.</p>
 <p>Loss on split-up input fell from 0.752 to 0.738. The extra loss on plain text shrank from 0.0072, when both sides were split, to 0.0006.</p>
 
 <h2>How far to trust the numbers</h2>
 <p>You can trace most scores to the training and evaluation logs in the repository. The rest sit in notes.</p>
-<p>Some checks were not run. I compared against no Turkish-specific baseline model. I never scored the final model with 1,024-token windows, four times its usual 256.</p>
-<p>The corrected country fact scores exist only in the plan notes, and the fact log still shows the values from the old prompt. The knowledge-sharing numbers between English and Turkish come from session notes, because their scripts are gone.</p>
+<p>Some checks were not run. I have not yet compared against a Turkish model. I never scored the final model with 1,024-token windows, four times its usual 256.</p>
+<p>The rerun of the country fact test is written down in the repository's plan for corpus6, while its saved output still holds the old values. The scripts for the English and Turkish sharing tests are gone, so those numbers cannot be rerun.</p>
 <p>The large runs are one seed each. Before rounding, the last version beats the corpus4 model on new English by 0.0064, and I have no seed spread for runs of that length. Treat differences of a few thousandths as unsettled.</p>
 <p>The explanations for the arithmetic drop, and for why the low learning rate matters there, are my reasoning.</p>
 
 <h2>What is next</h2>
 <p>When I pick this up again, the first thing I want to run is a short finishing run with about 10% arithmetic, to see if the lost skill comes back.</p>
-<p>Further out, I want to try a ninth block and to phrase each fact in more ways. Training text that puts the English and Turkish spellings of a name side by side might help new facts cross over.</p>
+<p>Further out, I want to try a ninth block on top of the current eight and to phrase each fact in more ways. Training text that puts the English and Turkish spellings of a name side by side might help new facts cross over.</p>
 
 <h2>Data</h2>
 <p>I do not publish the training text. Several sources allow no redistribution or no commercial use. The build scripts are in the repository, but the quality cut cannot be repeated exactly and I have not rerun the whole chain.</p>
-<p>The <a href="https://huggingface.co/eyupcanakman/bilingual-lm-52m">weights</a> are released for non-commercial use (CC BY-NC 4.0).</p>
+<p>The <a href="https://huggingface.co/eyupcanakman/bilingual-lm-52m">weights</a> are released for non-commercial use (CC BY-NC 4.0), and the code is under the MIT licence.</p>
 <div class="tw"><table>
   <thead><tr><th>Source</th><th>Licence as listed</th></tr></thead>
   <tbody>
@@ -314,7 +315,7 @@ Cevap: 86 kalan 11</pre>
     <tr><td><a href="https://huggingface.co/datasets/mrfg/turkish-court-decisions">Turkish court decisions</a></td><td>CC0</td></tr>
     <tr><td><a href="https://huggingface.co/datasets/stanford-oval/ccnews">CCNews</a>, <a href="https://huggingface.co/datasets/common-pile/stackexchange">Common Pile Stack Exchange</a></td><td>no single licence tag on the dataset page</td></tr>
     <tr><td><a href="https://opus.nlpl.eu/">OPUS</a> (OpenSubtitles, TED2020, NLLB, Wikimedia and three smaller sets)</td><td>mixed. TED2020 is CC BY-NC-ND and OpenSubtitles has no formal licence.</td></tr>
-    <tr><td>Literotica stories (part of the adult prose)</td><td>none stated</td></tr>
+    <tr><td>Literotica stories (erotic fiction)</td><td>none stated</td></tr>
     <tr><td><a href="https://github.com/google-research-datasets/KELM-corpus">KELM</a>, <a href="https://www.wikidata.org/">Wikidata</a></td><td>CC BY-SA 2.0 and CC0</td></tr>
     <tr><td><a href="https://evrimagaci.org/">Evrim Ağacı</a> articles</td><td>cleared by the owner for training, not redistributed here</td></tr>
   </tbody>

@@ -1,5 +1,5 @@
 """
-CNN for CIFAR-10, built step by step. STEP 12: a third conv layer (no pool).
+CNN for CIFAR-10, built step by step. It has a third conv layer (no pool).
 
 Architecture: image -> [conv -> BN -> ReLU -> pool] x2 -> conv -> BN -> ReLU -> flatten
 -> dense head (W1 -> BN -> ReLU -> dropout -> W2).
@@ -10,11 +10,11 @@ it to 2x2 (only 4 spatial cells). Instead conv3 widens the receptive field (10x1
 and receptive field are separate knobs: a pool grows the field fast but halves the grid,
 a conv grows it slowly but keeps resolution.
 
-STEP 10 batched everything: every array carries a leading batch axis B, so a mini-batch
+Everything is batched: every array carries a leading batch axis B, so a mini-batch
 flows through as ONE array (one im2col unfold and one big matmul per conv layer instead
 of a Python loop over images). Same math, ~2.3x faster.
 
-STEP 11 adds batch norm between each linear step and its ReLU, to fix the optimization
+Batch norm sits between each linear step and its ReLU, to fix the optimization
 stall (train stuck ~0.665 with the loss flat). BN renormalizes each feature using the
 mini-batch's own mean/var, then rescales by a learned gamma/beta. Stable activation
 ranges across depth mean a smoother loss surface, which allows a higher learning rate.

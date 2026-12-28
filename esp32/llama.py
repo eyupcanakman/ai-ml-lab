@@ -1,5 +1,5 @@
 """The llama2.c model (Karpathy's model.py, rewritten small), used for two things:
-1. loading stories260K.pt and measuring its loss on our val split (reproduce 1.297);
+1. loading stories260K.pt and measuring its loss on our val split (1.3028 at window 128);
 2. our own dense baselines, trained with the same recipe.
 
 Shapes follow llama2.c: RMSNorm (eps 1e-5), rotary position angles with base 10000, grouped

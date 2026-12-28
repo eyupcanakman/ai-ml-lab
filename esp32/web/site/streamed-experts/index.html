@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A 35B model fetched in pieces scored 0.50 on an MMLU sample with 1.14 GB per document, and a dense 1.7B model scored 0.55 on all of MMLU with 0.89 GB, an unfinished experiment</title>
+<title>A 35B model cut into pieces would need 1.14 GB per document and scored 0.50 on an MMLU sample, while a 0.89 GB dense 1.7B model scored 0.57 on all of MMLU, an unfinished experiment</title>
 <meta name="description" content="I tried to run a large language model by fetching from a server only the parts each text uses. On download size a small whole model still beats it, and the work is paused.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,13 +13,13 @@
 <body>
 <header>
   <a class="me" href="/">Eyüp Can Akman · Lab</a>
-  <h1>A 35B model fetched in pieces scored 0.50 on an MMLU sample with 1.14 GB per document, and a dense 1.7B model scored 0.55 on all of MMLU with 0.89 GB, an unfinished experiment</h1>
+  <h1>A 35B model cut into pieces would need 1.14 GB per document and scored 0.50 on an MMLU sample, while a 0.89 GB dense 1.7B model scored 0.57 on all of MMLU, an unfinished experiment</h1>
   <p class="lede"><em>This project is not finished.</em> I stopped on October 23, 2026, because I have no GPU time for it at the moment. The results below are where it stood that day.</p>
   <p class="lede">I wanted to run a language model that stays mostly on a server, with the device fetching only the parts a text uses.</p>
-  <p class="lede">The main parts are experts, which are small two-layer networks. A small scoring step called a router picks a few of them for every token, which is a word or a piece of one.</p>
+  <p class="lede">The main parts are experts, which are small two-layer networks. A small scoring step called a router picks a few of them for every token, which is a word or a piece of one. A model built this way is called a mixture of experts (MoE).</p>
   <p class="lede">I cut Qwen3.5-35B-A3B, a model with 35 billion weights, into pieces and limited what each document may fetch.</p>
-  <p class="lede">My best setup scored 0.500 on a 5,700-question sample of MMLU, a multiple-choice exam where guessing scores 0.25. It needed 1,136 MB for a document of 1,024 tokens. The setup I trained scored 0.406 on all of MMLU at 1,105 MB.</p>
-  <p class="lede">For comparison I took Qwen3 1.7B, a dense model (all its weights work on every token) that you download once. It scored 0.555 on all of MMLU at 887 MB, so for now it wins. No browser client was built, and the download sizes are counted during evaluation.</p>
+  <p class="lede">My best setup scored 0.500 on a 5,700-question sample of MMLU, a multiple-choice exam where guessing scores 0.25. It would need 1,136 MB for a document of 1,024 tokens. It also runs four times as much expert weight per token as the setup I trained, and I didn't retrain for that. The trained setup scored 0.406 on all of MMLU at 1,105 MB.</p>
+  <p class="lede">For comparison I took Qwen3 1.7B, a dense model (all its weights work on every token) that you download once. With careful 4-bit rounding (explained below) it scored 0.570 on all of MMLU at 887 MB, so for now it wins. No browser client was built, and the download sizes are counted during evaluation.</p>
   <p class="meta">October 14 to 23, 2026 · <a href="https://github.com/eyupcanakman/ai-ml-lab/tree/main/streamed-experts">Code and logs</a> · <a href="https://huggingface.co/eyupcanakman/streamed-experts-qwen35">Weights</a> · <a href="#path">How it went</a></p>
 </header>
 
@@ -29,13 +29,13 @@
 <p>The other 30 layers use linear attention, which keeps a running summary of fixed size instead of looking back at every earlier token.</p>
 <p>After attention each layer has 256 experts, and the released model runs 8 of them per token. It also has one shared expert that runs for every token. Attention splits into 16 parallel parts called heads. My trained setup changes five things.</p>
 <ol>
-  <li>I cut every expert into 16 pieces. Inside an expert the token's numbers are first widened to 512 values, the inner units, and a piece is 32 of them. In 4 bits (explained below) a piece is 104,448 bytes, and adding up all 16 gives back what the whole expert computes.</li>
+  <li>I cut every expert into 16 pieces. Inside an expert the token's numbers are first widened to 512 values, the inner units, and a piece is 32 of them. I call these small pieces, because an earlier run cut each expert into only 4 large ones. In 4 bits (explained below) a piece is 104,448 bytes, and adding up all 16 gives back what the whole expert computes.</li>
   <li>The router scores the 256 experts, plus 8 new ones I added per layer, with a matrix multiply and a softmax, and keeps 4. Inside each of those a second small multiply picks 4 pieces, so a token gets 16 pieces in total. That is as much expert weight as one original expert.</li>
-  <li>The router scores are summed over the first 256 tokens of a document, and the 64 highest pieces per layer form its set. The set grows by 16 every 256 tokens. Every token may only use pieces from the set.</li>
+  <li>The router scores are summed over the first 256 tokens of a document, and the 64 highest pieces per layer form its set. The set grows by 16 every 256 tokens. Every token may only use pieces from the set. The first 256 tokens are processed together, one layer at a time, so a layer's set is known before any of them uses its experts.</li>
   <li>A small scorer also keeps 13 of the 16 heads in each layer, the highest scoring over those first tokens. The other 3 are never downloaded.</li>
   <li>The output table, which turns the final numbers into a score for every possible token, is cut from 248,320 rows to 65,536 plus the prompt's own tokens.</li>
 </ol>
-<p>The 0.500 result changes this at evaluation time. It takes 8 experts and 8 pieces in each, stores the pieces in 3 bits and keeps all 16 heads.</p>
+<p>The 0.500 result changes this at evaluation time. It takes 8 experts and 8 pieces in each. That is 64 small pieces per token, or four experts' worth of weight where the trained setup uses one. It also stores the pieces in 3 bits and keeps all 16 heads, and I didn't retrain the model for any of this.</p>
 <pre class="fig">
  <b>server</b>  all pieces of all experts, all attention heads
 
@@ -65,25 +65,27 @@
     <tr><td>Dense Qwen3.5 2B, 4-bit, plain rounding</td><td class="n">971</td><td class="n">0.491</td><td class="n">-</td></tr>
     <tr><td>Dense Qwen3.5 2B, 4-bit, clipped</td><td class="n">971</td><td class="n">0.523</td><td class="n">-</td></tr>
     <tr><td>Dense Qwen3.5 2B, 4-bit, GPTQ and clipped</td><td class="n">971</td><td class="n">0.549</td><td class="n">-</td></tr>
-    <tr class="hi"><td>Dense Qwen3 1.7B, 4-bit, clipped</td><td class="n">887</td><td class="n">0.555</td><td class="n">-</td></tr>
-    <tr><td>Dense Qwen3 1.7B, 4-bit, GPTQ and clipped</td><td class="n">887</td><td class="n">0.570</td><td class="n">-</td></tr>
+    <tr><td>Dense Qwen3 1.7B, 4-bit, clipped</td><td class="n">887</td><td class="n">0.555</td><td class="n">-</td></tr>
+    <tr class="hi"><td>Dense Qwen3 1.7B, 4-bit, GPTQ and clipped</td><td class="n">887</td><td class="n">0.570</td><td class="n">-</td></tr>
     <tr><td>35B with no limit on what a document fetches</td><td class="n">7,104</td><td class="n">-</td><td class="n">0.598</td></tr>
   </tbody>
 </table></div>
-<p class="note">The 3-bit and 8-piece setups were chosen on the same sample the table reports, so they may overstate the score. The last row rounds only the expert pieces to 4 bits, which also raises it.</p>
+<p class="note">The 3-bit and 8-piece setups were chosen on the same sample the table reports, so they may overstate the score. The last row rounds only the expert pieces to 4 bits, which also raises it. In weight per token, the four 35B rows from the top use one, two, four and four experts.</p>
+<p class="note">Qwen3 1.7B with plain rounding scored 0.5555, about the same as clipped. Without any rounding, in the 16-bit format bfloat16, Qwen3 1.7B scored 0.626 and Qwen3.5 2B scored 0.541. I haven't explained why the 2B scores higher after GPTQ than before rounding.</p>
 <p>The gap from the released model's 0.829 builds up in steps. With 4 large pieces per expert, 8 pieces per token and no per-document limit, a trained version scored 0.771.</p>
 <p>Then I cut the experts into 16 pieces and trained on 110 million more tokens. A token now gets one expert's worth of weight instead of two, and with no limit per document the sample score was 0.598.</p>
 <p>The trained setup is that model with the limit added and everything rounded, and it scored 0.406. One expert's worth is half of what the "top 2 experts" row further down uses.</p>
 <p>The dense models also lead on three other exams.</p>
 <div class="tw"><table>
-  <thead><tr><th>Model at 4 bits</th><th class="n">ARC-C</th><th class="n">HellaSwag</th><th class="n">WinoGrande</th></tr></thead>
+  <thead><tr><th>Model</th><th class="n">ARC-C</th><th class="n">HellaSwag</th><th class="n">WinoGrande</th></tr></thead>
   <tbody>
+    <tr><td>Released 35B, 8 experts, bfloat16</td><td class="n">0.735</td><td class="n">0.773</td><td class="n">0.782</td></tr>
     <tr><td>35B, trained setup, 1,105 MB</td><td class="n">0.344</td><td class="n">0.458</td><td class="n">0.549</td></tr>
     <tr><td>Dense Qwen3 1.7B, plain rounding</td><td class="n">0.504</td><td class="n">0.556</td><td class="n">0.635</td></tr>
     <tr><td>Dense Qwen3.5 2B, plain rounding</td><td class="n">0.494</td><td class="n">0.582</td><td class="n">0.649</td></tr>
   </tbody>
 </table></div>
-<p class="note">ARC-C is science questions, HellaSwag picks the sensible ending of a passage, and WinoGrande resolves a pronoun. HellaSwag uses its first 2,000 items.</p>
+<p class="note">ARC-C is science questions, HellaSwag picks the sensible ending of a passage, and WinoGrande resolves a pronoun. HellaSwag uses its first 2,000 items. Every row below the released one is rounded, mostly to 4 bits.</p>
 <p>Chat answers from the trained setup were often wrong. It gave 15% of 240 as 18, and said Elizabeth I wrote Pride and Prejudice. Asked about Romeo and Juliet, it got stuck on the word "starred".</p>
 
 <h3>Cutting the experts per token</h3>
@@ -95,9 +97,9 @@
     <tr><td>Released model, 8 experts</td><td class="n">0.829</td><td class="n">0.850</td></tr>
     <tr><td>Top 4 experts</td><td class="n">0.755</td><td class="n">0.788</td></tr>
     <tr><td>Top 2 experts</td><td class="n">0.540</td><td class="n">0.168</td></tr>
-    <tr><td>8 pieces of 4 per expert, before training</td><td class="n">0.509</td><td class="n">0.173</td></tr>
-    <tr class="hi"><td>8 pieces, after 100M tokens</td><td class="n">0.771</td><td class="n">0.820</td></tr>
-    <tr><td>75% of attention heads</td><td class="n">0.669</td><td class="n">0.075</td></tr>
+    <tr><td>8 large pieces per token (4 per expert), before training</td><td class="n">0.509</td><td class="n">0.173</td></tr>
+    <tr class="hi"><td>8 large pieces per token, after 100M tokens</td><td class="n">0.771</td><td class="n">0.820</td></tr>
+    <tr><td>75% of attention heads, 8 experts</td><td class="n">0.669</td><td class="n">0.075</td></tr>
     <tr><td>50% of attention heads and top 2 experts</td><td class="n">0.239</td><td class="n">-</td></tr>
   </tbody>
 </table></div>
@@ -121,7 +123,7 @@
 <p class="note">Its 1 GB cache drops the least recently used pieces and fetches them again later. From the Mac's disk the same model took 0.3 to 0.8 s per token. The server added a 25 ms one-way delay for the looped and 35B runs.</p>
 
 <h3>A looped model on a shared bank</h3>
-<p>I also trained a small model from scratch to test the other half of the idea. One block runs 6 rounds per token and picks 2 experts each round from one shared bank. The controls were a dense model and a standard mixture of experts, where each layer owns its experts.</p>
+<p>I also trained a small model from scratch to test the other half of the idea. Its one block, a layer with attention and experts, runs 6 rounds per token and feeds its output back in each time. Every round picks 2 experts from one shared bank, a single pool that all rounds use. The controls were a dense model and a standard mixture of experts, where each layer owns its experts.</p>
 <p>A held-out text is one the model never trained on. A seed is the random starting point of a run.</p>
 <div class="tw"><table>
   <thead><tr><th>Model, same GPU time</th><th class="n">Stored weights</th><th class="n">Steps</th><th class="n">Held-out loss</th></tr></thead>
@@ -181,6 +183,10 @@
     <tr><td><a href="https://arxiv.org/abs/1711.01239">Routing Networks</a> (Rosenbaum et al., 2017)</td><td>an early router that picks blocks step by step, and it also found that sharing can lose</td></tr>
     <tr><td><a href="https://arxiv.org/abs/2507.07024">FlexOlmo</a> (2025)</td><td>experts trained separately against a frozen model, part of the full idea I have not tested</td></tr>
     <tr><td><a href="https://arxiv.org/abs/2312.11514">LLM in a flash</a>, <a href="https://arxiv.org/abs/2406.06282">PowerInfer-2</a>, <a href="https://arxiv.org/abs/2507.20984">SmallThinker</a></td><td>streaming weights or experts from a device's own storage</td></tr>
+    <tr><td><a href="https://arxiv.org/abs/2312.17238">Fast Inference of MoE Language Models with Offloading</a> (Eliseev and Mazur, 2023)</td><td>experts wait in CPU memory and move to the GPU when picked, with a cache and a guess at the next ones</td></tr>
+    <tr><td><a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> and <a href="https://github.com/kvcache-ai/ktransformers">KTransformers</a></td><td>llama.cpp can memory-map a model file, reading it from disk as needed, and KTransformers splits MoE models between CPU and GPU. Both are practical ways to run a large MoE today, which my code is not</td></tr>
+    <tr><td><a href="https://arxiv.org/abs/1712.05877">Quantization-aware training</a> (Jacob et al., 2018)</td><td>training with rounding inside the loop, which I tried</td></tr>
+    <tr><td><a href="https://arxiv.org/abs/2101.03961">Switch Transformers</a> (Fedus et al., 2021)</td><td>the balance loss that spreads picks over experts</td></tr>
     <tr><td><a href="https://arxiv.org/abs/2209.01188">Petals</a> (Borzunov et al., 2022)</td><td>remote experts that compute on another machine, where my experts travel to the device</td></tr>
     <tr><td><a href="https://arxiv.org/abs/2510.02375">Hierarchical memories</a> (2025)</td><td>a small model that fetches memory per context from a large bank on the same machine</td></tr>
   </tbody>
@@ -200,7 +206,7 @@
   <li><span class="when">Oct 19 to 20</span>The goal moved to a browser, where a whole conversation's download counts. A per-document working set was trained on 80 million tokens. It reached 0.301 with only the expert pieces rounded, and my byte count had missed 352 MB of always-needed weights.</li>
   <li><span class="when">Oct 21</span>Keeping whole heads beat keeping parts of heads, 0.418 against 0.372 full MMLU after 10 million tokens. Another 20 million gave 0.422. These three also round only the expert pieces. Then came the dense comparison, which won.</li>
   <li><span class="when">Oct 21</span>Rounding every weight to 4 bits, as the byte count assumed, dropped MMLU to 0.284 on a small sample, near guessing. Rounding one group at a time showed which weights lost accuracy and led to the format above.</li>
-  <li><span class="when">Oct 22 to 23</span>Training with rounding made MMLU worse. The answer-position KL moved in the same direction, though only from 1.380 to 1.407 in the rerun, and stacking the best settings reached 0.500. All GPU sessions stopped on the 23rd.</li>
+  <li><span class="when">Oct 22 to 23</span>Training with rounding made MMLU worse. The KL at the answer position got worse too, though only from 1.380 to 1.407 in the rerun. Stacking the best settings reached 0.500. All GPU sessions stopped on the 23rd.</li>
 </ol>
 
 <h2>Bugs and setbacks</h2>
@@ -245,6 +251,7 @@
 <h2>Credit</h2>
 <p>The project was directed by Eyüp Can Akman, and the code and experiments were done with Claude Code.</p>
 <p>The models are <a href="https://huggingface.co/Qwen/Qwen3.5-35B-A3B-Base">Qwen3.5-35B-A3B</a> and the dense Qwen models (Apache-2.0), <a href="https://huggingface.co/ibm-granite/granite-3.0-1b-a400m-base">Granite 3.0 1B-A400M</a> (Apache-2.0) and <a href="https://huggingface.co/PowerInfer/SmallThinker-4BA0.6B-Instruct">SmallThinker 4B</a> (Apache-2.0). Qwen training text came from FineWeb-Edu, FineMath, codeparrot-clean and Wikipedia.</p>
+<p>The code is MIT licensed, apart from the copied SmallThinker model code, which is Apache-2.0. The released weights are Apache-2.0 like their Qwen base.</p>
 </main>
 
 <footer>© 2026 Eyüp Can Akman <a href="https://eyupcanakman.com/">eyupcanakman.com</a><a href="/">Lab</a><a href="https://github.com/eyupcanakman/ai-ml-lab">GitHub</a></footer>

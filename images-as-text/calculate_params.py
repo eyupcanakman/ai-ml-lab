@@ -1,6 +1,11 @@
 """
 Calculate: How many parameters do we actually need to learn CIFAR-10 image generation?
 Analyze the dataset to understand the complexity of what we're asking the model to learn.
+
+Warning. The LoRA sizes this script prints are hand-written and wrong (the
+trainer reported 35.2M for rank 64 on all layers, not 3.6M). Its parameter
+"minimum" and its recommendations are not sound either. Only the dataset
+statistics are kept for reference.
 """
 
 
