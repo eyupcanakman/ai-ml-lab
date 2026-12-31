@@ -37,6 +37,7 @@ export class Device {
     this.RF = cfg.length > 11 ? cfg[11] : -2;
     this.R4 = cfg.length > 13 && cfg[13] === 4;
     this.REC = this.R4 ? D + 4 : 2 * D + 4;  // bytes per expert record: 68 (4-bit) or 132 (8-bit)
+    this.BF = cfg.length > 12 && cfg[12] === 1;  // the board keeps this model's attention cache in bfloat16
     this.emb = this.q8("emb", D);
     this.norm = this.f32("norm");
     this.ly = [];
@@ -186,6 +187,7 @@ export class Device {
           z[base + 2 * p + 1] = e * s + od * c;
         }
       }
+      if (this.BF) { bf16round(k); bf16round(vv); }
       this.kc[l].set(k, (pos % W) * NKV * HD);
       this.vc[l].set(vv, (pos % W) * NKV * HD);
       for (let hh = 0; hh < NH; hh++) {
@@ -280,6 +282,12 @@ export function sample(lg, temp, rng = Math.random) {
   let r = rng() * sum;
   for (let j = 0; j < lg.length; j++) { r -= p[j]; if (r <= 0) return j; }
   return best;
+}
+
+// round a Float32Array to bfloat16 in place (nearest, ties to even), as f2bf in the firmware does
+function bf16round(a) {
+  const u = new Uint32Array(a.buffer, a.byteOffset, a.length);
+  for (let i = 0; i < u.length; i++) u[i] = (u[i] + 0x7fff + ((u[i] >>> 16) & 1)) & 0xffff0000;
 }
 
 // erf with max error 1.2e-7 (Numerical Recipes erfc), enough for float32 parity with erff

@@ -30,7 +30,7 @@ h1 {
 }
 .lede { max-width: 62ch; color: var(--silk-dim); font-size: 1.15rem; margin: 0; }
 
-.rig { margin: 36px 0 8px; overflow-x: auto; }
+.rig { margin: 22px 0 8px; overflow-x: auto; }
 #link { width: 100%; min-width: 640px; height: auto; display: block; }
 #link text { font-family: var(--sans); fill: var(--silk); }
 #link .silk { font-size: 14px; }
@@ -92,7 +92,10 @@ h1 {
   border: 1px solid var(--copper); border-radius: 4px; padding: 9px 10px;
 }
 
-.controls { display: flex; flex-wrap: nowrap; gap: 18px 20px; align-items: end; margin: 22px 0 64px; }
+.controls { display: flex; flex-wrap: nowrap; gap: 18px 20px; align-items: end; margin: 28px 0 0; }
+.console + .real-note { margin-bottom: 0; }
+.real-note { margin-bottom: 48px !important; }
+.controls + .lede { margin-top: 20px; }
 .controls label { display: grid; gap: 6px; font-size: .9rem; color: var(--silk-dim); }
 .prompt { flex: 1 1 200px; min-width: 0; }
 .controls input[type=text], #prompt {
@@ -174,3 +177,5 @@ h1 {
   border: 1px solid #2f6b54; color: #ecede3; font-size: .88rem; line-height: 1.45; box-shadow: 0 6px 18px rgba(0,0,0,.35); pointer-events: none; }
 .real-note { max-width: 70ch; margin: 14px 0 0; color: var(--silk-dim); font-size: .95rem; }
 .real-note a { color: var(--gold); }
+/* on phones the button sits right under the prompt, so it is on the first screen */
+@media (max-width: 760px) { .controls .prompt { flex-basis: 100%; order: -2; } .controls #go { order: -1; width: 100%; } }

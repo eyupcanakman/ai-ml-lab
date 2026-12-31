@@ -1,9 +1,9 @@
-# A 33.7M-parameter language model on a plain ESP32 at 29 tokens per second, with 189K on the chip and 33.5M of experts over WiFi
+# A 33.7M-parameter language model on a plain ESP32, with 189K on the chip and 33.5M of experts over WiFi
 
 This is a TinyStories model for the basic ESP32-WROOM-32, a chip with 4 MB of flash and no PSRAM.
 It holds 189,124 parameters itself, while another 33,554,432 sit on a server on the same home WiFi as 262,144 one-unit experts (each a single hidden neuron).
 
-For every word piece the chip picks 256 experts, sends one request for them and does all the math on their stored numbers (their rows) itself. The server only looks the rows up, and each word piece ends up using 221,892 parameters.
+For every word piece the chip picks 256 experts, asks for them in one round trip (four small requests sent back to back) and does all the math on their stored numbers (their rows) itself. The server only looks the rows up, and each word piece ends up using 221,892 parameters.
 
 The write-up and the browser demo share one page at https://lab.eyupcanakman.com/esp32llm/
 
@@ -11,14 +11,16 @@ The write-up and the browser demo share one page at https://lab.eyupcanakman.com
 |---|---:|---:|---:|---:|
 | stories260K, in this firmware | 260K | 1.303 | 28.04 tok/s | 16.77 tok/s |
 | our dense model, about twice the size of stories260K | 557K | 1.116 | 15.75 tok/s | |
-| this model (4 expert layers x 64 per token, one request) | 189K | 0.835 float, 0.845 board | 29.05 tok/s | 18.12 tok/s |
+| this model (4 expert layers x 64 per token, one round trip) | 189K | 0.835 float, 0.845 board | 29.05 tok/s | 18.12 tok/s |
 
 Loss is per word piece from a 512-piece vocabulary over all 72,839 windows of the validation file (llama2.c's shard 0), and each prediction sees the last 128 word pieces.
 The board figure includes the chip's smaller number formats.
 
-Board speeds of the final model are means of five alternating 256-token rounds on a night-time network, and every run wrote exactly the reference tokens.
-The per-round numbers are in `NOTEBOOK.md`, but the raw serial logs of those rounds aren't in the repository.
-An earlier 20,000-step version averaged 27.32 tok/s with int8 weights in the daytime, slightly below stories260K.
+Board speeds in the table are means of five alternating 256-token rounds on a night-time network, and every run wrote exactly the reference tokens.
+A daytime rerun on December 31 gave 27.58 tok/s with int8 weights against 28.04 for stories260K, and 18.01 with fp32 weights against 16.77.
+So the fp32 lead held, and int8 is a tie that depends on the WiFi.
+The night numbers are in `NOTEBOOK.md`, and the raw serial logs of the rerun are in `logs/board/2026-12-31/`.
+The expert model keeps its attention cache in bfloat16 and stories260K keeps fp32.
 
 On the chip the attention cache takes 80 KB of RAM and the int8 model file is 253 KB (801 KB with fp32 weights).
 The server's bank is 17.8 MB. There is no GGUF or llama.cpp support.
@@ -42,7 +44,7 @@ This is the start of the text the board has to write with greedy sampling (alway
 | `web_export.py`, `web/` | the browser demo, with device file, banks, JS port (`web/site/esp32llm`), Node check against the reference. `WEB_OUT=dense.bin` exports the dense 557K rival for the side-by-side race |
 | `analyze_ckpt.py` | routing health of a checkpoint (expert use, gate sizes, key norms) |
 | `cloud/` | Colab and Kaggle launch, resume and watcher scripts used for every run |
-| `logs/` | training logs, eval lines and watcher logs of most runs. `logs/board/` has one serial log from the next, larger model, which ends in a network error |
+| `logs/` | training logs, eval lines and watcher logs of most runs. `logs/board/2026-12-31/` has the raw serial logs of the speed rerun, and `logs/board/next_model_network_error.txt` is a failed run of the next, larger model |
 | `NOTEBOOK.md` | the working notebook kept during the project |
 
 ## Reproduce
@@ -55,6 +57,7 @@ mkdir -p data/raw/shards data/ref
 curl -L -o data/raw/all.tar.gz https://huggingface.co/datasets/roneneldan/TinyStories/resolve/main/TinyStories_all_data.tar.gz
 tar -xzf data/raw/all.tar.gz -C data/raw/shards
 curl -L -o data/ref/tok512.model https://huggingface.co/eyupcanakman/esp32-experts-33m/resolve/main/tok512.model
+curl -L -o data/ref/tok512.bin https://huggingface.co/eyupcanakman/esp32-experts-33m/resolve/main/tok512.bin   # the same tokenizer, as the export scripts read it
 python prep.py                                   # data/tok512/data00.bin ... data49.bin
 python train.py train --out runs/g1 --hidden 64 --compile 1 \
   --fetch-layers 1,2,3,4 --fetch-k 64 --route-from 1 --iters 100000      # the final model

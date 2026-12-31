@@ -17,7 +17,7 @@ const sleep = (ms) => new Promise((r) => {
 });
 const wakeAll = () => { for (const w of [...wakers]) w(); };
 // timing of the real board (ESP32-WROOM-32, 240 MHz, one compute core) on a home network, measured 2026-12-27
-// with this model: 30.7 ms of chip work per token; the one request per token leaves while the chip still routes
+// with this model: 30.7 ms of chip work per token; the four requests of a token leave while the chip still routes
 // the other layers and runs block 1's attention, which hides about 12 ms of the reply (see the page text)
 const CHIP_MS = 30.7, HIDE_MS = 12;
 // the dense rival: 557K numbers, all on the chip; 15.75 tok/s measured on the same board and firmware (int8, window 128)
@@ -26,7 +26,7 @@ let pace = 1;  // wall time per board millisecond of the expert model (slow moti
 let paceSet = null;  // resolves once the expert model has timed its first written token, so the rival starts in step
 const lag = () => Number($("lag").value);  // the average reply time: request out to the last row in
 // Real replies vary. Each one is drawn from a lognormal with the chosen average; a spread of 0.35 makes the
-// simulated evening speed equal the board's measured 29.05 tok/s at a 15 ms average (p90 about 1.6 x the median).
+// simulated night speed equal the board's measured 29.05 tok/s at a 15 ms average (p90 about 1.6 x the median).
 const JITTER = 0.35;
 function replyMs() {
   const u = 1 - Math.random(), v = Math.random();
@@ -240,22 +240,26 @@ async function downloadBanks() {
         const { done, value } = await rd.read();
         if (done) break;
         buf.set(value, off); off += value.length; got += value.length;
-        $("status").textContent = `Downloading ${(got / 1048576).toFixed(1)} of ${(sizes / 1048576).toFixed(1)} MB`;
+        $("status").textContent = `Downloading ${(got / 1e6).toFixed(1)} of ${(sizes / 1e6).toFixed(1)} MB`;
+        go.textContent = `${Math.round(100 * got / sizes)}% of ${BANK_MB} MB`;
       }
       if (off !== buf.length) throw new Error(`bank/l${l}.bin arrived incomplete`);
       banks.set(l, buf);
     }
-    await idb("banks", "readwrite", (s) => { s.clear(); for (const [l, b] of banks) s.put(b.buffer, `${BANK_VER}:${l}`); });
-    if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
-    ready();
+    let saved = true;
+    try {
+      await idb("banks", "readwrite", (s) => { s.clear(); for (const [l, b] of banks) s.put(b.buffer, `${BANK_VER}:${l}`); });
+      if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
+    } catch { saved = false; }  // storage blocked or full: run from memory
+    ready(saved);
   } catch (e) {
     $("status").textContent = `The download stopped (${e.message}). Press the button to try again.`;
     go.disabled = false;
   }
 }
-function ready() {
+function ready(saved = true) {
   banksReady = true;
-  $("status").textContent = "Ready. Bank saved in this browser.";
+  $("status").textContent = saved ? "Ready. Bank saved in this browser." : "Ready. Bank kept in memory only.";
   out.textContent = "Press the button to write a story.";
   $("go").textContent = "Write a story";
   $("go").disabled = false;
@@ -302,10 +306,10 @@ async function onLayer(l) {
   if (slow()) await sleep(120);
 }
 
-async function fetchAll(list) {  // one request for every fetch layer (the Goal 1 model): one round trip
+async function fetchAll(list) {  // all fetch layers at once (four requests back to back on the board): one round trip
   for (const e of list) { for (const t of lanes.get(e.layer).ticks.children) t.classList.add("old"); lightPath(e.layer, true); }
   const n = list.reduce((a, e) => a + e.ids.length, 0), layers = list.map((e) => e.layer);
-  linkMsg.textContent = `Layer 1 picked 64 experts for each of layers 2 to ${dev.L}, and one request names all ${n}.`;
+  linkMsg.textContent = `Layer 1 picked 64 experts for each of layers 2 to ${dev.L}, and asks for all ${n} in one round trip.`;
   if (slow()) { for (const e of list) showTicks(e.layer, e.ids); await travelAll(layers, false, 400, false); }
   const t0 = performance.now();
   const rows = list.map((e) => lookupRows(e.layer, e.ids));  // the row server: an instant lookup in the local copy
@@ -321,7 +325,7 @@ async function fetchAll(list) {  // one request for every fetch layer (the Goal 
   const bytes = rows.reduce((a, b) => a + b.length, 0);
   total += bytes;
   for (const e of list) lanes.get(e.layer).rtt.textContent = `${Math.round(ms)} ms`;
-  linkMsg.textContent = `${n} rows came back in one reply, ${(bytes / 1024).toFixed(1)} KB in ${Math.round(ms)} ms.`;
+  linkMsg.textContent = `${n} rows came back together, ${(bytes / 1024).toFixed(1)} KB in ${Math.round(ms)} ms.`;
   if (slow()) await travelAll(layers, true, 450, true); else for (const e of list) showTicks(e.layer, e.ids);
   for (const e of list) lightPath(e.layer, false);
   rows.forEach((b) => { b.ms = ms; });
@@ -350,7 +354,7 @@ async function runDense(promptText, temp, seed) {
     if (pos + 1 < toks.length) { next = toks[pos + 1]; st.promptSpan.textContent += dense.piece(toks[pos], next); continue; }
     if (gen === 0) await paceSet;  // start writing at the pace the expert model is shown at
     next = sample(lg, temp, rng);
-    if (next === 2) break;
+    if (next === 1 || next === 2) break;
     toks.push(next); gen++; boardMs += DENSE_MS;
     st.textNode.textContent += dense.piece(toks[pos], next);
     $("dRate").textContent = (gen / (boardMs / 1000)).toFixed(1);
@@ -390,7 +394,7 @@ async function run(promptText, temp) {
         promptSpan.textContent += dev.piece(toks[pos], next);
       } else {
         next = sample(lg, temp, rng);
-        if (next === 2) break;  // end of story
+        if (next === 1 || next === 2) break;  // end of story
         toks.push(next);
         if (gen === 0) $("status").textContent = "Writing...";
         gen++;
@@ -427,7 +431,7 @@ async function run(promptText, temp) {
 // tooltips for the board and the server: both are simulated here, and the tip says how
 const TIPS = [
   [{ x: 20, y: 30, width: 270, height: 338 }, "This ESP32 is simulated in your browser. It runs the firmware's own steps in " +
-    "JavaScript, with the same int8 weights, int8 keys and 4-bit rows as the real board, and for the same settings and seed writes the same tokens as the board. " +
+    "JavaScript, with the same int8 weights, int8 keys and 4-bit rows as the real board, and with randomness at 0 writes the same tokens as the board. " +
     "Each token takes 30.7 ms of chip time, the speed measured on the board."],
   [{ x: SV.x, y: SV.y, width: SV.w, height: SV.h }, "The row server is simulated in your browser too. The four expert " +
     "banks (17.8 MB) were downloaded once and saved here. A lookup copies the requested rows out of them, and each reply " +
@@ -461,6 +465,7 @@ $("lag").addEventListener("change", showEstimate);
 $("temp").addEventListener("input", (e) => { $("tempOut").textContent = Number(e.target.value).toFixed(1); });
 $("form").addEventListener("submit", (e) => {
   e.preventDefault();
+  if (!running) ($("slow").checked ? $("link") : $("out").closest(".serial")).scrollIntoView({ block: "nearest", behavior: reduced ? "auto" : "smooth" });
   if (!banksReady) { downloadBanks(); return; }
   if (running) { stopReq = true; wakeAll(); $("status").textContent = "Stopped."; return; }
   run($("prompt").value.trim(), Number($("temp").value));

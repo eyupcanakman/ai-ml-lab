@@ -82,7 +82,7 @@ def main():
     blocks["vocab"] = np.frombuffer(open(os.path.join(HERE, "data", "ref", "tok512.bin"), "rb").read(), np.uint8)
     blocks["cfg"] = np.array([c.dim, c.n_layers, c.n_heads, c.n_kv_heads, c.vocab_size, ffn_hidden(c),
                               c.pk_sub, c.pk_dim, c.pk_topk, c.fetch_k, sum(1 << l for l in fl),
-                              getattr(c, "route_from", -2), 0, 4], np.int32)  # float KV in the browser, 4-bit rows
+                              getattr(c, "route_from", -2), int(bool(fl)), 4], np.int32)  # bf16 KV as on the board (dense rival: fp32), 4-bit rows
     n = write_blocks(os.path.join(site, os.environ.get("WEB_OUT", "device.bin")), blocks)  # WEB_OUT=dense.bin for the dense rival
     print(f"device.bin {n / 1024:.0f} KB; banks: {len(fl)} x {c.pk_sub ** 2 * (c.dim + 4) / 1e6:.2f} MB")
 
